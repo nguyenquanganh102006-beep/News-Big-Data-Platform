@@ -9,16 +9,15 @@ from events.service import MatchingService
 from events.similarity import TextModel
 from extractors.accident import extract_frame
 from extractors.vnexpress import fetch_vnexpress_locations
-from filters.accident import classify_accident
+from filters.classifier import classify_article
 from preprocessors.rss_generic import parse_rss_date
+from preprocessors.article_normalization import clean_text as normalized_text
+from config import RSS_SOURCES
+from config.article_sources import source_language
 
 
 def clean_text(text):
-    soup = BeautifulSoup(text, "html.parser")
-    for tag in soup(["script", "style"]):
-        tag.decompose()
-    # RSS image anchors must not leak into the lead used by the classifier.
-    return " ".join(soup.get_text(" ", strip=True).split())
+    return normalized_text(text)
 
 
 def clean_article(row):
@@ -38,6 +37,7 @@ def clean_article(row):
     if date is None:
         raise ValueError("invalid RSS publication date")
     row["pub_date"] = date
+    row['language'] = source_language(row['source'])
     return row
 
 
@@ -56,13 +56,14 @@ class ArticleProcessor:
             return {"status": "already_processed", "event_id": prior[1]}
         raw = json_text(row)
         cleaned = clean_article(row)
-        label = classify_accident(cleaned["title"], cleaned["description"], cleaned.get("content"))
+        label = classify_article(cleaned["title"], cleaned["description"], cleaned.get("content"),
+                                  language=cleaned['language'], link=cleaned.get('link'))
         article = None
         if label.label == "accident":
             # Keep Bronze metadata in the receipt; extraction needs only scalar fields.
             frame = pl.DataFrame([{k: cleaned[k] for k in (
                 "source", "article_key", "normalized_url", "link", "title", "description", "pub_date")}
-                | {"content": cleaned.get("content") or ""}])
+                | {"content": cleaned.get("content") or "", "language": cleaned['language']}])
             locations = fetch_vnexpress_locations(frame) if row["source"] == "vnexpress" else None
             article = prepare_article(extract_frame(frame, locations).row(0, named=True), reference="redis")
         repo.connection.execute("BEGIN TRANSACTION")

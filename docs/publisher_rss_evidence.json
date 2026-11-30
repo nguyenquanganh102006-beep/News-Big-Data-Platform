@@ -1,0 +1,1354 @@
+[
+  {
+    "domain": "24h.com.vn",
+    "checked_at": "2026-11-28T01:16:00.525714+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "2sao.vn",
+    "checked_at": "2026-11-28T01:15:54.276258+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "amp.doisongphapluat.com.vn",
+    "checked_at": "2026-11-28T01:15:56.724988+00:00",
+    "status": "alias",
+    "verified_feeds": []
+  },
+  {
+    "domain": "amp.laodong.vn",
+    "checked_at": "2026-11-28T01:15:55.682455+00:00",
+    "status": "alias",
+    "verified_feeds": []
+  },
+  {
+    "domain": "baobacninhtv.vn",
+    "checked_at": "2026-11-28T01:15:58.681094+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "baocantho.com.vn",
+    "checked_at": "2026-11-28T01:15:54.431447+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "baochinhphu.vn",
+    "checked_at": "2026-11-28T01:14:19.734549+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baochinhphu.vn/thoi-su.rss",
+        "final_url": "https://baochinhphu.vn/thoi-su.rss",
+        "title": "Thời sự - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://baochinhphu.vn/thu-tuong-muc-thue-ap-dung-se-thap-hon-nhieu-so-voi-muc-toi-da-du-kien-ma-phia-hoa-ky-cong-bo-10226112710532972.htm",
+          "https://baochinhphu.vn/tong-thuat-le-ky-niem-30-ngay-truyen-thong-nganh-chung-khoan-viet-nam-102261127082501283.htm",
+          "https://baochinhphu.vn/phat-bieu-cua-thu-tuong-le-minh-hung-tai-le-ky-niem-30-nam-ngay-truyen-thong-nganh-chung-khoan-viet-nam-102261127100956487.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "baodauthau.vn",
+    "checked_at": "2026-11-28T01:14:20.312387+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baodauthau.vn/rss/thoi-su-14.rss",
+        "final_url": "https://baodauthau.vn/rss/thoi-su-14.rss",
+        "title": "Tin tức",
+        "entries": 50,
+        "sample_links": [
+          "https://baodauthau.vn/ban-tin-thoi-su-sang-2811-post213991.html",
+          "https://baodauthau.vn/thu-tuong-danh-gia-day-du-huy-dong-va-su-dung-hieu-qua-4-nguon-luc-truyen-thong-5-nguon-luc-moi-post213873.html",
+          "https://baodauthau.vn/tong-bi-thu-chu-tich-nuoc-to-lam-chu-tri-phien-hop-thu-hai-hoi-dong-quoc-phong-va-an-ninh-nhiem-ky-2026-2031-post213872.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "baogialai.com.vn",
+    "checked_at": "2026-11-28T01:14:27.310027+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baogialai.com.vn/rss/thoi-su-su-kien-241.rss",
+        "final_url": "https://baogialai.com.vn/rss/thoi-su-su-kien-241.rss",
+        "title": "Thời sự",
+        "entries": 50,
+        "sample_links": [
+          "https://baogialai.com.vn/chuan-bi-tot-nhat-cho-chuoi-su-kien-be-mac-nam-du-lich-quoc-gia-va-isom-apec-2027-post606226.html",
+          "https://baogialai.com.vn/gia-lai-chu-dong-ung-pho-dot-mua-lon-keo-dai-nguy-co-lu-va-sat-lo-dat-post606198.html",
+          "https://baogialai.com.vn/chu-tich-ubnd-tinh-pham-anh-tuan-lam-viec-voi-tap-doan-baixin-trung-quoc-post606187.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baogialai.com.vn/rss/thoi-su.rss",
+        "final_url": "https://baogialai.com.vn/rss/thoi-su.rss",
+        "title": "Thời sự",
+        "entries": 50,
+        "sample_links": [
+          "https://baogialai.com.vn/thoi-su-truyen-hinh-bao-gia-lai-toi-03-7-2025-post330770.html",
+          "https://baogialai.com.vn/thoi-su-truyen-hinh-bao-gia-lai-trua-03-7-2025-post330726.html",
+          "https://baogialai.com.vn/thoi-su-truyen-hinh-bao-gia-lai-toi-02-7-2025-post330674.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "baogiaothong.vn",
+    "checked_at": "2026-11-28T01:14:18.976038+00:00",
+    "status": "alias",
+    "verified_feeds": []
+  },
+  {
+    "domain": "baohatinh.vn",
+    "checked_at": "2026-11-28T01:14:28.725856+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baohatinh.vn/rss/phap-luat-11.rss",
+        "final_url": "https://baohatinh.vn/rss/phap-luat-11.rss",
+        "title": "Pháp luật",
+        "entries": 50,
+        "sample_links": [
+          "https://baohatinh.vn/xu-phat-doi-tuong-dung-mang-xa-hoi-thong-tin-sai-su-that-ve-nguoi-khac-post320993.html",
+          "https://baohatinh.vn/ho-tro-pham-nhan-trong-do-tuoi-thanh-nien-tai-hoa-nhap-cong-dong-post320975.html",
+          "https://baohatinh.vn/tiep-tuc-khac-phuc-sua-chua-hu-hong-tren-quoc-lo-1-doan-bot-qua-ha-tinh-post320960.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baohatinh.vn/rss/thoi-su.rss",
+        "final_url": "https://baohatinh.vn/rss/thoi-su.rss",
+        "title": "Thời sự",
+        "entries": 50,
+        "sample_links": [
+          "https://baohatinh.vn/tai-chinh-thi-truong-ngay-2711-van-xuat-hien-muc-lai-suat-tiet-kiem-toi-96nam-post320952.html",
+          "https://baohatinh.vn/dao-tao-boi-duong-can-bo-la-khau-then-chot-trong-cong-tac-xay-dung-dang-post320926.html",
+          "https://baohatinh.vn/cong-ty-dien-luc-ha-tinh-don-nhan-bang-khen-cua-thu-tuong-chinh-phu-nhan-dip-ky-niem-35-nam-thanh-lap-post320920.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baohatinh.vn/rss/xa-hoi-8.rss",
+        "final_url": "https://baohatinh.vn/rss/xa-hoi-8.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://baohatinh.vn/khoi-suc-sang-tao-tu-nhung-cau-lac-bo-truyen-thong-hoc-duong-post320951.html",
+          "https://baohatinh.vn/mot-phien-giao-dich-viec-lam-nhieu-co-hoi-nghe-nghiep-post320961.html",
+          "https://baohatinh.vn/gioi-thieu-4500-chi-tieu-tuyen-dung-tai-phien-giao-dich-viec-lam-o-ha-linh-post320940.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "baolaocai.vn",
+    "checked_at": "2026-11-28T01:14:24.722157+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baolaocai.vn/rss/phap-luat/an-toan-giao-thong-56.rss",
+        "final_url": "https://baolaocai.vn/rss/phap-luat/an-toan-giao-thong-56.rss",
+        "title": "An toàn giao thông",
+        "entries": 50,
+        "sample_links": [
+          "https://baolaocai.vn/lao-cai-truy-xet-qua-camera-xu-phat-tong-1825-trieu-dong-doi-voi-nguoi-vi-pham-va-chu-phuong-tien-post915596.html",
+          "https://baolaocai.vn/lao-cai-nam-sinh-quay-dau-bo-chay-di-nguoc-chieu-tong-muc-phat-du-kien-145-trieu-dong-post915532.html",
+          "https://baolaocai.vn/lao-cai-sat-lo-taluy-duong-tren-tinh-lo-175-nhieu-tang-da-lon-lan-xuong-mat-duong-post915488.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baolaocai.vn/rss/thoi-su.rss",
+        "final_url": "https://baolaocai.vn/rss/thoi-su.rss",
+        "title": "Báo Lào Cai điện tử",
+        "entries": 50,
+        "sample_links": [
+          "https://baolaocai.vn/bo-chinh-tri-ban-hanh-ket-luan-so-131-kltw-ve-vi-tri-viec-lam-va-phuong-an-bien-che-post915638.html",
+          "https://baolaocai.vn/phat-huy-trach-nhiem-cua-viet-nam-trong-hop-tac-tieu-vung-me-cong-post915637.html",
+          "https://baolaocai.vn/doanh-nghiep-lao-cai-no-luc-giam-phat-thai-post915500.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baolaocai.vn/rss/xa-hoi-5.rss",
+        "final_url": "https://baolaocai.vn/rss/xa-hoi-5.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://baolaocai.vn/chien-dich-500-ngay-dem-thu-thap-duoc-hon-319300-mau-than-nhan-liet-si-post915633.html",
+          "https://baolaocai.vn/phuong-trung-tam-trao-50-binh-chua-chay-cho-ho-dan-kho-khan-o-chao-ha-post915618.html",
+          "https://baolaocai.vn/doan-cong-tac-cua-so-y-te-lao-cai-tham-lam-viec-tai-tinh-vieng-chan-chdcnd-lao-post915624.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "baoquangngai.vn",
+    "checked_at": "2026-11-28T01:15:59.374663+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "baothanhhoa.vn",
+    "checked_at": "2026-11-28T01:14:23.837097+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baothanhhoa.vn/rss/doi-song-xa-hoi.xml",
+        "final_url": "https://baothanhhoa.vn/rss/doi-song-xa-hoi.xml",
+        "title": "Đời sống - Xã hội - Báo và Phát thanh, Truyền hình Thanh Hoá",
+        "entries": 20,
+        "sample_links": [
+          "https://baothanhhoa.vn/tap-trung-cao-do-hoan-thien-vi-tri-viec-lam-phuong-an-bien-che-dung-tien-do-310704.htm",
+          "https://baothanhhoa.vn/chi-trong-1-ngay-thanh-hoa-giai-quyet-cap-so-cho-105-truong-hop-dat-giao-khong-dung-tham-quyen-310674.htm",
+          "https://baothanhhoa.vn/khoi-phuc-giao-thong-qua-khu-vuc-tran-khe-luon-310670.htm"
+        ],
+        "language": null,
+        "dated_entries": 20
+      },
+      {
+        "url": "https://baothanhhoa.vn/rss/phap-luat.xml",
+        "final_url": "https://baothanhhoa.vn/rss/phap-luat.xml",
+        "title": "Pháp luật - Báo và Phát thanh, Truyền hình Thanh Hoá",
+        "entries": 20,
+        "sample_links": [
+          "https://baothanhhoa.vn/canh-giac-bay-tu-phim-ngan-ai-310546.htm",
+          "https://baothanhhoa.vn/thu-tuong-chinh-phu-gui-thu-khen-cong-an-tinh-thanh-hoa-triet-pha-duong-day-san-xuat-buon-ban-thuoc-va-my-pham-gia-quy-mo-lon-310577.htm",
+          "https://baothanhhoa.vn/boi-duong-cong-tac-thi-hanh-an-hanh-chinh-cho-ubnd-cac-cap-310528.htm"
+        ],
+        "language": null,
+        "dated_entries": 20
+      },
+      {
+        "url": "https://baothanhhoa.vn/rss/thoi-su.xml",
+        "final_url": "https://baothanhhoa.vn/rss/thoi-su.xml",
+        "title": "Thời sự - Báo và Phát thanh, Truyền hình Thanh Hoá",
+        "entries": 20,
+        "sample_links": [
+          "https://baothanhhoa.vn/tap-trung-cao-do-hoan-thien-vi-tri-viec-lam-phuong-an-bien-che-dung-tien-do-310704.htm",
+          "https://baothanhhoa.vn/video/ban-tin-thoi-su-toi-27-11-2026-pho-chu-tich-quoc-hoi-nguyen-doan-anh-tiep-xuc-cu-tri-310680.htm",
+          "https://baothanhhoa.vn/pho-phuong-ruc-ro-co-hoa-chao-mung-hoi-thao-khoa-hoc-cap-quoc-gia-310667.htm"
+        ],
+        "language": null,
+        "dated_entries": 20
+      }
+    ]
+  },
+  {
+    "domain": "baoxaydung.vn",
+    "checked_at": "2026-11-28T01:14:23.387397+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://baoxaydung.vn/rss/thoi-su.rss",
+        "final_url": "https://baoxaydung.vn/rss/thoi-su.rss",
+        "title": "Thời sự | Báo Xây dựng",
+        "entries": 50,
+        "sample_links": [
+          "https://baoxaydung.vn/tuoi-tre-nganh-xay-dung-dua-bai-hoc-an-toan-giao-thong-den-truong-hoc-vung-sau-19226112715215497.htm",
+          "https://baoxaydung.vn/vinh-long-day-manh-chuyen-doi-so-nang-cao-hieu-qua-phuc-vu-nguoi-dan-192261127185307053.htm",
+          "https://baoxaydung.vn/chu-tich-quoc-hoi-cac-ky-thi-phai-duoc-to-chuc-nghiem-tuc-cong-bang-192261127174323646.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://baoxaydung.vn/rss/an-toan-giao-thong/giao-thong-24h.rss",
+        "final_url": "https://baoxaydung.vn/rss/an-toan-giao-thong/giao-thong-24h.rss",
+        "entries": 50,
+        "dated_entries": 50,
+        "title": "Giao thông 24h | Báo Xây dựng",
+        "language": "vi-vn",
+        "sample_links": [
+          "https://baoxaydung.vn/dua-phuong-tien-het-han-dang-kiem-vao-kinh-doanh-chu-va-lai-xe-bi-phat-26-trieu-dong-192261127215005291.htm",
+          "https://baoxaydung.vn/xu-phat-loi-vuot-den-do-vi-sao-can-phan-hoa-muc-do-vi-pham-192261126183351719.htm",
+          "https://baoxaydung.vn/hoan-thanh-khac-phuc-diem-sat-lo-dam-bao-an-toan-giao-thong-tren-quoc-lo-49-o-hue-192261126134134351.htm"
+        ]
+      }
+    ]
+  },
+  {
+    "domain": "bocongan.gov.vn",
+    "checked_at": "2026-11-28T01:14:32.359305+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://bocongan.gov.vn/api/rss/34.xml",
+        "final_url": "https://bocongan.gov.vn/api/rss/34.xml",
+        "title": "Thông tin Đối ngoại - Cổng thông tin điện tử Bộ Công an",
+        "entries": 10,
+        "sample_links": [
+          "https://bocongan.gov.vn/bai-viet/bo-truong-luong-tam-quang-tiep-pho-thu-ky-hoi-dong-an-ninh-lien-bang-nga-1795693725",
+          "https://bocongan.gov.vn/bai-viet/bo-cong-an-viet-nam-hoi-dong-an-ninh-lien-bang-nga-to-chuc-tham-van-ve-cac-van-de-an-ninh-1795612837",
+          "https://bocongan.gov.vn/bai-viet/nang-tam-hop-tac-an-ninh-thuc-thi-phap-luat-giua-viet-nam-va-ha-lan-1795590975"
+        ],
+        "language": null,
+        "dated_entries": 10
+      }
+    ]
+  },
+  {
+    "domain": "bongdaplus.vn",
+    "checked_at": "2026-11-28T01:15:59.659943+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "cafef.vn",
+    "checked_at": "2026-11-28T01:14:21.545116+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://cafef.vn/home.rss",
+        "final_url": "https://cafef.vn/home.rss",
+        "title": "cafef",
+        "entries": 60,
+        "sample_links": [
+          "https://cafef.vn/gia-vang-9999-bao-tin-manh-hai-hom-nay-28-11-2026-bao-nhieu-1-chi-188261128072155787.chn",
+          "https://cafef.vn/the-magnolia-dac-quyen-tai-chinh-vuot-troi-dau-an-kien-truc-vuot-thoi-gian-188261118154014516.chn",
+          "https://cafef.vn/chuyen-nha-vo-chong-hyun-bin-son-ye-jin-len-thang-search-188261128070613547.chn"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 60
+      }
+    ]
+  },
+  {
+    "domain": "cand.vn",
+    "checked_at": "2026-11-28T01:14:28.081759+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://cand.vn/rss/phap-luat-1445.rss",
+        "final_url": "https://cand.vn/rss/phap-luat-1445.rss",
+        "title": "Pháp luật",
+        "entries": 50,
+        "sample_links": [
+          "https://cand.vn/khoi-to-bat-tam-giam-master-anh-duc-post828931.html",
+          "https://cand.vn/nguoi-phu-nu-o-phu-tho-thua-nhan-dung-chuyen-bi-chuoc-thuoc-me-post828910.html",
+          "https://cand.vn/bat-qua-tang-doi-tuong-vu-khong-cuong-doat-tien-cua-canh-sat-giao-thong-post828915.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://cand.vn/rss/thoi-su-1415.rss",
+        "final_url": "https://cand.vn/rss/thoi-su-1415.rss",
+        "title": "Thời sự",
+        "entries": 50,
+        "sample_links": [
+          "https://cand.vn/thu-tuong-campuchia-den-ha-noi-tham-du-hoi-nghi-cap-cao-clmv-12-va-acmecs-11-post828933.html",
+          "https://cand.vn/tong-bi-thu-chu-tich-nuoc-to-lam-tiep-thu-tuong-lao-post828932.html",
+          "https://cand.vn/dak-lak-khai-tru-ra-khoi-dang-nguyen-chi-cuc-truong-chi-cuc-thi-hanh-an-dan-su-post828927.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://cand.vn/rss/xa-hoi-1434.rss",
+        "final_url": "https://cand.vn/rss/xa-hoi-1434.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://cand.vn/bac-ninh-du-kien-chi-400-ty-dong-lap-den-chieu-sang-tin-hieu-giao-thong-phia-bac-song-cau-post828928.html",
+          "https://cand.vn/phu-tho-doi-moi-dieu-hanh-tap-trung-giai-quyet-cac-van-de-tu-co-so-post828930.html",
+          "https://cand.vn/chung-tay-giu-mau-xanh-bien-con-dao-tu-nen-tang-khoa-hoc-den-hanh-dong-thuc-chat-post828924.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "congan.com.vn",
+    "checked_at": "2026-11-28T01:15:54.536892+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "congan.danang.gov.vn",
+    "checked_at": "2026-11-28T01:15:54.275257+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "congan.dongnai.gov.vn",
+    "checked_at": "2026-11-28T01:15:59.040698+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "congan.hatinh.gov.vn",
+    "checked_at": "2026-11-28T01:15:57.315566+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "congan.laichau.gov.vn",
+    "checked_at": "2026-11-28T01:14:37.814194+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://congan.laichau.gov.vn/rss.html",
+        "final_url": "https://congan.laichau.gov.vn/rss.html",
+        "title": "Tin Tức",
+        "entries": 30,
+        "sample_links": [
+          "https://congan.laichau.gov.vn/hoat-dong-cua-ca-lai-chau/can-bo-chien-si-cong-an-xa-binh-lu-hang-hai-tham-gia-hien-ma-7257.html",
+          "https://congan.laichau.gov.vn/phong-trao-toan-dan-bao-ve-antt/tu-ngay-hoi-dai-doan-ket-lan-toa-y-thuc-chap-hanh-phap-luat--7250.html",
+          "https://congan.laichau.gov.vn/hoat-dong-cua-cong-an-cac-don-vi-dia-phuong/thanh-tra-cong-an-tinh-tham-du-hoi-thao-huong-toi-ky-niem-60-7222.html"
+        ],
+        "language": "vi",
+        "dated_entries": 30
+      }
+    ]
+  },
+  {
+    "domain": "congan.phutho.gov.vn",
+    "checked_at": "2026-11-28T01:15:58.111070+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "congly.vn",
+    "checked_at": "2026-11-28T01:15:56.073431+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "daidoanket.vn",
+    "checked_at": "2026-11-28T01:14:30.164413+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://daidoanket.vn/rss/chuyen-muc/giao-thong/feed.xml",
+        "final_url": "https://daidoanket.vn/rss/chuyen-muc/giao-thong/feed.xml",
+        "title": "Chuyên mục giao-thong - Báo Đại Đoàn Kết",
+        "entries": 10,
+        "sample_links": [
+          "https://daidoanket.vn/dong-nai-ra-soat-bo-sung-ha-tang-dan-sinh-ket-noi-cao-toc-dau-giay-tan-phu.html",
+          "https://daidoanket.vn/da-nang-duong-dan-cau-tam-giang-mat-an-toan-giao-thong.html",
+          "https://daidoanket.vn/cau-dai-ngai-1-tang-toc-dien-mao-ngay-cang-ro-net.html"
+        ],
+        "language": null,
+        "dated_entries": 10
+      }
+    ]
+  },
+  {
+    "domain": "dangcongsan.org.vn",
+    "checked_at": "2026-11-28T01:16:06.024235+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "dantri.com.vn",
+    "checked_at": "2026-11-28T01:14:35.336808+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://dantri.com.vn/rss/phap-luat.rss",
+        "final_url": "https://dantri.com.vn/rss/phap-luat.rss",
+        "title": "Tin tức pháp luật 24h, vụ án, hình sự",
+        "entries": 100,
+        "sample_links": [
+          "https://dantri.com.vn/phap-luat/hoc-het-lop-3-quan-troc-duoc-tuan-than-den-giao-lam-thu-quy-20261128002030864.htm",
+          "https://dantri.com.vn/phap-luat/xet-xu-dai-gia-dieu-cay-le-thanh-than-toa-phan-quyet-hop-tinh-hop-ly-20261127211145678.htm",
+          "https://dantri.com.vn/phap-luat/vu-an-nguoi-lai-xe-om-tu-vong-ben-duong-ky-1-chuyen-xe-dinh-menh-20261127231833990.htm"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 100
+      },
+      {
+        "url": "https://dantri.com.vn/rss/thoi-su.rss",
+        "final_url": "https://dantri.com.vn/rss/thoi-su.rss",
+        "title": "Tin Tức thời sự chính trị Xã hội, giao thông nóng cập nhật liên tục 24/7",
+        "entries": 100,
+        "sample_links": [
+          "https://dantri.com.vn/thoi-su/lanh-dao-du-an-ngan-trieu-10000-ty-dong-o-tphcm-cam-ket-het-ngap-do-trieu-cuong-20261127234626773.htm",
+          "https://dantri.com.vn/thoi-su/nguoi-dan-ong-nghi-nhay-cau-bat-ngo-xuat-hien-khi-cong-an-dang-tim-kiem-20261128063136966.htm",
+          "https://dantri.com.vn/thoi-su/bo-chinh-tri-vi-pham-ve-trach-nhiem-giai-trinh-se-bi-xet-ky-luat-xu-ly-20261127215459865.htm"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 100
+      }
+    ]
+  },
+  {
+    "domain": "doanhnghiepcuocsong.vn",
+    "checked_at": "2026-11-28T01:14:36.152883+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://doanhnghiepcuocsong.vn/rss/phap-luat.rss",
+        "final_url": "https://doanhnghiepcuocsong.vn/rss/phap-luat.rss",
+        "title": "Pháp Luật",
+        "entries": 20,
+        "sample_links": [
+          "https://doanhnghiepcuocsong.vn/ha-tinh-xay-dung-la-chan-cho-hoc-sinh-biet-noi-khong-voi-ma-tuy-a285942.html",
+          "https://doanhnghiepcuocsong.vn/cong-an-va-nguoi-viet-tai-trung-quoc-giup-nguoi-phu-nu-luu-lac-suot-24-nam-tro-ve-que-huong-a284868.html",
+          "https://doanhnghiepcuocsong.vn/tai-san-trong-dai-an-truong-my-lan-tui-hieu-dat-khach-du-thuyen-va-dat-vang-van-e-a283830.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      },
+      {
+        "url": "https://doanhnghiepcuocsong.vn/rss/tin-tuc-thoi-su.rss",
+        "final_url": "https://doanhnghiepcuocsong.vn/rss/tin-tuc-thoi-su.rss",
+        "title": "Tin tức - Thời sự",
+        "entries": 20,
+        "sample_links": [
+          "https://doanhnghiepcuocsong.vn/khoi-to-bat-tam-giam-master-anh-duc-sn-1993-a286085.html",
+          "https://doanhnghiepcuocsong.vn/truy-bat-3-nghi-pham-dat-xe-cho-di-ha-noi-roi-cuop-tai-san-o-hung-yen-a286076.html",
+          "https://doanhnghiepcuocsong.vn/cong-an-xac-minh-chiec-dong-ho-rolex-tri-gia-hon-400-trieu-dong-va-ngoai-te-nam-tai-khu-vuc-soi-chieu-cang-hang-khong-quoc-te-tan-son-nhat-a286075.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      },
+      {
+        "url": "https://doanhnghiepcuocsong.vn/rss/xa-hoi.rss",
+        "final_url": "https://doanhnghiepcuocsong.vn/rss/xa-hoi.rss",
+        "title": "Xã hội",
+        "entries": 20,
+        "sample_links": [
+          "https://doanhnghiepcuocsong.vn/am-tham-mua-xo-so-moi-dip-le-hoi-nguoi-dan-ong-bat-ngo-trung-so-gan-34-ty-dong-a286088.html",
+          "https://doanhnghiepcuocsong.vn/khach-du-lich-tau-bien-quoc-te-den-cang-chan-may-tang-gan-200-a286010.html",
+          "https://doanhnghiepcuocsong.vn/dao-ly-son-ngap-sau-hiem-thay-120ha-toi-bi-thiet-hai-a286002.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      }
+    ]
+  },
+  {
+    "domain": "docnhanh.vn",
+    "checked_at": "2026-11-28T01:14:33.920557+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://docnhanh.vn/rss/phap-luat.rss",
+        "final_url": "https://docnhanh.vn/rss/phap-luat.rss",
+        "title": "Đọc báo pháp luật hình sự hôm nay | Docnhanh.vn",
+        "entries": 30,
+        "sample_links": [
+          "https://docnhanh.vn/phap-luat/bat-master-anh-duc-ban-khoa-hoc-15-ty-dong-tung-gay-xon-xao-mxh-tintuc1058727",
+          "https://docnhanh.vn/phap-luat/mot-nguoi-dan-ong-o-ha-noi-de-doa-dai-uy-csgt-ep-dua-tien-tintuc1058726",
+          "https://docnhanh.vn/phap-luat/5-bi-cao-trong-vu-an-cuon-sach-chuyen-voi-thanh-doi-mat-an-tu-nguoi-viet-sach-bi-de-nghi-muc-cao-nhat-tintuc1058718"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 30
+      },
+      {
+        "url": "https://docnhanh.vn/rss/xa-hoi.rss",
+        "final_url": "https://docnhanh.vn/rss/xa-hoi.rss",
+        "title": "Tin tức xã hội hôm nay, bản tin thời sự, tin nóng trong ngày | Docnhanh.vn",
+        "entries": 30,
+        "sample_links": [
+          "https://docnhanh.vn/xa-hoi/cong-an-thanh-hoa-cong-bo-quyet-dinh-bo-nhiem-pho-thu-truong-co-quan-canh-sat-dieu-tra-tintuc1058742",
+          "https://docnhanh.vn/xa-hoi/du-bao-thoi-tiet-28112026-mien-bac-ret-ve-dem-trung-bo-mua-lon-tam-ta-tintuc1058736",
+          "https://docnhanh.vn/xa-hoi/cong-an-thong-tin-vu-nguoi-phu-nu-mat-lien-lac-3-ngay-roi-bat-ngo-tro-ve-noi-bi-chuoc-thuoc-me-tintuc1058735"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 30
+      }
+    ]
+  },
+  {
+    "domain": "doisongphapluat.com.vn",
+    "checked_at": "2026-11-28T01:16:00.736076+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "eva.vn",
+    "checked_at": "2026-11-28T01:16:04.527501+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "fr.laodong.vn",
+    "checked_at": "2026-11-28T01:16:00.062050+00:00",
+    "status": "foreign_language",
+    "verified_feeds": []
+  },
+  {
+    "domain": "giadinh.suckhoedoisong.vn",
+    "checked_at": "2026-11-28T01:14:30.056966+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://giadinh.suckhoedoisong.vn/rss/thoi-su.rss",
+        "final_url": "https://giadinh.suckhoedoisong.vn/rss/thoi-su.rss",
+        "title": "Thời sự | Giadinh.suckhoedoisong.vn",
+        "entries": 61,
+        "sample_links": [
+          "https://giadinh.suckhoedoisong.vn/mien-bac-sap-nang-nong-toi-30-do-c-sau-dot-khong-khi-lanh-tang-cuong-172261128073608766.htm",
+          "https://giadinh.suckhoedoisong.vn/tin-sang-28-11-5-truong-hop-khong-duoc-cap-so-do-tu-nam-2027-de-xuat-dung-long-duong-272-tuyen-pho-de-trong-giu-xe-o-ha-noi-172261127204040922.htm",
+          "https://giadinh.suckhoedoisong.vn/dac-khu-ly-son-hung-tran-ngap-lich-su-40-nha-dan-ngap-sau-tu-70cm-15m-172261127204449059.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 61
+      }
+    ]
+  },
+  {
+    "domain": "gocnhinphaply.nguoiduatin.vn",
+    "checked_at": "2026-11-28T01:14:39.978643+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://gocnhinphaply.nguoiduatin.vn/rss/giao-thong.rss",
+        "final_url": "https://gocnhinphaply.nguoiduatin.vn/rss/giao-thong.rss",
+        "title": "Giao thông",
+        "entries": 20,
+        "sample_links": [
+          "https://gocnhinphaply.nguoiduatin.vn/pha-vuot-xe-day-nguy-hiem-cua-hai-hoc-sinh-va-cu-va-cham-khien-nguoi-xem-thot-tim-57012.html",
+          "https://gocnhinphaply.nguoiduatin.vn/camera-ghi-lai-khoanh-khac-kinh-hoang-xe-tai-tong-thang-vao-nhom-hoc-sinh-dang-dung-cho-xe-buyt-khien-3-nguoi-thiet-mang-6-nguoi-bi-thuong-57004.html",
+          "https://gocnhinphaply.nguoiduatin.vn/thay-nguoi-phu-nu-co-dang-di-bat-thuong-nhan-vien-hai-quan-kiem-tra-2-chan-thi-phat-hien-dieu-kho-tin-56950.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      },
+      {
+        "url": "https://gocnhinphaply.nguoiduatin.vn/rss/cau-chuyen-phap-luat.rss",
+        "final_url": "https://gocnhinphaply.nguoiduatin.vn/rss/cau-chuyen-phap-luat.rss",
+        "title": "Câu chuyện pháp luật",
+        "entries": 20,
+        "sample_links": [
+          "https://gocnhinphaply.nguoiduatin.vn/ky-an-ngoai-tinh-ky-2-bi-kich-tu-nhung-lan-nguoi-vo-doi-ly-hon-57031.html",
+          "https://gocnhinphaply.nguoiduatin.vn/ky-an-ngoai-tinh-bi-kich-nguoi-chong-tung-chap-nhan-chuyen-vo-ngoai-tinh-57026.html",
+          "https://gocnhinphaply.nguoiduatin.vn/bac-si-hiep-dam-ban-than-cua-vo-35-nam-sau-bi-mat-moi-bi-phanh-phui-nho-mon-do-nay-57023.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      },
+      {
+        "url": "https://gocnhinphaply.nguoiduatin.vn/rss/doi-song-xa-hoi.rss",
+        "final_url": "https://gocnhinphaply.nguoiduatin.vn/rss/doi-song-xa-hoi.rss",
+        "title": "Đời sống - Xã hội",
+        "entries": 20,
+        "sample_links": [
+          "https://gocnhinphaply.nguoiduatin.vn/thoi-tiet-hom-nay-2811-mien-bac-ret-duoi-10-do-c-mien-trung-mua-rat-to-57054.html",
+          "https://gocnhinphaply.nguoiduatin.vn/tin-the-thao-sang-2811-chelsea-thua-nottingham-forest-slna-len-nhi-v-league-57053.html",
+          "https://gocnhinphaply.nguoiduatin.vn/cap-song-sinh-jimmy-jenny-dien-hanbok-lam-dien-vien-nhi-ho-tro-dac-luc-cho-phuong-oanh-khi-cong-tac-56451.html"
+        ],
+        "language": "vi",
+        "dated_entries": 20
+      }
+    ]
+  },
+  {
+    "domain": "hangthat.thuonghieucongluan.com.vn",
+    "checked_at": "2026-11-28T01:15:59.861512+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "home.vn",
+    "checked_at": "2026-11-28T01:14:31.195325+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "ictnews.vietnamnet.vn",
+    "checked_at": "2026-11-28T01:16:05.613427+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "ja.laodong.vn",
+    "checked_at": "2026-11-28T01:16:00.672052+00:00",
+    "status": "foreign_language",
+    "verified_feeds": []
+  },
+  {
+    "domain": "kenh14.vn",
+    "checked_at": "2026-11-28T01:14:32.891366+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://kenh14.vn/rss/home.rss",
+        "final_url": "https://kenh14.vn/rss/home.rss",
+        "title": "https://kenh14.vn",
+        "entries": 60,
+        "sample_links": [
+          "https://kenh14.vn/gia-vang-9999-bao-tin-manh-hai-hom-nay-28-11-2026-bao-nhieu-1-chi-215261128075023221.chn",
+          "https://kenh14.vn/my-nhan-vtv-luong-5-trieu-thang-so-huu-nhieu-dat-ven-bien-chi-tien-ty-dao-keo-lay-lai-thanh-xuan-215261127214312496.chn",
+          "https://kenh14.vn/khong-con-diem-gi-de-che-cau-be-bellingham-215261128075545949.chn"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 60
+      }
+    ]
+  },
+  {
+    "domain": "khoahocdoisong.vn",
+    "checked_at": "2026-11-28T01:15:15.301360+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://khoahocdoisong.vn/rss/thoi-su.rss",
+        "final_url": "https://khoahocdoisong.vn/rss/thoi-su.rss",
+        "title": "Báo Tri thức và Cuộc sống - TIN TỨC PHỔ BIẾN KIẾN THỨC 24H",
+        "entries": 50,
+        "sample_links": [
+          "https://khoahocdoisong.vn/claude-code-khien-vs-code-lung-lay-sau-6-thang-post2149132058.html",
+          "https://khoahocdoisong.vn/len-ke-hoach-du-lich-bang-ai-van-co-the-mac-nhieu-loi-sai-post2149132587.html",
+          "https://khoahocdoisong.vn/ca-hut-xanh-tren-song-missouri-co-the-song-toi-131-nam-post2149132442.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "kienthuc.net.vn",
+    "checked_at": "2026-11-28T01:14:39.410763+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://kienthuc.net.vn/rss/thoi-su.rss",
+        "final_url": "https://kienthuc.net.vn/rss/thoi-su.rss",
+        "title": "Báo Tri thức và Cuộc sống - TIN TỨC PHỔ BIẾN KIẾN THỨC 24H",
+        "entries": 50,
+        "sample_links": [
+          "https://kienthuc.net.vn/claude-code-khien-vs-code-lung-lay-sau-6-thang-post1648410.html",
+          "https://kienthuc.net.vn/len-ke-hoach-du-lich-bang-ai-van-co-the-mac-nhieu-loi-sai-post1648939.html",
+          "https://kienthuc.net.vn/phat-hien-loai-ca-song-toi-130-nam-tren-mot-dong-song-o-my-post1648794.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://kienthuc.net.vn/rss/xa-hoi-349.rss",
+        "final_url": "https://kienthuc.net.vn/rss/xa-hoi-349.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://kienthuc.net.vn/thu-hoi-lo-sua-tam-wedding-do-sai-cong-thuc-quang-cao-gay-hieu-nham-post1649025.html",
+          "https://kienthuc.net.vn/master-anh-duc-noi-tieng-voi-cac-khoa-hoc-kinh-doanh-bi-khoi-to-post1649058.html",
+          "https://kienthuc.net.vn/cong-an-thong-tin-ket-qua-xac-minh-vu-nghi-bi-thoi-mien-bat-coc-o-cho-post1648930.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "ko.laodong.vn",
+    "checked_at": "2026-11-28T01:16:00.660047+00:00",
+    "status": "foreign_language",
+    "verified_feeds": []
+  },
+  {
+    "domain": "laodong.vn",
+    "checked_at": "2026-11-28T01:16:00.747607+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "lecourrier.vn",
+    "checked_at": "2026-11-28T01:16:00.617491+00:00",
+    "status": "foreign_language",
+    "verified_feeds": []
+  },
+  {
+    "domain": "lifestyle.zingnews.vn",
+    "checked_at": "2026-11-28T01:14:36.514146+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://lifestyle.zingnews.vn/rss/thoi-su.rss",
+        "final_url": "https://lifestyle.zingnews.vn/rss/thoi-su.rss",
+        "title": "Xã hội - Znews RSS",
+        "entries": 50,
+        "sample_links": [
+          "https://znews.vn/tphcm-dang-chim-nhanh-thu-2-the-gioi-giai-cuu-sieu-do-thi-nhu-nao-post1602619.html",
+          "https://znews.vn/hon-3000-nguoi-dien-tap-chua-chay-cuu-nan-lon-nhat-tphcm-post1602723.html",
+          "https://znews.vn/oto-tai-va-cham-xe-may-tren-quoc-lo-hai-nguoi-chet-tai-cho-post1602618.html"
+        ],
+        "language": null,
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "m.tinnhanhchungkhoan.vn",
+    "checked_at": "2026-11-28T01:14:36.212035+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://m.tinnhanhchungkhoan.vn/rss/home.rss",
+        "final_url": "https://m.tinnhanhchungkhoan.vn/rss/home.rss",
+        "title": "Tin nhanh chứng khoán",
+        "entries": 50,
+        "sample_links": [
+          "https://m.tinnhanhchungkhoan.vn/chuong-moi-cho-thuong-mai-xa-hoi-post401894.html",
+          "https://m.tinnhanhchungkhoan.vn/chung-khoan-kb-viet-nam-kbsv-thong-bao-phat-hanh-20-ma-chung-quyen-co-bao-dam-moi-ky-3-post402113.html",
+          "https://m.tinnhanhchungkhoan.vn/thu-hep-khoang-cach-tiep-can-nha-o-post401940.html"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "nghean24h.vn",
+    "checked_at": "2026-11-28T01:16:10.624293+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "nguoidothi.net.vn",
+    "checked_at": "2026-11-28T01:16:02.414373+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "nguoiduatin.vn",
+    "checked_at": "2026-11-28T01:14:42.043671+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://www.nguoiduatin.vn/rss/xa-hoi/giao-thong-do-thi.rss",
+        "final_url": "https://www.nguoiduatin.vn/rss/xa-hoi/giao-thong-do-thi.rss",
+        "title": "Giao thông – Đô thị | Người Đưa Tin",
+        "entries": 50,
+        "sample_links": [
+          "https://www.nguoiduatin.vn/tuyen-duong-tram-ty-thay-ao-moi-mo-loi-phat-trien-du-lich-lam-dong-204261127105643977.htm",
+          "https://www.nguoiduatin.vn/dung-xe-dau-keo-tren-quoc-lo-32-csgt-ha-noi-phat-hien-3-loi-phat-1645-trieu-dong-204261127100200669.htm",
+          "https://www.nguoiduatin.vn/go-nut-that-mat-bang-cau-vuot-song-ma-o-thanh-hoa-tang-toc-ve-dich-204261126180057951.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://www.nguoiduatin.vn/rss/phap-luat.rss",
+        "final_url": "https://www.nguoiduatin.vn/rss/phap-luat.rss",
+        "title": "Pháp luật | Người Đưa Tin",
+        "entries": 50,
+        "sample_links": [
+          "https://www.nguoiduatin.vn/khoi-to-bat-tam-giam-master-anh-duc-204261128074622497.htm",
+          "https://www.nguoiduatin.vn/tam-giu-hinh-su-doi-tuong-tong-tien-csgt-o-ha-noi-204261128072514394.htm",
+          "https://www.nguoiduatin.vn/canh-giac-thu-doan-mo-trai-lay-ngoc-tren-livestream-de-lua-dao-204261127151321233.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://www.nguoiduatin.vn/rss/xa-hoi.rss",
+        "final_url": "https://www.nguoiduatin.vn/rss/xa-hoi.rss",
+        "title": "Xã hội | Người Đưa Tin",
+        "entries": 50,
+        "sample_links": [
+          "https://www.nguoiduatin.vn/linh-thieng-dem-hoa-dang-tri-an-cac-anh-hung-liet-si-tren-song-thach-han-204261127205034855.htm",
+          "https://www.nguoiduatin.vn/bo-gddt-de-xuat-chuong-trinh-giao-duc-quoc-phong-va-an-ninh-moi-hoc-sinh-thpt-hoc-105-tiet-204261127192710136.htm",
+          "https://www.nguoiduatin.vn/anh-hiem-thoi-tre-cua-giong-doc-huyen-thoai-nsut-kim-cuc-204261127113057439.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "noivuxahoi.dantri.com.vn",
+    "checked_at": "2026-11-28T01:14:43.945408+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://noivuxahoi.dantri.com.vn/rss/chinh-sach-cuoc-song.rss",
+        "final_url": "https://noivuxahoi.dantri.com.vn/rss/chinh-sach-cuoc-song.rss",
+        "title": "Tin tức mới nhất cập nhật liên tục | Nội Vụ & Xã Hội",
+        "entries": 100,
+        "sample_links": [
+          "https://noivuxahoi.dantri.com.vn/chinh-sach-cuoc-song/ha-noi-truy-xuat-nguon-goc-san-pham-tham-gia-mo-hinh-tieu-dung-so-20260729173751961.htm",
+          "https://noivuxahoi.dantri.com.vn/chinh-sach-cuoc-song/giai-ngan-dau-tu-cong-gan-trach-nhiem-de-tao-dong-luc-tang-truong-20260729173058993.htm",
+          "https://noivuxahoi.dantri.com.vn/chinh-sach-cuoc-song/mo-hinh-duong-lao-ban-tru-cong-lap-diem-tua-moi-cho-tuoi-gia-20260727175852822.htm"
+        ],
+        "language": "en",
+        "dated_entries": 100
+      },
+      {
+        "url": "https://noivuxahoi.dantri.com.vn/rss/dat-nuoc-con-nguoi.rss",
+        "final_url": "https://noivuxahoi.dantri.com.vn/rss/dat-nuoc-con-nguoi.rss",
+        "title": "Tin tức mới nhất cập nhật liên tục | Nội Vụ & Xã Hội",
+        "entries": 100,
+        "sample_links": [
+          "https://noivuxahoi.dantri.com.vn/dat-nuoc-con-nguoi/lang-reu-xa-phin-noi-thoi-gian-phu-xanh-nep-nha-nguoi-dao-20260928174042543.htm",
+          "https://noivuxahoi.dantri.com.vn/dat-nuoc-con-nguoi/dip-nghi-le-29-du-khach-tim-kiem-dieu-gi-trong-moi-chuyen-di-20260819162954436.htm",
+          "https://noivuxahoi.dantri.com.vn/dat-nuoc-con-nguoi/det-nen-nhung-doi-thay-tu-soi-lanh-tren-cao-nguyen-da-20260810163206494.htm"
+        ],
+        "language": "en",
+        "dated_entries": 100
+      },
+      {
+        "url": "https://noivuxahoi.dantri.com.vn/rss/doi-song-kinh-te-xa-hoi.rss",
+        "final_url": "https://noivuxahoi.dantri.com.vn/rss/doi-song-kinh-te-xa-hoi.rss",
+        "title": "Tin tức mới nhất cập nhật liên tục | Nội Vụ & Xã Hội",
+        "entries": 100,
+        "sample_links": [
+          "https://noivuxahoi.dantri.com.vn/doi-song-kinh-te-xa-hoi/lan-toa-gia-tri-tu-dong-von-ngoai-20261126094128421.htm",
+          "https://noivuxahoi.dantri.com.vn/doi-song-kinh-te-xa-hoi/tang-toc-xuat-khau-chuoi-tien-sau-vao-thi-truong-lon-20261123175117300.htm",
+          "https://noivuxahoi.dantri.com.vn/doi-song-kinh-te-xa-hoi/du-lich-cuoi-dong-luc-moi-nang-tam-diem-den-viet-nam-20261123174947526.htm"
+        ],
+        "language": "en",
+        "dated_entries": 100
+      }
+    ]
+  },
+  {
+    "domain": "phunumoi.net.vn",
+    "checked_at": "2026-11-28T01:14:41.459950+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://phunumoi.net.vn/thoi-su.rss",
+        "final_url": "https://phunumoi.net.vn/thoi-su.rss",
+        "title": "",
+        "entries": 20,
+        "sample_links": [
+          "https://phunumoi.net.vn/khong-con-diem-gi-de-che-cau-be-bellingham-d387670.html",
+          "https://phunumoi.net.vn/nghe-thuat-quyen-ru-cua-nhung-nguoi-khong-co-nhu-cau-lam-hai-long-thien-ha-d387668.html",
+          "https://phunumoi.net.vn/mu-troi-chan-bruno-fernandes-them-1-nam-d387666.html"
+        ],
+        "language": null,
+        "dated_entries": 20
+      }
+    ]
+  },
+  {
+    "domain": "qdnd.vn",
+    "checked_at": "2026-11-28T01:16:08.783002+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "suckhoedoisong.vn",
+    "checked_at": "2026-11-28T01:14:39.294604+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://suckhoedoisong.vn/rss/thoi-su.rss",
+        "final_url": "https://suckhoedoisong.vn/rss/thoi-su.rss",
+        "title": "Trang chủ - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://suckhoedoisong.vn/festival-hue-lan-toa-net-dep-van-hoa-co-do-169261127181118471.htm",
+          "https://suckhoedoisong.vn/nghe-co-loi-ich-gi-doi-voi-suc-khoe-phu-nu-169261122162758785.htm",
+          "https://suckhoedoisong.vn/vinapharm-va-hetero-ky-ket-cac-thoa-thuan-hop-tac-ve-chuyen-giao-cong-nghe-san-xuat-va-phan-phoi-duoc-pham-169261128062954687.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://suckhoedoisong.vn/thoi-su.rss",
+        "final_url": "https://suckhoedoisong.vn/thoi-su.rss",
+        "title": "Thời sự - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://suckhoedoisong.vn/festival-hue-lan-toa-net-dep-van-hoa-co-do-169261127181118471.htm",
+          "https://suckhoedoisong.vn/dien-bien-moi-nhat-dot-mua-lon-o-trung-bo-169261128063734342.htm",
+          "https://suckhoedoisong.vn/mien-thi-ngoai-ngu-tot-nghiep-thpt-2027-ap-dung-cho-doi-tuong-nao-169261127211836991.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "tech.zingnews.vn",
+    "checked_at": "2026-11-28T01:14:38.506874+00:00",
+    "status": "alias",
+    "verified_feeds": []
+  },
+  {
+    "domain": "techz.vn",
+    "checked_at": "2026-11-28T01:14:43.684104+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "thanhnien.vn",
+    "checked_at": "2026-11-28T01:14:41.701504+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://thanhnien.vn/rss/dien-dan/van-hoa-giao-thong.rss",
+        "final_url": "https://thanhnien.vn/rss/dien-dan/van-hoa-giao-thong.rss",
+        "title": "Văn hóa giao thông | Báo Thanh Niên",
+        "entries": 50,
+        "sample_links": [
+          "https://thanhnien.vn/bien-bao-giao-thong-nup-lum-tren-pho-ha-noi-185240810140921699.htm",
+          "https://thanhnien.vn/bao-thanh-nien-khep-lai-dien-dan-van-hoa-giao-thong-1851433988.htm",
+          "https://thanhnien.vn/tuyen-truyen-van-hoa-giao-thong-tren-nhung-chuyen-pha-1851435173.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://thanhnien.vn/rss/xe/xe-giao-thong.rss",
+        "final_url": "https://thanhnien.vn/rss/xe/xe-giao-thong.rss",
+        "title": "Xe - Giao thông | Báo Thanh Niên",
+        "entries": 50,
+        "sample_links": [
+          "https://thanhnien.vn/phan-biet-hai-bien-bao-vien-do-cung-ghi-chieu-dai-xe-khac-nhau-the-nao-185261125162444368.htm",
+          "https://thanhnien.vn/camera-ghi-nhan-nhieu-loi-cung-luc-tai-xe-bi-tru-diem-gplx-the-nao-185261123155638652.htm",
+          "https://thanhnien.vn/xe-dang-chay-bat-ngo-roi-bien-so-tai-xe-nen-xu-ly-the-nao-185261122151149482.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://thanhnien.vn/rss/thoi-su.rss",
+        "final_url": "https://thanhnien.vn/rss/thoi-su.rss",
+        "title": "Thời sự | Báo Thanh Niên",
+        "entries": 50,
+        "sample_links": [
+          "https://thanhnien.vn/3-ngay-mua-lon-don-dap-tu-da-nang-den-gia-lai-185261128075249238.htm",
+          "https://thanhnien.vn/hai-quan-thay-doi-co-cau-bo-may-tu-nam-2027-185261128072618395.htm",
+          "https://thanhnien.vn/bo-chinh-tri-thong-nhat-277-la-ngay-to-quoc-tri-an-va-ngay-thuong-binh-liet-si-185261128072620128.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "thanhnienviet.vn",
+    "checked_at": "2026-11-28T01:14:40.278578+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://thanhnienviet.vn/rss/thoi-su.rss",
+        "final_url": "https://thanhnienviet.vn/rss/thoi-su.rss",
+        "title": "Thời sự | thanhnienviet.vn",
+        "entries": 50,
+        "sample_links": [
+          "https://thanhnienviet.vn/tin-tong-hop-24h-qua-thu-tuong-thue-my-ap-voi-viet-nam-se-thap-hon-nhieu-muc-35-messi-dong-y-du-tran-dau-toan-huyen-thoai-cho-chung-doi-voi-ronaldo-20926112721432164.htm",
+          "https://thanhnienviet.vn/tphcm-day-nhanh-thu-hoi-dat-tai-3-phuong-xem-ngay-huong-tuyen-duong-ven-kenh-hon-5500-ty-dong-209262711191851975.htm",
+          "https://thanhnienviet.vn/hang-gia-ngay-cang-tinh-vi-khong-the-chi-xu-ly-phan-ngon-209261127170309775.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "thieuhoa.thanhhoa.gov.vn",
+    "checked_at": "2026-11-28T01:16:03.598902+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "tienphong.vn",
+    "checked_at": "2026-11-28T01:15:18.487470+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://tienphong.vn/rss/giao-thong-do-thi-410.rss",
+        "final_url": "https://tienphong.vn/rss/giao-thong-do-thi-410.rss",
+        "title": "Giao thông – Đô thị",
+        "entries": 50,
+        "sample_links": [
+          "https://tienphong.vn/nhieu-tuyen-duong-o-tphcm-luu-thong-mot-chieu-de-thi-cong-tuyen-metro-so-2-post1896887.tpo",
+          "https://tienphong.vn/khong-phai-gio-cao-diem-dai-lo-cua-ngo-tphcm-van-ket-cung-nguoi-xe-chon-chan-post1895155.tpo",
+          "https://tienphong.vn/tphcm-hop-dan-khoi-dong-sieu-du-an-gan-49000-ty-dong-post1895132.tpo"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://tienphong.vn/rss/nstd-giao-thong-do-thi-244.rss",
+        "final_url": "https://tienphong.vn/rss/nstd-giao-thong-do-thi-244.rss",
+        "title": "Giao thông - Đô thị",
+        "entries": 50,
+        "sample_links": [
+          "https://tienphong.vn/nut-giao-vanh-dai-35-nguy-co-cham-tien-do-post1897479.tpo",
+          "https://tienphong.vn/ha-noi-moi-phuong-trong-vanh-dai-3-khoi-cong-it-nhat-2-bai-do-xe-trong-nam-2027-post1897336.tpo",
+          "https://tienphong.vn/ha-noi-de-xuat-quy-dinh-diem-don-tra-khach-xep-do-hang-hoa-doi-voi-xe-om-cong-nghe-post1897174.tpo"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://tienphong.vn/rss/xa-hoi-2.rss",
+        "final_url": "https://tienphong.vn/rss/xa-hoi-2.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://tienphong.vn/hieu-truong-va-giao-vien-mot-truong-o-thai-nguyen-bi-khai-tru-dang-post1898188.tpo",
+          "https://tienphong.vn/to-chuc-hoi-nghi-toan-quoc-ve-hoan-thien-vi-tri-viec-lam-vao-ngay-112-post1898156.tpo",
+          "https://tienphong.vn/danh-bat-tan-diet-tren-nhung-ho-chua-ty-khoi-bai-2-am-anh-chuyen-mua-hang-tan-ca-con-lam-phan-bon-post1897136.tpo"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "tuoitre.vn",
+    "checked_at": "2026-11-28T01:15:16.901998+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://tuoitre.vn/phap-luat.rss",
+        "final_url": "https://tuoitre.vn/phap-luat.rss",
+        "title": "TUOI TRE ONLINE - Pháp luật - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://tuoitre.vn/co-ngoi-kinh-doanh-cua-thay-day-lam-giau-master-anh-duc-vua-bi-bat-giau-co-nao-100261127225704488.htm",
+          "https://tuoitre.vn/tam-giu-nguoi-dan-ong-de-doa-canh-sat-giao-thong-yeu-cau-dua-180-trieu-dong-100261127210307086.htm",
+          "https://tuoitre.vn/bat-nguyen-anh-duc-giam-doc-day-lam-giau-vi-tron-thue-hon-12-ti-dong-100261127211058023.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://tuoitre.vn/rss/thoi-su.rss",
+        "final_url": "https://tuoitre.vn/rss/thoi-su.rss",
+        "title": "TUOI TRE ONLINE - Thời sự - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://tuoitre.vn/tam-xong-len-bo-nam-sinh-quay-lai-bien-rua-tay-chan-thi-bi-song-cuon-mat-tich-100261127211528341.htm",
+          "https://tuoitre.vn/mua-lon-suot-dem-2-thuy-dien-o-da-nang-bat-dau-xa-dieu-tiet-100261128061937793.htm",
+          "https://tuoitre.vn/don-cho-giai-pham-tuoi-tre-xuan-dinh-mui-2027-100261128065149473.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://tuoitre.vn/thoi-su.rss",
+        "final_url": "https://tuoitre.vn/thoi-su.rss",
+        "title": "TUOI TRE ONLINE - Thời sự - RSS Feed",
+        "entries": 50,
+        "sample_links": [
+          "https://tuoitre.vn/thoi-tiet-hom-nay-28-11-hue-toi-dak-lak-con-mua-lon-nam-bo-mua-dien-rong-100261127194734205.htm",
+          "https://tuoitre.vn/tin-tuc-sang-28-11-tphcm-ra-ket-qua-thao-go-cac-du-an-day-nhanh-boi-thuong-mo-rong-duong-ton-that-thuyet-100261127210929615.htm",
+          "https://tuoitre.vn/bien-su-gan-ket-cua-cac-nuoc-mekong-thanh-suc-manh-phat-trien-chung-100261127214950847.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "vietnam.vn",
+    "checked_at": "2026-11-28T01:16:08.034991+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "vietnamnet.vn",
+    "checked_at": "2026-11-28T01:15:16.145100+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://vietnamnet.vn/thoi-su.rss",
+        "final_url": "https://vietnamnet.vn/thoi-su.rss",
+        "title": "Thời sự hôm nay - Tin tức thời sự cập nhật liên tục 24h qua",
+        "entries": 1000,
+        "sample_links": [
+          "https://vietnamnet.vn/nguoi-dan-hao-hung-xem-trien-lam-quy-hoach-tphcm-tam-nhin-100-nam-2579539.html",
+          "https://vietnamnet.vn/du-bao-thoi-tiet-28-11-2026-mien-bac-dem-ret-trung-bo-mua-lon-2572279.html",
+          "https://vietnamnet.vn/quy-hoach-tphcm-tam-nhin-100-nam-khong-danh-doi-di-san-lay-loi-ich-truoc-mat-2577131.html"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 1000
+      }
+    ]
+  },
+  {
+    "domain": "vietnamplus.vn",
+    "checked_at": "2026-11-28T01:15:17.832589+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://www.vietnamplus.vn/rss/xahoi/giaothong-358.rss",
+        "final_url": "https://www.vietnamplus.vn/rss/xahoi/giaothong-358.rss",
+        "title": "Giao thông",
+        "entries": 50,
+        "sample_links": [
+          "https://www.vietnamplus.vn/chuyen-gia-quoc-te-dua-giai-phap-ve-nen-mong-duong-sat-toc-do-cao-bac-nam-post1151013.vnp",
+          "https://www.vietnamplus.vn/khoi-cong-tuyen-duong-hon-9300-ty-dong-tao-dot-pha-ha-tang-vung-dong-thap-muoi-post1150926.vnp",
+          "https://www.vietnamplus.vn/de-ta-song-lam-oan-minh-truoc-xe-qua-tai-du-co-bien-cam-tai-trong-post1150915.vnp"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://vietnamplus.vn/rss/thoi-su.rss",
+        "final_url": "https://www.vietnamplus.vn/rss/thoi-su.rss",
+        "title": "Vietnam+ (VietnamPlus)",
+        "entries": 50,
+        "sample_links": [
+          "https://www.vietnamplus.vn/hom-nay-viet-nam-chu-tri-hoi-nghi-cap-cao-clmv-lan-thu-12-va-acmecs-lan-thu-11-post1151049.vnp",
+          "https://www.vietnamplus.vn/quang-ngai-danh-thuc-tiem-nang-du-lich-xanh-tu-bien-len-dai-ngan-post1151048.vnp",
+          "https://www.vietnamplus.vn/khai-thac-tiem-nang-mo-rong-du-dia-phat-trien-du-lich-tuyen-quang-post1151047.vnp"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://www.vietnamplus.vn/rss/xahoi-314.rss",
+        "final_url": "https://www.vietnamplus.vn/rss/xahoi-314.rss",
+        "title": "Xã hội",
+        "entries": 50,
+        "sample_links": [
+          "https://www.vietnamplus.vn/tuyen-quang-huong-toi-xay-dung-he-thong-an-sinh-xa-hoi-da-tang-bao-trum-post1151046.vnp",
+          "https://www.vietnamplus.vn/thoi-tiet-ngay-2811-cac-tinh-thanh-pho-tu-hue-den-khanh-hoa-tiep-tuc-co-mua-post1151039.vnp",
+          "https://www.vietnamplus.vn/trang-bi-ky-nang-nghe-chan-nuoi-then-chot-trong-giam-ngheo-da-chieu-o-lao-cai-post1150951.vnp"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "vnexpress.net",
+    "checked_at": "2026-11-28T01:15:18.832461+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://vnexpress.net/rss/phap-luat.rss",
+        "final_url": "https://vnexpress.net/rss/phap-luat.rss",
+        "title": "Pháp luật - VnExpress RSS",
+        "entries": 60,
+        "sample_links": [
+          "https://vnexpress.net/tranh-cai-quanh-cai-chet-cua-pham-nhan-bi-troi-suot-48-ngay-5149769.html",
+          "https://vnexpress.net/am-muu-bat-coc-hoc-sinh-cua-nu-giao-vien-nghien-co-bac-o-trung-quoc-5149778.html",
+          "https://vnexpress.net/giam-doc-day-khoi-nghiep-master-anh-duc-bi-bat-5149796.html"
+        ],
+        "language": null,
+        "dated_entries": 60
+      },
+      {
+        "url": "https://vnexpress.net/rss/thoi-su.rss",
+        "final_url": "https://vnexpress.net/rss/thoi-su.rss",
+        "title": "Thời sự - VnExpress RSS",
+        "entries": 60,
+        "sample_links": [
+          "https://vnexpress.net/xe-tang-t-1-cua-viet-nam-lan-dau-ra-mat-tai-trien-lam-quoc-phong-5149735.html",
+          "https://vnexpress.net/quang-ninh-du-kien-thu-nghiem-taxi-bay-giua-nam-2027-5149785.html",
+          "https://vnexpress.net/tu-lam-thue-den-chu-trai-tom-lai-4-ty-dong-moi-nam-5148050.html"
+        ],
+        "language": null,
+        "dated_entries": 60
+      }
+    ]
+  },
+  {
+    "domain": "voh.com.vn",
+    "checked_at": "2026-11-28T01:15:18.679710+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "vovgiaothong.vn",
+    "checked_at": "2026-11-28T01:15:15.939766+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://vovgiaothong.vn/thoi-su.rss",
+        "final_url": "https://vovgiaothong.vn/thoi-su.rss",
+        "title": "VTC News - Hơi thở cuộc sống",
+        "entries": 5,
+        "sample_links": [
+          "https://vovgiaothong.vn/newsaudio/sat-lo-taluy-tren-quoc-lo-4d-mot-co-giao-bi-thuong-d56756.html",
+          "https://vovgiaothong.vn/newsaudio/co-quan-quan-ly-chuyen-nganh-duong-bo-vai-tro-nao-trong-he-thong-quan-ly-nha-nuoc-ky-2-d56754.html",
+          "https://vovgiaothong.vn/newsaudio/phan-cap-manh-trong-quan-ly-duong-bo-trung-uong-quan-ly-gi-dia-phuong-thuc-hien-gi-ky-1-d56755.html"
+        ],
+        "language": null,
+        "dated_entries": 5
+      }
+    ]
+  },
+  {
+    "domain": "vtcnews.vn",
+    "checked_at": "2026-11-28T01:15:15.412516+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://vtcnews.vn/thoi-su.rss",
+        "final_url": "https://vtcnews.vn/thoi-su.rss",
+        "title": "Thời sự",
+        "entries": 25,
+        "sample_links": [
+          "https://vtcnews.vn/khu-ky-tuc-xa-1-900-ty-dong-sap-hoan-thanh-cai-tao-chuyen-doi-cong-nang-ar1054050.html",
+          "https://vtcnews.vn/doc-dao-ngon-thap-duoc-ghep-tu-1-012-chiec-coi-da-o-bac-ninh-ar1053849.html",
+          "https://vtcnews.vn/du-bao-thoi-tiet-ngay-28-11-mien-trung-mua-lon-nguy-co-ngap-ung-va-sat-lo-dat-ar1054035.html"
+        ],
+        "language": "vi-VN",
+        "dated_entries": 25
+      }
+    ]
+  },
+  {
+    "domain": "vtv.vn",
+    "checked_at": "2026-11-28T01:15:21.853473+00:00",
+    "status": "active",
+    "verified_feeds": [
+      {
+        "url": "https://vtv.vn/rss/phap-luat.rss",
+        "final_url": "https://vtv.vn/rss/phap-luat.rss",
+        "title": "Pháp luật | BAO DIEN TU VTV",
+        "entries": 50,
+        "sample_links": [
+          "https://vtv.vn/khoi-to-tam-giam-master-anh-duc-ve-toi-tron-thue-hon-12-ty-dong-100261127220858505.htm",
+          "https://vtv.vn/bao-mau-bao-hanh-tre-tai-truong-mam-non-linh-15-thang-tu-100261127201632057.htm",
+          "https://vtv.vn/vu-cuon-sach-chuyen-voi-thanh-nguyen-thanh-nam-bi-de-nghi-5-6-nam-tu-100261127190527377.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      },
+      {
+        "url": "https://vtv.vn/rss/xa-hoi.rss",
+        "final_url": "https://vtv.vn/rss/xa-hoi.rss",
+        "title": "Xã hội | BAO DIEN TU VTV",
+        "entries": 50,
+        "sample_links": [
+          "https://vtv.vn/khong-khi-lanh-tang-cuong-gay-mua-lon-keo-dai-o-mien-trung-co-noi-tren-500mm-100261128055325818.htm",
+          "https://vtv.vn/phu-tho-ket-noi-nguon-luc-dua-doi-moi-sang-tao-vao-thuc-tien-100261127192444743.htm",
+          "https://vtv.vn/ha-noi-trao-hon-12-trieu-suat-qua-tet-dinh-mui-2027-100261127215340075.htm"
+        ],
+        "language": "vi-vn",
+        "dated_entries": 50
+      }
+    ]
+  },
+  {
+    "domain": "vtvgo.vn",
+    "checked_at": "2026-11-28T01:16:06.943680+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  },
+  {
+    "domain": "xanhx.vn",
+    "checked_at": "2026-11-28T01:16:06.121869+00:00",
+    "status": "unverified",
+    "verified_feeds": []
+  }
+]

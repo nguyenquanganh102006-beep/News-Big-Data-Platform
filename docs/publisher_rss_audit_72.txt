@@ -1,0 +1,370 @@
+RSS audit for 72 requested publisher hostnames
+Checked: 2026-11-28 (Asia/Saigon)
+Status: {'unverified': 28, 'alias': 4, 'active': 36, 'foreign_language': 4}
+Only active entries are enabled in the Vietnamese pipeline.
+Real crawl: 36/36 sources succeeded; 3999 Bronze records; all 3999 passed A2 normalization.
+Tests: 240 OK, 5 opt-in Redis tests skipped.
+This validates crawling/normalization, not a completed full NLP/matching replay.
+No historical Bronze was removed or overwritten.
+Aliases are not counted as independent publishers. Unverified does not mean no RSS exists.
+Feed category names are not guarantees: the accident filter still checks every article.
+
+24h.com.vn | unverified | 24h_com_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:00.525714+00:00
+
+2sao.vn | unverified | 2sao_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:54.276258+00:00
+
+amp.doisongphapluat.com.vn | alias | amp_doisongphapluat_com_vn
+Reason: Duplicate or redirect; crawl canonical publisher once.
+Canonical: doisongphapluat.com.vn
+Checked UTC: 2026-11-28T01:15:56.724988+00:00
+
+amp.laodong.vn | alias | amp_laodong_vn
+Reason: Duplicate or redirect; crawl canonical publisher once.
+Canonical: laodong.vn
+Checked UTC: 2026-11-28T01:15:55.682455+00:00
+
+baobacninhtv.vn | unverified | baobacninhtv_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:58.681094+00:00
+
+baocantho.com.vn | unverified | baocantho_com_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:54.431447+00:00
+
+baochinhphu.vn | active | baochinhphu_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baochinhphu.vn/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:19.734549+00:00
+
+baodauthau.vn | active | baodauthau_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baodauthau.vn/rss/thoi-su-14.rss
+Checked UTC: 2026-11-28T01:14:20.312387+00:00
+
+baogialai.com.vn | active | baogialai_com_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baogialai.com.vn/rss/thoi-su-su-kien-241.rss
+RSS: https://baogialai.com.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:27.310027+00:00
+
+baogiaothong.vn | alias | baogiaothong_vn
+Reason: Duplicate or redirect; crawl canonical publisher once.
+Canonical: baoxaydung.vn
+Checked UTC: 2026-11-28T01:14:18.976038+00:00
+
+baohatinh.vn | active | baohatinh_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baohatinh.vn/rss/xa-hoi-8.rss
+RSS: https://baohatinh.vn/rss/thoi-su.rss
+RSS: https://baohatinh.vn/rss/phap-luat-11.rss
+Checked UTC: 2026-11-28T01:14:28.725856+00:00
+
+baolaocai.vn | active | baolaocai_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baolaocai.vn/rss/phap-luat/an-toan-giao-thong-56.rss
+RSS: https://baolaocai.vn/rss/xa-hoi-5.rss
+RSS: https://baolaocai.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:24.722157+00:00
+
+baoquangngai.vn | unverified | baoquangngai_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:59.374663+00:00
+
+baothanhhoa.vn | active | baothanhhoa_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baothanhhoa.vn/rss/doi-song-xa-hoi.xml
+RSS: https://baothanhhoa.vn/rss/thoi-su.xml
+RSS: https://baothanhhoa.vn/rss/phap-luat.xml
+Checked UTC: 2026-11-28T01:14:23.837097+00:00
+
+baoxaydung.vn | active | baoxaydung
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://baoxaydung.vn/rss/an-toan-giao-thong/giao-thong-24h.rss
+RSS: https://baoxaydung.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:23.387397+00:00
+
+bocongan.gov.vn | active | bocongan_gov_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://bocongan.gov.vn/api/rss/34.xml
+Checked UTC: 2026-11-28T01:14:32.359305+00:00
+
+bongdaplus.vn | unverified | bongdaplus_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:59.659943+00:00
+
+cafef.vn | active | cafef_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://cafef.vn/home.rss
+Checked UTC: 2026-11-28T01:14:21.545116+00:00
+
+cand.vn | active | cand_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://cand.vn/rss/xa-hoi-1434.rss
+RSS: https://cand.vn/rss/thoi-su-1415.rss
+RSS: https://cand.vn/rss/phap-luat-1445.rss
+Checked UTC: 2026-11-28T01:14:28.081759+00:00
+
+congan.com.vn | unverified | congan_com_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:54.536892+00:00
+
+congan.danang.gov.vn | unverified | congan_danang_gov_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:54.275257+00:00
+
+congan.dongnai.gov.vn | unverified | congan_dongnai_gov_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:59.040698+00:00
+
+congan.hatinh.gov.vn | unverified | congan_hatinh_gov_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:57.315566+00:00
+
+congan.laichau.gov.vn | active | congan_laichau_gov_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://congan.laichau.gov.vn/rss.html
+Checked UTC: 2026-11-28T01:14:37.814194+00:00
+
+congan.phutho.gov.vn | unverified | congan_phutho_gov_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:58.111070+00:00
+
+congly.vn | unverified | congly_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:56.073431+00:00
+
+daidoanket.vn | active | daidoanket_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://daidoanket.vn/rss/chuyen-muc/giao-thong/feed.xml
+Checked UTC: 2026-11-28T01:14:30.164413+00:00
+
+dangcongsan.org.vn | unverified | dangcongsan_org_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:06.024235+00:00
+
+dantri.com.vn | active | dantri
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://dantri.com.vn/rss/thoi-su.rss
+RSS: https://dantri.com.vn/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:14:35.336808+00:00
+
+doanhnghiepcuocsong.vn | active | doanhnghiepcuocsong_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://doanhnghiepcuocsong.vn/rss/xa-hoi.rss
+RSS: https://doanhnghiepcuocsong.vn/rss/tin-tuc-thoi-su.rss
+RSS: https://doanhnghiepcuocsong.vn/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:14:36.152883+00:00
+
+docnhanh.vn | active | docnhanh_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://docnhanh.vn/rss/xa-hoi.rss
+RSS: https://docnhanh.vn/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:14:33.920557+00:00
+
+doisongphapluat.com.vn | unverified | doisongphapluat_com_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:00.736076+00:00
+
+eva.vn | unverified | eva_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:04.527501+00:00
+
+fr.laodong.vn | foreign_language | fr_laodong_vn
+Reason: Outside current Vietnamese NLP pipeline.
+Checked UTC: 2026-11-28T01:16:00.062050+00:00
+
+giadinh.suckhoedoisong.vn | active | giadinh_suckhoedoisong_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://giadinh.suckhoedoisong.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:30.056966+00:00
+
+gocnhinphaply.nguoiduatin.vn | active | gocnhinphaply_nguoiduatin_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://gocnhinphaply.nguoiduatin.vn/rss/giao-thong.rss
+RSS: https://gocnhinphaply.nguoiduatin.vn/rss/doi-song-xa-hoi.rss
+RSS: https://gocnhinphaply.nguoiduatin.vn/rss/cau-chuyen-phap-luat.rss
+Checked UTC: 2026-11-28T01:14:39.978643+00:00
+
+hangthat.thuonghieucongluan.com.vn | unverified | hangthat_thuonghieucongluan_com_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:15:59.861512+00:00
+
+home.vn | unverified | home_vn
+Reason: Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+Checked UTC: 2026-11-28T01:14:31.195325+00:00
+
+ictnews.vietnamnet.vn | unverified | ictnews_vietnamnet_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:05.613427+00:00
+
+ja.laodong.vn | foreign_language | ja_laodong_vn
+Reason: Outside current Vietnamese NLP pipeline.
+Checked UTC: 2026-11-28T01:16:00.672052+00:00
+
+kenh14.vn | active | kenh14_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://kenh14.vn/rss/home.rss
+Checked UTC: 2026-11-28T01:14:32.891366+00:00
+
+khoahocdoisong.vn | active | khoahocdoisong_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://khoahocdoisong.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:15:15.301360+00:00
+
+kienthuc.net.vn | active | kienthuc_net_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://kienthuc.net.vn/rss/xa-hoi-349.rss
+RSS: https://kienthuc.net.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:39.410763+00:00
+
+ko.laodong.vn | foreign_language | ko_laodong_vn
+Reason: Outside current Vietnamese NLP pipeline.
+Checked UTC: 2026-11-28T01:16:00.660047+00:00
+
+laodong.vn | unverified | laodong_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:00.747607+00:00
+
+lecourrier.vn | foreign_language | lecourrier_vn
+Reason: Outside current Vietnamese NLP pipeline.
+Checked UTC: 2026-11-28T01:16:00.617491+00:00
+
+lifestyle.zingnews.vn | active | lifestyle_zingnews_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://lifestyle.zingnews.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:36.514146+00:00
+
+m.tinnhanhchungkhoan.vn | active | m_tinnhanhchungkhoan_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://m.tinnhanhchungkhoan.vn/rss/home.rss
+Checked UTC: 2026-11-28T01:14:36.212035+00:00
+
+nghean24h.vn | unverified | nghean24h_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:10.624293+00:00
+
+nguoidothi.net.vn | unverified | nguoidothi_net_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:02.414373+00:00
+
+nguoiduatin.vn | active | nguoiduatin_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://www.nguoiduatin.vn/rss/xa-hoi/giao-thong-do-thi.rss
+RSS: https://www.nguoiduatin.vn/rss/xa-hoi.rss
+RSS: https://www.nguoiduatin.vn/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:14:42.043671+00:00
+
+noivuxahoi.dantri.com.vn | active | noivuxahoi_dantri_com_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://noivuxahoi.dantri.com.vn/rss/chinh-sach-cuoc-song.rss
+RSS: https://noivuxahoi.dantri.com.vn/rss/dat-nuoc-con-nguoi.rss
+RSS: https://noivuxahoi.dantri.com.vn/rss/doi-song-kinh-te-xa-hoi.rss
+Checked UTC: 2026-11-28T01:14:43.945408+00:00
+
+phunumoi.net.vn | active | phunumoi_net_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://phunumoi.net.vn/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:41.459950+00:00
+
+qdnd.vn | unverified | qdnd_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:08.783002+00:00
+
+suckhoedoisong.vn | active | suckhoedoisong_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://suckhoedoisong.vn/thoi-su.rss
+RSS: https://suckhoedoisong.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:39.294604+00:00
+
+tech.zingnews.vn | alias | tech_zingnews_vn
+Reason: Duplicate or redirect; crawl canonical publisher once.
+Canonical: lifestyle.zingnews.vn
+Checked UTC: 2026-11-28T01:14:38.506874+00:00
+
+techz.vn | unverified | techz_vn
+Reason: Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+Checked UTC: 2026-11-28T01:14:43.684104+00:00
+
+thanhnien.vn | active | thanhnien
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://thanhnien.vn/rss/dien-dan/van-hoa-giao-thong.rss
+RSS: https://thanhnien.vn/rss/xe/xe-giao-thong.rss
+RSS: https://thanhnien.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:41.701504+00:00
+
+thanhnienviet.vn | active | thanhnienviet_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://thanhnienviet.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:14:40.278578+00:00
+
+thieuhoa.thanhhoa.gov.vn | unverified | thieuhoa_thanhhoa_gov_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:03.598902+00:00
+
+tienphong.vn | active | tienphong
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://tienphong.vn/rss/giao-thong-do-thi-410.rss
+RSS: https://tienphong.vn/rss/nstd-giao-thong-do-thi-244.rss
+RSS: https://tienphong.vn/rss/xa-hoi-2.rss
+Checked UTC: 2026-11-28T01:15:18.487470+00:00
+
+tuoitre.vn | active | tuoitre
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://tuoitre.vn/thoi-su.rss
+RSS: https://tuoitre.vn/rss/thoi-su.rss
+RSS: https://tuoitre.vn/phap-luat.rss
+Checked UTC: 2026-11-28T01:15:16.901998+00:00
+
+vietnam.vn | unverified | vietnam_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:08.034991+00:00
+
+vietnamnet.vn | active | vietnamnet_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://vietnamnet.vn/thoi-su.rss
+Checked UTC: 2026-11-28T01:15:16.145100+00:00
+
+vietnamplus.vn | active | vietnamplus
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://www.vietnamplus.vn/rss/xahoi/giaothong-358.rss
+RSS: https://www.vietnamplus.vn/rss/xahoi-314.rss
+RSS: https://vietnamplus.vn/rss/thoi-su.rss
+Checked UTC: 2026-11-28T01:15:17.832589+00:00
+
+vnexpress.net | active | vnexpress
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://vnexpress.net/rss/thoi-su.rss
+RSS: https://vnexpress.net/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:15:18.832461+00:00
+
+voh.com.vn | unverified | voh_com_vn
+Reason: Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+Checked UTC: 2026-11-28T01:15:18.679710+00:00
+
+vovgiaothong.vn | active | vovgiaothong_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://vovgiaothong.vn/thoi-su.rss
+Checked UTC: 2026-11-28T01:15:15.939766+00:00
+
+vtcnews.vn | active | vtcnews_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://vtcnews.vn/thoi-su.rss
+Checked UTC: 2026-11-28T01:15:15.412516+00:00
+
+vtv.vn | active | vtv_vn
+Reason: Live RSS/Atom parsed with dated entries and publisher article links.
+RSS: https://vtv.vn/rss/xa-hoi.rss
+RSS: https://vtv.vn/rss/phap-luat.rss
+Checked UTC: 2026-11-28T01:15:21.853473+00:00
+
+vtvgo.vn | unverified | vtvgo_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:06.943680+00:00
+
+xanhx.vn | unverified | xanhx_vn
+Reason: No usable publisher news RSS found in live audit; not proof none exists.
+Checked UTC: 2026-11-28T01:16:06.121869+00:00

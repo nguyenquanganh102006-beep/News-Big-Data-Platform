@@ -162,6 +162,9 @@ def dedup_make_article_key(source: str, normalized_url: str | None) -> str | Non
 
 
 def dedup_add_article_identity(df: pl.DataFrame, source: str) -> pl.DataFrame:
+    from config.crawlers import RSS_SOURCES
+    if source in RSS_SOURCES:
+        df = df.with_columns(pl.lit(RSS_SOURCES[source]['language']).alias('language'))
     normalized = [dedup_normalize_article_url(url) for url in df["link"].to_list()]
     return df.with_columns(
         pl.lit(source).alias("source"),

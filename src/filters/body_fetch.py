@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 import polars as pl
 import requests
+from config.crawlers import RSS_SOURCES
 
 
 ALLOWED_HOSTS = {
@@ -34,6 +35,14 @@ BODY_SELECTORS = {
 }
 
 MAX_HTML_BYTES = 2_000_000
+for _source, _settings in RSS_SOURCES.items():
+    if _settings.get("domain"):
+        _domain = _settings["domain"]
+        ALLOWED_HOSTS.setdefault(_source, set()).update(_settings.get("article_hosts", [_domain, "www." + _domain]))
+        BODY_SELECTORS.setdefault(_source, (
+            '[itemprop="articleBody"]', '.detail-content', '.article__body',
+            '.article-body', '.cms-body', '.singular-content', '.content-detail',
+        ))
 MAX_BODY_CHARS = 40_000
 FETCH_TIMEOUT = (5, 10)
 REQUEST_DELAY = 0.2

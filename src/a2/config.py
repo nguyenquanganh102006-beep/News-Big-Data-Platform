@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -16,7 +17,17 @@ def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + "." + uuid4().hex + ".tmp")
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-    temporary.replace(path)
+    # Windows readers/OneDrive can briefly deny the replace even though the
+    # writer owns its unique temporary file. Preserve the previous checkpoint.
+    for attempt in range(10):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt==9:
+                temporary.unlink(missing_ok=True)
+                raise
+            time.sleep(min(.02*2**attempt,.2))
 
 
 def current(rebuild=False):

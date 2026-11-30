@@ -1,0 +1,976 @@
+[
+  {
+    "domain": "24h.com.vn",
+    "source": "24h_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "24h.com.vn",
+      "www.24h.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.525714+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "2sao.vn",
+    "source": "2sao_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "2sao.vn",
+      "www.2sao.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:54.276258+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "amp.doisongphapluat.com.vn",
+    "source": "amp_doisongphapluat_com_vn",
+    "status": "alias",
+    "feeds": [],
+    "article_hosts": [
+      "amp.doisongphapluat.com.vn",
+      "www.amp.doisongphapluat.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:56.724988+00:00",
+    "reason": "Duplicate or redirect; crawl canonical publisher once.",
+    "canonical_domain": "doisongphapluat.com.vn"
+  },
+  {
+    "domain": "amp.laodong.vn",
+    "source": "amp_laodong_vn",
+    "status": "alias",
+    "feeds": [],
+    "article_hosts": [
+      "amp.laodong.vn",
+      "www.amp.laodong.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:55.682455+00:00",
+    "reason": "Duplicate or redirect; crawl canonical publisher once.",
+    "canonical_domain": "laodong.vn"
+  },
+  {
+    "domain": "baobacninhtv.vn",
+    "source": "baobacninhtv_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "baobacninhtv.vn",
+      "www.baobacninhtv.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:58.681094+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "baocantho.com.vn",
+    "source": "baocantho_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "baocantho.com.vn",
+      "www.baocantho.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:54.431447+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "baochinhphu.vn",
+    "source": "baochinhphu_vn",
+    "status": "active",
+    "feeds": [
+      "https://baochinhphu.vn/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "baochinhphu.vn",
+      "www.baochinhphu.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:19.734549+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baodauthau.vn",
+    "source": "baodauthau_vn",
+    "status": "active",
+    "feeds": [
+      "https://baodauthau.vn/rss/thoi-su-14.rss"
+    ],
+    "article_hosts": [
+      "baodauthau.vn",
+      "www.baodauthau.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:20.312387+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baogialai.com.vn",
+    "source": "baogialai_com_vn",
+    "status": "active",
+    "feeds": [
+      "https://baogialai.com.vn/rss/thoi-su-su-kien-241.rss",
+      "https://baogialai.com.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "baogialai.com.vn",
+      "www.baogialai.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:27.310027+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baogiaothong.vn",
+    "source": "baogiaothong_vn",
+    "status": "alias",
+    "feeds": [],
+    "article_hosts": [
+      "baogiaothong.vn",
+      "www.baogiaothong.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:18.976038+00:00",
+    "reason": "Duplicate or redirect; crawl canonical publisher once.",
+    "canonical_domain": "baoxaydung.vn"
+  },
+  {
+    "domain": "baohatinh.vn",
+    "source": "baohatinh_vn",
+    "status": "active",
+    "feeds": [
+      "https://baohatinh.vn/rss/xa-hoi-8.rss",
+      "https://baohatinh.vn/rss/thoi-su.rss",
+      "https://baohatinh.vn/rss/phap-luat-11.rss"
+    ],
+    "article_hosts": [
+      "baohatinh.vn",
+      "www.baohatinh.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:28.725856+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baolaocai.vn",
+    "source": "baolaocai_vn",
+    "status": "active",
+    "feeds": [
+      "https://baolaocai.vn/rss/phap-luat/an-toan-giao-thong-56.rss",
+      "https://baolaocai.vn/rss/xa-hoi-5.rss",
+      "https://baolaocai.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "baolaocai.vn",
+      "www.baolaocai.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:24.722157+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baoquangngai.vn",
+    "source": "baoquangngai_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "baoquangngai.vn",
+      "www.baoquangngai.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:59.374663+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "baothanhhoa.vn",
+    "source": "baothanhhoa_vn",
+    "status": "active",
+    "feeds": [
+      "https://baothanhhoa.vn/rss/doi-song-xa-hoi.xml",
+      "https://baothanhhoa.vn/rss/thoi-su.xml",
+      "https://baothanhhoa.vn/rss/phap-luat.xml"
+    ],
+    "article_hosts": [
+      "baothanhhoa.vn",
+      "www.baothanhhoa.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:23.837097+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "baoxaydung.vn",
+    "source": "baoxaydung",
+    "status": "active",
+    "feeds": [
+      "https://baoxaydung.vn/rss/an-toan-giao-thong/giao-thong-24h.rss",
+      "https://baoxaydung.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "baoxaydung.vn",
+      "www.baoxaydung.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:23.387397+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "bocongan.gov.vn",
+    "source": "bocongan_gov_vn",
+    "status": "active",
+    "feeds": [
+      "https://bocongan.gov.vn/api/rss/34.xml"
+    ],
+    "article_hosts": [
+      "bocongan.gov.vn",
+      "www.bocongan.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:32.359305+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "bongdaplus.vn",
+    "source": "bongdaplus_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "bongdaplus.vn",
+      "www.bongdaplus.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:59.659943+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "cafef.vn",
+    "source": "cafef_vn",
+    "status": "active",
+    "feeds": [
+      "https://cafef.vn/home.rss"
+    ],
+    "article_hosts": [
+      "cafef.vn",
+      "www.cafef.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:21.545116+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "cand.vn",
+    "source": "cand_vn",
+    "status": "active",
+    "feeds": [
+      "https://cand.vn/rss/xa-hoi-1434.rss",
+      "https://cand.vn/rss/thoi-su-1415.rss",
+      "https://cand.vn/rss/phap-luat-1445.rss"
+    ],
+    "article_hosts": [
+      "cand.vn",
+      "www.cand.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:28.081759+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "congan.com.vn",
+    "source": "congan_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congan.com.vn",
+      "www.congan.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:54.536892+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "congan.danang.gov.vn",
+    "source": "congan_danang_gov_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congan.danang.gov.vn",
+      "www.congan.danang.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:54.275257+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "congan.dongnai.gov.vn",
+    "source": "congan_dongnai_gov_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congan.dongnai.gov.vn",
+      "www.congan.dongnai.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:59.040698+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "congan.hatinh.gov.vn",
+    "source": "congan_hatinh_gov_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congan.hatinh.gov.vn",
+      "www.congan.hatinh.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:57.315566+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "congan.laichau.gov.vn",
+    "source": "congan_laichau_gov_vn",
+    "status": "active",
+    "feeds": [
+      "https://congan.laichau.gov.vn/rss.html"
+    ],
+    "article_hosts": [
+      "congan.laichau.gov.vn",
+      "www.congan.laichau.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:37.814194+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "congan.phutho.gov.vn",
+    "source": "congan_phutho_gov_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congan.phutho.gov.vn",
+      "www.congan.phutho.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:58.111070+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "congly.vn",
+    "source": "congly_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "congly.vn",
+      "www.congly.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:56.073431+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "daidoanket.vn",
+    "source": "daidoanket_vn",
+    "status": "active",
+    "feeds": [
+      "https://daidoanket.vn/rss/chuyen-muc/giao-thong/feed.xml"
+    ],
+    "article_hosts": [
+      "daidoanket.vn",
+      "www.daidoanket.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:30.164413+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "dangcongsan.org.vn",
+    "source": "dangcongsan_org_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "dangcongsan.org.vn",
+      "www.dangcongsan.org.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:06.024235+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "dantri.com.vn",
+    "source": "dantri",
+    "status": "active",
+    "feeds": [
+      "https://dantri.com.vn/rss/thoi-su.rss",
+      "https://dantri.com.vn/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "dantri.com.vn",
+      "www.dantri.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:35.336808+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "doanhnghiepcuocsong.vn",
+    "source": "doanhnghiepcuocsong_vn",
+    "status": "active",
+    "feeds": [
+      "https://doanhnghiepcuocsong.vn/rss/xa-hoi.rss",
+      "https://doanhnghiepcuocsong.vn/rss/tin-tuc-thoi-su.rss",
+      "https://doanhnghiepcuocsong.vn/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "doanhnghiepcuocsong.vn",
+      "www.doanhnghiepcuocsong.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:36.152883+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "docnhanh.vn",
+    "source": "docnhanh_vn",
+    "status": "active",
+    "feeds": [
+      "https://docnhanh.vn/rss/xa-hoi.rss",
+      "https://docnhanh.vn/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "docnhanh.vn",
+      "www.docnhanh.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:33.920557+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "doisongphapluat.com.vn",
+    "source": "doisongphapluat_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "doisongphapluat.com.vn",
+      "www.doisongphapluat.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.736076+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "eva.vn",
+    "source": "eva_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "eva.vn",
+      "www.eva.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:04.527501+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "fr.laodong.vn",
+    "source": "fr_laodong_vn",
+    "status": "foreign_language",
+    "feeds": [],
+    "article_hosts": [
+      "fr.laodong.vn",
+      "www.fr.laodong.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.062050+00:00",
+    "reason": "Outside current Vietnamese NLP pipeline."
+  },
+  {
+    "domain": "giadinh.suckhoedoisong.vn",
+    "source": "giadinh_suckhoedoisong_vn",
+    "status": "active",
+    "feeds": [
+      "https://giadinh.suckhoedoisong.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "giadinh.suckhoedoisong.vn",
+      "www.giadinh.suckhoedoisong.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:30.056966+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "gocnhinphaply.nguoiduatin.vn",
+    "source": "gocnhinphaply_nguoiduatin_vn",
+    "status": "active",
+    "feeds": [
+      "https://gocnhinphaply.nguoiduatin.vn/rss/giao-thong.rss",
+      "https://gocnhinphaply.nguoiduatin.vn/rss/doi-song-xa-hoi.rss",
+      "https://gocnhinphaply.nguoiduatin.vn/rss/cau-chuyen-phap-luat.rss"
+    ],
+    "article_hosts": [
+      "gocnhinphaply.nguoiduatin.vn",
+      "www.gocnhinphaply.nguoiduatin.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:39.978643+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "hangthat.thuonghieucongluan.com.vn",
+    "source": "hangthat_thuonghieucongluan_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "hangthat.thuonghieucongluan.com.vn",
+      "www.hangthat.thuonghieucongluan.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:59.861512+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "home.vn",
+    "source": "home_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "home.vn",
+      "www.home.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:31.195325+00:00",
+    "reason": "Discovered feeds are forum/podcast/specialist topics, not verified road news RSS."
+  },
+  {
+    "domain": "ictnews.vietnamnet.vn",
+    "source": "ictnews_vietnamnet_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "ictnews.vietnamnet.vn",
+      "www.ictnews.vietnamnet.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:05.613427+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "ja.laodong.vn",
+    "source": "ja_laodong_vn",
+    "status": "foreign_language",
+    "feeds": [],
+    "article_hosts": [
+      "ja.laodong.vn",
+      "www.ja.laodong.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.672052+00:00",
+    "reason": "Outside current Vietnamese NLP pipeline."
+  },
+  {
+    "domain": "kenh14.vn",
+    "source": "kenh14_vn",
+    "status": "active",
+    "feeds": [
+      "https://kenh14.vn/rss/home.rss"
+    ],
+    "article_hosts": [
+      "kenh14.vn",
+      "www.kenh14.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:32.891366+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "khoahocdoisong.vn",
+    "source": "khoahocdoisong_vn",
+    "status": "active",
+    "feeds": [
+      "https://khoahocdoisong.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "khoahocdoisong.vn",
+      "www.khoahocdoisong.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:15.301360+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "kienthuc.net.vn",
+    "source": "kienthuc_net_vn",
+    "status": "active",
+    "feeds": [
+      "https://kienthuc.net.vn/rss/xa-hoi-349.rss",
+      "https://kienthuc.net.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "kienthuc.net.vn",
+      "www.kienthuc.net.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:39.410763+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "ko.laodong.vn",
+    "source": "ko_laodong_vn",
+    "status": "foreign_language",
+    "feeds": [],
+    "article_hosts": [
+      "ko.laodong.vn",
+      "www.ko.laodong.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.660047+00:00",
+    "reason": "Outside current Vietnamese NLP pipeline."
+  },
+  {
+    "domain": "laodong.vn",
+    "source": "laodong_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "laodong.vn",
+      "www.laodong.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.747607+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "lecourrier.vn",
+    "source": "lecourrier_vn",
+    "status": "foreign_language",
+    "feeds": [],
+    "article_hosts": [
+      "lecourrier.vn",
+      "www.lecourrier.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:00.617491+00:00",
+    "reason": "Outside current Vietnamese NLP pipeline."
+  },
+  {
+    "domain": "lifestyle.zingnews.vn",
+    "source": "lifestyle_zingnews_vn",
+    "status": "active",
+    "feeds": [
+      "https://lifestyle.zingnews.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "lifestyle.zingnews.vn",
+      "www.lifestyle.zingnews.vn",
+      "znews.vn",
+      "www.znews.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:36.514146+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "m.tinnhanhchungkhoan.vn",
+    "source": "m_tinnhanhchungkhoan_vn",
+    "status": "active",
+    "feeds": [
+      "https://m.tinnhanhchungkhoan.vn/rss/home.rss"
+    ],
+    "article_hosts": [
+      "m.tinnhanhchungkhoan.vn",
+      "www.m.tinnhanhchungkhoan.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:36.212035+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "nghean24h.vn",
+    "source": "nghean24h_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "nghean24h.vn",
+      "www.nghean24h.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:10.624293+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "nguoidothi.net.vn",
+    "source": "nguoidothi_net_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "nguoidothi.net.vn",
+      "www.nguoidothi.net.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:02.414373+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "nguoiduatin.vn",
+    "source": "nguoiduatin_vn",
+    "status": "active",
+    "feeds": [
+      "https://www.nguoiduatin.vn/rss/xa-hoi/giao-thong-do-thi.rss",
+      "https://www.nguoiduatin.vn/rss/xa-hoi.rss",
+      "https://www.nguoiduatin.vn/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "nguoiduatin.vn",
+      "www.nguoiduatin.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:42.043671+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "noivuxahoi.dantri.com.vn",
+    "source": "noivuxahoi_dantri_com_vn",
+    "status": "active",
+    "feeds": [
+      "https://noivuxahoi.dantri.com.vn/rss/chinh-sach-cuoc-song.rss",
+      "https://noivuxahoi.dantri.com.vn/rss/dat-nuoc-con-nguoi.rss",
+      "https://noivuxahoi.dantri.com.vn/rss/doi-song-kinh-te-xa-hoi.rss"
+    ],
+    "article_hosts": [
+      "noivuxahoi.dantri.com.vn",
+      "www.noivuxahoi.dantri.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:43.945408+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "phunumoi.net.vn",
+    "source": "phunumoi_net_vn",
+    "status": "active",
+    "feeds": [
+      "https://phunumoi.net.vn/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "phunumoi.net.vn",
+      "www.phunumoi.net.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:41.459950+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "qdnd.vn",
+    "source": "qdnd_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "qdnd.vn",
+      "www.qdnd.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:08.783002+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "suckhoedoisong.vn",
+    "source": "suckhoedoisong_vn",
+    "status": "active",
+    "feeds": [
+      "https://suckhoedoisong.vn/thoi-su.rss",
+      "https://suckhoedoisong.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "suckhoedoisong.vn",
+      "www.suckhoedoisong.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:39.294604+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "tech.zingnews.vn",
+    "source": "tech_zingnews_vn",
+    "status": "alias",
+    "feeds": [],
+    "article_hosts": [
+      "tech.zingnews.vn",
+      "www.tech.zingnews.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:38.506874+00:00",
+    "reason": "Duplicate or redirect; crawl canonical publisher once.",
+    "canonical_domain": "lifestyle.zingnews.vn"
+  },
+  {
+    "domain": "techz.vn",
+    "source": "techz_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "techz.vn",
+      "www.techz.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:43.684104+00:00",
+    "reason": "Discovered feeds are forum/podcast/specialist topics, not verified road news RSS."
+  },
+  {
+    "domain": "thanhnien.vn",
+    "source": "thanhnien",
+    "status": "active",
+    "feeds": [
+      "https://thanhnien.vn/rss/dien-dan/van-hoa-giao-thong.rss",
+      "https://thanhnien.vn/rss/xe/xe-giao-thong.rss",
+      "https://thanhnien.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "thanhnien.vn",
+      "www.thanhnien.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:41.701504+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "thanhnienviet.vn",
+    "source": "thanhnienviet_vn",
+    "status": "active",
+    "feeds": [
+      "https://thanhnienviet.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "thanhnienviet.vn",
+      "www.thanhnienviet.vn"
+    ],
+    "checked_at": "2026-11-28T01:14:40.278578+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "thieuhoa.thanhhoa.gov.vn",
+    "source": "thieuhoa_thanhhoa_gov_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "thieuhoa.thanhhoa.gov.vn",
+      "www.thieuhoa.thanhhoa.gov.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:03.598902+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "tienphong.vn",
+    "source": "tienphong",
+    "status": "active",
+    "feeds": [
+      "https://tienphong.vn/rss/giao-thong-do-thi-410.rss",
+      "https://tienphong.vn/rss/nstd-giao-thong-do-thi-244.rss",
+      "https://tienphong.vn/rss/xa-hoi-2.rss"
+    ],
+    "article_hosts": [
+      "tienphong.vn",
+      "www.tienphong.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:18.487470+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "tuoitre.vn",
+    "source": "tuoitre",
+    "status": "active",
+    "feeds": [
+      "https://tuoitre.vn/thoi-su.rss",
+      "https://tuoitre.vn/rss/thoi-su.rss",
+      "https://tuoitre.vn/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "tuoitre.vn",
+      "www.tuoitre.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:16.901998+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vietnam.vn",
+    "source": "vietnam_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "vietnam.vn",
+      "www.vietnam.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:08.034991+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "vietnamnet.vn",
+    "source": "vietnamnet_vn",
+    "status": "active",
+    "feeds": [
+      "https://vietnamnet.vn/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "vietnamnet.vn",
+      "www.vietnamnet.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:16.145100+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vietnamplus.vn",
+    "source": "vietnamplus",
+    "status": "active",
+    "feeds": [
+      "https://www.vietnamplus.vn/rss/xahoi/giaothong-358.rss",
+      "https://www.vietnamplus.vn/rss/xahoi-314.rss",
+      "https://vietnamplus.vn/rss/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "vietnamplus.vn",
+      "www.vietnamplus.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:17.832589+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vnexpress.net",
+    "source": "vnexpress",
+    "status": "active",
+    "feeds": [
+      "https://vnexpress.net/rss/thoi-su.rss",
+      "https://vnexpress.net/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "vnexpress.net",
+      "www.vnexpress.net"
+    ],
+    "checked_at": "2026-11-28T01:15:18.832461+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "voh.com.vn",
+    "source": "voh_com_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "voh.com.vn",
+      "www.voh.com.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:18.679710+00:00",
+    "reason": "Discovered feeds are forum/podcast/specialist topics, not verified road news RSS."
+  },
+  {
+    "domain": "vovgiaothong.vn",
+    "source": "vovgiaothong_vn",
+    "status": "active",
+    "feeds": [
+      "https://vovgiaothong.vn/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "vovgiaothong.vn",
+      "www.vovgiaothong.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:15.939766+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vtcnews.vn",
+    "source": "vtcnews_vn",
+    "status": "active",
+    "feeds": [
+      "https://vtcnews.vn/thoi-su.rss"
+    ],
+    "article_hosts": [
+      "vtcnews.vn",
+      "www.vtcnews.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:15.412516+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vtv.vn",
+    "source": "vtv_vn",
+    "status": "active",
+    "feeds": [
+      "https://vtv.vn/rss/xa-hoi.rss",
+      "https://vtv.vn/rss/phap-luat.rss"
+    ],
+    "article_hosts": [
+      "vtv.vn",
+      "www.vtv.vn"
+    ],
+    "checked_at": "2026-11-28T01:15:21.853473+00:00",
+    "reason": "Live RSS/Atom parsed with dated entries and publisher article links."
+  },
+  {
+    "domain": "vtvgo.vn",
+    "source": "vtvgo_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "vtvgo.vn",
+      "www.vtvgo.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:06.943680+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  },
+  {
+    "domain": "xanhx.vn",
+    "source": "xanhx_vn",
+    "status": "unverified",
+    "feeds": [],
+    "article_hosts": [
+      "xanhx.vn",
+      "www.xanhx.vn"
+    ],
+    "checked_at": "2026-11-28T01:16:06.121869+00:00",
+    "reason": "No usable publisher news RSS found in live audit; not proof none exists."
+  }
+]

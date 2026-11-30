@@ -1,0 +1,142 @@
+28 publisher domains not enabled: live follow-up probes 2026-11-28
+A failed probe is not proof the publisher has no RSS.
+
+24h.com.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://24h.com.vn/ -> HTTP 200; 0 feed entries; final=https://www.24h.com.vn/
+https://24h.com.vn/rss -> ConnectTimeout: HTTPConnectionPool(host='www.24h.com.vn', port=81): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPConnection(host='www.24h.
+
+2sao.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://2sao.vn/ -> HTTP 200; 0 feed entries; final=https://2sao.vn/
+https://2sao.vn/rss -> HTTP 404; 0 feed entries; final=https://2sao.vn/rss
+
+baobacninhtv.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://baobacninhtv.vn/ -> HTTP 403; 0 feed entries; final=https://baobacninhtv.vn/
+https://baobacninhtv.vn/rss -> HTTP 403; 0 feed entries; final=https://baobacninhtv.vn/rss
+
+baocantho.com.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://baocantho.com.vn/ -> HTTP 200; 0 feed entries; final=https://baocantho.com.vn/
+https://baocantho.com.vn/rss -> HTTP 404; 0 feed entries; final=https://baocantho.com.vn/rss
+
+baoquangngai.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://baoquangngai.vn/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+https://baoquangngai.vn/rss -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+bongdaplus.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://bongdaplus.vn/ -> HTTP 200; 0 feed entries; final=https://bongdaplus.vn/
+https://bongdaplus.vn/rss -> HTTP 200; 0 feed entries; final=https://bongdaplus.vn/rss
+
+congan.com.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congan.com.vn/ -> HTTP 200; 0 feed entries; final=https://congan.com.vn/
+https://congan.com.vn/rss -> HTTP 404; 0 feed entries; final=https://congan.com.vn/error?aspxerrorpath=/rss
+
+congan.danang.gov.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congan.danang.gov.vn/ -> SSLError: HTTPSConnectionPool(host='congan.danang.gov.vn', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CE
+https://congan.danang.gov.vn/rss -> SSLError: HTTPSConnectionPool(host='congan.danang.gov.vn', port=443): Max retries exceeded with url: /rss (Caused by SSLError(SSLCertVerificationError(1, '[SSL:
+
+congan.dongnai.gov.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congan.dongnai.gov.vn/ -> HTTP 200; 0 feed entries; final=https://congan.dongnai.gov.vn/Pages/home.aspx
+https://congan.dongnai.gov.vn/rss -> HTTP 404; 0 feed entries; final=https://congan.dongnai.gov.vn/rss
+
+congan.hatinh.gov.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congan.hatinh.gov.vn/ -> HTTP 200; 0 feed entries; final=https://congan.hatinh.gov.vn/
+https://congan.hatinh.gov.vn/rss -> HTTP 404; 0 feed entries; final=https://congan.hatinh.gov.vn/rss
+
+congan.phutho.gov.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congan.phutho.gov.vn/ -> HTTP 200; 0 feed entries; final=https://congan.phutho.gov.vn/
+https://congan.phutho.gov.vn/rss -> HTTP 404; 0 feed entries; final=https://congan.phutho.gov.vn/rss
+
+congly.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://congly.vn/ -> HTTP 403; 0 feed entries; final=https://congly.vn/
+https://congly.vn/rss -> HTTP 403; 0 feed entries; final=https://congly.vn/rss
+
+dangcongsan.org.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://dangcongsan.org.vn/ -> SSLError: HTTPSConnectionPool(host='dangcongsan.org.vn', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, "[SSL: CERT
+https://dangcongsan.org.vn/rss -> SSLError: HTTPSConnectionPool(host='dangcongsan.org.vn', port=443): Max retries exceeded with url: /rss (Caused by SSLError(SSLCertVerificationError(1, "[SSL: C
+
+doisongphapluat.com.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://doisongphapluat.com.vn/ -> HTTP 200; 0 feed entries; final=https://doisongphapluat.com.vn/
+https://doisongphapluat.com.vn/rss -> HTTP 404; 0 feed entries; final=https://doisongphapluat.com.vn/rss
+
+eva.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://eva.vn/ -> HTTP 200; 0 feed entries; final=https://eva.vn/
+https://eva.vn/rss -> ConnectTimeout: HTTPConnectionPool(host='eva.vn', port=81): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPConnection(host='eva.vn', port=81
+
+hangthat.thuonghieucongluan.com.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://hangthat.thuonghieucongluan.com.vn/ -> HTTP 200; 0 feed entries; final=https://hangthat.thuonghieucongluan.com.vn/
+https://hangthat.thuonghieucongluan.com.vn/rss -> HTTP 200; 0 feed entries; final=https://hangthat.thuonghieucongluan.com.vn/rss
+
+home.vn
+Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+https://home.vn/ -> HTTP 200; 0 feed entries; final=https://home.vn/
+https://home.vn/rss -> HTTP 404; 0 feed entries; final=https://home.vn/rss
+
+ictnews.vietnamnet.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://ictnews.vietnamnet.vn/ -> HTTP 200; 0 feed entries; final=https://vietnamnet.vn/cong-nghe
+https://ictnews.vietnamnet.vn/rss -> HTTP 200; 0 feed entries; final=https://vietnamnet.vn/cong-nghe
+
+laodong.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://laodong.vn/ -> HTTP 200; 0 feed entries; final=https://laodong.vn/
+https://laodong.vn/rss -> HTTP 200; 0 feed entries; final=https://laodong.vn/rss
+
+nghean24h.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://nghean24h.vn/ -> HTTP 200; 0 feed entries; final=https://nghean24h.vn/
+https://nghean24h.vn/rss -> ConnectionError: HTTPConnectionPool(host='nghean24h.tinmoi.vn', port=80): Max retries exceeded with url: /c/rss (Caused by NameResolutionError("HTTPConnection(host='ng
+
+nguoidothi.net.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://nguoidothi.net.vn/ -> HTTP 200; 0 feed entries; final=https://nguoidothi.net.vn/
+https://nguoidothi.net.vn/rss -> HTTP 404; 0 feed entries; final=https://nguoidothi.net.vn/rss
+
+qdnd.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://qdnd.vn/ -> HTTP 200; 0 feed entries; final=https://www.qdnd.vn/
+https://qdnd.vn/rss -> HTTP 200; 0 feed entries; final=https://www.qdnd.vn/rss
+
+techz.vn
+Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+https://techz.vn/ -> HTTP 200; 0 feed entries; final=https://www.techz.vn/
+https://techz.vn/rss -> HTTP 200; 0 feed entries; final=https://www.techz.vn/rss
+
+thieuhoa.thanhhoa.gov.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://thieuhoa.thanhhoa.gov.vn/ -> HTTP 200; 0 feed entries; final=https://thieuhoa.thanhhoa.gov.vn/
+https://thieuhoa.thanhhoa.gov.vn/rss -> HTTP 200; 0 feed entries; final=https://thieuhoa.thanhhoa.gov.vn/Errors/404/40x.html?aspxerrorpath=/default.aspx
+
+vietnam.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://vietnam.vn/ -> HTTP 200; 0 feed entries; final=https://www.vietnam.vn/
+https://vietnam.vn/rss -> HTTP 404; 0 feed entries; final=https://www.vietnam.vn/rss
+
+voh.com.vn
+Discovered feeds are forum/podcast/specialist topics, not verified road news RSS.
+https://voh.com.vn/ -> HTTP 200; 0 feed entries; final=https://voh.com.vn/
+https://voh.com.vn/rss -> HTTP 200; 0 feed entries; final=https://voh.com.vn/rss
+
+vtvgo.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://vtvgo.vn/ -> HTTP 200; 0 feed entries; final=https://vtvgo.vn/
+https://vtvgo.vn/rss -> HTTP 200; 0 feed entries; final=https://vtvgo.vn/rss
+
+xanhx.vn
+No usable publisher news RSS found in live audit; not proof none exists.
+https://xanhx.vn/ -> HTTP 200; 0 feed entries; final=https://xanhx.vn/
+https://xanhx.vn/rss -> HTTP 200; 0 feed entries; final=https://xanhx.vn/

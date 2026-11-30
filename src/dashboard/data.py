@@ -56,7 +56,7 @@ def load_pipeline_counts(root):
 
 def discover_databases(root):
     gold = Path(root) / "gold"
-    return {str(path.relative_to(gold)): path for path in sorted(gold.rglob("*.duckdb"))
+    return {path.relative_to(gold).as_posix(): path for path in sorted(gold.rglob("*.duckdb"))
             if not any("stage" in part for part in path.relative_to(gold).parts)}
 
 
@@ -73,14 +73,17 @@ def read_database(path):
                 ("", "accident_events", "Giai đoạn 3")):
             if event_table not in tables:
                 continue
-            events = c.execute(f"SELECT * FROM {event_table} ORDER BY anchor_published_at DESC").fetchdf()
-            articles = c.execute(f"SELECT * FROM {prefix}articles ORDER BY published_at DESC").fetchdf()
+            event_view=prefix+'dashboard_events' if prefix+'dashboard_events' in tables else event_table
+            article_view=prefix+'dashboard_articles' if prefix+'dashboard_articles' in tables else prefix+'articles'
+            events = c.execute(f"SELECT * FROM {event_view} ORDER BY anchor_published_at DESC").fetchdf()
+            articles = c.execute(f"SELECT * FROM {article_view} ORDER BY published_at DESC").fetchdf()
             links = c.execute(f"SELECT * FROM {prefix}event_articles").fetchdf()
             reviews = c.execute(f"SELECT * FROM {prefix}match_reviews WHERE status='pending'").fetchdf()
             titles = dict(zip(articles.get("article_key", []), articles.get("title", [])))
             urls = dict(zip(articles.get("article_key", []), articles.get("url", [])))
             sources = dict(zip(articles.get("article_key", []), articles.get("source", [])))
-            for column, lookup in (("title", titles), ("url", urls), ("source", sources)):
+            for column, lookup in (("title", titles), ("url", urls), ("source", sources),
+                                   ('language',dict(zip(articles.get('article_key',[]),articles.get('language',['']*len(articles)))))):
                 reviews[column] = reviews["article_key"].map(lookup)
             # Review entries without article keys still retain their original payload.
             for index, review in reviews.iterrows():
@@ -91,9 +94,32 @@ def read_database(path):
                             reviews.at[index, column] = payload.get(fallback)
                 except (TypeError, ValueError):
                     pass
+            for field in ('country','region','city','road','incident_date','languages'):
+                if field not in events:events[field]=None
+            events['area_label']=events.apply(area_label,axis=1)
+            reviews['review_category']=reviews['reasons'].map(review_category)
             return {"kind": kind, "events": events, "articles": articles,
                     "links": links, "reviews": reviews}
     raise ValueError("Database chưa có schema sự kiện được hỗ trợ.")
+
+
+def area_label(row):
+    def text(name):
+        value=row.get(name)
+        return '' if value is None or pd.isna(value) else str(value)
+    if text('province'):return text('province')
+    parts=list(dict.fromkeys(v for v in (text('country'),text('region'),text('city')) if v))
+    return ' · '.join(parts) or 'Chưa rõ'
+
+
+def review_category(value):
+    if isinstance(value,str):
+        try:codes=json.loads(value)
+        except ValueError:codes=[value]
+    else:codes=list(value) if value is not None else []
+    if 'upstream_scope_excluded' in codes:return 'outside_scope'
+    if 'upstream_scope_uncertain' in codes:return 'uncertain_scope'
+    return 'matching'
 
 
 def filter_articles(frame, sources=(), labels=(), query="", dates=None):

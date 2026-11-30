@@ -3,12 +3,13 @@
 Original Silver rows are preserved. Downstream filtering consumes only the
 canonical rows, while the deduplicated Silver output retains the audit markers.
 """
-from collections import deque
+from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import html
 import json
 import math
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import unicodedata
@@ -16,7 +17,6 @@ import unicodedata
 from bs4 import BeautifulSoup
 import polars as pl
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 from config import (
     DEDUPLICATED_DATA_DIR, DUPLICATE_ALGORITHM_VERSION,
@@ -24,6 +24,7 @@ from config import (
     RSS_SOURCES,
 )
 from .utils import dedup_add_article_identity
+from .duplicate_evidence import content_key, title_guard, description_tokens, description_adds_information, casualty_facts
 
 
 RESULT_COLUMNS = {
@@ -31,6 +32,9 @@ RESULT_COLUMNS = {
     "duplicate_of_article_key": pl.String,
     "duplicate_similarity": pl.Float64,
     "duplicate_algorithm": pl.String,
+    "duplicate_status": pl.String,
+    "duplicate_candidate_of_article_key": pl.String,
+    "duplicate_candidate_similarity": pl.Float64,
 }
 
 
@@ -38,7 +42,10 @@ def _plain(value):
     if not isinstance(value, str) or not value.strip():
         return ""
     text = BeautifulSoup(html.unescape(value), "html.parser").get_text(" ", strip=True)
-    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+    text=" ".join(unicodedata.normalize("NFC", text).casefold().split())
+    # WordPress syndication footer: publisher/channel numbers are not article
+    # facts and must not make verbatim copies look like numerical updates.
+    return re.sub(r'\bthe post\b.*?\bappeared first on\b.*$','',text).strip()
 
 
 def _utc(value):
@@ -67,7 +74,7 @@ def detect_duplicate_articles(frame: pl.DataFrame, *, threshold=DUPLICATE_SIMILA
                               window_hours=DUPLICATE_WINDOW_HOURS) -> pl.DataFrame:
     """Return every row with duplicate markers; choose earliest publication as canonical.
 
-    Similarity uses the combined title and description. Only prior canonical
+    Similarity uses title/description and available saved content. Only prior canonical
     articles published within the inclusive time window can suppress a row.
     Stable source/key ordering resolves identical publication timestamps.
     """
@@ -90,19 +97,74 @@ def detect_duplicate_articles(frame: pl.DataFrame, *, threshold=DUPLICATE_SIMILA
 
     titles = clean["title"].to_list()
     descriptions = clean["description"].to_list()
-    documents = [(_plain(title) + " " + _plain(description)).strip()
-                 for title, description in zip(titles, descriptions)]
+    bodies = clean['content'].to_list() if 'content' in clean.columns else [None] * count
+    languages = clean['language'].to_list() if 'language' in clean.columns else [None] * count
+    leads = [(_plain(t) + ' ' + _plain(d)).strip() for t,d in zip(titles,descriptions)]
+    plain_descriptions=[_plain(d) for d in descriptions]
+    description_sets=[description_tokens(d) for d in plain_descriptions]
+    body_texts = [_plain(body) for body in bodies]
+    copy_keys=[(content_key(description),content_key(body)) for description,body in zip(plain_descriptions,body_texts)]
+    title_guards=[title_guard(str(t or '')) for t in titles]
+    sufficient=[max(len(re.findall(r'\w+',description)),len(re.findall(r'\w+',body)))>=6
+                for description,body in zip(plain_descriptions,body_texts)]
+    facts_cache={}
+    def facts(index):
+        if index not in facts_cache:
+            facts_cache[index]=casualty_facts(leads[index]+' '+body_texts[index],languages[index])
+        return facts_cache[index]
+    from events.profile import text_profile
+    place_profiles=[text_profile(' '.join(str(v or '') for v in (t,d)), '')['places']
+                    for t,d in zip(titles,descriptions)]
+    english_roads=[]
+    for title,description in zip(titles,descriptions):
+        raw=' '.join(str(v or '') for v in (title,description))
+        matches=re.findall(r'\b(?:(?:Interstate|Highway|US|SH|SR|NH|I)[ -]?\d+[A-Z]?|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s+(?:Road|Street|Avenue|Boulevard|Lane|Drive))\b',raw)
+        english_roads.append({_plain(re.sub(r'^(?:The|On|At|Near)\s+','',v)) for v in matches})
+    structured={field:clean[field].to_list() for field in
+                ('country','region','city','province','road','incident_date') if field in clean.columns}
+    structured={field:[_plain(v) for v in values] for field,values in structured.items()}
+    def signature(text):
+        if not text:return None
+        words=dict(zip(('one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'),range(1,13)))
+        text=re.sub(r'\b(?:'+ '|'.join(words)+r')\b',lambda m:str(words[m.group()]),text)
+        patterns=(r'\b\d+(?:[./:-]\d+)*\b',
+                  r'\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\b',
+                  r'\b(?:no|not|nobody|none|unconfirmed|không|chưa)\b')
+        return tuple(frozenset(re.findall(pattern,text)) for pattern in patterns)
+    signatures=[(signature(lead),signature(body)) for lead,body in zip(leads,body_texts)]
+    documents = leads
+    # Content participates when both sides have it; RSS-only matching stays
+    # possible without treating an unseen body as identical to a saved body.
+    def compatible(left, right):
+        if not sufficient[left] or not sufficient[right]:return False
+        if languages[left] and languages[right] and languages[left] != languages[right]:
+            return False
+        a,b=title_guards[left],title_guards[right]
+        if a[:2]!=b[:2] or (a[2] and b[2] and a[2]!=b[2]):return False
+        if description_adds_information(description_sets[left],description_sets[right]):return False
+        for values in structured.values():
+            a,b=values[left],values[right]
+            if a and b and a!=b:return False
+        for kind in ('road','bridge','ward'):
+            a,b=set(place_profiles[left][kind]),set(place_profiles[right][kind])
+            if len(a)==len(b)==1 and not a&b:return False
+        a,b=english_roads[left],english_roads[right]
+        if len(a)==len(b)==1 and not a&b:return False
+        return True
     dates = [_utc(value) for value in clean["pub_date"].to_list()]
     keys = clean["article_key"].to_list()
     sources = clean["source"].to_list()
 
     vectors = None
+    lead_vectors = None
     if any(documents):
         vectorizer = TfidfVectorizer(
             analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True,
         )
         try:
-            vectors = vectorizer.fit_transform(documents)
+            vectors = vectorizer.fit_transform([
+                (doc + ' ' + body).strip() for doc,body in zip(documents,body_texts)])
+            lead_vectors = vectorizer.transform(leads)
         except ValueError as error:
             if "empty vocabulary" not in str(error):
                 raise
@@ -115,33 +177,61 @@ def detect_duplicate_articles(frame: pl.DataFrame, *, threshold=DUPLICATE_SIMILA
     is_duplicate = [False] * count
     duplicate_of = [None] * count
     similarities = [None] * count
-    active = deque()
+    candidate_of=[None]*count
+    candidate_similarity=[None]*count
+    # Exact guard signatures partition candidates before sparse cosine work;
+    # this preserves decisions and avoids repeatedly parsing every pair.
+    active = defaultdict(deque)
     window = timedelta(hours=window_hours)
 
     for index in order:
         published = dates[index]
         if published is None or not documents[index] or keys[index] is None or vectors is None:
             continue
-        while active and published - dates[active[0]] > window:
-            active.popleft()
-        candidates = list(active)
+        bucket=active[signatures[index]]
+        while bucket and published - dates[bucket[0]] > window:
+            bucket.popleft()
+        candidates = [candidate for candidate in bucket if compatible(index,candidate)]
         if candidates:
-            scores = cosine_similarity(vectors[index], vectors[candidates]).ravel()
-            best_position = max(range(len(scores)), key=lambda position: float(scores[position]))
-            score = float(scores[best_position])
+            # TfidfVectorizer already L2-normalizes rows. Sparse dot products
+            # are cosine scores, without renormalizing the same rows per pair.
+            scores = (vectors[candidates] @ vectors[index].T).toarray().ravel()
+            lead_scores = (lead_vectors[candidates] @ lead_vectors[index].T).toarray().ravel()
+            # Shared boilerplate in a long body must not overwhelm distinct
+            # headlines/leads. Both views must support the duplicate decision.
+            scores = [min(float(a),float(b)) for a,b in zip(scores,lead_scores)]
+            eligible=[position for position,score in enumerate(scores) if score>=threshold
+                      and facts(index)==facts(candidates[position])]
+            if not eligible:
+                bucket.append(index)
+                continue
+            confirmed=[p for p in eligible if copy_keys[index]==copy_keys[candidates[p]]]
+            best_position = max(confirmed or eligible, key=lambda position: float(scores[position]))
+            score = max(0.0,min(1.0,float(scores[best_position])))
             if score >= threshold:
                 canonical_index = candidates[best_position]
+                if not confirmed:
+                    # Similar wording is a review candidate. Keep it flowing
+                    # through filtering/extraction/matching; new prose may
+                    # contain facts which a bag-of-ngrams cannot validate.
+                    candidate_of[index]=keys[canonical_index]
+                    candidate_similarity[index]=score
+                    bucket.append(index)
+                    continue
                 is_duplicate[index] = True
                 duplicate_of[index] = keys[canonical_index]
                 similarities[index] = score
                 continue
-        active.append(index)
+        bucket.append(index)
 
     return clean.with_columns([
         pl.Series("is_duplicate", is_duplicate, dtype=pl.Boolean),
         pl.Series("duplicate_of_article_key", duplicate_of, dtype=pl.String),
         pl.Series("duplicate_similarity", similarities, dtype=pl.Float64),
         pl.lit(DUPLICATE_ALGORITHM_VERSION).alias("duplicate_algorithm"),
+        pl.Series('duplicate_status',['duplicate' if is_duplicate[i] else 'candidate' if candidate_of[i] else 'unique' for i in range(count)],dtype=pl.String),
+        pl.Series('duplicate_candidate_of_article_key',candidate_of,dtype=pl.String),
+        pl.Series('duplicate_candidate_similarity',candidate_similarity,dtype=pl.Float64),
     ])
 
 
@@ -207,6 +297,7 @@ def run_content_dedup():
         "input": tagged.height,
         "duplicates": duplicates.height,
         "retained": tagged.height - duplicates.height,
+        "candidates_retained":tagged.filter(pl.col('duplicate_status')=='candidate').height,
         "sources": per_source,
     }
     _write_json_atomic(result, output_dir / "manifest.json")

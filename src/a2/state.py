@@ -76,7 +76,8 @@ class State:
                         raw[name] = raw.get(name) or ""
                     raw["pub_date"] = str(raw.get("pub_date") or "")
                     row = clean_article(normalize_article(raw))
-                    row = {name: row.get(name) for name in (*CORE, "article_key", "normalized_url")}
+                    language = row['language']
+                    row = {name: row.get(name) for name in (*CORE, "article_key", "normalized_url", "language")}
                     row["pub_date"] = row["pub_date"].isoformat()
                     row["content"] = row.get("content") or ""
                     row["_bronze_observed_at"] = captured.isoformat() if captured else None
@@ -96,6 +97,8 @@ class State:
                     elif previous and not row["content"]:
                         row["content"] = previous.get("content") or ""
                         row["_body_observed_at"] = previous.get("_body_observed_at")
+                    # Old saved payloads may predate the configured language field.
+                    row['language'] = language
                     digest = signature(row)
                     if old and old[1] == digest:
                         stats["unchanged"] += 1

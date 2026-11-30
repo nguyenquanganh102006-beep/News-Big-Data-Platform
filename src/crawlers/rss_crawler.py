@@ -3,6 +3,8 @@ from pathlib import Path
 import feedparser
 import polars as pl
 import requests
+from urllib.parse import urlsplit
+from preprocessors.rss_generic import parse_rss_date
 
 from config import (
     DEBUG, RSS_SOURCES, DEFAULT_STRING, FEEDPARSER_MAP_FIELDS,
@@ -15,7 +17,8 @@ def crawl_rss(
     meta_keys: list[str],
     entry_keys: list[str],
     Model,
-    save_path: str = ""
+    save_path: str = "",
+    language: str = "vi",
 ) -> pl.DataFrame:
     """
     Params:
@@ -35,7 +38,7 @@ def crawl_rss(
     response = requests.get(rss_url, timeout=(10, 45), headers={"User-Agent": "NewsBigDataPlatform/1.0 RSS reader"})
     response.raise_for_status()
     feed = feedparser.parse(response.content)
-    if not feed.entries:
+    if not feed.get("version") or not feed.entries:
         raise ValueError(f"RSS returned no articles: {rss_url}")
 
     if DEBUG:
@@ -81,10 +84,23 @@ def crawl_rss(
 
             article[cleaned_key] = entry.get(key, None)
 
+        article["description"] = article.get("description") or entry.get("summary") or ""
+        published = article.get("pub_date") or entry.get("updated")
+        parsed = parse_rss_date(published)
+        if not parsed or not article.get("title") or not article.get("link"):
+            continue
+        article["pub_date"] = parsed.isoformat()
+        content = entry.get("content") or []
+        if content:
+            article["content"] = content[0].get("value", "")
+
 
         # Validate
+        article['language'] = language
         articleModel = Model(**article)
         article = articleModel.model_dump()
+        if content:
+            article["content"] = content[0].get("value", "")
 
         articles.append(article)
 
@@ -93,6 +109,8 @@ def crawl_rss(
         print(f"[Info] Crawled {len(articles)} items")
 
 
+    if not articles:
+        raise ValueError(f"RSS has no usable dated article: {rss_url}")
     df = pl.DataFrame(articles)
 
     if save_path:
@@ -113,12 +131,21 @@ def crawl_rss_sources(only_sources=None):
             continue
         directory = Path(source["bronze_dir"])
         directory.mkdir(parents=True, exist_ok=True)
-        df = crawl_rss(
-            rss_url=source["url"],
-            meta_keys=source["meta_keys"],
-            entry_keys=source["entry_keys"],
-            Model=source["schema"],
-        )
+        frames, errors = [], {}
+        for url in source.get("urls", [source["url"]]):
+            try:
+                frame = crawl_rss(url, source["meta_keys"], source["entry_keys"], source["schema"], language=source['language'])
+                domain = source.get("domain")
+                if domain:
+                    frame = frame.filter(pl.col("link").map_elements(
+                        lambda link: urlsplit(link).hostname in source.get("article_hosts", [domain, "www." + domain]), return_dtype=pl.Boolean))
+                if frame.height:
+                    frames.append(frame)
+            except Exception as error:
+                errors[url] = str(error)
+        if not frames:
+            raise ValueError(f"All feeds failed for {name}: {errors}")
+        df = pl.concat(frames, how="diagonal_relaxed").unique(subset=["link"], maintain_order=True)
 
         # Exclusive creation prevents overwriting even for simultaneous runs.
         suffix = 0
@@ -133,7 +160,7 @@ def crawl_rss_sources(only_sources=None):
             with output:
                 df.write_parquet(output)
             break
-        saved[name] = {"path": str(save_path), "records": df.height}
+        saved[name] = {"path": str(save_path), "records": df.height, "feed_errors": errors}
 
         if DEBUG:
             print(f"[Info] Saved {name} df at: {save_path}")

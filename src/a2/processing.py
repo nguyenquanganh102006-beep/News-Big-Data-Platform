@@ -6,13 +6,16 @@ from pathlib import Path
 import polars as pl
 
 from config import DATA_ARTIFACTS_DIR, EXTRACT_SOURCES
+from config.crawlers import RSS_SOURCES
+from config.article_sources import ARTICLE_LANGUAGES, source_language
 from config.extractors import EXTRACT_SCHEMA
 from extractors.accident import extract_frame
 from extractors.vnexpress import fetch_vnexpress_locations
-from filters.accident import classify_accident
+from filters.classifier import classify_article
 from filters.body_fetch import enrich_candidate_bodies
 from filters.run import write_parquet_atomic
 from preprocessors.content_dedup import detect_duplicate_articles
+from preprocessors.history_dedup import history_duplicates
 from streaming.pipeline import clean_article
 from streaming.message import normalize_article
 from .state import signature
@@ -24,8 +27,18 @@ REVIEW = Path(DATA_ARTIFACTS_DIR) / "filter_review_20261117/full_review/reviewed
 
 def version():
     root = Path(__file__).resolve().parents[1]
-    paths = [root / name for name in ("a2/processing.py", "filters/accident.py", "filters/body_fetch.py", "config/filters.py", "extractors/accident.py", "config/extractors.py", "preprocessors/content_dedup.py", "streaming/message.py", "streaming/pipeline.py", "a2/state.py", "events/profile.py", "events/matching.py", "events/service.py", "config/events.py")]
+    paths = [root / name for name in ("a2/processing.py", "filters/accident.py", "filters/classifier.py", "filters/body_fetch.py", "config/filters.py", "extractors/accident.py", "config/extractors.py", "preprocessors/content_dedup.py", "streaming/message.py", "streaming/pipeline.py", "a2/state.py", "events/profile.py", "events/matching.py", "events/service.py", "config/events.py")]
     digest = hashlib.sha256(b"".join(path.read_bytes() for path in paths))
+    for name in ('extractors/english.py', 'extractors/temporal.py', 'events/location.py',
+                 'events/adapter.py', 'events/repository.py', 'events/similarity.py'):
+        digest.update((root / name).read_bytes())
+    digest.update((root / 'preprocessors/duplicate_evidence.py').read_bytes())
+    digest.update((root / 'events/identity_evidence.py').read_bytes())
+    digest.update((root / 'preprocessors/history_dedup.py').read_bytes())
+    digest.update((root / "config/publisher_feeds.json").read_bytes())
+    digest.update((root / "config/english_publisher_feeds.json").read_bytes())
+    digest.update((root / "config/article_sources.py").read_bytes())
+    digest.update((root / "preprocessors/article_normalization.py").read_bytes())
     if REVIEW.exists():
         digest.update(REVIEW.read_bytes())
     return digest.hexdigest()
@@ -56,14 +69,17 @@ def prepare(frame, directory, annotations=None, enrich=True):
     if cache_path.exists() and stamp_path.exists() and json.loads(stamp_path.read_text())["version"] == stamp:
         cached = {r["article_key"]: r for r in pl.read_parquet(cache_path).iter_rows(named=True)}
     annotations = annotations or {}
-    tagged = detect_duplicate_articles(frame)
+    frame = frame.drop([c for c in frame.columns if c.startswith('prefilter_') or c in
+                       ('rss_review_priority', 'rss_final_keep', 'english_scope_classification_required')])
+    tagged = history_duplicates(frame)
     results, vne_new = [], []
     for row in tagged.iter_rows(named=True):
         old = cached.get(row["article_key"])
         if old and old["input_fingerprint"] == row["input_fingerprint"] and old["is_duplicate"] == row["is_duplicate"]:
             row.update({name: old.get(name) for name in OUTPUT})
         else:
-            decision = classify_accident(row["title"], row.get("description"), row.get("content"))
+            decision = classify_article(row["title"], row.get("description"), row.get("content"),
+                                         language=source_language(row['source']), link=row.get('link'))
             row.update(accident_label=decision.label, filter_reason=decision.reason,
                        filter_evidence=decision.evidence, filter_version=decision.version,
                        review_override_applied=False)
@@ -71,8 +87,8 @@ def prepare(frame, directory, annotations=None, enrich=True):
             if reviewed and reviewed[0] == row["input_fingerprint"]:
                 row.update(accident_label=reviewed[1], filter_reason=reviewed[2],
                            filter_version=decision.version + "+reviewed-input", review_override_applied=True)
-            if row["is_duplicate"]:
-                row.update(accident_label="duplicate", filter_reason="content_duplicate")
+            # Duplicate status is independent of the three scope labels. A later
+            # wider history/body comparison may retain this row as a candidate.
             # Use the upstream body evidence before extraction/matching. Keep
             # Bronze and its fingerprint intact; fetched text belongs to Silver.
             if enrich and row["accident_label"] in ("accident", "uncertain"):
@@ -81,7 +97,8 @@ def prepare(frame, directory, annotations=None, enrich=True):
                     directory / "body_cache" / f"{row['source']}.parquet",
                 ).row(0, named=True)
                 if not row["review_override_applied"]:
-                    decision = classify_accident(row["title"], row.get("description"), row.get("content"))
+                    decision = classify_article(row["title"], row.get("description"), row.get("content"),
+                                                 language=source_language(row['source']), link=row.get('link'))
                     row.update(accident_label=decision.label, filter_reason=decision.reason,
                                filter_evidence=decision.evidence, filter_version=decision.version)
                 if row.get("body_fetch_status") in ("video_without_body", "cached_video_without_body"):
@@ -102,10 +119,13 @@ def prepare(frame, directory, annotations=None, enrich=True):
             results[index] = row
     catalog = pl.DataFrame(results, infer_schema_length=None).with_columns(
         [pl.col(name).cast(dtype) for name, dtype in EXTRACT_SCHEMA.items()])
+    catalog = catalog.with_columns(pl.col('source').replace_strict(
+        ARTICLE_LANGUAGES
+    ).alias('language'))
     write_parquet_atomic(catalog, cache_path)
     atomic_json(stamp_path, {"version": stamp, "review_reference": str(REVIEW) if REVIEW.exists() else None})
     paths = {}
-    for source in EXTRACT_SOURCES:
+    for source in sorted(catalog['source'].unique().to_list()):
         part = catalog.filter(pl.col("source") == source)
         write_parquet_atomic(part, directory / "deduplicated" / f"{source}.parquet")
         write_parquet_atomic(part.filter(~pl.col("is_duplicate")), directory / "filtered" / source / "classified.parquet")

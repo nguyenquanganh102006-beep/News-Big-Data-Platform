@@ -3,15 +3,18 @@
 from datetime import datetime, timezone
 
 
-SUMMARY_FIELDS = ("province", "district", "ward", "fatalities", "injuries", "vehicles")
+SUMMARY_FIELDS = ("province", "district", "ward", "fatalities", "injuries", "vehicles",
+                  "country", "region", "city", "road", "incident_date")
 
 
 def has_field_conflict(article, field):
     flags = article.get("flags", [])
     reasons = {f"conflicting_{field}", f"ambiguous_{field}"}
+    if article.get(field) is None:
+        reasons.update((f'approximate_{field}',f'unquantified_{field}'))
     if field == "province":
         reasons.add("conflicting_article_province")
-    if field == "injuries":
+    if field == "injuries" and article.get(field) is None:
         reasons.add("injury_status_updated")
     return bool(reasons.intersection(flags))
 
@@ -62,6 +65,13 @@ def aggregate_members(members: list[dict], fallback_province=None) -> dict:
     result["vehicles"] = sorted({v for member in members for v in member["vehicles"]})
     result["location_full"] = ", ".join(str(result[field]) for field in ("ward", "district", "province")
                                         if result[field])
+    for field in ('country','region','city','road','incident_date'):
+        value,evidence[field],conflict=_select_field(members,field)
+        result[field]=value
+        if conflict:reasons.append('conflicting_'+field)
+    if not result['province']:
+        result['location_full']=', '.join(dict.fromkeys(result[field] for field in
+            ('road','city','region','country') if result[field]))
     dates = [a["published_at"] for a in members if a.get("published_at") is not None]
     result["first_published_at"] = min(dates) if dates else None
     result["last_published_at"] = max(dates) if dates else None

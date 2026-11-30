@@ -6,6 +6,7 @@ import json
 
 from .retrieval import normalize_province, utc_datetime
 from .profile import clean, incident_profile
+from .location import location_key, country_token
 
 
 REQUIRED_ARTICLE_COLUMNS = {"article_key", "source", "link", "title", "pub_date", "province"}
@@ -32,7 +33,7 @@ def prepare_article(row: dict, reference: str = "") -> dict:
     except ValueError as error:
         reasons.append(f"province_{error}")
     try:
-        published_at = utc_datetime(row.get("pub_date"))
+        published_at = utc_datetime(row.get("pub_date") or row.get('published_at'))
     except ValueError as error:
         reasons.append(f"published_at_{error}")
     title = row.get("title") or ""
@@ -75,10 +76,28 @@ def prepare_article(row: dict, reference: str = "") -> dict:
         "payload": json_text(row), "input_fingerprint": fingerprint(row),
         "reference": reference, "reasons": reasons,
     }
+    for field in ('country','region','city','road','incident_date','incident_time_text','language'):
+        value=row.get(field)
+        if value is not None and not isinstance(value,str):
+            raise ValueError(f'{reference}: {field} must be text or null')
+        article[field]=value
+    blank_province=row.get('province') is None or (isinstance(row.get('province'),str) and not row['province'].strip())
+    if location_key(article) and blank_province:
+        reasons[:]=[r for r in reasons if not r.startswith('province_')]
+    elif blank_province and (row.get('language')=='en' or country_token(row.get('country')) not in ('','vietnam')):
+        reasons[:]=[r for r in reasons if r!='province_missing']
+        reasons.append('country_missing' if not country_token(row.get('country')) else 'region_or_city_missing')
+    if province and country_token(row.get('country')) not in ('','vietnam'):
+        reasons.append('conflicting_country_province')
+    for flag in ('upstream_scope_excluded','upstream_scope_uncertain','source_content_conflict'):
+        if flag in flags:reasons.append(flag)
+    if row.get('accident_label') in ('not_accident','uncertain','duplicate','skipped_video'):
+        reasons.append('upstream_scope_uncertain' if row['accident_label']=='uncertain' else 'upstream_scope_excluded')
     profile = incident_profile(article)
     # Reconsider this soft upstream flag only with independent scene/vehicle
     # evidence; preserve all hard data-quality and multi-incident flags.
     if ("missing_incident_details" in reasons and profile["specific_incident"]
-            and any(profile["places"].values()) and vehicles):
+            and any(profile["places"].values()) and (vehicles or profile['identifiers'])):
         article["reasons"] = [r for r in reasons if r != "missing_incident_details"]
+    article['reasons']=list(dict.fromkeys(article['reasons']))
     return article

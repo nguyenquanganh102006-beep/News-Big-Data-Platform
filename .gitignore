@@ -1,6 +1,7 @@
 # Python
 .venv
 __pycache__
+*.log
 
 # Python dev
 src/news_big_data_platform.egg-info

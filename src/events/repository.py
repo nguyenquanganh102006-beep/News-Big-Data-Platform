@@ -13,6 +13,7 @@ from .adapter import fingerprint, json_text
 from .aggregation import aggregate_members
 from .retrieval import retrieve_candidates, utc_datetime
 from .profile import clean, compare_profiles
+from .location import location_fields, compatible_location
 
 
 EVENT_NAMESPACE = UUID("c456c993-f92c-45a2-8b93-6046b1b9d2b8")
@@ -40,7 +41,7 @@ CREATE TABLE IF NOT EXISTS articles (
 CREATE TABLE IF NOT EXISTS accident_events (
     event_id VARCHAR PRIMARY KEY,
     anchor_article_key VARCHAR NOT NULL UNIQUE REFERENCES articles(article_key),
-    province VARCHAR NOT NULL, anchor_published_at TIMESTAMPTZ NOT NULL,
+    province VARCHAR, anchor_published_at TIMESTAMPTZ NOT NULL,
     first_published_at TIMESTAMPTZ NOT NULL, last_published_at TIMESTAMPTZ NOT NULL,
     time_occurred TIMESTAMPTZ, district VARCHAR, ward VARCHAR, location_full VARCHAR,
     vehicles_involved JSON NOT NULL,
@@ -114,7 +115,20 @@ class EventRepository:
         # can still invoke the old index's delete/insert constraint checks.
         self.connection.execute("BEGIN TRANSACTION")
         try:
+            # Older event schemas required a Vietnamese province. Preserve
+            # links while relaxing only that constraint for foreign events.
+            existing=self.connection.execute("SELECT is_nullable FROM information_schema.columns WHERE table_name='accident_events' AND column_name='province'").fetchone()
+            if existing and existing[0]=='NO':
+                self.connection.execute('DROP VIEW IF EXISTS accident_event_summary')
+                self.connection.execute('DROP VIEW IF EXISTS article_event_summary')
+                self.connection.execute('CREATE TEMP TABLE saved_event_links AS SELECT * FROM event_articles')
+                self.connection.execute('DROP TABLE event_articles')
+                self.connection.execute('DROP INDEX IF EXISTS event_province_time')
+                self.connection.execute('ALTER TABLE accident_events ALTER COLUMN province DROP NOT NULL')
             self.connection.execute(DDL)
+            if existing and existing[0]=='NO':
+                self.connection.execute('INSERT INTO event_articles SELECT * FROM saved_event_links')
+                self.connection.execute('DROP TABLE saved_event_links')
             self.connection.execute("COMMIT")
         except BaseException:
             self.connection.execute("ROLLBACK")
@@ -134,6 +148,7 @@ class EventRepository:
             payload = json.loads(row["extraction_payload"])
             body = payload.get("content") or payload.get("body") or ""
             row["text"] = clean(f'{row["title"]}. {row["description"]} {body}')
+            row.update(location_fields({**row,'payload':payload}))
             row["field_timestamps"] = {
                 field: utc_datetime(value) for field, value in json.loads(row["field_timestamps"] or "{}").items()
             }
@@ -207,17 +222,20 @@ class EventRepository:
         radius = timedelta(hours=config.followup_radius_hours)
         catalog = self.connection.execute(
             "SELECT event_id, province, anchor_published_at FROM accident_events "
-            "WHERE province = ? AND anchor_published_at BETWEEN ? AND ? "
+            "WHERE province IS NOT DISTINCT FROM ? AND anchor_published_at BETWEEN ? AND ? "
             "ORDER BY anchor_published_at, event_id",
             [article["province"], article["published_at"] - radius, article["published_at"] + radius],
         ).pl()
         # Keep the same 3.1 rules when moving from the fake catalog to DuckDB.
-        result = retrieve_candidates(article, catalog, radius_hours=config.followup_radius_hours)
+        result = (retrieve_candidates(article, catalog, radius_hours=config.followup_radius_hours)
+                  if article.get('province') else None)
         candidates = []
-        for row in result.candidates.iter_rows(named=True):
+        for row in (result.candidates if result else catalog).iter_rows(named=True):
             identity = self.connection.execute(
                 "SELECT anchor_article_key FROM accident_events WHERE event_id = ?", [row["event_id"]]
             ).fetchone()[0]
+            if not compatible_location(article,articles[identity]):
+                continue
             keys = self.connection.execute(
                 "SELECT article_key FROM event_articles WHERE event_id = ? ORDER BY article_key", [row["event_id"]]
             ).fetchall()

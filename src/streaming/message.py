@@ -4,9 +4,10 @@ import json
 
 from config.schemas import RssBronzeBaseModel
 from config import RSS_SOURCES
+from config.article_sources import ARTICLE_LANGUAGES, source_language
 from preprocessors.utils import dedup_make_article_key, dedup_normalize_article_url
 
-SOURCES = frozenset(RSS_SOURCES)
+SOURCES = frozenset(ARTICLE_LANGUAGES)
 
 
 def normalize_article(value):
@@ -33,6 +34,7 @@ def normalize_article(value):
         row.pop("system_created_at", None)
     bronze = RssBronzeBaseModel.model_validate(row)
     row.update(bronze.model_dump(mode="json"))
+    row['language'] = source_language(source)
     row.update(source=source, normalized_url=url, article_key=dedup_make_article_key(source, url))
     # Reject non-JSON metadata as well as NaN before enqueue.
     json.dumps(row, ensure_ascii=False, allow_nan=False)

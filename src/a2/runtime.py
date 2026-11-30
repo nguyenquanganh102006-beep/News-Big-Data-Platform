@@ -43,7 +43,8 @@ def crawl_once():
                 results.update(future.result())
             except Exception as error:
                 errors[source] = str(error)
-    return {"sources": results, "errors": errors, "records": sum(row["records"] for row in results.values())}
+    return {"sources": results, "errors": errors, "records": sum(row["records"] for row in results.values()),
+            "configured_sources": len(RSS_SOURCES), "completed_at": datetime.now(timezone.utc).isoformat()}
 
 
 class Runtime:
@@ -114,7 +115,8 @@ class Runtime:
             self.state.mark("stream_revision", revision)
         else:
             catalog = pl.read_parquet(cache)
-            paths = {source: Path(self.settings["silver"]) / "accidents" / f"{source}.parquet" for source in RSS_SOURCES}
+            paths = {source: Path(self.settings["silver"]) / "accidents" / f"{source}.parquet"
+                     for source in catalog['source'].unique().to_list()}
         batch_changed = due and self.state.meta("batch_revision") != revision
         if batch_changed:
             self.heartbeat("batch_matching", target_revision=revision)

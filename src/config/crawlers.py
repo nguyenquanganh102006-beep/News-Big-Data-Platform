@@ -1,5 +1,7 @@
 import os
 import re
+import json
+from pathlib import Path
 from .schemas import (
     RssVnexpressBronzeModel,
     RssVietnamplusBronzeModel,
@@ -8,6 +10,7 @@ from .schemas import (
     RssThanhnienBronzeModel,
     RssBaoxaydungBronzeModel,
     RssTienphongBronzeModel,
+    RssBronzeBaseModel,
 )
 from .main import DATA_BRONZE_DIR, DATA_SILVER_DIR
 
@@ -74,6 +77,28 @@ RSS_SOURCES = {
         "silver_save_path": os.path.join(DATA_SILVER_DIR, "tienphong.parquet"),
     },
 }
+
+# Verified publisher feeds are versioned separately from the seven legacy schemas.
+PUBLISHER_REGISTRY = json.loads((Path(__file__).with_name("publisher_feeds.json")).read_text(encoding="utf-8")) if Path(__file__).with_name("publisher_feeds.json").exists() else []
+for publisher in PUBLISHER_REGISTRY:
+    if publisher["status"] != "active":
+        continue
+    name = publisher["source"]
+    if name in RSS_SOURCES:
+        RSS_SOURCES[name].update(url=publisher["feeds"][0], urls=publisher["feeds"], domain=publisher["domain"], article_hosts=publisher["article_hosts"])
+        continue
+    RSS_SOURCES[name] = {
+        "url": publisher["feeds"][0], "urls": publisher["feeds"], "domain": publisher["domain"], "article_hosts": publisher["article_hosts"],
+        "meta_keys": ["title", "description", "link"],
+        "entry_keys": ["title", "description", "pubDate", "link"],
+        "schema": RssBronzeBaseModel,
+        "bronze_dir": os.path.join(DATA_BRONZE_DIR, name),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, name + ".parquet"),
+    }
+
+for _source in RSS_SOURCES.values():
+    _source['language'] = 'vi'
+
 
 HTML_SOURCES = {
     "vnexpress": {

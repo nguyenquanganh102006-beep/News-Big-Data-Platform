@@ -1,0 +1,55 @@
+Full pipeline, 36 RSS sources, completed 2026-11-28
+Run: 20261128-012203-02b41ba7
+Real RSS crawl: 36/36 succeeded, 3999 records.
+Bronze preserved; new derived generation.
+Kafka committed/end: 31651/31651; quarantined: 0
+Pipeline counts:
+{
+  "bronze": {
+    "records": 31651,
+    "snapshots": 337,
+    "sources": 36
+  },
+  "silver": {
+    "records": 25299,
+    "sources": 36
+  },
+  "content_dedup": {
+    "input": 25299,
+    "duplicates": 171,
+    "retained": 25128
+  },
+  "filter": {
+    "records": 25128,
+    "accident": 360,
+    "uncertain": 41,
+    "not_accident": 24652,
+    "skipped_video": 75
+  },
+  "extraction": {
+    "records": 360,
+    "sources": 36
+  },
+  "gold": {
+    "input": 360,
+    "articles": 360,
+    "events": 237,
+    "event_articles": 277,
+    "unassigned_articles": 83,
+    "pending_reviews": 83
+  },
+  "streaming": {
+    "receipts": 25299,
+    "articles": 360,
+    "events": 237,
+    "pending_reviews": 83
+  },
+  "kafka": {
+    "articles": 25299,
+    "messages": 31651,
+    "quarantined": 0
+  }
+}
+Dashboard: http://127.0.0.1:8501
+Both batch and stream AppTest passed.
+Dates include all archived Bronze and dated items returned by RSS; not all RSS entries are recent.

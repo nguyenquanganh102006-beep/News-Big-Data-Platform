@@ -15,6 +15,7 @@ class RssBronzeBaseModel(BaseModel):
     description: str | None
     pub_date: str | None
     link: str | None
+    language: str | None = None
     
     meta_title: str | None
     meta_description: str | None

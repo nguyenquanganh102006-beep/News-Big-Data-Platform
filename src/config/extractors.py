@@ -8,8 +8,8 @@ from .filters import FILTER_SOURCES
 
 EXTRACT_SOURCES = FILTER_SOURCES
 EXTRACT_OUTPUT_DIR = os.path.join(DATA_SILVER_DIR, "accidents")
-EXTRACT_VERSION = "rules-v3.4-scene-context"
-VNEXPRESS_EXTRACT_VERSION = "rules-v3.4-scene-context+vnexpress-dateline"
+EXTRACT_VERSION = "rules-v3.6-full-bilingual-review"
+VNEXPRESS_EXTRACT_VERSION = "rules-v3.6-full-bilingual-review+vnexpress-dateline"
 VNEXPRESS_LOCATION_SELECTOR = "p.description span.location-stamp"
 VNEXPRESS_FETCH_TIMEOUT = (5, 20)
 VNEXPRESS_MAX_HTML_BYTES = 2_000_000
@@ -92,9 +92,10 @@ NUMBER_WORDS = {"không": 0, "một": 1, "hai": 2, "ba": 3, "bốn": 4,
 NUMBER_TOKEN = r"không|một|mốt|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|trăm|linh|lẻ"
 NUMBER_PATTERN = rf"\d+(?:[.,]\d+)*|(?:{NUMBER_TOKEN})(?:\s+(?:{NUMBER_TOKEN}))*"
 NUMBER_WORDS.update({"mốt": 1, "lăm": 5})
-CASUALTY_PATTERNS = {"fatalities": r"tử vong|thiệt mạng|chết|tử nạn", "injuries": r"(?:bị )?thương(?!\s+vong)(?: tích)?|chấn thương"}
+CASUALTY_PATTERNS = {"fatalities": r"tử vong|thiệt mạng|chết|tử nạn|không qua khỏi", "injuries": r"trọng thương|(?:bị )?thương(?!\s+(?:vong|tâm|tiếc|xót|yêu|mến|lượng|mại|hiệu|cảm))(?: tích)?|chấn thương"}
 SINGULAR_SUBJECT = r"(?:nam thanh niên|người phụ nữ|người đàn ông|tài xế|lái xe|phụ xe|học viên|thầy dạy lái|nữ sinh|cô giáo(?: mầm non)?|cháu bé|trẻ nhỏ|cụ ông|cụ bà|cụ già|du khách(?: nước ngoài)?|CSGT)"
-CASUALTY_UNIT = rf"người|em|nạn nhân|học sinh|công nhân|hành khách|thanh thiếu niên|ông cháu|vợ chồng|{SINGULAR_SUBJECT}"
+SINGULAR_SUBJECT += r"|người còn lại|người đi xe máy|người đi xe đạp|người đi bộ|nam sinh(?: viên)?|nữ sinh viên|sinh viên|thanh niên|bé trai|bé gái|bé(?: khác)?|nam tài xế|nữ tài xế"
+CASUALTY_UNIT = rf"người|em|bé|trẻ|nạn nhân|học sinh|công nhân|hành khách|thanh thiếu niên|ông cháu|vợ chồng|{SINGULAR_SUBJECT}"
 APPROXIMATE_PATTERN = r"(?:hơn|ít nhất|khoảng|gần|trên|dưới|tới|đến|chừng|[-–]|\d\s+đến)\s*$"
 NON_SCENE_PATTERN = r"\b(?:quê(?: quán)?|trú|ngụ|sinh sống|cư trú|bệnh viện|cấp cứu|điều trị|đưa về|đưa đến|hướng từ|hướng về|hướng đi|chạy chiều|đi từ|trước đây thuộc|trước kia thuộc|biển số|mang biển|bks)\b[^;.!?]*$"
 LOCATION_CONTEXT_PATTERN = r"(?:ở|tại|tỉnh|thành phố|tp\.?|địa bàn|đoạn qua|thuộc)\s*$"
@@ -106,7 +107,7 @@ NEGATION_PATTERN = r"không|chưa|suýt|giả định|nếu|có thể|nguy cơ"
 FACT_NEGATION_PATTERN = r"\b(?:không|chưa|suýt|có thể|nguy cơ)(?:\s+\w+){0,3}\s*$"
 HYPOTHETICAL_PATTERN = r"\b(?:nếu|giả sử|giả định)\b"
 UPDATE_PATTERN = r"\b(?:thêm|sau đó|sau đấy|sau cấp cứu|không qua khỏi|nâng (?:tổng )?số|tăng lên)\b"
-MULTI_EVENT_PATTERN = r"\b(?:hai vụ|2 vụ|nhiều vụ|vụ thứ|vụ khác)\b"
+MULTI_EVENT_PATTERN = r"\b(?:hai vụ|2 vụ|nhiều vụ|các vụ|vụ thứ|vụ khác|vụ tai nạn khác)\b"
 SCENE_PATTERN = r"\b(?:va chạm|xảy ra|tai nạn|hiện trường|cú tông|khi đến|đoạn qua|bốc cháy|lao vào)\b"
 SUBJECT_ALIASES = {"lái xe": "tài xế"}
 DISJOINT_GROUP_PATTERN = r"người khác|còn lại|cả\s+\d+|tại hiện trường.*tại bệnh viện"
@@ -124,11 +125,15 @@ class CasualtyMention:
     subject: str = ""
     total: bool = False
     incremental: bool = False
+    subtotal: bool = False
 EXTRACT_SCHEMA = {
     "province": pl.String, "district": pl.String, "ward": pl.String,
     "vehicles": pl.List(pl.String), "fatalities": pl.Int64, "injuries": pl.Int64,
     "incident_types": pl.List(pl.String), "evidence_json": pl.String,
     "review_reasons": pl.List(pl.String), "extraction_version": pl.String,
+    "country": pl.String, "region": pl.String, "city": pl.String,
+    "road": pl.String, "location_text": pl.String,
+    "incident_date": pl.String, "incident_time_text": pl.String,
 }
 
 
@@ -144,3 +149,10 @@ class AccidentExtraction:
     evidence: dict[str, list[str]] = field(default_factory=dict)
     review_reasons: list[str] = field(default_factory=list)
     extraction_version: str = EXTRACT_VERSION
+    country: str | None = None
+    region: str | None = None
+    city: str | None = None
+    road: str | None = None
+    location_text: str | None = None
+    incident_date: str | None = None
+    incident_time_text: str | None = None

@@ -1,0 +1,60 @@
+BÁO CÁO MỞ RỘNG NGUỒN TIẾNG ANH
+Đây là một lượt khảo sát có giới hạn, không phải cam kết lấy hết lịch sử của mọi website.
+Nguồn đã thử: 275; nguồn có URL: 275.
+URL ứng viên sau bỏ trùng: 932,260. Chưa mặc nhiên là bài tiếng Anh hoặc tin tai nạn.
+URL từ RSS tiếng Anh đã kiểm tra: 5,651 thuộc 122 nguồn; có thể mới chỉ có metadata.
+URL có văn bản được nhận diện tiếng Anh (từ trang hoặc content RSS): 6,639, thuộc 230 nguồn.
+Trong đó tải mới lượt mở rộng: 5,624; kết hợp 277 bài hợp lệ lượt trước và bỏ trùng URL.
+Có thêm 1,274 URL có văn bản tiếng Anh do RSS cung cấp; có thể trùng bài tải từ trang hoặc chỉ là phần nội dung công khai.
+Nội dung trùng nguyên văn được quan sát: 1280 URL; chưa khử trùng ngữ nghĩa hoặc ghép sự kiện.
+Ngày xuất bản trong cửa sổ: 5991; cũ hơn: 211; chưa xác định: 425.
+Nguồn chạm giới hạn sitemap: 136; chạm giới hạn tải body: 238.
+Ưu tiên 12 tháng gần nhất khi có ngày để đối chiếu; lastmod của sitemap không phải ngày xuất bản.
+Các nguồn có thể bao gồm báo, trang tin địa phương, blog, tổng hợp tin và website pháp lý; chưa xác minh tư cách báo chí từng tên miền.
+Lỗi 403/429/paywall, sitemap lỗi và nội dung thiếu được giữ trong log. Không vượt xác thực hoặc paywall.
+Toàn bộ dữ liệu được giữ riêng trong Bronze tiếng Anh, không nhập vào thống kê tai nạn tiếng Việt.
+
+{
+  "path": "data\\bronze\\english\\expanded\\20261128T032031355229Z",
+  "completed_at": "2026-11-28T04:00:38.204895+00:00",
+  "sources_attempted": 275,
+  "sources_with_url_candidates": 275,
+  "url_candidates": 931869,
+  "sources_with_fresh_english_body": 186,
+  "fresh_body_statuses": {
+    "no_usable_body": 2860,
+    "http_error": 1070,
+    "english_body": 5624,
+    "language_review": 320,
+    "redirect_review": 46,
+    "network_error": 6
+  },
+  "sitemap_capped_sources": 136,
+  "body_capped_sources": 238,
+  "fatal_errors": 0,
+  "limits": {
+    "days": 365,
+    "sitemaps_per_domain": 24,
+    "sections_per_domain": 6,
+    "bodies_per_domain": 40,
+    "urls_per_domain": 50000,
+    "workers": 12,
+    "resume": "data\\bronze\\english\\expanded\\20261128T032031355229Z"
+  },
+  "url_candidates_unique": 932260,
+  "sources_with_live_discovery": 254,
+  "url_candidates_new_vs_initial_corpus": 927521,
+  "english_rss_metadata_urls": 5651,
+  "english_rss_metadata_sources": 122,
+  "verified_english_body_urls": 6639,
+  "verified_english_body_sources": 230,
+  "fresh_verified_english_body_urls": 5624,
+  "prior_verified_english_body_urls": 277,
+  "verified_direct_page_body_urls": 5901,
+  "rss_embedded_english_text_urls": 1274,
+  "distinct_exact_body_hashes": 5359,
+  "body_publication_date_within_window": 5991,
+  "body_publication_date_future": 12,
+  "body_publication_date_older_than_window": 211,
+  "body_publication_date_unknown": 425
+}

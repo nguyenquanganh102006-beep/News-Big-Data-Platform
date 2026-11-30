@@ -1,0 +1,43 @@
+English seed crawl and RSS verification - 2026-11-28
+
+{
+  "seed_urls": 393,
+  "original_hostnames": 276,
+  "canonical_publishers": 275,
+  "seed_statuses": {
+    "no_usable_body": 68,
+    "extracted": 278,
+    "http_error": 43,
+    "network_error": 3,
+    "redirect_review": 1
+  },
+  "verified_english_publishers": 122,
+  "verified_english_feeds": 217,
+  "rss_unverified_publishers": 149,
+  "rss_language_unverified_publishers": 4,
+  "rss_collection_publishers": 122,
+  "rss_collection_unique_urls": 4443,
+  "seed_bronze": "C:\\Users\\GIGABYTE\\OneDrive\\Documents\\document\\2026.1\\bigdata\\News-Big-Data-Platform\\data\\bronze\\english\\seeds\\20261128T024930462700Z",
+  "rss_bronze": "C:\\Users\\GIGABYTE\\OneDrive\\Documents\\document\\2026.1\\bigdata\\News-Big-Data-Platform\\data\\bronze\\english\\rss\\20261128T025453414180Z",
+  "tested_at": "2026-11-28T02:56:40.707345+00:00",
+  "tests": "7 passed",
+  "scope": "Separate English Bronze only; RSS items are not confirmed accidents."
+}
+
+The www/non-www forms of birminghamworld.uk are one publisher.
+Seed crawl HTTP failures: 22 x HTTP 403; 11 x 429; 5 x 402; 3 x 502; 2 x 404.
+The offsite redirect is retained for review, not counted as successful publisher extraction.
+Richmond News initially timed out; its source-only retry succeeded (20 items).
+Feed language is checked on titles/summaries, rather than relying on the search-query language.
+Only up to three verified feeds per publisher are polled in a normal collection round; all 217 remain in the registry.
+The first unvalidated multilingual RSS connectivity probe is retained under data_artifacts/english_crawl/unvalidated_rss_probe, outside approved English Bronze.
+No Vietnamese source configuration, classifier or Gold import was changed for these English records.
+
+Commands (using project virtualenv):
+python scripts/crawl_english_sources.py --seeds
+python scripts/crawl_english_sources.py --audit-rss
+python scripts/crawl_english_sources.py --rss
+python scripts/crawl_english_sources.py --retry-failed-rss
+python scripts/crawl_english_sources.py --watch
+--watch polls RSS every 300 seconds; it was not started automatically.
+RSS polling stores metadata/full feed text if supplied; it does not download every new article body or run accident NLP.

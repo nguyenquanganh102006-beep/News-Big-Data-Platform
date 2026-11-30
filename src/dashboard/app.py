@@ -15,6 +15,20 @@ h1,h2,h3 {letter-spacing:-.035em}
 LABELS = {"accident": "Tai nạn", "uncertain": "Cần xem xét", "not_accident": "Không phải tai nạn",
           "skipped_video": "Video thiếu nội dung"}
 REASONS = {
+    'road_or_incident_evidence_incomplete':'Chưa đủ bằng chứng về đường bộ hoặc diễn biến vụ việc',
+    'insufficient_rss_evidence':'Nội dung RSS chưa đủ để kết luận',
+    'casualties_without_clear_cause':'Có thương vong nhưng chưa rõ nguyên nhân',
+    'mixed_incident_report':'Bài trộn nhiều loại sự cố, cần xác minh phạm vi',
+    'quotation_only_scope_unverified':'Chỉ có trích dẫn, chưa xác nhận được phạm vi',
+    'mixed_primary_topics':'Bài trộn nhiều chủ đề chính',
+    'conflicting_road_incident_scope':'Thông tin về phạm vi tai nạn đường bộ mâu thuẫn',
+    'country_missing':'Thiếu quốc gia của hiện trường',
+    'region_or_city_missing':'Thiếu vùng/bang hoặc thành phố của hiện trường',
+    'upstream_scope_uncertain':'Bộ lọc chưa xác nhận phạm vi tai nạn',
+    'upstream_scope_excluded':'Ngoài phạm vi · không tính vào sự kiện',
+    'source_content_conflict':'Nội dung nguồn có thông tin mâu thuẫn, cần kiểm tra',
+    'scene_agrees_but_road_label_conflicts':'Trùng mốc km/phường/ngày nhưng tên đường khác nhau',
+    'multiple_events_in_article':'Một bài chứa nhiều vụ, cần tách riêng',
     "video_without_body": "Trang video không có thân bài",
     "road_context_missing": "Chưa rõ phương tiện có tham gia giao thông đường bộ",
     "outside_road_scope": "Ngoài phạm vi đường bộ",
@@ -53,6 +67,10 @@ def table(frame, columns=None, key=None):
             frame[column] = frame[column].map(reason_text)
     if "accident_label" in frame:
         frame["accident_label"] = frame["accident_label"].map(LABELS)
+    for column in ('language','languages'):
+        if column in frame:
+            frame[column]=frame[column].fillna('').map(lambda value:' · '.join(
+                {'en':'Tiếng Anh','vi':'Tiếng Việt'}.get(v,v) for v in str(value).split(' | ')))
     st.dataframe(frame, hide_index=True, width="stretch", key=key,
                  column_config={"url": st.column_config.LinkColumn("Mở bài báo"),
                                 "link": st.column_config.LinkColumn("Mở bài báo"),
@@ -61,6 +79,8 @@ def table(frame, columns=None, key=None):
                                 "reasons": "Lý do cần xem xét", "province": "Tỉnh/thành",
                                 "district": "Quận/huyện", "article_count": "Số bài",
                                 "event_id": "Mã vụ", "ward": "Xã/phường", "location_full": "Địa điểm",
+                                'country':'Quốc gia','region':'Vùng / bang','city':'Thành phố','road':'Đường',
+                                'incident_date':'Ngày xảy ra (nếu biết)','language':'Ngôn ngữ','languages':'Ngôn ngữ nguồn tin',
                                 "vehicles_involved": "Phương tiện liên quan",
                                 "first_published_at": "Ghi nhận đầu tiên trên báo",
                                 "last_published_at": "Bài cập nhật gần nhất",

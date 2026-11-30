@@ -33,6 +33,7 @@ def parse_rss_date(value):
             lambda item: datetime.fromisoformat(item.replace("Z", "+00:00")),
             parse_email_date,
             lambda item: datetime.strptime(item, "%m/%d/%Y %I:%M:%S %p"),
+            lambda item: datetime.strptime(item, "%d/%m/%Y %H:%M:%S"),
         ):
             try:
                 parsed = parser(text)

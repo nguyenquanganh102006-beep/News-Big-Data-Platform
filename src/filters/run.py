@@ -7,7 +7,7 @@ from config import (
     DEBUG, RSS_SOURCES, FILTERED_DATA_DIR, DEDUPLICATED_DATA_DIR,
     FILTER_SOURCES, FILTER_LABELS,
 )
-from .accident import classify_accident
+from .classifier import classify_article
 from .body_fetch import enrich_candidate_bodies
 from preprocessors.content_dedup import run_content_dedup
 
@@ -15,10 +15,10 @@ from preprocessors.content_dedup import run_content_dedup
 def filter_frame(df: pl.DataFrame) -> pl.DataFrame:
     if "title" not in df.columns:
         raise ValueError("Silver input must contain a title column")
-    descriptions = df["description"].to_list() if "description" in df.columns else [None] * df.height
-    contents = df["content"].to_list() if "content" in df.columns else [None] * df.height
-    decisions = [classify_accident(title, description, content)
-                 for title, description, content in zip(df["title"].to_list(), descriptions, contents)]
+    df = df.drop([c for c in df.columns if c.startswith('prefilter_') or c in
+                  ('rss_review_priority', 'rss_final_keep', 'english_scope_classification_required')])
+    decisions = [classify_article(row['title'],row.get('description'),row.get('content'),
+                 language=row.get('language','vi'),link=row.get('link') or row.get('url')) for row in df.iter_rows(named=True)]
     return df.with_columns([
         pl.Series(column, [getattr(d, field) for d in decisions], dtype=pl.String)
         for column, field in (("accident_label", "label"), ("filter_reason", "reason"),
