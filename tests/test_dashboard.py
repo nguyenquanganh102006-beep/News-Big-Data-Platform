@@ -14,6 +14,22 @@ from test_event_database import SCHEMA, row
 
 
 class DashboardTests(unittest.TestCase):
+    def test_native_a2_serves_geography_without_materialized_dashboard_views(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/'input.parquet';database=root/'canonical.duckdb'
+            pl.DataFrame([row('a')],schema=SCHEMA).with_columns(
+                pl.lit('Vietnam').alias('country'),pl.lit('Hà Nội').alias('region'),
+                pl.lit('vi').alias('language'),pl.lit('text_context').alias('country_method')
+            ).write_parquet(path)
+            from config import MatchConfig
+            run_batch({'test':path},database,config=MatchConfig(semantic_model=None))
+            snapshot=read_database(database,lightweight=True)
+            self.assertEqual(snapshot['events']['country'].tolist(),['Vietnam'])
+            self.assertEqual(snapshot['events']['region'].tolist(),['Hà Nội'])
+            self.assertEqual(snapshot['events']['languages'].tolist(),['vi'])
+            self.assertEqual(snapshot['articles']['country'].tolist(),['Vietnam'])
+            self.assertNotIn('extraction_payload',snapshot['articles'])
+
     def test_only_current_dataset_and_preserves_historical_dates(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

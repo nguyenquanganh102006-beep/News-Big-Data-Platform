@@ -132,7 +132,8 @@ class FullExtractionReviewTests(unittest.TestCase):
         r=en('Postmans Ridge, QLD: Four killed in car crash')
         self.assertEqual((r.country,r.region),('Australia','Queensland'))
         r=en('Car crash in Perth, WA')
-        self.assertIsNone(r.region)
+        self.assertEqual((r.country,r.region),('Australia','Western Australia'))
+        self.assertIsNone(en('Car crash in WA').region)
 
     def test_emotive_phrase_not_injury(self):
         r=extract_accident('Người đàn ông tử vong thương tâm sau va chạm')

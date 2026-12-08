@@ -5,17 +5,16 @@ import streamlit as st
 import json
 from pathlib import Path
 from datetime import datetime, timezone
-import time
 
 import config
-from dashboard.data import discover_datasets, discover_databases, read_database, load_pipeline_counts, load_articles
-from dashboard.statistics import local_times, event_periods
+from dashboard.data import discover_datasets, discover_databases, read_dashboard_database, load_pipeline_counts
+from dashboard.statistics import local_times, event_periods, recent_year_events
 
 
 def filter_events(events, provinces=(), query="", dates=None, *, countries=(), languages=()):
     result = events.copy()
     if provinces and "province" in result:
-        field='area_label' if 'area_label' in result else 'province'
+        field='locality_label' if 'locality_label' in result else 'province'
         result = result[result[field].isin(provinces)]
     if countries:
         result=result[result['country'].fillna('Chưa rõ').isin(countries)]
@@ -41,16 +40,19 @@ def event_metrics(events):
         result[f"{column}_known"] = int(values.notna().sum())
     result["provinces"] = (events['area_label'].replace('Chưa rõ',pd.NA).nunique() if 'area_label' in events
                            else events["province"].nunique() if "province" in events else 0)
+    if 'locality_label' in events:
+        result['provinces']=events.loc[events.locality_label.ne('Chưa rõ'),['country','locality_label']].drop_duplicates().shape[0]
+    result['countries']=events['country'].replace('',pd.NA).dropna().nunique() if 'country' in events else 0
     return result
 
 
 def metrics(heading, events):
     st.subheader(heading)
     values = event_metrics(events)
-    columns = st.columns(4)
+    columns = st.columns(5)
     for col, label, key in zip(columns,
-                              ["Vụ tai nạn đã ghi nhận", "Tử vong đã ghi nhận", "Bị thương đã ghi nhận", "Địa phương đã xác định"],
-                              ["events", "total_fatalities", "total_injuries", "provinces"]):
+                              ["Vụ tai nạn đã ghi nhận", "Tử vong đã ghi nhận", "Bị thương đã ghi nhận", "Quốc gia", "Tỉnh/bang/quận, thành phố"],
+                              ["events", "total_fatalities", "total_injuries", "countries", "provinces"]):
         value = values[key]
         col.metric(label, "Chưa rõ" if pd.isna(value) else f"{int(value):,}")
     st.caption(f"Có số tử vong ở {values['total_fatalities_known']}/{len(events)} vụ; "
@@ -68,10 +70,7 @@ def render(table):
         key = "snapshot_stamp_" + str(pointer)
         previous = st.session_state.get(key)
         st.session_state[key] = stamp
-        now = time.monotonic()
-        last = st.session_state.setdefault("last_live_refresh", now)
-        if (previous is not None and previous != stamp) or now - last >= 30:
-            st.session_state["last_live_refresh"] = now
+        if previous is not None and previous != stamp:
             st.rerun()
     watch_snapshot()
     root = next(iter(discover_datasets(config.DATA_DIR).values()))
@@ -117,14 +116,15 @@ def render(table):
         st.info("Chưa có kho sự kiện. Chạy luồng xử lý và xuất bản dữ liệu để xem thống kê tai nạn.")
         return
     try:
-        snapshot = read_database(databases[selected])
+        snapshot = read_dashboard_database(databases[selected])
     except Exception as error:
         st.error(f"Chưa đọc được kho tai nạn: {error}")
         return
     events = snapshot["events"].drop_duplicates("event_id")
     with st.sidebar:
-        provinces = st.multiselect("Tỉnh/thành hoặc vùng", sorted(events['area_label'].dropna().unique()))
         countries=st.multiselect('Quốc gia',sorted(events['country'].fillna('Chưa rõ').unique()))
+        country_events=filter_events(events,countries=countries)
+        provinces = st.multiselect("Tỉnh/bang/quận, thành phố", sorted(country_events['locality_label'].dropna().unique()))
         languages=st.multiselect('Ngôn ngữ nguồn tin',['vi','en'],format_func=lambda v:{'vi':'Tiếng Việt','en':'Tiếng Anh'}[v])
         query = st.text_input("Tìm vụ tai nạn", placeholder="Địa điểm, phương tiện hoặc mã vụ…")
         dates = None
@@ -141,15 +141,22 @@ def render(table):
     metrics("Toàn bộ thời gian", all_days)
     metrics(f"Vụ được ghi nhận mới hôm nay · {today:%d/%m/%Y}", today_events)
     st.caption("Hôm nay và biểu đồ dùng ngày bài báo đầu tiên của vụ theo giờ Việt Nam, chưa phải ngày xảy ra tai nạn. "
-               "Hai hàng tổng quan áp dụng tỉnh/thành và từ khóa; khoảng ngày chỉ thu hẹp các tab bên dưới.")
-    overview, listing, quality, pipeline = st.tabs(["Thống kê tai nạn", "Danh sách vụ tai nạn", "Cần xác minh", "Luồng dữ liệu"])
-    with overview:
+               "Hai hàng tổng quan áp dụng bộ lọc địa lý, ngôn ngữ và từ khóa; khoảng ngày chỉ thu hẹp các mục bên dưới.")
+    section=st.segmented_control('Nội dung', ["Thống kê tai nạn", "Danh sách vụ tai nạn", "Cần xác minh", "Luồng dữ liệu"],default="Thống kê tai nạn",key='dashboard_section',selection_mode='single',width='stretch')
+    if section == 'Thống kê tai nạn':
         st.subheader("Xu hướng vụ tai nạn theo ngày ghi nhận")
+        recent,start,end=recent_year_events(visible,today)
+        trend=event_periods(recent)
+        st.caption(f"Một năm gần nhất · {start:%d/%m/%Y} – {end:%d/%m/%Y}. Các thống kê khác vẫn dùng toàn bộ dữ liệu theo bộ lọc.")
+        if not trend.empty:
+            trend.index.name='Ngày'
+            trend=trend.reset_index().rename(columns={'Sự kiện':'Vụ tai nạn'})
+            st.altair_chart(alt.Chart(trend).mark_area(line={'color':'#168b88','strokeWidth':2},color=alt.Gradient(gradient='linear',stops=[alt.GradientStop(color='#168b88',offset=0),alt.GradientStop(color='#eaf7f5',offset=1)],x1=0,y1=0,x2=0,y2=1)).encode(x=alt.X('Ngày:T',scale=alt.Scale(domain=[str(start),str(end)]),axis=alt.Axis(format='%m/%Y'),title=None),y=alt.Y('Vụ tai nạn:Q',axis=alt.Axis(tickMinStep=1)),tooltip=[alt.Tooltip('Ngày:T',format='%d/%m/%Y'),'Vụ tai nạn:Q']).properties(height=270),width='stretch')
+        else:st.info('Chưa có sự kiện trong một năm gần nhất.')
         daily = event_periods(visible)
         if daily.empty:
             st.info("Chưa có vụ với ngày ghi nhận hợp lệ trong lựa chọn này.")
         else:
-            st.line_chart(daily[["Sự kiện"]].rename(columns={"Sự kiện": "Vụ tai nạn"}), color="#168b88")
             st.subheader("Thương vong đã ghi nhận")
             period = st.radio("Gộp số liệu theo", ["Ngày", "Tuần", "Tháng"],
                               index=2 if (daily.index.max() - daily.index.min()).days > 90 else 0,
@@ -181,19 +188,24 @@ def render(table):
             st.altair_chart(chart, width="stretch")
             st.caption("Ngày trống không chứng minh ngoài thực tế không có tai nạn. Thương vong thiếu dữ liệu được giữ trống.")
             st.download_button("Tải thống kê theo ngày", daily.to_csv().encode("utf-8-sig"), "accident_daily.csv", "text/csv")
+        from dashboard.world_map import render_world_map
+        render_world_map(visible)
         left, right = st.columns(2)
         with left:
-            st.subheader("Số vụ theo địa phương")
+            st.subheader("Số vụ theo quốc gia")
+            st.caption('Quốc gia có thể được giả định theo nguồn báo khi bài thiếu địa danh; căn cứ được giữ trong bằng chứng của vụ. Chưa rõ không tính vào số quốc gia.')
             if not visible.empty:
-                st.bar_chart(visible['area_label'].value_counts().rename("Vụ tai nạn"))
+                country_counts=visible['country'].fillna('Chưa rõ').value_counts().rename_axis('Quốc gia').reset_index(name='Vụ tai nạn')
+                st.altair_chart(alt.Chart(country_counts.head(20)).mark_bar(color='#168b88',cornerRadiusEnd=3).encode(y=alt.Y('Quốc gia:N',sort='-x'),x='Vụ tai nạn:Q',tooltip=['Quốc gia:N','Vụ tai nạn:Q']).properties(height=max(220,min(500,len(country_counts)*28))),width='stretch')
         with right:
-            st.subheader("Thương vong theo địa phương")
+            st.subheader("Thống kê theo tỉnh/bang/quận, thành phố")
             if not visible.empty:
-                grouped = visible.groupby('area_label')
+                grouped = visible.assign(country=visible.country.fillna('Chưa rõ')).groupby(['country','locality_label'])
                 summary = grouped[["total_fatalities", "total_injuries"]].sum(min_count=1)
                 summary.insert(0, "Số vụ", grouped.size())
-                st.dataframe(summary.rename(columns={"total_fatalities": "Tử vong đã biết", "total_injuries": "Bị thương đã biết"}), width="stretch")
-    with listing:
+                summary.index.names=['Quốc gia','Tỉnh/bang/quận, thành phố']
+                st.dataframe(summary.reset_index().rename(columns={"total_fatalities": "Tử vong đã biết", "total_injuries": "Bị thương đã biết"}).sort_values('Số vụ',ascending=False), hide_index=True,width="stretch",height=390)
+    if section == 'Danh sách vụ tai nạn':
         st.subheader(f"{len(visible):,} vụ tai nạn")
         columns = ["event_id", "country", "region", "city", "province", "district", "ward", "road", "incident_date", "languages", "location_full", "vehicles_involved",
                    "total_fatalities", "total_injuries", "first_published_at", "last_published_at", "article_count"]
@@ -206,9 +218,9 @@ def render(table):
             keys = snapshot["links"].loc[snapshot["links"]["event_id"] == event_id, "article_key"]
             members = snapshot["articles"][snapshot["articles"]["article_key"].isin(keys)]
             with st.expander(f"Nguồn tin và bằng chứng · {len(members)} bài", expanded=True):
-                table(members, ["title", "source", "language", "country", "region", "city", "url", "published_at", "fatalities", "injuries"], "accident_evidence")
+                table(members, ["title", "source", "language", "country", "country_method", "publisher_country", "region", "city", "url", "published_at", "fatalities", "injuries"], "accident_evidence")
             st.caption("Nhiều bài có thể nói về cùng một vụ. Không cộng thương vong từ các bài này.")
-    with quality:
+    if section == 'Cần xác minh':
         st.subheader("Thông tin cần xác minh trước khi thống kê thành vụ")
         st.caption("Các bản tin chưa ghép được vào vụ được giữ riêng, chưa cộng vào số vụ hoặc thương vong ở tổng quan. "
                    "Mục này dùng toàn kho, không áp dụng bộ lọc vụ tai nạn.")
@@ -221,12 +233,14 @@ def render(table):
         with st.expander('Bài ngoài phạm vi · không tính vào số vụ'):
             table(reviews[reviews['review_category']=='outside_scope'],['title','source','language','reasons','url'],'gold_excluded')
         with st.expander("Tin chưa xác định thuộc phạm vi tai nạn"):
-            articles, errors = load_articles(root)
-            for error in errors:
-                st.warning(error)
-            uncertain = articles[articles["accident_label"] == "uncertain"] if "accident_label" in articles else pd.DataFrame()
-            table(uncertain, ["title", "source", "filter_reason", "link"], "uncertain_evidence")
-    with pipeline:
+            if st.checkbox('Tải danh sách tin chưa rõ phạm vi'):
+                import polars as pl
+                path=root/'articles.parquet'
+                if path.exists():
+                    uncertain=pl.scan_parquet(path).filter(pl.col('accident_label')=='uncertain').select('title','source','filter_reason','link').head(500).collect().to_pandas()
+                    st.caption('Hiển thị tối đa 500 bài; các bản ghi khác vẫn giữ trong kho.')
+                    table(uncertain, ["title", "source", "filter_reason", "link"], "uncertain_evidence")
+    if section == 'Luồng dữ liệu':
         st.subheader("Theo dõi xử lý dữ liệu nguồn")
         st.caption("Các con số đầu luồng đếm bài/bản ghi; chỉ bước ghép sự kiện mới tạo số vụ. "
                    "Số liệu toàn snapshot, không áp dụng bộ lọc vụ tai nạn.")

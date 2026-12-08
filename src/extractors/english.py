@@ -1,4 +1,4 @@
-"""English road-incident facts. Never infer facts from a publisher or its URL."""
+"""English road-incident text facts; publisher defaults are applied separately."""
 from dataclasses import dataclass
 import re
 
@@ -6,7 +6,7 @@ from config import AccidentExtraction
 from preprocessors.article_normalization import clean_text
 from .temporal import extract_temporal
 
-VERSION = 'english-evidence-v2-full-review'
+VERSION = 'english-evidence-v5.1-casualty-year-guard'
 SMALL = dict(zip('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(), range(20)))
 SMALL['both'] = 2
 TENS = dict(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(), range(20, 100, 10)))
@@ -14,7 +14,7 @@ WORD = '|'.join([*SMALL, *TENS, 'hundred', 'thousand'])
 NUMBER = rf'(?:\d+(?:,\d{{3}})*|(?:{WORD})(?:[ -]+(?:{WORD}|and))*)'
 UNIT = r'people|persons?|men|women|children|kids?|boys?|girls?|family members?|members? of (?:a |the )?family|of (?:a |the )?family|passengers?|drivers?|motorcyclists?|cyclists?|pedestrians?|victims?|teenagers?|teens?|students?|workers?|occupants?|others?|of them|brothers?|sisters?|tourists?|police officers?|Malayalis|Indians|Nepalis|Americans|Britons|Kenyans|Nigerians|Pakistanis|pilgrims|devotees|soldiers|policemen|cops|nationals?'
 QUALIFIER = rf'(?:{UNIT}|were|was|are|is|has|had|been|have been|has been|reported|reportedly|seriously|critically|severely|serious|severe|critical|slightly|fatally|pronounced|left|found|confirmed|suffered|suffers|sustained|sustains|received|receives|life-threatening|life-changing|minor|major|moderate|elderly|young|male|female|adult|teenage|Nepalese)'
-IMPACT = r'crash\w*|colli\w*|overturn\w*|hit(?:s|ting)?|struck|rollover|rolled|plung\w*|rammed|rams|wreck\w*|mishap|accident|fire|flames|plow\w*|plough\w*|swerv\w*|flipped|veered'
+IMPACT = r'crash\w*|collisions?|collid(?:e[ds]?|ing)|overturn\w*|hit(?:s|ting)?|struck|rollover|rolled|plung\w*|rammed|rams|wreck\w*|mishap|accident|fire|flames|plow\w*|plough\w*|swerv\w*|flipped|veered'
 NAME = r"[A-Z][\w&’'-]*(?:\s+(?:[A-Z][\w&’'-]*|\d+[A-Z]?)){0,5}"
 ROAD_NAME = r"(?:[A-Z]\.?|[A-Z][\w’'-]*|\d+(?:st|nd|rd|th)?)(?:\s+(?:[A-Z]\.?|[A-Z][\w’'-]*|\d+(?:st|nd|rd|th)?)){0,6}"
 VEHICLES = (
@@ -34,13 +34,13 @@ VEHICLES = (
 )
 INCIDENTS = {
     'tong_duoi': r'rear[- ]end\w*', 'lat_xe': r'overturn\w*|rollover|roll(?:s|ed)\b|flip(?:s|ped)',
-    'va_cham': r'crash\w*|colli\w*|head[- ]on|struck|hit[- ]and[- ]run|pile[- ]?up',
+    'va_cham': r'crash\w*|collisions?|collid(?:e[ds]?|ing)|head[- ]on|struck|hit[- ]and[- ]run|pile[- ]?up',
     'dam_vat_can': r'(?:hit|hits|struck|crash\w*|slam\w*)\s+(?:into\s+)?(?:a |the )?(?:tree|wall|pole|guardrail|barrier)',
     'roi_xuong': r'(?:plung\w*|fell|fall\w*|drove|driven)\s+(?:off|into|down)\s+(?:a |the )?(?:ravine|river|ditch|bay|canal|cliff)',
     'chay_xe': r'caught fire|burst into flames|engulfed in flames|vehicle fire|car fire',
     'mat_lai': r'lost control|loss of control',
 }
-# Explicit names only. No city -> country/province lookup and no boundary remapping.
+# Explicit names are parsed first; the offline gazetteer fills missing countries.
 US_STATES = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'
 INDIAN_STATES = 'Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Jammu and Kashmir'
 OTHER_REGIONS = 'Ontario|Quebec|British Columbia|Alberta|Nova Scotia|New Brunswick|Manitoba|Saskatchewan|Newfoundland and Labrador|New South Wales|Queensland|Northern Territory|South Australia|Western Australia|Tasmania|Staffordshire|Wiltshire|Nottinghamshire|Lancashire|Leicestershire|Hampshire'
@@ -68,7 +68,7 @@ def number(value):
     return total + part
 
 
-def text_units(title, description, content):
+def text_units(title, description, content, *, split_joined_sentences=False):
     from bs4 import BeautifulSoup
     units = []
     for field, raw in [('title', title), ('description', description), ('content', content)]:
@@ -90,7 +90,9 @@ def text_units(title, description, content):
             protected = re.sub(r'\b(?:[A-Z]\.){1,3}|\b[ap]\.m\.', lambda m:m.group().replace('.', '\u2024'), text)
             protected = re.sub(r'\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.',lambda m:m.group().replace('.','\u2024'),protected)
             protected = re.sub(r'\b(?:Twp|Co|St|Ave|Rd|Mt|Dr|Blvd|Hwy)\.',lambda m:m.group().replace('.','\u2024'),protected)
-            for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', protected):
+            boundary=(r'(?<=[.!?])(?:\s+(?=[A-Z0-9])|(?=[A-Z]))' if split_joined_sentences
+                      else r'(?<=[.!?])\s+(?=[A-Z0-9])')
+            for sentence in re.split(boundary, protected):
                 sentence = sentence.replace('\u2024', '.')
                 if sentence: units.append((field, sentence))
     return list(dict.fromkeys(units))
@@ -133,6 +135,13 @@ def casualty_mentions(sentence, outcome):
             approximate = bool(re.search(r'at least\s*$|more than\s*$|over\s*$|about\s*$|nearly\s*$|up to\s*$', prefix, re.I))
             approximate = approximate or bool(re.search(rf'(?:{NUMBER})\s*(?:-|to|or)\s*$', prefix, re.I))
             value = number(m.group('n'))
+            # "killed in 2024 died Monday" describes a calendar year, not
+            # a casualty count. Keep genuine large counts with a people unit.
+            if value is not None and 1900 <= value <= 2100:
+                before_number = text[max(0, m.start('n')-24):m.start('n')]
+                after_number = text[m.end('n'):]
+                if re.search(r'\b(?:in|since|during|year)\s*$', before_number, re.I) and not re.match(r'\s+(?:people|persons?|men|women|children|passengers?)\b', after_number, re.I):
+                    continue
             if value is not None:
                 subtotal=bool(find(r'on impact|at the scene|at the spot|on the spot|later died|another|one more|died in hospital',sentence))
                 if outcome == 'injuries' and find(r'serious|severe|critical|moderate|minor',m.group()):
@@ -217,7 +226,7 @@ def extract_scene(units, result):
         if find(r'last year|years ago|previous crash|separate incident|related story', sentence): continue
         for match in re.finditer(rf'\b(?i:in|near|at|outside|north of|south of|east of|west of)\s+(?:(?i:the city of|city of)\s+)?((?:(?i:mid-|south |north |east |west ))?{NAME})', sentence):
             prefix = sentence[max(0,match.start()-70):match.start()]
-            if re.search(r'\b(?:hospital|treated|lives?|resident|from|born|native|based)\b[^.;]*$', prefix, re.I): continue
+            if re.search(r'\b(?:hospital|treated|lives?|resident|from|born|native|based|work(?:s|ed|ing)?|employed|stud(?:y|ies|ied|ying))\b[^.;]*$', prefix, re.I): continue
             place = match.group(1).strip()
             place = re.split(r'\s+(?:After|Before|Following|Claims|Leaves|Kills|Killed|Crash|Collision|Road Accident|Head-On|Wrong-Way|Hit-and-Run|Near|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Three-Vehicle|Two-Vehicle|Four-Vehicle)\b', place)[0]
             if re.match(r'^(?:Crash|Collision|Chain|Flames|Scene|Accident|DUI|Wrong-Way|Two|Three|Four|Head|Fatal|Early|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|November|December|Police|Hospital|Thanksgiving|SUV|Car|Bus|Truck|Motorcycle|Vehicle|Jeep|Lorry)\b', place): continue
@@ -301,6 +310,10 @@ def extract_english(title, description=None, content=None, *, published_at=None)
     units = text_units(title, description, content)
     extract_casualties(units, result)
     extract_scene(units, result)
+    from .geography import infer_geography
+    # Geo roles need separate clauses even when a publisher joins '.City'.
+    geography_units=text_units(title,description,content,split_joined_sentences=True)
+    infer_geography(geography_units,result)
     for field,sentence in units:
         if field != 'title' and not find(IMPACT,sentence): continue
         occupied=[]
@@ -321,9 +334,11 @@ def extract_english(title, description=None, content=None, *, published_at=None)
                 result.evidence.setdefault('incident_types',[]).append(f'{field}: {match.group()} — {sentence}')
     headline=clean_text(title)
     multi=bool(find(r'blotter|calls for service|incident log|separate(?:\s+\w+){0,2}\s+(?:crashes|collisions|accidents)|two crashes|multiple crashes|road crashes|series of crashes|in another (?:accident|crash)|(?:two|multiple|several)(?:\s+[\w-]+){0,3}\s+(?:calls|incidents|fires)|roundup|headlines',headline+' '+clean_text(description)))
+    multi=multi or bool(find(r'(?:two|three|four|five|[2-9]\d*)\s+(?:separate\s+)?(?:crashes|collisions|accidents)',headline+' '+clean_text(description)))
     if multi:
         result.fatalities=result.injuries=None
         result.country=result.region=result.city=result.district=result.location_text=result.road=None
+        result.country_method=None
         result.review_reasons.append('multiple_events_in_article')
     texts = {name:' '.join(s for f,s in units if f==name) for name in ('title','description','content')}
     extract_temporal(result,texts['title'],texts['description'],texts['content'],language='en',published_at=published_at)

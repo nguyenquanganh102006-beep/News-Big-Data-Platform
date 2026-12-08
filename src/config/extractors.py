@@ -8,8 +8,8 @@ from .filters import FILTER_SOURCES
 
 EXTRACT_SOURCES = FILTER_SOURCES
 EXTRACT_OUTPUT_DIR = os.path.join(DATA_SILVER_DIR, "accidents")
-EXTRACT_VERSION = "rules-v3.6-full-bilingual-review"
-VNEXPRESS_EXTRACT_VERSION = "rules-v3.6-full-bilingual-review+vnexpress-dateline"
+EXTRACT_VERSION = "rules-v3.7-country-provenance"
+VNEXPRESS_EXTRACT_VERSION = "rules-v3.7-country-provenance+vnexpress-dateline"
 VNEXPRESS_LOCATION_SELECTOR = "p.description span.location-stamp"
 VNEXPRESS_FETCH_TIMEOUT = (5, 20)
 VNEXPRESS_MAX_HTML_BYTES = 2_000_000
@@ -134,6 +134,7 @@ EXTRACT_SCHEMA = {
     "country": pl.String, "region": pl.String, "city": pl.String,
     "road": pl.String, "location_text": pl.String,
     "incident_date": pl.String, "incident_time_text": pl.String,
+    "publisher_country": pl.String, "country_method": pl.String,
 }
 
 
@@ -156,3 +157,5 @@ class AccidentExtraction:
     location_text: str | None = None
     incident_date: str | None = None
     incident_time_text: str | None = None
+    publisher_country: str | None = None
+    country_method: str | None = None

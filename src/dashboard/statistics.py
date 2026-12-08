@@ -55,3 +55,11 @@ def event_periods(events):
     result["Sự kiện"] = result["Sự kiện"].fillna(0).astype(int)
     result.index.name = "Ngày xuất hiện đầu tiên"
     return result
+
+
+def recent_year_events(events, today=None):
+    """One calendar year through today, without future dated publications."""
+    end=pd.Timestamp(today or pd.Timestamp.now(tz='Asia/Ho_Chi_Minh').date()).date()
+    start=(pd.Timestamp(end)-pd.DateOffset(years=1)+pd.Timedelta(days=1)).date()
+    days=local_times(events,'first_published_at').dt.date
+    return events.loc[days.ge(start)&days.le(end)],start,end

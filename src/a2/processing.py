@@ -30,7 +30,11 @@ def version():
     paths = [root / name for name in ("a2/processing.py", "filters/accident.py", "filters/classifier.py", "filters/body_fetch.py", "config/filters.py", "extractors/accident.py", "config/extractors.py", "preprocessors/content_dedup.py", "streaming/message.py", "streaming/pipeline.py", "a2/state.py", "events/profile.py", "events/matching.py", "events/service.py", "config/events.py")]
     digest = hashlib.sha256(b"".join(path.read_bytes() for path in paths))
     for name in ('extractors/english.py', 'extractors/temporal.py', 'events/location.py',
-                 'events/adapter.py', 'events/repository.py', 'events/similarity.py'):
+                 'events/adapter.py', 'events/repository.py', 'events/similarity.py',
+                 'extractors/geography.py', 'config/geonames_admin1.json',
+                 'config/geonames_supplement.json'):
+        digest.update((root / name).read_bytes())
+    for name in ('extractors/publisher_country.py','config/publisher_countries.json','events/aggregation.py'):
         digest.update((root / name).read_bytes())
     digest.update((root / 'preprocessors/duplicate_evidence.py').read_bytes())
     digest.update((root / 'events/identity_evidence.py').read_bytes())
@@ -74,6 +78,10 @@ def prepare(frame, directory, annotations=None, enrich=True):
     tagged = history_duplicates(frame)
     results, vne_new = [], []
     for row in tagged.iter_rows(named=True):
+        # Establish optional payload fields before both fresh processing and
+        # cache restoration, including their insertion order in the schema.
+        row.setdefault('body_fetch_status', None)
+        row.setdefault('body_fetch_url', None)
         old = cached.get(row["article_key"])
         if old and old["input_fingerprint"] == row["input_fingerprint"] and old["is_duplicate"] == row["is_duplicate"]:
             row.update({name: old.get(name) for name in OUTPUT})
@@ -118,7 +126,8 @@ def prepare(frame, directory, annotations=None, enrich=True):
         for index, row in zip(vne_new, enriched.iter_rows(named=True)):
             results[index] = row
     catalog = pl.DataFrame(results, infer_schema_length=None).with_columns(
-        [pl.col(name).cast(dtype) for name, dtype in EXTRACT_SCHEMA.items()])
+        [pl.col(name).cast(dtype) for name, dtype in EXTRACT_SCHEMA.items()] +
+        [pl.col(name).cast(pl.String) for name in ('body_fetch_status', 'body_fetch_url')])
     catalog = catalog.with_columns(pl.col('source').replace_strict(
         ARTICLE_LANGUAGES
     ).alias('language'))

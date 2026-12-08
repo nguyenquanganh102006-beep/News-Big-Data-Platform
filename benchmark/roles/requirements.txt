@@ -1,0 +1,2 @@
+# Runtime instrumentation only; freeze the resolved versions in each experiment.
+psutil>=6,<8

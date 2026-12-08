@@ -1,0 +1,20 @@
+# Build only when the measured queues are idle. Keep roles-v1 unchanged.
+ARG BASE_IMAGE=news-role-worker:roles-v1
+FROM ${BASE_IMAGE}
+ARG HADOOP_URL=https://downloads.apache.org/hadoop/common/hadoop-3.5.0/hadoop-3.5.0.tar.gz
+ARG HADOOP_SHA512=04ab94496cc00c8b7a28d03f6308eff8d2a4e7f37a9da5e8e086e4d6fc990e7a94d661908f6a6136039536efb362614b8aecdef185b5fb8ed588f0b152c7aa16
+RUN python -c "import urllib.request,hashlib; urllib.request.urlretrieve('${HADOOP_URL}','/tmp/role-hadoop.tar.gz'); f=open('/tmp/role-hadoop.tar.gz','rb'); actual=hashlib.file_digest(f,'sha512').hexdigest(); f.close(); assert actual=='${HADOOP_SHA512}',actual" \
+    && tar -xzf /tmp/role-hadoop.tar.gz -C /opt \
+    && rm /tmp/role-hadoop.tar.gz \
+    && pip install --no-cache-dir fastavro==1.12.1
+ENV HADOOP_HOME=/opt/hadoop-3.5.0 \
+    HADOOP_MAPRED_HOME=/opt/hadoop-3.5.0 \
+    HADOOP_CONF_DIR=/opt/role-hadoop-conf \
+    ARROW_LIBHDFS_DIR=/opt/hadoop-3.5.0/lib/native \
+    HADOOP_HEAPSIZE_MAX=256 \
+    PATH=/opt/hadoop-3.5.0/bin:$PATH
+COPY benchmark/roles/hdfs/ /opt/role-hadoop-conf/
+RUN chmod +x /opt/role-hadoop-conf/entrypoint.sh \
+    && hadoop version
+ENTRYPOINT ["/opt/role-hadoop-conf/entrypoint.sh"]
+CMD ["python", "--version"]

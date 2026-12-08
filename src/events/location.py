@@ -13,7 +13,7 @@ def location_fields(article):
     payload = article.get('payload') or article.get('extraction_payload') or '{}'
     payload = _payload(payload) if isinstance(payload,str) else payload
     return {field: article.get(field) or payload.get(field)
-            for field in ('country','region','city','road','incident_date','incident_time_text','language')}
+            for field in ('country','region','city','road','incident_date','incident_time_text','language','country_method','publisher_country')}
 
 
 def location_key(article):

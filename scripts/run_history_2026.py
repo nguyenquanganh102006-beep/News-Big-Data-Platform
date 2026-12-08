@@ -69,6 +69,8 @@ def main():
                 # Do not serialize derived Silver fields as if they were fresh Bronze facts.
                 raw={k:row.get(k) or '' for k in ('source','title','description','content','link','pub_date')}
                 raw['pub_date']=str(raw['pub_date'])
+                observed=row.get('crawled_at') or row.get('collected_at') or row.get('system_created_at')
+                if observed:raw['crawled_at']=str(observed)
                 try:
                     if path!=oldpath and (invalid:=invalid_history_url(raw['link'],row.get('source_domain'))):raise ValueError(invalid)
                     clean_article(normalize_article(raw))
@@ -78,7 +80,8 @@ def main():
                     atomic_json(HOME/'invalid_bronze'/f'{rejected}.json',dict(input=identity,row=row_index,error=str(error),article=raw))
                     continue
                 envelope=dict(article=raw,bronze_reference=identity,bronze_sha256=digest,
-                              input_kind='legacy_saved_catalog' if path==oldpath else 'historical_bronze',schema_version=1)
+                              input_kind='legacy_saved_catalog' if path==oldpath else
+                                  'article_body_enrichment' if path.name.startswith('body_accidents_') else 'historical_bronze',schema_version=1)
                 pending.append(client.send(topic,value=envelope));accepted+=1
                 if len(pending)>=256:
                     for future in pending:future.get(timeout=120)

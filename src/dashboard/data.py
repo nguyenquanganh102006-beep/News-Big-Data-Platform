@@ -5,6 +5,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 import polars as pl
+import streamlit as st
 
 
 def discover_datasets(data_root, artifacts_root=None):
@@ -60,12 +61,14 @@ def discover_databases(root):
             if not any("stage" in part for part in path.relative_to(gold).parts)}
 
 
-def read_database(path):
+def read_database(path, *, lightweight=False):
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(path)
     # Fixed identifiers only; never accept SQL or writable paths from query parameters.
     with duckdb.connect(str(path), read_only=True) as c:
+        c.execute('SET enable_progress_bar=false')
+        c.execute('SET threads=2')
         tables = {r[0] for r in c.execute("SHOW TABLES").fetchall()}
         for prefix, event_table, kind in (
                 ("canonical_", "canonical_events", "Canonical · Batch"),
@@ -76,7 +79,13 @@ def read_database(path):
             event_view=prefix+'dashboard_events' if prefix+'dashboard_events' in tables else event_table
             article_view=prefix+'dashboard_articles' if prefix+'dashboard_articles' in tables else prefix+'articles'
             events = c.execute(f"SELECT * FROM {event_view} ORDER BY anchor_published_at DESC").fetchdf()
-            articles = c.execute(f"SELECT * FROM {article_view} ORDER BY published_at DESC").fetchdf()
+            selection = '* EXCLUDE (extraction_payload)' if lightweight else '*'
+            article_columns={r[0] for r in c.execute(f'DESCRIBE {article_view}').fetchall()}
+            if 'extraction_payload' in article_columns:
+                for field in ('country','region','city','road','incident_date','language','country_method','publisher_country'):
+                    if field not in article_columns:
+                        selection+=f",json_extract_string(extraction_payload,'$.{field}') AS {field}"
+            articles = c.execute(f"SELECT {selection} FROM {article_view} ORDER BY published_at DESC").fetchdf()
             links = c.execute(f"SELECT * FROM {prefix}event_articles").fetchdf()
             reviews = c.execute(f"SELECT * FROM {prefix}match_reviews WHERE status='pending'").fetchdf()
             titles = dict(zip(articles.get("article_key", []), articles.get("title", [])))
@@ -96,11 +105,54 @@ def read_database(path):
                     pass
             for field in ('country','region','city','road','incident_date','languages'):
                 if field not in events:events[field]=None
+            if event_view==event_table:
+                # Native A2 generations need the same selected facts as the
+                # enriched bilingual views. Read stored evidence, never infer
+                # an event country/city from its publisher or capital here.
+                from dashboard.bilingual import selected_value
+                def evidence(value):
+                    try:
+                        parsed=json.loads(value) if isinstance(value,str) else value
+                        return parsed if isinstance(parsed,dict) else {}
+                    except (ValueError,TypeError):return {}
+                facts=events['aggregation_evidence'].map(evidence)
+                for field in ('country','region','city','road','incident_date'):
+                    events[field]=facts.map(lambda value:selected_value(value,field))
+                article_languages=dict(zip(articles['article_key'],articles['language']))
+                event_languages={}
+                for key,event in links[['article_key','event_id']].itertuples(index=False,name=None):
+                    language=article_languages.get(key)
+                    if language in ('vi','en'):event_languages.setdefault(event,set()).add(language)
+                events['languages']=events['event_id'].map(lambda key:' | '.join(sorted(event_languages.get(key,set()))))
             events['area_label']=events.apply(area_label,axis=1)
+            events['locality_label']=events.apply(locality_label,axis=1)
+            if lightweight:
+                reviews=reviews.drop(columns=['input_payload','decision_details'],errors='ignore')
             reviews['review_category']=reviews['reasons'].map(review_category)
             return {"kind": kind, "events": events, "articles": articles,
                     "links": links, "reviews": reviews}
     raise ValueError("Database chưa có schema sự kiện được hỗ trợ.")
+
+
+@st.cache_data(max_entries=2, show_spinner=False)
+def _dashboard_database(path, modified, size, reader_version):
+    return read_database(path, lightweight=True)
+
+
+def read_dashboard_database(path):
+    path=Path(path)
+    stamp=path.stat()
+    return _dashboard_database(str(path.resolve()),stamp.st_mtime_ns,stamp.st_size,'native-geography-v1')
+
+
+def locality_label(row):
+    """Administrative place only; country is a separate dimension."""
+    parts=[]
+    for field in ('province','region','district','city','ward'):
+        value=row.get(field)
+        if value is not None and not pd.isna(value) and str(value).strip() and str(value).strip() not in parts:
+            parts.append(str(value).strip())
+    return ' · '.join(parts) or 'Chưa rõ'
 
 
 def area_label(row):

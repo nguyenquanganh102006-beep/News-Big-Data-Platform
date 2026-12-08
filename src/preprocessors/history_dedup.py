@@ -10,13 +10,14 @@ import polars as pl
 from .content_dedup import detect_duplicate_articles, _utc
 
 
-def history_duplicates(frame, *, partition_threshold=75000):
+def history_duplicates(frame, *, partition_threshold=75000, progress=None):
     if frame.height<=partition_threshold:return detect_duplicate_articles(frame)
     dated=frame.with_columns(pl.col('pub_date').map_elements(_utc,return_dtype=pl.Datetime('us','UTC')).alias('pub_date'))
     dates=dated['pub_date'].to_list()
     days=sorted({value.replace(hour=0,minute=0,second=0,microsecond=0) for value in dates if value is not None})
     output=[];seen={}
-    for day in days:
+    for index,day in enumerate(days,1):
+        if progress is not None and (index==1 or index%30==0):progress(index,len(days))
         end=day+timedelta(days=1)
         window=dated.filter((pl.col('pub_date')>=day-timedelta(days=1)) & (pl.col('pub_date')<end))
         tagged=detect_duplicate_articles(window)
@@ -35,4 +36,5 @@ def history_duplicates(frame, *, partition_threshold=75000):
     result=pl.concat(output,how='diagonal_relaxed')
     if result.height!=frame.height or result['article_key'].n_unique()!=frame['article_key'].n_unique():
         raise ValueError('Partitioned dedup lost or repeated article keys')
+    if progress is not None:progress(len(days),len(days))
     return result

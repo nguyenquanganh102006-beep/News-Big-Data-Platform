@@ -34,6 +34,13 @@ def copy_immutable(source, destination):
     except OSError:shutil.copy2(source,destination)
 
 
+def missing_valid_history(old, current_keys):
+    """Retain missing articles, never resurrect superseded resource/enclosure rows."""
+    from preprocessors.history_urls import invalid_history_url
+    extra=old.filter(~pl.col('article_key').is_in(current_keys.implode()))
+    return extra.filter(pl.Series([invalid_history_url(url)!='non_article_resource' for url in extra['link']],dtype=pl.Boolean))
+
+
 def selected_value(evidence, field):
     values=[item.get('value') for item in evidence.get(field,[])
             if item.get('selected') and not item.get('source_conflict') and item.get('value') is not None]
@@ -62,7 +69,7 @@ def enrich_gold(path, prefix):
             SELECT e.*,f.country,f.region,f.city,f.road,f.incident_date,f.languages
             FROM {prefix}events e LEFT JOIN {prefix}dashboard_event_facts f USING(event_id)''')
         fields=','.join(f"json_extract_string(extraction_payload,'$.{f}') AS {f}"
-                        for f in ('country','region','city','road','incident_date','language'))
+                        for f in ('country','region','city','road','incident_date','language','country_method','publisher_country'))
         db.execute(f'CREATE OR REPLACE VIEW {prefix}dashboard_articles AS SELECT a.*,{fields} FROM {prefix}articles a')
         counts={label:db.execute(f'SELECT count(*) FROM {prefix}{table}').fetchone()[0]
                 for label,table in (('articles','articles'),('events','events'),('event_articles','event_articles'))}
@@ -73,7 +80,7 @@ def enrich_gold(path, prefix):
         return counts
 
 
-def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=None):
+def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=None, resume_batch=None):
     data,archive=Path(data_root).resolve(),Path(artifacts_root).resolve()
     audit=archive/'identity_deep_review_20261129'
     verified=json.loads((audit/'summary.json').read_text(encoding='utf-8'))
@@ -108,7 +115,7 @@ def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=No
     extra=pl.DataFrame()
     if previous_catalog.is_file():
         old=pl.read_parquet(previous_catalog)
-        extra=old.filter(~pl.col('article_key').is_in(catalog['article_key'].implode()))
+        extra=missing_valid_history(old,catalog['article_key'])
         if extra.height:
             extra_rows=[]
             for row in extra.to_dicts():
@@ -135,8 +142,11 @@ def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=No
         catalog=pl.DataFrame(records,infer_schema_length=None)
     # RSS comparison is bounded; saved-body differences are guarded below.
     from preprocessors.history_dedup import history_duplicates
-    rss=(history_duplicates if catalog_path is not None else detect_duplicate_articles)(
-        catalog.select('article_key','source','language','title','description','pub_date'))
+    dedup_input=catalog.select('article_key','source','language','title','description','pub_date')
+    if catalog_path is not None:
+        rss=history_duplicates(dedup_input,progress=lambda done,total:
+            print(f'[Publication dedup] {done}/{total} days',flush=True))
+    else:rss=detect_duplicate_articles(dedup_input)
     columns=['is_duplicate','duplicate_of_article_key','duplicate_similarity','duplicate_algorithm','duplicate_status',
              'duplicate_candidate_of_article_key','duplicate_candidate_similarity']
     for column in columns:
@@ -145,10 +155,13 @@ def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=No
     catalog=catalog.with_columns(pl.col('is_duplicate').fill_null(False),
         pl.col('duplicate_status').fill_null('unique'),pl.col('duplicate_algorithm').fill_null('undated-retained'))
     # RSS equality cannot discard a saved body which adds or changes content.
-    rows={r['article_key']:r for r in catalog.to_dicts()};body_holds=[]
-    for row in catalog.filter(pl.col('is_duplicate')).to_dicts():
-        original=rows[row['duplicate_of_article_key']]
-        a,b=_plain(row.get('content')),_plain(original.get('content'))
+    duplicate_rows=catalog.filter(pl.col('is_duplicate'))
+    anchors=duplicate_rows['duplicate_of_article_key'].drop_nulls().unique()
+    body_view=catalog.select('article_key',pl.col('content') if 'content' in catalog.columns else pl.lit(None,dtype=pl.String).alias('content'))
+    original_bodies=dict(body_view.filter(pl.col('article_key').is_in(anchors.implode())).iter_rows())
+    body_holds=[]
+    for row in duplicate_rows.iter_rows(named=True):
+        a,b=_plain(row.get('content')),_plain(original_bodies[row['duplicate_of_article_key']])
         if bool(a)!=bool(b) or (a and content_key(a)!=content_key(b)):body_holds.append(row['article_key'])
     if body_holds:
         hold=pl.col('article_key').is_in(body_holds)
@@ -188,7 +201,21 @@ def stage(data_root=DATA_DIR, artifacts_root=DATA_ARTIFACTS_DIR, catalog_path=No
     from a2.projection import stream_projection
     from config import MatchConfig
     print(f'[Publication] {len(confirmed)} confirmed reports entering matching',flush=True)
-    batch=run_batch(paths,gold/'canonical.duckdb',config=MatchConfig())
+    if resume_batch is None:
+        batch=run_batch(paths,gold/'canonical.duckdb',config=MatchConfig())
+    else:
+        from events.service import MatchingService
+        with duckdb.connect(str(resume_batch),read_only=True) as saved:
+            summary,configuration=saved.execute('SELECT summary,config FROM canonical_event_runs').fetchone()
+        batch=json.loads(summary)
+        expected={source:digest(path) for source,path in paths.items()}
+        previous={entry['source']:entry['sha256'] for entry in batch['input_manifest']}
+        if expected!=previous or json.loads(configuration)!=json.loads(json.dumps(MatchingService(MatchConfig()).config_values,default=str)):
+            raise ValueError('Cannot resume batch: input or matching configuration changed')
+        shutil.copy2(resume_batch,gold/'canonical.duckdb')
+        batch['resumed_from']=str(resume_batch)
+        batch['database_path']=str(gold/'canonical.duckdb')
+        print('[Publication] Reused completed batch after input/config verification',flush=True)
     stream=stream_projection(paths,catalog,gold/'provisional.duckdb',config=MatchConfig(radius_hours=24))
     db_counts={};gold_files={}
     for mode,source,prefix,name in [('batch','batch.duckdb','canonical_','canonical.duckdb'),

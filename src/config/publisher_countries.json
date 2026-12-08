@@ -1,0 +1,2752 @@
+{
+  "version": "publisher-country-default-v3",
+  "policy": "User-authorized default for unresolved incident country; explicit article geography takes precedence. Null country means no source default.",
+  "publishers": {
+    "24h_com_vn": {
+      "domain": "24h.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://24h.com.vn/"
+      ]
+    },
+    "2sao_vn": {
+      "domain": "2sao.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://2sao.vn/"
+      ]
+    },
+    "baobacninhtv_vn": {
+      "domain": "baobacninhtv.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baobacninhtv.vn/"
+      ]
+    },
+    "baocantho_com_vn": {
+      "domain": "baocantho.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baocantho.com.vn/"
+      ]
+    },
+    "baochinhphu_vn": {
+      "domain": "baochinhphu.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baochinhphu.vn/"
+      ]
+    },
+    "baodauthau_vn": {
+      "domain": "baodauthau.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baodauthau.vn/"
+      ]
+    },
+    "baogialai_com_vn": {
+      "domain": "baogialai.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baogialai.com.vn/"
+      ]
+    },
+    "baohatinh_vn": {
+      "domain": "baohatinh.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baohatinh.vn/"
+      ]
+    },
+    "baolaocai_vn": {
+      "domain": "baolaocai.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baolaocai.vn/"
+      ]
+    },
+    "baoquangngai_vn": {
+      "domain": "baoquangngai.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baoquangngai.vn/"
+      ]
+    },
+    "baothanhhoa_vn": {
+      "domain": "baothanhhoa.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baothanhhoa.vn/"
+      ]
+    },
+    "baoxaydung": {
+      "domain": "baoxaydung.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://baoxaydung.vn/"
+      ]
+    },
+    "bocongan_gov_vn": {
+      "domain": "bocongan.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://bocongan.gov.vn/"
+      ]
+    },
+    "bongdaplus_vn": {
+      "domain": "bongdaplus.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://bongdaplus.vn/"
+      ]
+    },
+    "cafef_vn": {
+      "domain": "cafef.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://cafef.vn/"
+      ]
+    },
+    "cand_vn": {
+      "domain": "cand.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://cand.vn/"
+      ]
+    },
+    "congan_com_vn": {
+      "domain": "congan.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.com.vn/"
+      ]
+    },
+    "congan_danang_gov_vn": {
+      "domain": "congan.danang.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.danang.gov.vn/"
+      ]
+    },
+    "congan_dongnai_gov_vn": {
+      "domain": "congan.dongnai.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.dongnai.gov.vn/"
+      ]
+    },
+    "congan_hatinh_gov_vn": {
+      "domain": "congan.hatinh.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.hatinh.gov.vn/"
+      ]
+    },
+    "congan_laichau_gov_vn": {
+      "domain": "congan.laichau.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.laichau.gov.vn/"
+      ]
+    },
+    "congan_phutho_gov_vn": {
+      "domain": "congan.phutho.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congan.phutho.gov.vn/"
+      ]
+    },
+    "congly_vn": {
+      "domain": "congly.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://congly.vn/"
+      ]
+    },
+    "daidoanket_vn": {
+      "domain": "daidoanket.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://daidoanket.vn/"
+      ]
+    },
+    "dangcongsan_org_vn": {
+      "domain": "dangcongsan.org.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://dangcongsan.org.vn/"
+      ]
+    },
+    "dantri": {
+      "domain": "dantri.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://dantri.com.vn/"
+      ]
+    },
+    "doanhnghiepcuocsong_vn": {
+      "domain": "doanhnghiepcuocsong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://doanhnghiepcuocsong.vn/"
+      ]
+    },
+    "docnhanh_vn": {
+      "domain": "docnhanh.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://docnhanh.vn/"
+      ]
+    },
+    "doisongphapluat_com_vn": {
+      "domain": "doisongphapluat.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://doisongphapluat.com.vn/"
+      ]
+    },
+    "eva_vn": {
+      "domain": "eva.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://eva.vn/"
+      ]
+    },
+    "giadinh_suckhoedoisong_vn": {
+      "domain": "giadinh.suckhoedoisong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://giadinh.suckhoedoisong.vn/"
+      ]
+    },
+    "gocnhinphaply_nguoiduatin_vn": {
+      "domain": "gocnhinphaply.nguoiduatin.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://gocnhinphaply.nguoiduatin.vn/"
+      ]
+    },
+    "hangthat_thuonghieucongluan_com_vn": {
+      "domain": "hangthat.thuonghieucongluan.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://hangthat.thuonghieucongluan.com.vn/"
+      ]
+    },
+    "home_vn": {
+      "domain": "home.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://home.vn/"
+      ]
+    },
+    "ictnews_vietnamnet_vn": {
+      "domain": "ictnews.vietnamnet.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://ictnews.vietnamnet.vn/"
+      ]
+    },
+    "kenh14_vn": {
+      "domain": "kenh14.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://kenh14.vn/"
+      ]
+    },
+    "khoahocdoisong_vn": {
+      "domain": "khoahocdoisong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://khoahocdoisong.vn/"
+      ]
+    },
+    "kienthuc_net_vn": {
+      "domain": "kienthuc.net.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://kienthuc.net.vn/"
+      ]
+    },
+    "laodong_vn": {
+      "domain": "laodong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://laodong.vn/"
+      ]
+    },
+    "lifestyle_zingnews_vn": {
+      "domain": "lifestyle.zingnews.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://lifestyle.zingnews.vn/"
+      ]
+    },
+    "m_tinnhanhchungkhoan_vn": {
+      "domain": "m.tinnhanhchungkhoan.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://m.tinnhanhchungkhoan.vn/"
+      ]
+    },
+    "nghean24h_vn": {
+      "domain": "nghean24h.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://nghean24h.vn/"
+      ]
+    },
+    "nguoidothi_net_vn": {
+      "domain": "nguoidothi.net.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://nguoidothi.net.vn/"
+      ]
+    },
+    "nguoiduatin_vn": {
+      "domain": "nguoiduatin.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://nguoiduatin.vn/"
+      ]
+    },
+    "noivuxahoi_dantri_com_vn": {
+      "domain": "noivuxahoi.dantri.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://noivuxahoi.dantri.com.vn/"
+      ]
+    },
+    "phunumoi_net_vn": {
+      "domain": "phunumoi.net.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://phunumoi.net.vn/"
+      ]
+    },
+    "qdnd_vn": {
+      "domain": "qdnd.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://qdnd.vn/"
+      ]
+    },
+    "suckhoedoisong_vn": {
+      "domain": "suckhoedoisong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://suckhoedoisong.vn/"
+      ]
+    },
+    "techz_vn": {
+      "domain": "techz.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://techz.vn/"
+      ]
+    },
+    "thanhnien": {
+      "domain": "thanhnien.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thanhnien.vn/"
+      ]
+    },
+    "thanhnienviet_vn": {
+      "domain": "thanhnienviet.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thanhnienviet.vn/"
+      ]
+    },
+    "thieuhoa_thanhhoa_gov_vn": {
+      "domain": "thieuhoa.thanhhoa.gov.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thieuhoa.thanhhoa.gov.vn/"
+      ]
+    },
+    "tienphong": {
+      "domain": "tienphong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://tienphong.vn/"
+      ]
+    },
+    "tuoitre": {
+      "domain": "tuoitre.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://tuoitre.vn/"
+      ]
+    },
+    "vietnam_vn": {
+      "domain": "vietnam.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vietnam.vn/"
+      ]
+    },
+    "vietnamnet_vn": {
+      "domain": "vietnamnet.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vietnamnet.vn/"
+      ]
+    },
+    "vietnamplus": {
+      "domain": "vietnamplus.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vietnamplus.vn/"
+      ]
+    },
+    "vnexpress": {
+      "domain": "vnexpress.net",
+      "country": "Vietnam",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://vnexpress.net/"
+      ]
+    },
+    "voh_com_vn": {
+      "domain": "voh.com.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://voh.com.vn/"
+      ]
+    },
+    "vovgiaothong_vn": {
+      "domain": "vovgiaothong.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vovgiaothong.vn/"
+      ]
+    },
+    "vtcnews_vn": {
+      "domain": "vtcnews.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vtcnews.vn/"
+      ]
+    },
+    "vtv_vn": {
+      "domain": "vtv.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vtv.vn/"
+      ]
+    },
+    "vtvgo_vn": {
+      "domain": "vtvgo.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://vtvgo.vn/"
+      ]
+    },
+    "xanhx_vn": {
+      "domain": "xanhx.vn",
+      "country": "Vietnam",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://xanhx.vn/"
+      ]
+    },
+    "1011now.com": {
+      "domain": "1011now.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://1011now.com/"
+      ]
+    },
+    "6abc.com": {
+      "domain": "6abc.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "7news.com.au": {
+      "domain": "7news.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://7news.com.au/"
+      ]
+    },
+    "939theeagle.com": {
+      "domain": "939theeagle.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://939theeagle.com/"
+      ]
+    },
+    "abc13.com": {
+      "domain": "abc13.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abc17news.com": {
+      "domain": "abc17news.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abc17news.com/"
+      ]
+    },
+    "abc7.com": {
+      "domain": "abc7.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abcnews.com": {
+      "domain": "abcnews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcnews.go.com/Contact"
+      ]
+    },
+    "abcnews4.com": {
+      "domain": "abcnews4.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "agustincomotto.com": {
+      "domain": "agustincomotto.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "alaskasnewssource.com": {
+      "domain": "alaskasnewssource.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://alaskasnewssource.com/"
+      ]
+    },
+    "amarujala.com": {
+      "domain": "amarujala.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://amarujala.com/"
+      ]
+    },
+    "aol.ca": {
+      "domain": "aol.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://aol.ca/"
+      ]
+    },
+    "aol.com": {
+      "domain": "aol.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://aol.com/"
+      ]
+    },
+    "arashlaw.com": {
+      "domain": "arashlaw.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://arashlaw.com/"
+      ]
+    },
+    "asiaone.com": {
+      "domain": "asiaone.com",
+      "country": "Singapore",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://asiaone.com/"
+      ]
+    },
+    "auburnexaminer.com": {
+      "domain": "auburnexaminer.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://auburnexaminer.com/"
+      ]
+    },
+    "audacy.com": {
+      "domain": "audacy.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://audacy.com/"
+      ]
+    },
+    "bakersfieldnow.com": {
+      "domain": "bakersfieldnow.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://bakersfieldnow.com/"
+      ]
+    },
+    "bangordailynews.com": {
+      "domain": "bangordailynews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://bangordailynews.com/"
+      ]
+    },
+    "bayarea.binnews.com": {
+      "domain": "bayarea.binnews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://bayarea.binnews.com/"
+      ]
+    },
+    "bbc.co.uk": {
+      "domain": "bbc.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://bbc.co.uk/"
+      ]
+    },
+    "bbntimes.com": {
+      "domain": "bbntimes.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "beavercountyradio.com": {
+      "domain": "beavercountyradio.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://beavercountyradio.com/"
+      ]
+    },
+    "belfastlive.co.uk": {
+      "domain": "belfastlive.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://belfastlive.co.uk/"
+      ]
+    },
+    "beloitdailynews.com": {
+      "domain": "beloitdailynews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://beloitdailynews.com/"
+      ]
+    },
+    "binnews.com": {
+      "domain": "binnews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://binnews.com/"
+      ]
+    },
+    "birminghamworld.uk": {
+      "domain": "birminghamworld.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://birminghamworld.uk/"
+      ]
+    },
+    "blueprint.ng": {
+      "domain": "blueprint.ng",
+      "country": "Nigeria",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://blueprint.ng/"
+      ]
+    },
+    "brantbeacon.ca": {
+      "domain": "brantbeacon.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://brantbeacon.ca/"
+      ]
+    },
+    "briefly.co.za": {
+      "domain": "briefly.co.za",
+      "country": "South Africa",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://briefly.co.za/"
+      ]
+    },
+    "bromsgrovestandard.co.uk": {
+      "domain": "bromsgrovestandard.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://bromsgrovestandard.co.uk/"
+      ]
+    },
+    "brooklyneagle.com": {
+      "domain": "brooklyneagle.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://brooklyneagle.com/"
+      ]
+    },
+    "ca.news.yahoo.com": {
+      "domain": "ca.news.yahoo.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ca.news.yahoo.com/"
+      ]
+    },
+    "ca.style.yahoo.com": {
+      "domain": "ca.style.yahoo.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ca.style.yahoo.com/"
+      ]
+    },
+    "cambridge-news.co.uk": {
+      "domain": "cambridge-news.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://cambridge-news.co.uk/"
+      ]
+    },
+    "canberratimes.com.au": {
+      "domain": "canberratimes.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://canberratimes.com.au/"
+      ]
+    },
+    "carnegieendowment.org": {
+      "domain": "carnegieendowment.org",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://carnegieendowment.org/"
+      ]
+    },
+    "carrazcolawapc.com": {
+      "domain": "carrazcolawapc.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://carrazcolawapc.com/"
+      ]
+    },
+    "castanet.net": {
+      "domain": "castanet.net",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.castanet.net/contactus/"
+      ]
+    },
+    "cbc.ca": {
+      "domain": "cbc.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://cbc.ca/"
+      ]
+    },
+    "cbs12.com": {
+      "domain": "cbs12.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "cbs6albany.com": {
+      "domain": "cbs6albany.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "cbsnews.com": {
+      "domain": "cbsnews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.cbsnews.com/news/contact-information-13431/"
+      ]
+    },
+    "channel3000.com": {
+      "domain": "channel3000.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://channel3000.com/"
+      ]
+    },
+    "chch.com": {
+      "domain": "chch.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://chch.com/"
+      ]
+    },
+    "chicagotribune.com": {
+      "domain": "chicagotribune.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.chicagotribune.com/about/"
+      ]
+    },
+    "chichester.co.uk": {
+      "domain": "chichester.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://chichester.co.uk/"
+      ]
+    },
+    "chroniclelive.co.uk": {
+      "domain": "chroniclelive.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://chroniclelive.co.uk/"
+      ]
+    },
+    "citizen.com": {
+      "domain": "citizen.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://citizen.com/"
+      ]
+    },
+    "cleveland19.com": {
+      "domain": "cleveland19.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://cleveland19.com/"
+      ]
+    },
+    "clickorlando.com": {
+      "domain": "clickorlando.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://clickorlando.com/"
+      ]
+    },
+    "coloradolaw.net": {
+      "domain": "coloradolaw.net",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://coloradolaw.net/"
+      ]
+    },
+    "complex.com": {
+      "domain": "complex.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.complex.com/terms"
+      ]
+    },
+    "corkbeo.ie": {
+      "domain": "corkbeo.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://corkbeo.ie/"
+      ]
+    },
+    "courier-journal.com": {
+      "domain": "courier-journal.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://courier-journal.com/"
+      ]
+    },
+    "cp24.com": {
+      "domain": "cp24.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://cp24.com/"
+      ]
+    },
+    "crashnews.abellawfirm.com": {
+      "domain": "crashnews.abellawfirm.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://crashnews.abellawfirm.com/"
+      ]
+    },
+    "crosstimbersgazette.com": {
+      "domain": "crosstimbersgazette.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://crosstimbersgazette.com/"
+      ]
+    },
+    "cw34.com": {
+      "domain": "cw34.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "dailybulletin.com": {
+      "domain": "dailybulletin.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "dailydispatch.com": {
+      "domain": "dailydispatch.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://dailydispatch.com/"
+      ]
+    },
+    "dailyexcelsior.com": {
+      "domain": "dailyexcelsior.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://dailyexcelsior.com/"
+      ]
+    },
+    "dailynews.com": {
+      "domain": "dailynews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "dailypioneer.com": {
+      "domain": "dailypioneer.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://dailypioneer.com/"
+      ]
+    },
+    "dailystar.co.uk": {
+      "domain": "dailystar.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://dailystar.co.uk/"
+      ]
+    },
+    "dayton247now.com": {
+      "domain": "dayton247now.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "deccanchronicle.com": {
+      "domain": "deccanchronicle.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://deccanchronicle.com/"
+      ]
+    },
+    "delta-optimist.com": {
+      "domain": "delta-optimist.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://delta-optimist.com/"
+      ]
+    },
+    "denverpost.com": {
+      "domain": "denverpost.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "desmoinesregister.com": {
+      "domain": "desmoinesregister.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://desmoinesregister.com/"
+      ]
+    },
+    "dublinlive.ie": {
+      "domain": "dublinlive.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://dublinlive.ie/"
+      ]
+    },
+    "en.vijesti.me": {
+      "domain": "en.vijesti.me",
+      "country": "Montenegro",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://en.vijesti.me/"
+      ]
+    },
+    "english.gujaratsamachar.com": {
+      "domain": "english.gujaratsamachar.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://english.gujaratsamachar.com/"
+      ]
+    },
+    "english.nepalnews.com": {
+      "domain": "english.nepalnews.com",
+      "country": "Nepal",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://english.nepalnews.com/"
+      ]
+    },
+    "english.ratopati.com": {
+      "domain": "english.ratopati.com",
+      "country": "Nepal",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://english.ratopati.com/"
+      ]
+    },
+    "exploreclarion.com": {
+      "domain": "exploreclarion.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://exploreclarion.com/"
+      ]
+    },
+    "explorejeffersonpa.com": {
+      "domain": "explorejeffersonpa.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://explorejeffersonpa.com/"
+      ]
+    },
+    "expressandstar.com": {
+      "domain": "expressandstar.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://expressandstar.com/"
+      ]
+    },
+    "fallriverreporter.com": {
+      "domain": "fallriverreporter.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://fallriverreporter.com/"
+      ]
+    },
+    "farminglife.com": {
+      "domain": "farminglife.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://farminglife.com/"
+      ]
+    },
+    "fcfreepresspa.com": {
+      "domain": "fcfreepresspa.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://fcfreepresspa.com/"
+      ]
+    },
+    "fox10tv.com": {
+      "domain": "fox10tv.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://fox10tv.com/"
+      ]
+    },
+    "fox13news.com": {
+      "domain": "fox13news.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.fox13news.com/apps/"
+      ]
+    },
+    "fox17.com": {
+      "domain": "fox17.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://fox17.com/"
+      ]
+    },
+    "fox5ny.com": {
+      "domain": "fox5ny.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://fox5ny.com/"
+      ]
+    },
+    "fox5vegas.com": {
+      "domain": "fox5vegas.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://fox5vegas.com/"
+      ]
+    },
+    "foxcarolina.com": {
+      "domain": "foxcarolina.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://foxcarolina.com/"
+      ]
+    },
+    "foxsanantonio.com": {
+      "domain": "foxsanantonio.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "freepressjournal.in": {
+      "domain": "freepressjournal.in",
+      "country": "India",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://freepressjournal.in/"
+      ]
+    },
+    "gazettelive.co.uk": {
+      "domain": "gazettelive.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://gazettelive.co.uk/"
+      ]
+    },
+    "goerie.com": {
+      "domain": "goerie.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://goerie.com/"
+      ]
+    },
+    "greensboro.com": {
+      "domain": "greensboro.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://greensboro.com/"
+      ]
+    },
+    "greenspans-law.com": {
+      "domain": "greenspans-law.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "gulfcoastnewsnow.com": {
+      "domain": "gulfcoastnewsnow.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://gulfcoastnewsnow.com/"
+      ]
+    },
+    "hawaiinewsnow.com": {
+      "domain": "hawaiinewsnow.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://hawaiinewsnow.com/"
+      ]
+    },
+    "hebrides-news.com": {
+      "domain": "hebrides-news.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://hebrides-news.com/"
+      ]
+    },
+    "hindustantimes.com": {
+      "domain": "hindustantimes.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://hindustantimes.com/"
+      ]
+    },
+    "hometownstation.com": {
+      "domain": "hometownstation.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://hometownstation.com/"
+      ]
+    },
+    "hoodline.com": {
+      "domain": "hoodline.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://hoodline.com/about/"
+      ]
+    },
+    "hulldailymail.co.uk": {
+      "domain": "hulldailymail.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://hulldailymail.co.uk/"
+      ]
+    },
+    "iharare.com": {
+      "domain": "iharare.com",
+      "country": "Zimbabwe",
+      "basis": "publisher_declared_market",
+      "references": [
+        "https://iharare.com/about-us/"
+      ]
+    },
+    "illawarramercury.com.au": {
+      "domain": "illawarramercury.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://illawarramercury.com.au/"
+      ]
+    },
+    "independent.co.uk": {
+      "domain": "independent.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://independent.co.uk/"
+      ]
+    },
+    "indiatoday.in": {
+      "domain": "indiatoday.in",
+      "country": "India",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://indiatoday.in/"
+      ]
+    },
+    "irishmirror.ie": {
+      "domain": "irishmirror.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://irishmirror.ie/"
+      ]
+    },
+    "irishtimes.com": {
+      "domain": "irishtimes.com",
+      "country": "Ireland",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://irishtimes.com/"
+      ]
+    },
+    "jgmarkslaw.com": {
+      "domain": "jgmarkslaw.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "juneauindependent.com": {
+      "domain": "juneauindependent.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://juneauindependent.com/"
+      ]
+    },
+    "kashmirlife.net": {
+      "domain": "kashmirlife.net",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kashmirlife.net/"
+      ]
+    },
+    "katu.com": {
+      "domain": "katu.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "katv.com": {
+      "domain": "katv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://katv.com/"
+      ]
+    },
+    "kbhbradio.com": {
+      "domain": "kbhbradio.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://kbhbradio.com/"
+      ]
+    },
+    "kcci.com": {
+      "domain": "kcci.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kcci.com/"
+      ]
+    },
+    "kcra.com": {
+      "domain": "kcra.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kcra.com/"
+      ]
+    },
+    "keyc.com": {
+      "domain": "keyc.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://keyc.com/"
+      ]
+    },
+    "kgns.tv": {
+      "domain": "kgns.tv",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kgns.tv/"
+      ]
+    },
+    "khaleejtimes.com": {
+      "domain": "khaleejtimes.com",
+      "country": "United Arab Emirates",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.khaleejtimes.com/about-us"
+      ]
+    },
+    "khq.com": {
+      "domain": "khq.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://khq.com/"
+      ]
+    },
+    "kiprinform.com": {
+      "domain": "kiprinform.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "kjzz.com": {
+      "domain": "kjzz.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "kkco11news.com": {
+      "domain": "kkco11news.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kkco11news.com/"
+      ]
+    },
+    "kktv.com": {
+      "domain": "kktv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kktv.com/"
+      ]
+    },
+    "kltv.com": {
+      "domain": "kltv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kltv.com/"
+      ]
+    },
+    "kmvt.com": {
+      "domain": "kmvt.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kmvt.com/"
+      ]
+    },
+    "kmyu.tv": {
+      "domain": "kmyu.tv",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kmyu.tv/"
+      ]
+    },
+    "kob.com": {
+      "domain": "kob.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kob.com/"
+      ]
+    },
+    "kplctv.com": {
+      "domain": "kplctv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kplctv.com/"
+      ]
+    },
+    "kptv.com": {
+      "domain": "kptv.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://kptv.com/"
+      ]
+    },
+    "krcgtv.com": {
+      "domain": "krcgtv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.sec.gov/Archives/edgar/data/912752/000197121326000025/sbgi-20260331.htm"
+      ]
+    },
+    "ksat.com": {
+      "domain": "ksat.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://ksat.com/"
+      ]
+    },
+    "ksla.com": {
+      "domain": "ksla.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ksla.com/"
+      ]
+    },
+    "ktre.com": {
+      "domain": "ktre.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ktre.com/"
+      ]
+    },
+    "kutv.com": {
+      "domain": "kutv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kutv.com/"
+      ]
+    },
+    "kxii.com": {
+      "domain": "kxii.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kxii.com/"
+      ]
+    },
+    "kxly.com": {
+      "domain": "kxly.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://kxly.com/"
+      ]
+    },
+    "ky3.com": {
+      "domain": "ky3.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ky3.com/"
+      ]
+    },
+    "latestly.com": {
+      "domain": "latestly.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://latestly.com/"
+      ]
+    },
+    "lawtext.in": {
+      "domain": "lawtext.in",
+      "country": "India",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://lawtext.in/"
+      ]
+    },
+    "legit.ng": {
+      "domain": "legit.ng",
+      "country": "Nigeria",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://legit.ng/"
+      ]
+    },
+    "limerickleader.ie": {
+      "domain": "limerickleader.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://limerickleader.ie/"
+      ]
+    },
+    "limerickpost.ie": {
+      "domain": "limerickpost.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://limerickpost.ie/"
+      ]
+    },
+    "live5news.com": {
+      "domain": "live5news.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://live5news.com/"
+      ]
+    },
+    "local21news.com": {
+      "domain": "local21news.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://local21news.com/"
+      ]
+    },
+    "longislandpress.com": {
+      "domain": "longislandpress.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://longislandpress.com/"
+      ]
+    },
+    "loveballymena.online": {
+      "domain": "loveballymena.online",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://loveballymena.online/"
+      ]
+    },
+    "mcall.com": {
+      "domain": "mcall.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "metro.co.uk": {
+      "domain": "metro.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://metro.co.uk/"
+      ]
+    },
+    "metrolaw.com": {
+      "domain": "metrolaw.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "mocoshow.com": {
+      "domain": "mocoshow.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://mocoshow.com/"
+      ]
+    },
+    "moneycontrol.com": {
+      "domain": "moneycontrol.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://moneycontrol.com/"
+      ]
+    },
+    "montrealgazette.com": {
+      "domain": "montrealgazette.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://montrealgazette.com/"
+      ]
+    },
+    "mundoamerica.com": {
+      "domain": "mundoamerica.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://mundoamerica.com/"
+      ]
+    },
+    "myhorrynews.com": {
+      "domain": "myhorrynews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://myhorrynews.com/"
+      ]
+    },
+    "nbcmontana.com": {
+      "domain": "nbcmontana.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://nbcmontana.com/"
+      ]
+    },
+    "nemoskva.net": {
+      "domain": "nemoskva.net",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "neoskosmos.com": {
+      "domain": "neoskosmos.com",
+      "country": "Australia",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://neoskosmos.com/"
+      ]
+    },
+    "newportdispatch.com": {
+      "domain": "newportdispatch.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://newportdispatch.com/"
+      ]
+    },
+    "news.corksafetyalerts.com": {
+      "domain": "news.corksafetyalerts.com",
+      "country": "Ireland",
+      "basis": "publisher_declared_market",
+      "references": [
+        "https://news.corksafetyalerts.com/about/"
+      ]
+    },
+    "news.ssbcrack.com": {
+      "domain": "news.ssbcrack.com",
+      "country": "India",
+      "basis": "publisher_declared_market",
+      "references": [
+        "https://news.ssbcrack.com/about-us/"
+      ]
+    },
+    "news.stv.tv": {
+      "domain": "news.stv.tv",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.stvplc.tv/contact"
+      ]
+    },
+    "news3lv.com": {
+      "domain": "news3lv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://news3lv.com/"
+      ]
+    },
+    "news4sanantonio.com": {
+      "domain": "news4sanantonio.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://news4sanantonio.com/"
+      ]
+    },
+    "northantstelegraph.co.uk": {
+      "domain": "northantstelegraph.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://northantstelegraph.co.uk/"
+      ]
+    },
+    "northernirelandworld.com": {
+      "domain": "northernirelandworld.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://northernirelandworld.com/"
+      ]
+    },
+    "northernnewsnow.com": {
+      "domain": "northernnewsnow.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://northernnewsnow.com/"
+      ]
+    },
+    "northumberlandgazette.co.uk": {
+      "domain": "northumberlandgazette.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://northumberlandgazette.co.uk/"
+      ]
+    },
+    "nottinghampost.com": {
+      "domain": "nottinghampost.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://nottinghampost.com/"
+      ]
+    },
+    "nwitimes.com": {
+      "domain": "nwitimes.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://nwitimes.com/"
+      ]
+    },
+    "nz.news.yahoo.com": {
+      "domain": "nz.news.yahoo.com",
+      "country": "New Zealand",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://nz.news.yahoo.com/"
+      ]
+    },
+    "oberonreview.com.au": {
+      "domain": "oberonreview.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://oberonreview.com.au/"
+      ]
+    },
+    "okehampton-today.co.uk": {
+      "domain": "okehampton-today.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://okehampton-today.co.uk/"
+      ]
+    },
+    "onmanorama.com": {
+      "domain": "onmanorama.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://onmanorama.com/"
+      ]
+    },
+    "pacificattorneygroup.com": {
+      "domain": "pacificattorneygroup.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://pacificattorneygroup.com/"
+      ]
+    },
+    "patch.com": {
+      "domain": "patch.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://patch.com/about"
+      ]
+    },
+    "pressenterprise.com": {
+      "domain": "pressenterprise.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "punchng.com": {
+      "domain": "punchng.com",
+      "country": "Nigeria",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://punchng.com/"
+      ]
+    },
+    "radiokerry.ie": {
+      "domain": "radiokerry.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://radiokerry.ie/"
+      ]
+    },
+    "radiotamazuj.org": {
+      "domain": "radiotamazuj.org",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "reflector.com": {
+      "domain": "reflector.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://reflector.com/"
+      ]
+    },
+    "renfrewshire24.co.uk": {
+      "domain": "renfrewshire24.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://renfrewshire24.co.uk/"
+      ]
+    },
+    "richmond-news.com": {
+      "domain": "richmond-news.com",
+      "country": "Canada",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://richmond-news.com/"
+      ]
+    },
+    "riverreporter.com": {
+      "domain": "riverreporter.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://riverreporter.com/"
+      ]
+    },
+    "rlsmedia.com": {
+      "domain": "rlsmedia.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://rlsmedia.com/"
+      ]
+    },
+    "sanfernandosun.com": {
+      "domain": "sanfernandosun.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://sanfernandosun.com/"
+      ]
+    },
+    "severeinjurylawyers.com": {
+      "domain": "severeinjurylawyers.com",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "seymourtelegraph.com.au": {
+      "domain": "seymourtelegraph.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://seymourtelegraph.com.au/"
+      ]
+    },
+    "socialnews.xyz": {
+      "domain": "socialnews.xyz",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "sports.yahoo.com": {
+      "domain": "sports.yahoo.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://sports.yahoo.com/"
+      ]
+    },
+    "srpske.rs": {
+      "domain": "srpske.rs",
+      "country": null,
+      "basis": "not_yet_mapped",
+      "references": []
+    },
+    "standardmedia.co.ke": {
+      "domain": "standardmedia.co.ke",
+      "country": "Kenya",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://standardmedia.co.ke/"
+      ]
+    },
+    "sussexexpress.co.uk": {
+      "domain": "sussexexpress.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://sussexexpress.co.uk/"
+      ]
+    },
+    "sydenhamcurrent.ca": {
+      "domain": "sydenhamcurrent.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://sydenhamcurrent.ca/"
+      ]
+    },
+    "talksport.com": {
+      "domain": "talksport.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://talksport.com/"
+      ]
+    },
+    "tavistock-today.co.uk": {
+      "domain": "tavistock-today.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://tavistock-today.co.uk/"
+      ]
+    },
+    "tcpalm.com": {
+      "domain": "tcpalm.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://tcpalm.com/"
+      ]
+    },
+    "thebaynet.com": {
+      "domain": "thebaynet.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://thebaynet.com/"
+      ]
+    },
+    "theglobalfilipinomagazine.com": {
+      "domain": "theglobalfilipinomagazine.com",
+      "country": "United Arab Emirates",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://theglobalfilipinomagazine.com/"
+      ]
+    },
+    "thehansindia.com": {
+      "domain": "thehansindia.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://thehansindia.com/"
+      ]
+    },
+    "thehindu.com": {
+      "domain": "thehindu.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://thehindu.com/"
+      ]
+    },
+    "thenevadaglobe.com": {
+      "domain": "thenevadaglobe.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://thenevadaglobe.com/"
+      ]
+    },
+    "thenews.com.pk": {
+      "domain": "thenews.com.pk",
+      "country": "Pakistan",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thenews.com.pk/"
+      ]
+    },
+    "thenightly.com.au": {
+      "domain": "thenightly.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thenightly.com.au/"
+      ]
+    },
+    "thenorthernstar.ng": {
+      "domain": "thenorthernstar.ng",
+      "country": "Nigeria",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thenorthernstar.ng/"
+      ]
+    },
+    "theoaklandpress.com": {
+      "domain": "theoaklandpress.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.medianewsgroup.com/about-us/"
+      ]
+    },
+    "theolivepress.es": {
+      "domain": "theolivepress.es",
+      "country": "Spain",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://theolivepress.es/"
+      ]
+    },
+    "theoutlookonline.com": {
+      "domain": "theoutlookonline.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://theoutlookonline.com/"
+      ]
+    },
+    "theshaderoom.com": {
+      "domain": "theshaderoom.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://theshaderoom.com/"
+      ]
+    },
+    "thesun.ie": {
+      "domain": "thesun.ie",
+      "country": "Ireland",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thesun.ie/"
+      ]
+    },
+    "thesun.ng": {
+      "domain": "thesun.ng",
+      "country": "Nigeria",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://thesun.ng/"
+      ]
+    },
+    "timeslive.co.za": {
+      "domain": "timeslive.co.za",
+      "country": "South Africa",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://timeslive.co.za/"
+      ]
+    },
+    "timesofindia.indiatimes.com": {
+      "domain": "timesofindia.indiatimes.com",
+      "country": "India",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://timescontent.timesofindia.com/aboutus"
+      ]
+    },
+    "tmz.com": {
+      "domain": "tmz.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://tmz.com/"
+      ]
+    },
+    "todaysnorthumberland.ca": {
+      "domain": "todaysnorthumberland.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://todaysnorthumberland.ca/"
+      ]
+    },
+    "triblive.com": {
+      "domain": "triblive.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://triblive.com/"
+      ]
+    },
+    "tuko.co.ke": {
+      "domain": "tuko.co.ke",
+      "country": "Kenya",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://tuko.co.ke/"
+      ]
+    },
+    "turnto10.com": {
+      "domain": "turnto10.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://turnto10.com/"
+      ]
+    },
+    "ua.news": {
+      "domain": "ua.news",
+      "country": "Ukraine",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://ua.news/"
+      ]
+    },
+    "uk.news.yahoo.com": {
+      "domain": "uk.news.yahoo.com",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://uk.news.yahoo.com/"
+      ]
+    },
+    "ullaw.ca": {
+      "domain": "ullaw.ca",
+      "country": "Canada",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://ullaw.ca/"
+      ]
+    },
+    "unfilteredwithkiran.com": {
+      "domain": "unfilteredwithkiran.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://unfilteredwithkiran.com/"
+      ]
+    },
+    "uppermichiganssource.com": {
+      "domain": "uppermichiganssource.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://uppermichiganssource.com/"
+      ]
+    },
+    "usa.streetsblog.org": {
+      "domain": "usa.streetsblog.org",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://usa.streetsblog.org/"
+      ]
+    },
+    "usatoday.com": {
+      "domain": "usatoday.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://usatoday.com/"
+      ]
+    },
+    "wabi.tv": {
+      "domain": "wabi.tv",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wabi.tv/"
+      ]
+    },
+    "wach.com": {
+      "domain": "wach.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wach.com/"
+      ]
+    },
+    "walb.com": {
+      "domain": "walb.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://walb.com/"
+      ]
+    },
+    "walesonline.co.uk": {
+      "domain": "walesonline.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://walesonline.co.uk/"
+      ]
+    },
+    "wbaltv.com": {
+      "domain": "wbaltv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wbaltv.com/"
+      ]
+    },
+    "wbay.com": {
+      "domain": "wbay.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wbay.com/"
+      ]
+    },
+    "wbrc.com": {
+      "domain": "wbrc.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wbrc.com/"
+      ]
+    },
+    "wbtv.com": {
+      "domain": "wbtv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wbtv.com/"
+      ]
+    },
+    "wbtw.com": {
+      "domain": "wbtw.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wbtw.com/"
+      ]
+    },
+    "wcax.com": {
+      "domain": "wcax.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wcax.com/"
+      ]
+    },
+    "wcjb.com": {
+      "domain": "wcjb.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wcjb.com/"
+      ]
+    },
+    "wcti12.com": {
+      "domain": "wcti12.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wcti12.com/"
+      ]
+    },
+    "wctv.tv": {
+      "domain": "wctv.tv",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wctv.tv/"
+      ]
+    },
+    "wdam.com": {
+      "domain": "wdam.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wdam.com/"
+      ]
+    },
+    "wdrbwave.com": {
+      "domain": "wdrbwave.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wdrbwave.com/"
+      ]
+    },
+    "wdwnt.com": {
+      "domain": "wdwnt.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wdwnt.com/"
+      ]
+    },
+    "weartv.com": {
+      "domain": "weartv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://weartv.com/"
+      ]
+    },
+    "wect.com": {
+      "domain": "wect.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wect.com/"
+      ]
+    },
+    "wesh.com": {
+      "domain": "wesh.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wesh.com/"
+      ]
+    },
+    "westernadvocate.com.au": {
+      "domain": "westernadvocate.com.au",
+      "country": "Australia",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://westernadvocate.com.au/"
+      ]
+    },
+    "wgal.com": {
+      "domain": "wgal.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wgal.com/"
+      ]
+    },
+    "wgem.com": {
+      "domain": "wgem.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wgem.com/"
+      ]
+    },
+    "whec.com": {
+      "domain": "whec.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://whec.com/"
+      ]
+    },
+    "whky.com": {
+      "domain": "whky.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://whky.com/"
+      ]
+    },
+    "who13.com": {
+      "domain": "who13.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://who13.com/"
+      ]
+    },
+    "wibc.com": {
+      "domain": "wibc.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wibc.com/"
+      ]
+    },
+    "wibw.com": {
+      "domain": "wibw.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wibw.com/"
+      ]
+    },
+    "wisconsinrightnow.com": {
+      "domain": "wisconsinrightnow.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wisconsinrightnow.com/"
+      ]
+    },
+    "wistv.com": {
+      "domain": "wistv.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wistv.com/"
+      ]
+    },
+    "witn.com": {
+      "domain": "witn.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://witn.com/"
+      ]
+    },
+    "wjcl.com": {
+      "domain": "wjcl.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wjcl.com/"
+      ]
+    },
+    "wjla.com": {
+      "domain": "wjla.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wjla.com/"
+      ]
+    },
+    "wkyt.com": {
+      "domain": "wkyt.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wkyt.com/"
+      ]
+    },
+    "wlky.com": {
+      "domain": "wlky.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wlky.com/"
+      ]
+    },
+    "wmbfnews.com": {
+      "domain": "wmbfnews.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wmbfnews.com/"
+      ]
+    },
+    "wmur.com": {
+      "domain": "wmur.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wmur.com/"
+      ]
+    },
+    "wnyt.com": {
+      "domain": "wnyt.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wnyt.com/"
+      ]
+    },
+    "worthingherald.co.uk": {
+      "domain": "worthingherald.co.uk",
+      "country": "United Kingdom",
+      "basis": "configured_country_specific_publisher_domain",
+      "references": [
+        "https://worthingherald.co.uk/"
+      ]
+    },
+    "wsaz.com": {
+      "domain": "wsaz.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wsaz.com/"
+      ]
+    },
+    "wsmv.com": {
+      "domain": "wsmv.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wsmv.com/"
+      ]
+    },
+    "wtae.com": {
+      "domain": "wtae.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wtae.com/"
+      ]
+    },
+    "wtoc.com": {
+      "domain": "wtoc.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wtoc.com/"
+      ]
+    },
+    "wtva.com": {
+      "domain": "wtva.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wtva.com/"
+      ]
+    },
+    "wtvy.com": {
+      "domain": "wtvy.com",
+      "country": "United States",
+      "basis": "curated_local_publisher_market",
+      "references": [
+        "https://wtvy.com/"
+      ]
+    },
+    "wvtm13.com": {
+      "domain": "wvtm13.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wvtm13.com/"
+      ]
+    },
+    "wwaytv3.com": {
+      "domain": "wwaytv3.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wwaytv3.com/"
+      ]
+    },
+    "wxii12.com": {
+      "domain": "wxii12.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wxii12.com/"
+      ]
+    },
+    "wyff4.com": {
+      "domain": "wyff4.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://wyff4.com/"
+      ]
+    },
+    "yahoo.com": {
+      "domain": "yahoo.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://yahoo.com/"
+      ]
+    },
+    "yen.com.gh": {
+      "domain": "yen.com.gh",
+      "country": "Ghana",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://yen.com.gh/"
+      ]
+    },
+    "yoursourceone.com": {
+      "domain": "yoursourceone.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://yoursourceone.com/"
+      ]
+    },
+    "abc7ny.com": {
+      "domain": "abc7ny.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abc7chicago.com": {
+      "domain": "abc7chicago.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abc7news.com": {
+      "domain": "abc7news.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abc11.com": {
+      "domain": "abc11.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "abc30.com": {
+      "domain": "abc30.com",
+      "country": "United States",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://abcotvs.com/"
+      ]
+    },
+    "stv.tv": {
+      "domain": "stv.tv",
+      "country": "United Kingdom",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://www.stvplc.tv/contact"
+      ]
+    },
+    "vnexpress.net": {
+      "domain": "vnexpress.net",
+      "country": "Vietnam",
+      "basis": "curated_publisher_market",
+      "references": [
+        "https://vnexpress.net/"
+      ]
+    }
+  }
+}

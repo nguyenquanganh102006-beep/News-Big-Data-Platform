@@ -35,9 +35,12 @@ def _select_field(members, field):
         mentions.append({"article_key": article["article_key"], "value": article.get(field),
                          "field_updated_at": stamp, "source_conflict": conflict,
                          "published_at": article.get("published_at") or stamp})
+        if field=='country':
+            mentions[-1]['country_method']=article.get('country_method') or 'legacy_text_context'
+            mentions[-1]['assumed']=article.get('country_method')=='publisher_default'
     if not mentions:
         return None, [], False
-    rank = lambda item: (item["field_updated_at"], item["published_at"])
+    rank = lambda item: (not item.get('assumed',False), item["field_updated_at"], item["published_at"])
     newest_rank = max(map(rank, mentions))
     newest = [item for item in mentions if rank(item) == newest_rank]
     values = {str(item["value"]).strip().casefold() for item in newest}
@@ -69,6 +72,8 @@ def aggregate_members(members: list[dict], fallback_province=None) -> dict:
         value,evidence[field],conflict=_select_field(members,field)
         result[field]=value
         if conflict:reasons.append('conflicting_'+field)
+    if any(v.get('selected') and v.get('assumed') for v in evidence.get('country',[])):
+        reasons.append('country_assumed_from_publisher')
     if not result['province']:
         result['location_full']=', '.join(dict.fromkeys(result[field] for field in
             ('road','city','region','country') if result[field]))

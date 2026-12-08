@@ -76,7 +76,7 @@ def prepare_article(row: dict, reference: str = "") -> dict:
         "payload": json_text(row), "input_fingerprint": fingerprint(row),
         "reference": reference, "reasons": reasons,
     }
-    for field in ('country','region','city','road','incident_date','incident_time_text','language'):
+    for field in ('country','region','city','road','incident_date','incident_time_text','language','country_method','publisher_country'):
         value=row.get(field)
         if value is not None and not isinstance(value,str):
             raise ValueError(f'{reference}: {field} must be text or null')

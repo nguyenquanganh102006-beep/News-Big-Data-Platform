@@ -502,10 +502,11 @@ def _extract_vietnamese(title: str | None, description: str | None = None,
 
 
 def extract_accident(title: str | None, description: str | None = None,
-                     content: str | None = None, *, language='vi', published_at=None) -> AccidentExtraction:
+                     content: str | None = None, *, language='vi', published_at=None, source=None) -> AccidentExtraction:
     if language == 'en':
         from .english import extract_english
-        return extract_english(title, description, content, published_at=published_at)
+        from .publisher_country import apply_publisher_country
+        return apply_publisher_country(extract_english(title, description, content, published_at=published_at),source)
     if language != 'vi':
         return AccidentExtraction(review_reasons=['unsupported_extraction_language'])
     primary=clean_text(title)+'. '+clean_text(description)
@@ -572,6 +573,8 @@ def extract_accident(title: str | None, description: str | None = None,
         result.country=result.region=result.city=result.road=result.location_text=None
         result.province=result.district=result.ward=None
         result.incident_date=result.incident_time_text=None
+    from .publisher_country import apply_publisher_country
+    apply_publisher_country(result,source)
     return result
 
 
@@ -607,7 +610,8 @@ def extract_frame(frame: pl.DataFrame, article_locations: list[ArticleLocation] 
             extraction=AccidentExtraction(review_reasons=['upstream_scope_excluded'])
         else:
             extraction = extract_accident(row["title"], row.get("description"), row.get("content"),
-                                          language=row.get('language') or 'vi', published_at=row.get('pub_date') or row.get('published_at'))
+                                          language=row.get('language') or 'vi', published_at=row.get('pub_date') or row.get('published_at'),
+                                          source=row.get('source') if row.get('accident_label') in (None,'accident') else None)
         if "content" in row and not clean_text(row.get("content")):
             extraction.review_reasons.append("missing_body")
         if row.get("accident_label") == "uncertain":
@@ -616,6 +620,8 @@ def extract_frame(frame: pl.DataFrame, article_locations: list[ArticleLocation] 
             apply_article_location(extraction, article_locations[index])
             if extraction.province:
                 extraction.country, extraction.region = 'Vietnam', extraction.province
+                extraction.country_method='article_dateline'
+                extraction.review_reasons=[reason for reason in extraction.review_reasons if reason!='country_assumed_from_publisher']
                 extraction.location_text = ', '.join(v for v in (extraction.ward, extraction.district, extraction.province) if v)
                 proof=extraction.evidence.get('province_dateline') or extraction.evidence.get('province') or [extraction.province]
                 for key in ('country','region','location_text'):

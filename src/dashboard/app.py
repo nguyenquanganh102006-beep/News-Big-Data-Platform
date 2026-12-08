@@ -10,6 +10,11 @@ st.markdown("""<style>
 h1,h2,h3 {letter-spacing:-.035em}
 .eyebrow {color:#167c80;font-weight:700;letter-spacing:.18em;font-size:12px}
 .intro {color:#60718a;font-size:16px;margin-bottom:24px}
+.block-container {max-width:1560px;padding-top:2rem}
+[data-testid="stMetric"] {box-shadow:0 3px 14px #14263d05}
+[data-testid="stDataFrame"], [data-testid="stVegaLiteChart"] {border-radius:12px;overflow:hidden}
+button {transition:background-color .15s ease,box-shadow .15s ease}
+@media (prefers-reduced-motion:reduce) {button {transition:none}}
 </style>""", unsafe_allow_html=True)
 
 LABELS = {"accident": "Tai nạn", "uncertain": "Cần xem xét", "not_accident": "Không phải tai nạn",
@@ -23,6 +28,9 @@ REASONS = {
     'mixed_primary_topics':'Bài trộn nhiều chủ đề chính',
     'conflicting_road_incident_scope':'Thông tin về phạm vi tai nạn đường bộ mâu thuẫn',
     'country_missing':'Thiếu quốc gia của hiện trường',
+    'country_assumed_from_publisher':'Quốc gia mặc định theo nguồn báo',
+    'publisher_country_conflicts_with_text':'Quốc gia của nguồn báo không khớp địa danh trong bài',
+    'publisher_country_needs_geo_review':'Cần đối chiếu địa danh trước khi dùng quốc gia của nguồn báo',
     'region_or_city_missing':'Thiếu vùng/bang hoặc thành phố của hiện trường',
     'upstream_scope_uncertain':'Bộ lọc chưa xác nhận phạm vi tai nạn',
     'upstream_scope_excluded':'Ngoài phạm vi · không tính vào sự kiện',
@@ -71,6 +79,11 @@ def table(frame, columns=None, key=None):
         if column in frame:
             frame[column]=frame[column].fillna('').map(lambda value:' · '.join(
                 {'en':'Tiếng Anh','vi':'Tiếng Việt'}.get(v,v) for v in str(value).split(' | ')))
+    if 'country_method' in frame:
+        frame['country_method']=frame['country_method'].map(lambda value:{
+            'text_context':'Nội dung bài báo','gazetteer_context':'Đối chiếu địa danh',
+            'article_dateline':'Địa danh đầu bài','publisher_default':'Mặc định theo nguồn báo'
+        }.get(value,value))
     st.dataframe(frame, hide_index=True, width="stretch", key=key,
                  column_config={"url": st.column_config.LinkColumn("Mở bài báo"),
                                 "link": st.column_config.LinkColumn("Mở bài báo"),
@@ -80,6 +93,7 @@ def table(frame, columns=None, key=None):
                                 "district": "Quận/huyện", "article_count": "Số bài",
                                 "event_id": "Mã vụ", "ward": "Xã/phường", "location_full": "Địa điểm",
                                 'country':'Quốc gia','region':'Vùng / bang','city':'Thành phố','road':'Đường',
+                                'country_method':'Căn cứ quốc gia','publisher_country':'Quốc gia của nguồn báo',
                                 'incident_date':'Ngày xảy ra (nếu biết)','language':'Ngôn ngữ','languages':'Ngôn ngữ nguồn tin',
                                 "vehicles_involved": "Phương tiện liên quan",
                                 "first_published_at": "Ghi nhận đầu tiên trên báo",

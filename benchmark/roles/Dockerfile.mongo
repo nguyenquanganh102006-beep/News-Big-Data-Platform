@@ -1,0 +1,4 @@
+# Build separately, only outside measured jobs. Do not replace roles-v1.
+ARG BASE_IMAGE=news-role-worker:roles-v1
+FROM ${BASE_IMAGE}
+RUN pip install --no-cache-dir pymongo==4.11.3 dnspython==2.7.0

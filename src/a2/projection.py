@@ -30,10 +30,11 @@ def stream_projection(paths, catalog, destination, config=None):
         try:
             repo.initialize()
             repo.connection.execute("SET threads=2")
-            repo.connection.execute("SET memory_limit='1GB'")
+            repo.connection.execute("SET memory_limit='2GB'")
+            repo.connection.execute("SET preserve_insertion_order=false")
             repo.connection.execute("BEGIN")
             stored, decisions = {}, {}
-            for article in incoming:
+            for index, article in enumerate(incoming, 1):
                 key = article["article_key"]
                 repo.insert_article(article)
                 stored[key] = article
@@ -47,6 +48,13 @@ def stream_projection(paths, catalog, destination, config=None):
                     event_id = repo.save_assignment(article, decision, service.config_id, model.fingerprint)
                     repo.refresh_event(event_id, stored)
                 decisions[key] = (kind, event_id)
+                # Private staging remains unpublished until the complete run
+                # passes accounting. Bound transaction memory for wide bodies.
+                if index % 100 == 0:
+                    repo.connection.execute("COMMIT")
+                    repo.connection.execute("CHECKPOINT")
+                    print(f"[Stream matching] {index}/{len(incoming)}", flush=True)
+                    repo.connection.execute("BEGIN")
             repo.connection.execute("COMMIT")
             # The database is still private staging. Commit bounded receipt
             # chunks instead of duplicating a year of JSON in Python/Arrow/RAM.
@@ -58,13 +66,14 @@ def stream_projection(paths, catalog, destination, config=None):
                     repo.connection.execute('INSERT INTO stream_receipts SELECT article_key,status,raw_payload,event_id,current_timestamp FROM receipt_batch')
                     repo.connection.execute('COMMIT')
                 finally:repo.connection.raw.unregister('receipt_batch')
-            receipts=[]
+            receipts=[];chunks=0
             for row in catalog.iter_rows(named=True):
                 decision=decisions.get(row['article_key'],(row['accident_label'],None))
                 receipts.append({'article_key':row['article_key'],'status':decision[0],
                                  'raw_payload':json_text(row),'event_id':decision[1]})
                 if len(receipts)>=1024:
-                    flush(receipts);receipts=[]
+                    flush(receipts);receipts=[];chunks+=1
+                    if chunks%8==0:repo.connection.execute('CHECKPOINT')
             if receipts:flush(receipts)
             stats["counts"] = repo.counts()
             stats["receipts"] = catalog.height

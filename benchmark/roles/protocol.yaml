@@ -1,0 +1,30 @@
+{
+  "version": "roles-v1",
+  "status": "pre-main-measurement",
+  "execution_order": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
+  "selection": {
+    "primary_improvement_min_fraction": 0.15,
+    "secondary_regression_max_fraction": 0.10,
+    "main_repetitions": 5,
+    "max_repetitions_if_noisy": 10,
+    "correctness_required": true,
+    "retain_baseline_when_inconclusive": true,
+    "business_priority": ["correctness_and_durability", "fresh_news_latency", "history_rebuild", "operational_complexity"],
+    "freshness_target_seconds": null,
+    "freshness_note": "Calibrate baseline, freeze operational target before main comparison; never invent a product SLA from the smoke test."
+  },
+  "resources": {"worker_cpus": 2, "worker_memory_limit_mb": 5120, "broker_memory_limit_mb": 768, "parallel_trials": 1, "low_free_memory_note": "Smoke may use a smaller separately recorded budget; not eligible for main ranking."},
+  "profiles": {
+    "delivery-core": "transport and shared compact transform only; no NLP claim",
+    "business-full": "normalization, history dedup, scope classification, extraction, embeddings, both matching projections, private serving generation"
+  },
+  "workloads": {
+    "W0": {"size": 500, "seed": 20261201, "purpose": "schema and full-business smoke", "accident_target_fraction": 0.20, "uncertain_target_fraction": 0.40},
+    "W1": {"sizes": [1000, 10000], "release_rates_per_second": [1, 50, 200], "note": "1/s operational replay; 50/200 core pressure. Freeze calibrated full-business rates after baseline."},
+    "W2": {"sizes": [10000, 50000], "release": "burst"},
+    "W3": {"size": "all_frozen_history"},
+    "W4": {"size": "all_confirmed_matching_inputs", "input_kind": "Silver, matching-only"},
+    "W5": {"cases": ["duplicate_delivery", "same_url_update", "late_article", "malformed_message", "consumer_before_commit", "consumer_after_commit_before_ack", "broker_restart", "publication_interruption"]},
+    "W6": {"concurrent_readers": [1, 5, 10], "with_background_updates": true}
+  }
+}
