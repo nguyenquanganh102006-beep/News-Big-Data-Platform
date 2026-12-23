@@ -54,6 +54,11 @@ class CertifiedReference:
         self.result=json.loads((self.trial/'result.json').read_text())
         self.identity=None;self.metadata=None;self.directory=None
         result=self.result
+        # W3 requires re-running normalization on every rejected record. Its
+        # full-history report requires known_invalid_rows_checked from this run.
+        self.full_history = result.get('workload')=='W3-238106-s20261201-frozen-v1'
+        if self.full_history:
+            return
         if not (result.get('manual_review_overrides') and result.get('dataset_sha256') and result.get('auxiliary_manifest_sha256')):
             return  # Legacy diagnostics use the original fresh-reference route.
         from auxiliary import activate_frozen
@@ -152,6 +157,8 @@ class CertifiedReference:
 
     def publish(self,validation):
         self.assert_sources()
+        if self.full_history:
+            return {'enabled':False,'reason':'Fresh W3 normalization and Gold verification per trial'}
         if self.identity is None:return {'enabled':False,'reason':'Legacy result lacks exact identity'}
         if self.hit:return {'hit':True,'identity_sha256':identity_hash(self.identity)}
         assert validation['passed'] and {row['name'] for row in validation['checks']}=={'reference','serving','ui','gold'}

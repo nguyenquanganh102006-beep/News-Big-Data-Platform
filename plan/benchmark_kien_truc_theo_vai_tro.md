@@ -2,6 +2,8 @@
 
 Ngày lập: 01/12/2026. Dự án: News Big Data Platform.
 
+[Theo dõi tiến độ benchmark và thời gian từng lượt P6](tien_do_benchmark.md)
+
 ## 1. Mục tiêu và kết quả cần đạt
 
 Thử các phương án trong bộ slide theo từng vai trò, thay một thành phần mỗi vòng; chọn ứng viên dựa trên số đo và nhu cầu của dự án. Sau mỗi vòng, kiểm chứng toàn luồng trước khi dùng cấu hình thắng làm baseline vòng tiếp theo. Cuối cùng, kiểm tra tương tác giữa các thành phần và so với A2 ban đầu.

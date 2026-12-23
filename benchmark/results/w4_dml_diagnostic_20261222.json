@@ -1,0 +1,16 @@
+{
+  "reference": "19fc243b5812e3dde87ba3598c04db9e1d5190082ab8e5f39a33c65f89bfa66d",
+  "articles": 3228,
+  "unique_texts": 3170,
+  "chunks": 10265,
+  "encoded": 10265,
+  "elapsed_s": 32.6565834999783,
+  "device": "RTX 4050 Laptop GPU",
+  "provider": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "ort": "1.23.0",
+  "max_abs_delta_128": 0.002159370109438896,
+  "ranking_eligible": false
+}

@@ -1,0 +1,55 @@
+{
+  "trial_id": "P6-mixed-ad6ab8515555",
+  "proof": "cf9c5998282652dcb079d3292ede5c8e83a006705d29b5e12532529c7c4e3f9f",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "counts": {
+    "articles": 3227,
+    "events": 1495,
+    "links": 1531,
+    "reviews": 1696
+  },
+  "answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+  "metrics": {
+    "live_send_to_visible_s": {
+      "n": 1000,
+      "p50": 1349.1853985929993,
+      "p95": 1439.177457965001,
+      "p99": 1447.1854672490008,
+      "max": 1449.1854878059967
+    },
+    "offered_schedule_lag_s": {
+      "n": 1000,
+      "p50": 0.00024513600510545075,
+      "p95": 0.01109024400210501,
+      "p99": 1.0797424169999488,
+      "max": 3.0797075190043017
+    },
+    "above_60s": 1000,
+    "peak_pending": 1000,
+    "history_visible_s": 1449.1856252610014,
+    "last_live_visible_s": 1449.1856252610014,
+    "drain_s": 1249.3852014629956,
+    "sends_during_history": 1000,
+    "active_s": 1449.1856252610014,
+    "live_new_keys": 1000
+  },
+  "cuts": [
+    {
+      "end": 238106,
+      "live": 1000,
+      "reused": false,
+      "project_to_poll_s": 1245.1254484500023,
+      "dashboard_read_s": 3.3943681259988807
+    }
+  ],
+  "p95_observation": {
+    "offset": 237156,
+    "end": 238106,
+    "total_s": 1439.177457965001,
+    "send_to_project_s": 190.65764138899976,
+    "project_to_poll_s": 1245.1254484500023,
+    "dashboard_read_s": 3.3943681259988807
+  },
+  "ranking_eligible": false,
+  "scope": "Single pilot, verified against sequential journal and retained Gold. Cross-strategy comparison pending."
+}

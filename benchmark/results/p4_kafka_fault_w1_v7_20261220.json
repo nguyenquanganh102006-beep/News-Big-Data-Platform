@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "trial_id": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+  "topic": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+  "phases": {
+    "stage": {
+      "topic": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+      "phase": "stage",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+      "control": {
+        "origin": "P0-A2-live-140639-8f85f5",
+        "archive_sha256": "e4a536f80c2ad34786934cc03e7db1f9035d33daef280c49d957452d65c6bd86",
+        "journal_sha256": "af5c9240a4a4114ed793fe5f72d61849bdb183167e54e74d60eef76925687167",
+        "committed": 1000,
+        "signature": {
+          "deliveries_sha256": "116814135b0b5d7336bbf74c63d3291e0357a578553d1eca64db1e7a64f9c985",
+          "facts_sha256": "018bce600a9598fd7979c95662730ec9036db31519796f99556c35a43b27fdd0"
+        }
+      },
+      "timeout": {
+        "method": "caller deadline before linger flush",
+        "elapsed_s": 0.1232636860004277,
+        "delivered_before_retry": true,
+        "revision": 1,
+        "articles": 1,
+        "messages": 2,
+        "quarantined": 0
+      },
+      "committed": 1,
+      "messages": 1,
+      "exit_code": 0,
+      "sha256": "b99c65147098131bf219cc667946d131202ebc50e44e35505d2461ffe67d6a0e"
+    },
+    "before_journal": {
+      "topic": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+      "phase": "before_journal",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+      "committed": 1,
+      "messages": 1,
+      "last_offset": 512,
+      "pid": 1,
+      "exit_code": 75,
+      "sha256": "17c0d7eb19af1cf8c56512a5c656cc53f5140f3c290a8dd60e9df6b7dcd39af7"
+    },
+    "after_journal": {
+      "topic": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+      "phase": "after_journal",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+      "committed": 1,
+      "messages": 513,
+      "last_offset": 512,
+      "pid": 1,
+      "exit_code": 75,
+      "sha256": "61d7f441cb18d209c248d9cd27e9f668d4944e2eef5988430a9033c3af05fcba"
+    },
+    "verify": {
+      "topic": "p4-fault-44a54c450a8441279e0d3b30ddbd86b2",
+      "phase": "verify",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+      "signature": {
+        "deliveries_sha256": "116814135b0b5d7336bbf74c63d3291e0357a578553d1eca64db1e7a64f9c985",
+        "facts_sha256": "018bce600a9598fd7979c95662730ec9036db31519796f99556c35a43b27fdd0"
+      },
+      "replayed_after_crash": 512,
+      "independent_replay": 1000,
+      "committed": 1000,
+      "messages": 1000,
+      "exit_code": 0,
+      "sha256": "df72f5fbe12fd069aa39cbc931d0c0df04b9dd3c3a157e0156057ef22c2c50fa"
+    }
+  },
+  "image_id": "sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed",
+  "worker_image": "sha256:d19ad2290696b69c5d8309f8066ecc147e73c67d1e2d5802e63e126498caf395",
+  "scope": "Single-node Kafka journal and offset recovery. No replicated HA or dashboard timing.",
+  "container": "d288b140dc5071ed7e3b79cccab9ea3ad207348680bff03549a96944e58e3c11",
+  "volume": "a3fe9abfc4848256394b5740cb44c2c126092918e7644dca745bc79e594d0b26",
+  "first_start": "2026-12-19T21:52:16.534969029Z",
+  "second_start": "2026-12-19T21:53:28.804891504Z",
+  "recovery_verified": true,
+  "cleanup_exit_code": 0,
+  "production_pointer_unchanged": true,
+  "business_source_unchanged": true,
+  "fixture_unchanged": true,
+  "baseline_image_unchanged": true,
+  "harness_sha256": {
+    "compose_elastic.yaml": "f66de7713884fc8c5696c6db1ea689089522ff08f0f50f6883aedcaad0280057",
+    "compose_kafka_fault.yaml": "bae0038ee21726c1691ff7c4f4e8a0356b7e904c8715b98952dae5938a46e0ad",
+    "compose_presto.yaml": "6ada97956a6bb8b1aff0d20b5da859816f74af6ab72d18b58af6e3867d8167a8",
+    "dashboard_queries.py": "93139a29ecf168e80953e7510ff5e38c3f5f0e0b922c6ef73db6ff78d0c26273",
+    "elastic_probe.py": "d50e16c2d64b19655f3fb169cff530e74c746e766aadaae21bfe6270181eaebf",
+    "elastic_titles.py": "3e63757271919e7309bcfa4cdc5fdf9469f3836bad6bbb1077faf287a3b4bae5",
+    "kafka_fault_lifecycle.py": "6ea7dbe415526f6f62a1e51ac7b5394b3e3adc61e45c1d6735cc7b7e15410e39",
+    "kafka_recovery.py": "7ce1727a2d80f5eca496944abca8cd2378bd457dbbb761152e4986efa7990f0f",
+    "presto_probe.py": "557f822cf263c8df5bbb0ed7b289b479bb2111106a9f2971e023e770f3816943",
+    "presto_queries.py": "00acfc2652737e19bffceffb2f3ab62d112510707c5be46b01a49a90b821c6c0",
+    "query_pack.py": "1cb08ffcabd71be78f2a4a8b7913d895b70840272fe4387aabc1553ad53c9544",
+    "query_service.py": "ae1433b9e7c24d1379cd53bbb8b80a4bd5a67b23b9cf89c5a547a6e832e9ef26",
+    "replay_clock.py": "8c35dd0e21dab12963644919bfa94f387a784bc8dc55cc2db6b44a52c7096fe5",
+    "replay_generations.py": "0509c14e072a0e95bad50831170a1bd67f989735bb1abfe0891723d71d1192ce",
+    "replay_inputs.py": "13af49dc4438e9a7f4522fdb04514917b6b653fd31a3524efc0bf45726cf863a",
+    "replay_ledger.py": "f3e2af3d04a770d2d184a40de22776d09c5d24551e5d73d1f4cd3e6aa31ddff1",
+    "replay_w5.py": "fc4484d3aedd242ddc9a23a218ad5f22b5cb3b03141d91f81abc60232ea5f23d"
+  }
+}

@@ -30,6 +30,23 @@ class InlineContext:
 
 
 class SparkContractTests(unittest.TestCase):
+    def test_multiple_blocks_preserve_global_duplicates_and_short_tail(self):
+        raw = pl.DataFrame([dict(source='vnexpress', title='Hai xe tải va chạm tại Hà Nội',
+                                 description='Vụ tai nạn xảy ra trên đường Nguyễn Trãi.', content='',
+                                 link=f'https://vnexpress.net/article-{i}.html',
+                                 pub_date='2026-11-30T03:05:06+00:00') for i in range(5)])
+        frame = input_frame(raw,'isolated-unit-fixture')
+        adapter = SparkProcessor.__new__(SparkProcessor)
+        adapter.spark = SimpleNamespace(sparkContext=InlineContext())
+        adapter.transport_rows, adapter.partitions, adapter.calls = 2, 2, []
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for current in (frame,frame.reverse()):
+                expected,_ = prepare(current,root/'reference',enrich=False)
+                actual,_ = adapter.prepare(current,root/'candidate',enrich=False)
+                self.assertTrue(compare(expected,actual)['passed'])
+            self.assertEqual([entry['dirty'] for entry in adapter.calls],[5,0])
+
     def test_real_row_kernel_preserves_string_and_datetime_dates_through_ipc_and_cache(self):
         raw = pl.DataFrame([dict(source='vnexpress', title='Hai xe tải va chạm tại Hà Nội, một người chết',
                                 description='Vụ tai nạn xảy ra sáng nay trên đường Nguyễn Trãi.', content='',

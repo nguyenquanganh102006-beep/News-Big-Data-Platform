@@ -42,7 +42,12 @@ def run(args):
     dataset = experiment/'datasets'/args.dataset
     metadata = json.loads((dataset/'manifest.json').read_text(encoding='utf-8'))
     assert digest(dataset/'raw.parquet') == metadata['raw_sha256']
-    raw = pl.read_parquet(dataset/'raw.parquet')
+    layout_metrics = None
+    if getattr(args, 'layout_trial', None):
+        from layout_replay import load
+        raw, layout_metrics = load(experiment, metadata, checkpoint['core_sha256'], args)
+    else:
+        raw = pl.read_parquet(dataset/'raw.parquet')
     input_validation = dataset/'input_validation.json'
     if input_validation.exists():
         validation = json.loads(input_validation.read_text(encoding='utf-8'))
@@ -52,7 +57,8 @@ def run(args):
     else:
         keys = pl.read_parquet(dataset/'reference.parquet', columns=['article_key'])['article_key'].to_list()
         expected_quarantine = 0
-    trial_id = 'P1-bulk-'+args.processor+'-'+datetime.now(timezone.utc).strftime('%H%M%S')+'-'+uuid4().hex[:6]
+    prefix = 'P2-replay-' if layout_metrics else 'P1-bulk-'
+    trial_id = prefix+args.processor+'-'+datetime.now(timezone.utc).strftime('%H%M%S')+'-'+uuid4().hex[:6]
     trial = Path(args.work_root)/experiment.name/trial_id
     trial.mkdir(parents=True)
     artifact = experiment/'runs'/trial_id
@@ -90,6 +96,9 @@ def run(args):
               'input_rows': raw.height, 'expected_quarantine': expected_quarantine,
               'harness_sha256': freeze_harness(trial)}
     result['driver_file']='processor_backfill_trial.py'
+    if layout_metrics:
+        result.update(profile='P2-raw-layout-replay', purpose='storage-replay',
+                      layout=layout_metrics, storage_backend=layout_metrics['backend'])
     result['driver_lineage']={'parent':'bulk_trial.py','parent_sha256':'ed8d6cd0a606bda17eae89ec710353e2d04b34c7d556e3014fda4dd4f9790139','change':'Generic SDK selection/CLI, explicit wall window and failed-cleanup evidence; business/timer/publication/replay path retained'}
     result['runtime'] = {'python': sys.version, 'platform': platform.platform(),
                          'container_hostname': platform.node(),
@@ -169,6 +178,13 @@ def run(args):
             result['duration_s'] = finished-start
             result['drain_and_publish_seconds'] = result['duration_s']-result['enqueue_seconds']
             result['end_to_end_including_engine_setup_s'] = finished-setup_started
+            if layout_metrics:
+                result['storage_and_pipeline_seconds'] = (
+                    layout_metrics['filesystem_setup_seconds'] + layout_metrics['verified_read_seconds']
+                    + result['end_to_end_including_engine_setup_s'])
+                result['storage_timer_scope'] = ('Sum of filesystem setup, file checksum/read/order restoration '
+                    'and pipeline setup through private publish. Excludes independent logical verification, '
+                    'evidence packaging, replay check and post-validation.')
             result['container_cpu_seconds'] = cpu_end-cpu_start if cpu_start is not None else None
             result['container_cpu_seconds_including_setup'] = cpu_end-setup_cpu_started if setup_cpu_started is not None else None
             catalog = pl.read_parquet(trial/'silver/catalog.parquet')
@@ -225,4 +241,6 @@ if __name__ == '__main__':
     parser.add_argument('--bootstrap', default='kafka:9092')
     parser.add_argument('--work-root', default='/work')
     parser.add_argument('--repetition', type=int, default=0)
+    parser.add_argument('--layout-trial')
+    parser.add_argument('--layout-sha256')
     run(parser.parse_args())

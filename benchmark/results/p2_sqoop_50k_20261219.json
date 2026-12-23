@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "candidate": "sqoop-1.4.7",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset": "W2-50000-s20261201-frozen-v1",
+  "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+  "rows": 50000,
+  "images": {
+    "news-role-worker:roles-hdfs-v1": "sha256:75df460214c53afdeed3b433d5210d993128b3aa7ec4a5f79106b24c61172e00",
+    "postgres:16.6-bookworm": "sha256:557fea37a744d5f4c8faab304b0a90858b53ab119735a88c131fd19dab802f36",
+    "news-role-worker:roles-sqoop-v1": "sha256:bc4c5a8e6eceed6a898be2e56f9ddaff69871a1640e184b873de4750cc265d28"
+  },
+  "source_files": {
+    "compose_hadoop.yaml": "714c444576e0a2f62f6dfd3687148fe571da52796d4c94f04d8d4971f33ddf14",
+    "compose_serving.yaml": "c92b868654dffc2d0326deb998b8533c6084d6ff4f927e16c6b9bba38e2ac317",
+    "compose_sqoop.yaml": "de8da5542f7c5cd0564126f0bb86f7dd00130035eb233d76622a2e1701118c65",
+    "sqoop_series.py": "21a1c524d032270608864d52a16d13761e3f44aa0c2abeccce40be802c8d9246",
+    "sqoop_probe.py": "7f3945c3a4a0f7830712b15bf90d301df1bb1ae7da0b1f2540b550f3b93c621c",
+    "Dockerfile.sqoop": "2ac932e1f662c873969518370c6995d8cf35acf7339f102d1d154438401ded09",
+    "file_formats.py": "5408a0943ed469d2a9a1528e160c04c5d03e39f52578010b8d9f593ce7ffdfe8"
+  },
+  "trials": [
+    {
+      "jobs": {
+        "import": "job_local614093830_0001",
+        "export": "job_local1227367048_0001"
+      },
+      "validation_sha256": "6831d789d46090deb9e6d85b6ce9989793d716191ac9096320e8a5e1c12dca6a",
+      "trial_id": "P2-sqoop-64cad92c96ad473e9aa5d3f8907d204e",
+      "repetition": 1,
+      "import": {
+        "seconds": 7.596613701000024,
+        "log_sha256": "1ff8af21a8aab8c907b3910a4cf4264bbe1d3472c739202773469a760920c129",
+        "rows_per_s": 6581.880028125948,
+        "hdfs_bytes_per_s": 6854177.40711834
+      },
+      "export": {
+        "seconds": 7.896434308000607,
+        "log_sha256": "6485e021db6a6153359312e0bc0ca5352ddcbcef16d6dedb7b6846b90ad3f5d1",
+        "rows_per_s": 6331.971881199642,
+        "hdfs_bytes_per_s": 6593930.370223501
+      },
+      "logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+      "hdfs_bytes": 52068538,
+      "column_map": {
+        "field_0": "source",
+        "field_1": "title",
+        "field_2": "description",
+        "field_3": "content",
+        "field_4": "link",
+        "field_5": "pub_date",
+        "field_6": "collected_at",
+        "field_7": "system_created_at",
+        "field_8": "_body_observed_at",
+        "field_9": "_bronze_observed_at"
+      }
+    },
+    {
+      "jobs": {
+        "import": "job_local1089338812_0001",
+        "export": "job_local533236834_0001"
+      },
+      "validation_sha256": "2aca5ca7544d923e986de6a57b6b9d81e31480195491e5b9f6c2cc447975e72f",
+      "trial_id": "P2-sqoop-3c14d30b0a194464a5f29c3d9bfe02bb",
+      "repetition": 2,
+      "import": {
+        "seconds": 5.834849562999807,
+        "log_sha256": "b7669c90323f886fc9433550444ee7020a509142278319ee58368574387a8be6",
+        "rows_per_s": 8569.201221066965,
+        "hdfs_bytes_per_s": 8923715.588175435
+      },
+      "export": {
+        "seconds": 6.992729766001503,
+        "log_sha256": "477aa54471db37410841173cb616ba52866d62a681ddb6cc745af6e9185e1ab1",
+        "rows_per_s": 7150.283461989178,
+        "hdfs_bytes_per_s": 7446096.123027101
+      },
+      "logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+      "hdfs_bytes": 52068538,
+      "column_map": {
+        "field_0": "source",
+        "field_1": "title",
+        "field_2": "description",
+        "field_3": "content",
+        "field_4": "link",
+        "field_5": "pub_date",
+        "field_6": "collected_at",
+        "field_7": "system_created_at",
+        "field_8": "_body_observed_at",
+        "field_9": "_bronze_observed_at"
+      }
+    },
+    {
+      "jobs": {
+        "import": "job_local1942692812_0001",
+        "export": "job_local2046818899_0001"
+      },
+      "validation_sha256": "7157b0303dbc01cc7d4e677be46a53dba6a940850fe12dc95d056caa2d2d2444",
+      "trial_id": "P2-sqoop-573c727aa5b24f66adf54c143322bc31",
+      "repetition": 3,
+      "import": {
+        "seconds": 7.045994930000234,
+        "log_sha256": "df5eb224bf9d34c59d4c60c7f8cac45ca9ef072547939eee87d36ef2861f499c",
+        "rows_per_s": 7096.2299145449915,
+        "hdfs_bytes_per_s": 7389806.339244452
+      },
+      "export": {
+        "seconds": 6.5878790429997025,
+        "log_sha256": "306eb7973aec411ad74f7164e19a64f0dab0e171aa45c85ba7a4a4651e5dc6ff",
+        "rows_per_s": 7589.696118226416,
+        "hdfs_bytes_per_s": 7903687.614806493
+      },
+      "logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+      "hdfs_bytes": 52068538,
+      "column_map": {
+        "field_0": "source",
+        "field_1": "title",
+        "field_2": "description",
+        "field_3": "content",
+        "field_4": "link",
+        "field_5": "pub_date",
+        "field_6": "collected_at",
+        "field_7": "system_created_at",
+        "field_8": "_body_observed_at",
+        "field_9": "_bronze_observed_at"
+      }
+    },
+    {
+      "jobs": {
+        "import": "job_local1126132780_0001",
+        "export": "job_local1884030616_0001"
+      },
+      "validation_sha256": "02129c325e06f246ebf919b3952723ac79b6b7daced14dcd828ec9cba77e8759",
+      "trial_id": "P2-sqoop-819035c1674a47ba91825baadb41ca71",
+      "repetition": 4,
+      "import": {
+        "seconds": 5.987613453000449,
+        "log_sha256": "ba119bd7df51496434d90594717e984dce92c225ec9af9e0b5aec489c6c0409e",
+        "rows_per_s": 8350.572459707553,
+        "hdfs_bytes_per_s": 8696041.988800725
+      },
+      "export": {
+        "seconds": 6.237951214001441,
+        "log_sha256": "6032b5b43a64ec19051157b73a101bdc858115356956b12b716ad8f54bc57aa1",
+        "rows_per_s": 8015.452234985762,
+        "hdfs_bytes_per_s": 8347057.5856908215
+      },
+      "logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+      "hdfs_bytes": 52068538,
+      "column_map": {
+        "field_0": "source",
+        "field_1": "title",
+        "field_2": "description",
+        "field_3": "content",
+        "field_4": "link",
+        "field_5": "pub_date",
+        "field_6": "collected_at",
+        "field_7": "system_created_at",
+        "field_8": "_body_observed_at",
+        "field_9": "_bronze_observed_at"
+      }
+    },
+    {
+      "jobs": {
+        "import": "job_local1640534069_0001",
+        "export": "job_local601316712_0001"
+      },
+      "validation_sha256": "85c5bc46b88f21b78804a6f05fb1ac45433e481b005882f5e2e13c61c0d7eec7",
+      "trial_id": "P2-sqoop-d076c10ba80d4a4d98f757680bdb5522",
+      "repetition": 5,
+      "import": {
+        "seconds": 7.344811443001163,
+        "log_sha256": "7624ef3084a3c5d6b32ccc2465e902e77d227d154447942415e18d913f2bfb89",
+        "rows_per_s": 6807.526699360645,
+        "hdfs_bytes_per_s": 7089159.252633486
+      },
+      "export": {
+        "seconds": 6.755875265998839,
+        "log_sha256": "4cd94ae84f62750f6920081861f5ca00fc77631816dd2970aa2764399efa61bb",
+        "rows_per_s": 7400.9655346423315,
+        "hdfs_bytes_per_s": 7707149.103544291
+      },
+      "logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+      "hdfs_bytes": 52068538,
+      "column_map": {
+        "field_0": "source",
+        "field_1": "title",
+        "field_2": "description",
+        "field_3": "content",
+        "field_4": "link",
+        "field_5": "pub_date",
+        "field_6": "collected_at",
+        "field_7": "system_created_at",
+        "field_8": "_body_observed_at",
+        "field_9": "_bronze_observed_at"
+      }
+    }
+  ],
+  "ranking_eligible": false,
+  "scope": "Local MapReduce single mapper. PostgreSQL to HDFS and back. One tagged Base64 field per text column, SQL nulls preserved. Times include Java and code generation. Exclude setup, decoding and verification.",
+  "medians": {
+    "import": {
+      "seconds": 7.045994930000234,
+      "rows_per_s": 7096.2299145449915,
+      "hdfs_bytes_per_s": 7389806.339244452
+    },
+    "export": {
+      "seconds": 6.755875265998839,
+      "rows_per_s": 7400.9655346423315,
+      "hdfs_bytes_per_s": 7707149.103544291
+    }
+  },
+  "cleanup_exit_code": 0,
+  "production_pointer_unchanged": true,
+  "business_source_unchanged": true,
+  "validation_sha256": "2ef3869f7dc08eb79d1c33cafe07735b0a57db295e69d75edfb0cc78a35f014c"
+}

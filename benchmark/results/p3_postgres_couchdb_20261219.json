@@ -1,0 +1,58 @@
+{
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "expected_counts": {
+    "canonical": {
+      "canonical_accident_event_summary": 1495,
+      "canonical_article_event_summary": 3227,
+      "canonical_article_revisions": 0,
+      "canonical_article_updates": 0,
+      "canonical_articles": 3227,
+      "canonical_event_articles": 1531,
+      "canonical_event_runs": 1,
+      "canonical_event_schema": 1,
+      "canonical_events": 1495,
+      "canonical_match_reviews": 1696
+    },
+    "provisional": {
+      "provisional_accident_event_summary": 1517,
+      "provisional_article_event_summary": 3227,
+      "provisional_article_revisions": 0,
+      "provisional_article_updates": 0,
+      "provisional_articles": 3227,
+      "provisional_event_articles": 1553,
+      "provisional_event_runs": 1,
+      "provisional_event_schema": 1,
+      "provisional_events": 1517,
+      "provisional_match_reviews": 1674
+    }
+  },
+  "checks": {
+    "postgres-logical-fact-control": {
+      "scope": "Actual PostgreSQL full typed Gold import/read and rollback functional gates; views materialized, no live event-writer, W6, crash durability or performance-selection claim",
+      "checks": {
+        "rollback_removed_partial_schema": true,
+        "separate_reader_saw_committed_synthetic": true
+      },
+      "origin": "P1-bulk-polars-182129-908b15",
+      "validation_sha256": "42795a3e835d75a057d91f5c88888261d6a26b58417f8608fc833aec5953c7b7",
+      "lifecycle_sha256": "62106cc96fd421df553a485faa7d64d284fe006ea5686dfbd8c9e28b2d984df7",
+      "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+      "fixture_sha256": "b6746dff4050d6a4283b88ba385aec0f03ce61bffe7a88df7521835868efce8e"
+    },
+    "couchdb-document-fact-control": {
+      "scope": "Full tagged typed document facts and immutable-generation CAS functional gates; source views materialized; not native SQL aggregation, live writer, N5, W6 or crash durability",
+      "checks": {
+        "separate_reader": true,
+        "stale_publication_rejected": true,
+        "bulk_partial_failure_observed": true,
+        "incomplete_generation_hidden": true,
+        "old_generation_still_readable": true
+      },
+      "origin": "P1-bulk-polars-182129-908b15",
+      "validation_sha256": "8c80a8bb2800e4a22b2adb7b09e84455ff85234414a5987ff856a55f0847515a",
+      "lifecycle_sha256": "af3722d96efebb579fba5f4a91423c154f64929d52f777f8f5f1960375a70a30",
+      "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+      "fixture_sha256": "b6746dff4050d6a4283b88ba385aec0f03ce61bffe7a88df7521835868efce8e"
+    }
+  }
+}

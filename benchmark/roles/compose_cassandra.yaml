@@ -1,0 +1,24 @@
+name: news-role-benchmark
+services:
+  cassandra-worker:
+    profiles: ["cassandra"]
+    extends:
+      file: compose.yaml
+      service: worker
+    image: news-role-worker:roles-cassandra-v1
+    build:
+      context: ../..
+      dockerfile: benchmark/roles/Dockerfile.cassandra
+    cpus: 1
+    mem_limit: 2560m
+  serving-cassandra:
+    profiles: ["cassandra"]
+    image: cassandra:4.1.7
+    cpus: 1
+    mem_limit: 2560m
+    environment:
+      CASSANDRA_CLUSTER_NAME: role-benchmark
+      MAX_HEAP_SIZE: 1024M
+      HEAP_NEWSIZE: 200M
+      CASSANDRA_NUM_TOKENS: "16"
+      JVM_EXTRA_OPTS: "-XX:ActiveProcessorCount=1"

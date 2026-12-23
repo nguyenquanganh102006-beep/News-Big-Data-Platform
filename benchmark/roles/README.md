@@ -2,6 +2,53 @@
 
 Kế hoạch: `plan/benchmark_kien_truc_theo_vai_tro.md`.
 
+### P4 Redis List và đối chứng Kafka trên W1
+
+Chạy `simple_service_lifecycle.py --candidate redis-broker --experiment <experiment> --origin W1-1000-s20261201-representative-v1`
+trong chuỗi benchmark. Bài thử dùng Redis riêng, AOF đồng bộ mỗi lần ghi,
+không loại key khi đầy bộ nhớ. Mỗi lượt có một producer và một consumer
+độc quyền. Queue, kho cache và kho Gold dùng các service riêng.
+
+Hai cấu hình của adapter thử nghiệm nhận tối đa 1 hoặc 512 tin mỗi lần.
+Cả hai cùng gán offset theo thứ tự Bronze và lưu dấu vân tay để phát hiện
+gửi lại. Khi ACK, Redis bỏ nội dung tin nhưng giữ dấu vân tay. Chi phí bộ
+nhớ này tăng theo số tin. Replay toàn bộ cần nguồn Bronze.
+
+Đối chứng thứ ba dùng trực tiếp `ArticleQueue.take/ack/recover` cũ. Đầu vào
+được LPUSH dưới dạng chuỗi UTF-8 để giữ nguyên bytes của W1 khi đọc lại.
+Producer cũ chuẩn hóa bài trước khi gửi nên không dùng ở phép đối chiếu này.
+Số thứ tự do bài thử gán sau khi kiểm tra bytes. Redis List cũ không lưu
+offset. Báo cáo tách kết quả journal bình thường khỏi `legacy_recovery_order_gate`.
+Trong kiểm thử mô phỏng, tin 0 đang xử lý được xếp sau tin 1 và 2 khi
+khôi phục. Cần đọc kết quả native trong báo cáo trước khi kết luận về server.
+
+1. Dùng [CLIENT REPLY SKIP](https://redis.io/docs/latest/commands/client-reply/)
+   trên kết nối riêng để bỏ phản hồi của lệnh gửi đầu tiên. Sau timeout,
+   kiểm tra bytes qua kết nối khác rồi gửi lại cùng offset và nội dung.
+2. Cho tiến trình consumer thoát đột ngột trước khi ghi journal. Gửi thêm
+   tin và kiểm tra consumer mới lấy lại các tin cũ theo đúng thứ tự.
+3. Cho consumer thoát sau khi DuckDB commit và trước ACK. Mở lại journal,
+   kiểm tra offset đã xử lý và xác nhận phát lại không tạo thêm bài.
+4. So từng offset, fingerprint, trạng thái và dữ liệu bài với journal
+   Kafka đã lưu của lượt Polars W1. Đối chiếu này chỉ kiểm tra tính đúng.
+   Đo tốc độ cần cùng điều kiện phát và ngân sách tài nguyên.
+
+Bằng chứng nằm trong `broker_checks/<trial>/broker_validation.json`.
+Sau bước này, `broker_restart.py` chuẩn bị hai hàng đợi riêng. Mỗi hàng
+đã ACK tin đầu, đã commit journal nhưng chưa ACK 1 hoặc 512 tin tiếp,
+còn 998 hoặc 487 tin chờ nhận. Worker đóng client và journal trước khi
+lifecycle gửi SIGKILL tới ID đã kiểm tra của riêng container `broker-redis`.
+Sau khi khởi động lại cùng container, worker mới kiểm tra Redis run ID,
+số lượng từng nhóm, thứ tự, khả năng nhận diện retry và dữ liệu journal
+cuối cùng so với Kafka. Hai tệp `restart_stage.json` và
+`restart_validation.json` nằm cạnh báo cáo broker. Kết quả chỉ được tính
+khi lifecycle xác nhận đủ hai giai đoạn, cùng container và mã thoát 137.
+
+Phạm vi này chưa bao gồm mất điện, lỗi giữa các lệnh trong Lua, Silver,
+Gold hay dashboard. Báo cáo
+[24 nhật ký Kafka](../results/w1_journal_audit_rounds_1_3.json) chỉ ghi
+kết quả đối chiếu Kafka của ba vòng streaming.
+
 ### P3 CouchDB — bài thử đã chuẩn bị, chưa chạy dịch vụ thật
 
 `serving_couchdb.py`, `couchdb_fact_probe.py`, `couchdb_fact_lifecycle.py` và `compose_couchdb.yaml` chuẩn bị kiểm toàn bộ typed facts của cả hai Gold trên CouchDB 3.4.2 riêng, một node, không mở host port. Mỗi hàng thành một document có trường mang type tag để giữ SQL NULL/JSON null, Unicode, số và hàng trùng. Đây là control bảo toàn dữ liệu; chưa phải mô hình document tối ưu truy vấn hay thay thế event writer.
@@ -243,3 +290,35 @@ Pressure 50/s `P0-A2-live-123811-2026e6` đã đạt đủ bốn gate/release ch
 `visibility_metrics.py` tính rate thực/p50-p95-p99/drain/đỉnh chờ từ timestamp, gộp các event cùng timestamp để không tạo backlog giả; từ chối duplicate key, số không finite, latency sai hoặc thiếu mẫu. Ba test đã đạt và đã đối chiếu trên dữ liệu pressure 50/s thật. `pressure_summary.py` sẽ chỉ nhận trial đủ bốn gate/release, kiểm SHA archive và entry visibility rồi mới đưa vào báo cáo diagnostic; không gán winner hay suy throughput tối đa từ nominal rate. Cú pháp đã kiểm; summary đầy đủ hai rate còn chờ case 200/s kết thúc.
 
 Pressure 200/s `P0-A2-live-124556-7cdc5b` đã đạt đủ bốn gate/release. Summary thật `summaries/20261202T125158638234Z/pressure_summary.json` kiểm lại SHA toàn archive, entry visibility và p50/p95 của cả hai rate, không có trial bị loại. 200/s thực phát khoảng 200,008/s; p95 first-classified publication 197,162 s; drain sau last send 211,198 s; đỉnh sent-but-not-visible 8.331; trung bình first-send tới last-visible 38,286/s. N1 finite workload có startup/processing/publish/drain, không phải sustainable maximum capacity hay broker lag. Data correctness pass không đổi kết luận có waiting visibility ở tải này. Queue `p0_remaining_functional_v6` đã hoàn tất 11 job; `p1_recovery_gates_v6` đã chạy thật process-tree supervision gate (passed), tiếp các fixture update/recovery theo processor. Chưa có kết luận native engine checkpoint, broker restart/power-loss hay whole-plan completion.
+# Cache kết quả truy vấn Memcached (P5)
+
+`query_cache.py`, `memcached_probe.py` và `compose_memcached.yaml` bổ sung bài thử
+chức năng riêng, chưa phải benchmark N5 hoặc cache production. Memcached dùng
+image `1.6.33-alpine`, không publish cổng; worker 1 CPU/4 GiB và service
+1 CPU/1 GiB. Lifecycle chung chỉ khởi động service của bài thử và stop trong
+`finally`. Không chạy đồng thời với lượt đo processor.
+
+Bài thử lấy Gold đã qua bốn gate, materialize đầy đủ bộ tám truy vấn chuẩn hóa
+vào clone riêng; kiểm cache miss/hit khớp mọi kết quả, giữ NULL/0/Unicode/số
+nguyên lớn. Một generation mới thêm **sự kiện giả lập được ghi rõ** trong clone
+để kiểm đổi phiên bản và old fill đến muộn. Key chứa SHA256 generation bất biến
+và định danh toàn bộ query/parameters. Phiên bản do caller lấy từ snapshot đã
+mở, không lấy từ Memcached. Không áp dụng cách này cho mutable DB với version
+đọc rời transaction rồi tuyên bố snapshot consistency.
+
+Kiểm native TTL bằng item riêng; explicit delete mô phỏng cache item bị mất,
+không gọi đó là kiểm memory-pressure eviction. Mất kết nối trả về kết quả tính
+lại; item lớn bỏ qua cache, không cắt nội dung; sai provenance/hash làm fail
+gate. Không dùng `flush_all`. Client basic-text có giới hạn byte/line và kiểm
+ack, một TCP connection mỗi operation; chưa dùng latency này để xếp hạng.
+Tham chiếu: [Memcached basic text protocol](https://docs.memcached.org/protocols/basic/).
+
+```powershell
+python benchmark/roles/simple_service_lifecycle.py --experiment <experiment> --origin <checked-trial> --candidate memcached
+python -m unittest discover -s tests -p test_role_query_cache.py
+```
+
+Bảy unit test đã đạt, gồm old fill bị giữ lại trong lúc generation mới được
+cache, corruption, NULL/số nguyên lớn, eviction/fallback, oversize, protocol
+injection và frame TCP bị thiếu. Đây chưa phải bằng chứng server thật đã đạt;
+chỉ report `cache_validation.json` native hoàn chỉnh mới chứng minh lượt đó.

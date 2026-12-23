@@ -1,0 +1,306 @@
+{
+  "trials": {
+    "mixed_batch_holdout": {
+      "proof": "cf9c5998282652dcb079d3292ede5c8e83a006705d29b5e12532529c7c4e3f9f",
+      "outcomes": {
+        "inserted": 1000
+      },
+      "gold_sha256": [
+        "8d87bc3aaf93e8e86f64d4c9bad88790fd2a78b325b1fe5a0cdee662336a6a74"
+      ],
+      "reused": 0,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 238106,
+          "live": 1000,
+          "reused": false,
+          "project_to_poll_s": 1245.1254484500023,
+          "dashboard_read_s": 3.3943681259988807
+        }
+      ],
+      "p95_observation": {
+        "offset": 237156,
+        "end": 238106,
+        "total_s": 1439.177457965001,
+        "send_to_project_s": 190.65764138899976,
+        "project_to_poll_s": 1245.1254484500023,
+        "dashboard_read_s": 3.3943681259988807
+      }
+    },
+    "mixed_kappa_holdout": {
+      "proof": "5d32c7c781af37741e3987924d1d58c0a5fc88374e5af659c391c7c97c40752d",
+      "outcomes": {
+        "inserted": 1000
+      },
+      "gold_sha256": [
+        "eaec1fa6f1a408749cf78411c1fc6536e287c256958150ed8a36b429fd944f05",
+        "88f6d5d9671754dbbcd2a380da7ff335cb6a03e7089010f146209c80893d1fcf",
+        "eee101ebc88143a3c53976107c19c9ff6241332b2633f8b462bb21a160754541"
+      ],
+      "reused": 0,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 237106,
+          "live": 0,
+          "reused": false,
+          "project_to_poll_s": 1183.960263467001,
+          "dashboard_read_s": 2.051064078004856
+        },
+        {
+          "end": 237618,
+          "live": 512,
+          "reused": false,
+          "project_to_poll_s": 1303.8176263200003,
+          "dashboard_read_s": 1.233682227000827
+        },
+        {
+          "end": 238106,
+          "live": 488,
+          "reused": false,
+          "project_to_poll_s": 1401.5361916109978,
+          "dashboard_read_s": 0.9899965090007754
+        }
+      ],
+      "p95_observation": {
+        "offset": 237668,
+        "end": 238106,
+        "total_s": 3844.5083541540007,
+        "send_to_project_s": 2441.982166034002,
+        "project_to_poll_s": 1401.5361916109978,
+        "dashboard_read_s": 0.9899965090007754
+      }
+    },
+    "mixed_lambda_holdout": {
+      "proof": "1204dd18f3ff496304b877a728abb410c95eaae057ddc57c24b9aaa35cf5be43",
+      "outcomes": {
+        "inserted": 1000
+      },
+      "gold_sha256": [
+        "3a015bdf334485fedc075d544da726f2f1d3ef952839f45fb1081adad6a86512",
+        "caac29bb2ec17f32eec3c1cf207c7362ab55f35640e3859ca15413342ca48235",
+        "95d714d99662e15d636da9a4e6012f23ab648ecfd1e103ed647a17a3c1fc0e02"
+      ],
+      "reused": 0,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 237106,
+          "live": 0,
+          "reused": false,
+          "project_to_poll_s": 1156.2843818719994,
+          "dashboard_read_s": 1.0184073799973703
+        },
+        {
+          "end": 237618,
+          "live": 512,
+          "reused": false,
+          "project_to_poll_s": 1197.306119337998,
+          "dashboard_read_s": 0.9625814090031781
+        },
+        {
+          "end": 238106,
+          "live": 488,
+          "reused": false,
+          "project_to_poll_s": 1145.714085806998,
+          "dashboard_read_s": 0.9056514240000979
+        }
+      ],
+      "p95_observation": {
+        "offset": 237668,
+        "end": 238106,
+        "total_s": 3482.4224873369967,
+        "send_to_project_s": 2335.8027501059987,
+        "project_to_poll_s": 1145.714085806998,
+        "dashboard_read_s": 0.9056514240000979,
+        "send_to_commit_s": 87.64141793499584,
+        "commit_to_project_s": 2248.161332171003
+      },
+      "speed": {
+        "cuts": [
+          {
+            "end": 237618,
+            "commit_from_start_s": 102.45120930100529,
+            "last_send_to_commit_s": 0.25086774000374135,
+            "commit_to_project_s": 1145.6754779389958,
+            "commit_to_read_s": 2343.944178685997
+          },
+          {
+            "end": 238106,
+            "commit_from_start_s": 200.04165264699986,
+            "last_send_to_commit_s": 0.2414940639937413,
+            "commit_to_project_s": 2248.161332171003,
+            "commit_to_read_s": 3394.781069402001
+          }
+        ],
+        "send_to_commit_s": {
+          "n": 1000,
+          "p50": 50.045658549999644,
+          "p95": 95.04149396499997,
+          "p99": 100.45082605800417,
+          "max": 102.45102418100578
+        },
+        "commit_to_read_s": {
+          "n": 1000,
+          "p50": 2343.944178685997,
+          "p95": 3394.781069402001,
+          "p99": 3394.781069402001,
+          "max": 3394.781069402001
+        }
+      }
+    },
+    "mixed_batch_overlap": {
+      "proof": "9dd52d6184ed215fc4a0173a1ba6f9145a8cb14e356ba618623361c5e5769207",
+      "outcomes": {
+        "unchanged": 1000
+      },
+      "gold_sha256": [
+        "532f4d8856cf16220de898d8b4eb5eeff09d9f878fa7b8fc0411509abefdc30f"
+      ],
+      "reused": 0,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 239106,
+          "live": 1000,
+          "reused": false,
+          "project_to_poll_s": 1204.284703295998,
+          "dashboard_read_s": 1.0658439949984313
+        }
+      ],
+      "p95_observation": {
+        "offset": 238156,
+        "end": 239106,
+        "total_s": 1395.9916922079938,
+        "send_to_project_s": 190.6411449169973,
+        "project_to_poll_s": 1204.284703295998,
+        "dashboard_read_s": 1.0658439949984313
+      }
+    },
+    "mixed_kappa_overlap": {
+      "proof": "16f54df8af84bbd19767f752da1fcbd62571e81c670e45954192e01df7b78f39",
+      "outcomes": {
+        "unchanged": 1000
+      },
+      "gold_sha256": [
+        "11e45df5b4fa659d6398a0cadb130d56c7fdecfc375d0cae898cf0ef95cc4015",
+        "11e45df5b4fa659d6398a0cadb130d56c7fdecfc375d0cae898cf0ef95cc4015",
+        "11e45df5b4fa659d6398a0cadb130d56c7fdecfc375d0cae898cf0ef95cc4015"
+      ],
+      "reused": 2,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 238106,
+          "live": 0,
+          "reused": false,
+          "project_to_poll_s": 1236.1160446939975,
+          "dashboard_read_s": 1.120743986000889
+        },
+        {
+          "end": 238618,
+          "live": 512,
+          "reused": true,
+          "project_to_poll_s": 2.0983101109959534,
+          "dashboard_read_s": 0.8552680700013298
+        },
+        {
+          "end": 239106,
+          "live": 488,
+          "reused": true,
+          "project_to_poll_s": 1.5417489840037888,
+          "dashboard_read_s": 0.8163352400006261
+        }
+      ],
+      "p95_observation": {
+        "offset": 238156,
+        "end": 238618,
+        "total_s": 1287.0635036879976,
+        "send_to_project_s": 1284.1099255070003,
+        "project_to_poll_s": 2.0983101109959534,
+        "dashboard_read_s": 0.8552680700013298
+      }
+    },
+    "mixed_lambda_overlap": {
+      "proof": "f2ad483979d34cf0695e0210e6a52a4d91ab4c1ea054008a6f4d1dd5e7215c3c",
+      "outcomes": {
+        "unchanged": 1000
+      },
+      "gold_sha256": [
+        "110326394b7bd272cf95eeca7bac508a93deb23bb20944826983ffb7f7634bbd",
+        "110326394b7bd272cf95eeca7bac508a93deb23bb20944826983ffb7f7634bbd",
+        "110326394b7bd272cf95eeca7bac508a93deb23bb20944826983ffb7f7634bbd"
+      ],
+      "reused": 2,
+      "final_answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "cuts": [
+        {
+          "end": 238106,
+          "live": 0,
+          "reused": false,
+          "project_to_poll_s": 1252.584304434,
+          "dashboard_read_s": 1.0290985320025356
+        },
+        {
+          "end": 238618,
+          "live": 512,
+          "reused": true,
+          "project_to_poll_s": 1.8707359600011841,
+          "dashboard_read_s": 0.9522338419992593
+        },
+        {
+          "end": 239106,
+          "live": 488,
+          "reused": true,
+          "project_to_poll_s": 1.4854331940005068,
+          "dashboard_read_s": 0.7989178260031622
+        }
+      ],
+      "p95_observation": {
+        "offset": 238156,
+        "end": 238618,
+        "total_s": 1306.1343770130043,
+        "send_to_project_s": 1303.3114072110038,
+        "project_to_poll_s": 1.8707359600011841,
+        "dashboard_read_s": 0.9522338419992593,
+        "send_to_commit_s": 92.46675446500012,
+        "commit_to_project_s": 1210.8446527460037
+      },
+      "speed": {
+        "cuts": [
+          {
+            "end": 238618,
+            "commit_from_start_s": 102.46707038999739,
+            "last_send_to_commit_s": 0.26686274699750356,
+            "commit_to_project_s": 1210.8446527460037,
+            "commit_to_read_s": 1213.6676225480041
+          },
+          {
+            "end": 239106,
+            "commit_from_start_s": 200.0486063290009,
+            "last_send_to_commit_s": 0.24833237800339703,
+            "commit_to_project_s": 1116.6955834949986,
+            "commit_to_read_s": 1118.9799345150022
+          }
+        ],
+        "send_to_commit_s": {
+          "n": 1000,
+          "p50": 50.066885804000776,
+          "p95": 95.04842365300283,
+          "p99": 100.46175562499411,
+          "max": 102.46618715899967
+        },
+        "commit_to_read_s": {
+          "n": 1000,
+          "p50": 1213.6676225480041,
+          "p95": 1213.6676225480041,
+          "p99": 1213.6676225480041,
+          "max": 1213.6676225480041
+        }
+      }
+    }
+  },
+  "ranking_eligible": false,
+  "scope": "One observed offset at nearest-rank p95 per trial. Project to poll includes publication and polling delay. Read includes pointer access and data load only."
+}

@@ -1,0 +1,57 @@
+{
+  "trial": "P1-bulk-polars-071510-b37ed5",
+  "measurement_attempts": 1,
+  "validation_attempts": 1,
+  "validation_logs": [
+    "47cacadd314ed0eba806ebe5b44d2492aa4751767937be3d6b35a09fe0266bcd"
+  ],
+  "proof": "9d424a14eb96edc72cd2e911bc6cc7a07c4ea92fa73618f0091feedbd8538dad",
+  "result_sha256": "c4597d1eeac0590aa824ac08d95739556b2807b6c0e386c8b78b6508dc6623b4",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+  "timing": {
+    "wall_s": 2934.422856749001,
+    "setup_s": 4.882919147999928,
+    "enqueue_s": 75.71289181500106,
+    "process_publish_s": 2853.827045786,
+    "rows_per_s": 81.14236141951054,
+    "cpu_s": 3604.948634,
+    "sampled_cgroup_peak_bytes": 4727070720
+  },
+  "correctness": {
+    "input_rows": 237868,
+    "keys_preserved": true,
+    "unique_assignments": true,
+    "counts": {
+      "batch": {
+        "articles": 3227,
+        "events": 1495,
+        "linked": 1531,
+        "pending": 1696
+      },
+      "stream": {
+        "articles": 3227,
+        "events": 1517,
+        "linked": 1553,
+        "pending": 1674
+      }
+    }
+  },
+  "dashboard": {
+    "passed": true,
+    "batch_events": 1495,
+    "stream_events": 1517,
+    "english_filter": true,
+    "stream_switch": true,
+    "all_sections": true
+  },
+  "replay_unchanged": true,
+  "ranking_eligible": false,
+  "preflight_refusals": [
+    {
+      "free_bytes": 13099167744,
+      "log_sha256": "bec4521e39f792892961d1b2b2ac77b2f38f049c3711ee43710870a54eb94088"
+    }
+  ],
+  "broker_receipt_sha256": "cde3041f3d60bc45059d6f97587d0433f14814064d05ff31638affeb497ce478"
+}

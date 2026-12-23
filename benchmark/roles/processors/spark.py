@@ -24,6 +24,7 @@ class SparkProcessor(PartitionProcessor):
         self.spark.sparkContext.setLogLevel('WARN')
         self.spark.sparkContext.addPyFile(str(Path(__file__).with_name('spark_exec.py')))
         self.partitions=partitions;self.startup_seconds=time.perf_counter()-started
+        self.transport_rows=8192
         self.calls=[]
 
     def _run_partitions(self,encoded,function,partitions):

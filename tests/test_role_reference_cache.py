@@ -7,10 +7,21 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'benchmark/roles'))
 from experiment import digest
-from reference_cache import identity_hash,verify_cache,PAYLOADS
+from reference_cache import CertifiedReference,identity_hash,verify_cache,PAYLOADS
 
 
 class ReferenceCacheGuards(unittest.TestCase):
+    def test_w3_always_checks_rejections_and_gold_fresh(self):
+        with tempfile.TemporaryDirectory() as directory:
+            trial=Path(directory)/'runs'/'example'
+            trial.mkdir(parents=True)
+            (trial/'result.json').write_text(json.dumps(dict(
+                workload='W3-238106-s20261201-frozen-v1', manual_review_overrides=True,
+                dataset_sha256='input',auxiliary_manifest_sha256='model')))
+            control=CertifiedReference(trial)
+            self.assertFalse(control.hit)
+            self.assertIn('Fresh W3',control.publish({'passed':True})['reason'])
+
     def fixture(self,root):
         identity={'core':'core-a','input':'input-a','model':'model-a','schema':['field']}
         for name in PAYLOADS:(root/name).write_bytes(b'synthetic immutable expected-output fixture')

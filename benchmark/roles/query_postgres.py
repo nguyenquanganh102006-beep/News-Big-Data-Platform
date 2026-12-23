@@ -13,6 +13,9 @@ from query_pack import DDL
 from serving_snapshot import encode_cell, row_digest
 
 TABLES = ('events', 'articles', 'event_articles', 'match_reviews', 'generation')
+# DuckDB orders UTF-8 strings by bytes by default. Pin the private columns
+# instead of inheriting the server locale or sorting results client-side.
+POSTGRES_DDL = re.sub(r'\bVARCHAR\b', 'VARCHAR COLLATE "C"', DDL)
 
 
 class Connection:
@@ -90,7 +93,7 @@ class Backend:
             with connection.transaction():
                 connection.execute('CREATE SCHEMA ' + self.schema)
                 connection.execute('SET LOCAL search_path TO ' + self.schema)
-                connection.execute(DDL)
+                connection.execute(POSTGRES_DDL)
                 for name, columns, rows, _ in payloads:
                     if name == 'generation':
                         connection.execute('DELETE FROM generation')

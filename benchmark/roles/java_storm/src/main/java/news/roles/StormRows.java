@@ -107,6 +107,19 @@ public final class StormRows {
     }
 
     public static void main(String[] args) throws Exception {
+        // Dedicated CLI JVM. LocalCluster may leave a non-daemon executor
+        // waiting after close(). Exit only after the topology and files close.
+        try {
+            runTopology(args);
+        } catch (Throwable failure) {
+            failure.printStackTrace(System.err);
+            System.exit(1);
+            return;
+        }
+        System.exit(0);
+    }
+
+    private static void runTopology(String[] args) throws Exception {
         if(args.length!=6)throw new IllegalArgumentException("input output init python script parallelism");
         int parallelism=Integer.parseInt(args[5]);
         int count=Files.readAllLines(Path.of(args[0]),StandardCharsets.UTF_8).size();

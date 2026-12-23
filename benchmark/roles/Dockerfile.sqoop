@@ -1,0 +1,28 @@
+FROM maven:3.9.9-eclipse-temurin-17 AS jdk
+FROM news-role-worker:roles-hdfs-v1
+COPY --from=jdk /opt/java/openjdk /opt/role-jdk
+ENV JAVA_HOME=/opt/role-jdk PATH=/opt/role-jdk/bin:${PATH}
+RUN python - <<'PY'
+from pathlib import Path
+from urllib.request import urlopen
+from hashlib import sha256
+folder = Path('/opt/role-sqoop')
+folder.mkdir()
+for line in """
+org/apache/sqoop/sqoop/1.4.7/sqoop-1.4.7-hadoop260.jar b00e5521ca1f879bfccec4ffdd6ff438dbe74b8c529d15bf9c488c660d13c788
+org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar 157963d60ae66d607e09466e8c0cdf8087e9cb20d0159899ffca96bca2528460
+commons-lang/commons-lang/2.6/commons-lang-2.6.jar 50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c
+org/apache/ant/ant-launcher/1.10.15/ant-launcher-1.10.15.jar 5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b
+org/apache/ant/ant/1.10.15/ant-1.10.15.jar 763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794
+commons-configuration/commons-configuration/1.10/commons-configuration-1.10.jar 95d4e6711e88ce78992c82c25bc03c8df9ecf5a357f0de0bec72a26db3399374
+commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8
+""".strip().splitlines():
+    name, expected = line.split()
+    with urlopen('https://repo.maven.apache.org/maven2/' + name, timeout=60) as response:
+        content = response.read()
+    if sha256(content).hexdigest() != expected:
+        raise ValueError(name)
+    (folder / Path(name).name).write_bytes(content)
+PY
+ADD --checksum=sha256:69e1237059acd56f0f8654dcde09d8a1412eee82918bef5564d51f8fb275711b https://repo.maven.apache.org/maven2/commons-cli/commons-cli/1.6.0/commons-cli-1.6.0.jar /opt/role-sqoop/commons-cli.jar
+RUN javac -version && java -cp "/opt/role-sqoop/*:$(hadoop classpath --glob)" org.apache.sqoop.Sqoop version

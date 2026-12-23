@@ -1,0 +1,1141 @@
+{
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "experiment": "roles_20261201_v3",
+  "processors": {
+    "polars": {
+      "update": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "7f588a0c45ff06371afdd2ec4459b1d0874f34f0be8d3b7fc6ec421da32ff81a",
+        "archive_sha256": "d271eaf8dbba8dc7e16b6525c0b19128956bad81258ffb92b01519a0c46523ec",
+        "trial": "P0-updates-polars-125142-70e96b"
+      },
+      "fault": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "2f4bb2225ac318a118b7c0016f2fdc1b2bd83a8cdb468e03b615387492ebf3c7",
+        "archive_sha256": "d662714216b018aa771ac22467309b5fec4d0b22d3cdd8299581cbe99ad8c72f",
+        "trial": "P0-faults-polars-125648-96ccb4",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": null
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": null
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": null
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": null
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": null
+          }
+        }
+      }
+    },
+    "spark": {
+      "update": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "1d7e32021d9b08f254149839948a8f1651c7d7bd438bddd87aa3dbd20bda8a63",
+        "archive_sha256": "1b7dcfc9ef1f33f553f8e3ae8dc467bbf14157715ababbcc51722dfac49184aa",
+        "trial": "P0-updates-spark-125218-b94e23"
+      },
+      "fault": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "5a2211023f6439cf1828988de9f0ebc9ae202b4f133f7d1fd8c0f4932a30beac",
+        "archive_sha256": "9552930e555add47ce80dc1ec8f99c12cbb340a0ec51c252934cfebde30193f4",
+        "trial": "P0-faults-spark-131619-224733",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "structured": {
+      "update": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "304720f66a194e23b30a8972966cb1ee21decd761f6e591b9a5a587e219c6e30",
+        "archive_sha256": "fdd9a933b4e86da9693ca9d20cc260bfa131500607a5beac3ed9cec8c859a91a",
+        "trial": "P0-updates-structured-125305-cd9f4a"
+      },
+      "fault": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "78b4fa5efe39734153b048f36c8f57741736a8f047f69d39edff7f086d1810c8",
+        "archive_sha256": "26dee3c4e93f65a81ee3d7c52fc1d5622aa97a1381b4b8a246ccf4fc16c7601a",
+        "trial": "P0-faults-structured-132222-8a6d0e",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "flink": {
+      "update": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "fdfe634ed0e3c8bbb8762e4546055df2d61a7e6a8b980168efd7154893b2025a",
+        "archive_sha256": "e54519cf197c30e20bc87566e79259452f894d2240a5869dc70969017dd5720f",
+        "trial": "P0-updates-flink-125354-fff8c8"
+      },
+      "fault": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "53774ef3e6c311c8734b2cd226ba83106117741a1c1f61a6dd599e7940d53740",
+        "archive_sha256": "6e1f2c264656094350cce9203de67322d42b29eeadfebbd9287b4600136c66c4",
+        "trial": "P0-faults-flink-132903-1d52eb",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "hadoop": {
+      "update": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "195b96b39281a120e9339023b3aa2a9f89609f8725399ac7c6cd34151edc080e",
+        "archive_sha256": "3d8d83d87da225bf2be6a3698ba8741d4ab7f8b302ef89a62ecd7901844ce772",
+        "trial": "P0-updates-hadoop-125521-f8bad1"
+      },
+      "fault": {
+        "queue": "p1_recovery_gates_v6",
+        "plan_sha256": "a97d1d8dec1ba7d0efc82a25334b66cfdc8c5006aa250955284b8f9a4d213272",
+        "report_sha256": "52d20d7426fe086cb84b494286ef82c0912b87bdda6bafea5ab13b9d0e224073",
+        "archive_sha256": "986f5ee7efa0415f1b2ec7f3d764dfe9453cdbc597ec298e429dbd8cc3aa2b4c",
+        "trial": "P0-faults-hadoop-133525-5f8f2c",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "storm": {
+      "update": {
+        "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+        "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+        "report_sha256": "5a5969d0c0de60cbc89e106947edc6632097bbd9fef9d49a4496fd008dc5dc53",
+        "archive_sha256": "3574b7280e67823cb6f4199f6f17e5237af4cc2553853d11be69989771b27f32",
+        "trial": "P0-updates-storm-190634-32dc88"
+      },
+      "fault": {
+        "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+        "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+        "report_sha256": "30226f5c491f0366134021d2503ed66bf15053573d52e77dde829019ca54001d",
+        "archive_sha256": "42c64f0d3dd4e7e98d102c2537e4deef1c83ce5608895221ca96c00b70284ef8",
+        "trial": "P0-faults-storm-191055-7c43a8",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    },
+    "kafkastreams": {
+      "update": {
+        "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+        "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+        "report_sha256": "0f6d698d39092c343eb7ce96feb35dae9360da61f6703fd466e4aed8c4309042",
+        "archive_sha256": "6a29eef2f3ac2be88ea8c2c6f3d656a663d09122d1a417cf777e7de200037fc5",
+        "trial": "P0-updates-kafkastreams-190913-9f9fe4"
+      },
+      "fault": {
+        "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+        "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+        "report_sha256": "f81cd5dfe2d85f64a6a04b8072c079da65a211d910499c6810773eb8db19dfe3",
+        "archive_sha256": "b3b996e125cff4483dca4215eb86908ffbb595cce6598e5883bbc1db39cd6d95",
+        "trial": "P0-faults-kafkastreams-191838-cf7afa",
+        "restarts": {
+          "none": {
+            "consumed": {
+              "received": 500,
+              "inserted": 500,
+              "replayed": 0,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_journal": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 0,
+              "recovery_calls": 1
+            }
+          },
+          "after_silver": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 1
+            }
+          },
+          "before_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          },
+          "after_publish": {
+            "consumed": {
+              "received": 500,
+              "inserted": 0,
+              "replayed": 500,
+              "updated": 0,
+              "unchanged": 0,
+              "quarantined": 0
+            },
+            "committed": 500,
+            "revision": 500,
+            "processor_execution": {
+              "before_crash_calls": 1,
+              "recovery_calls": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Update cases and single-owner process exits only. No broker or power failure claim.",
+  "reference": {
+    "update": {
+      "initial": {
+        "passed": true,
+        "confirmed_keys": [
+          "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 1,
+        "committed": 1
+      },
+      "same_url_update": {
+        "passed": true,
+        "confirmed_keys": [
+          "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 2,
+        "committed": 2
+      },
+      "late_article": {
+        "passed": true,
+        "confirmed_keys": [
+          "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+          "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 3,
+        "committed": 3
+      },
+      "retraction_removes_old_gold": {
+        "passed": true,
+        "confirmed_keys": [
+          "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 4,
+        "committed": 4
+      },
+      "stale_capture_ignored": {
+        "passed": true,
+        "confirmed_keys": [
+          "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 4,
+        "committed": 5
+      },
+      "same_offsets_replayed": {
+        "passed": true,
+        "confirmed_keys": [
+          "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 4,
+        "committed": 5
+      },
+      "obsolete_version_rebuild": {
+        "passed": true,
+        "confirmed_keys": [
+          "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878"
+        ],
+        "events": {
+          "canonical": 1,
+          "provisional": 1
+        },
+        "revision": 4,
+        "committed": 5
+      }
+    },
+    "fault": {
+      "dataset": "e83e5fcdf9eb402ca33361c5a55f18a5771985d561870748eeab5cf9951f085c",
+      "checks": {
+        "none": {
+          "accounting": {
+            "input_rows": 500,
+            "keys_preserved": true,
+            "unique_assignments": true,
+            "counts": {
+              "batch": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              },
+              "stream": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              }
+            }
+          }
+        },
+        "after_journal": {
+          "accounting": {
+            "input_rows": 500,
+            "keys_preserved": true,
+            "unique_assignments": true,
+            "counts": {
+              "batch": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              },
+              "stream": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              }
+            }
+          },
+          "canonical": {
+            "passed": true,
+            "namespace": "canonical_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          },
+          "provisional": {
+            "passed": true,
+            "namespace": "provisional_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          }
+        },
+        "after_silver": {
+          "accounting": {
+            "input_rows": 500,
+            "keys_preserved": true,
+            "unique_assignments": true,
+            "counts": {
+              "batch": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              },
+              "stream": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              }
+            }
+          },
+          "canonical": {
+            "passed": true,
+            "namespace": "canonical_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          },
+          "provisional": {
+            "passed": true,
+            "namespace": "provisional_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          }
+        },
+        "before_publish": {
+          "accounting": {
+            "input_rows": 500,
+            "keys_preserved": true,
+            "unique_assignments": true,
+            "counts": {
+              "batch": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              },
+              "stream": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              }
+            }
+          },
+          "canonical": {
+            "passed": true,
+            "namespace": "canonical_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          },
+          "provisional": {
+            "passed": true,
+            "namespace": "provisional_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          }
+        },
+        "after_publish": {
+          "accounting": {
+            "input_rows": 500,
+            "keys_preserved": true,
+            "unique_assignments": true,
+            "counts": {
+              "batch": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              },
+              "stream": {
+                "articles": 102,
+                "events": 52,
+                "linked": 53,
+                "pending": 49
+              }
+            }
+          },
+          "canonical": {
+            "passed": true,
+            "namespace": "canonical_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          },
+          "provisional": {
+            "passed": true,
+            "namespace": "provisional_",
+            "compared": [
+              "event members",
+              "all aggregate fields",
+              "assignment decisions and scores",
+              "matching reviews including reasons and input payload"
+            ],
+            "ignored": [
+              "generated event/review IDs",
+              "created_at",
+              "updated_at",
+              "assigned_at",
+              "physical source_reference path for keyed reviews"
+            ],
+            "counts": {
+              "events": {
+                "expected": 52,
+                "actual": 52
+              },
+              "links": {
+                "expected": 53,
+                "actual": 53
+              },
+              "reviews": {
+                "expected": 49,
+                "actual": 49
+              }
+            },
+            "different_sections": [],
+            "differences": {}
+          }
+        }
+      }
+    }
+  }
+}

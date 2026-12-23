@@ -1,0 +1,107 @@
+{
+  "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+  "ranking_eligible": false,
+  "trials": [
+    {
+      "hashes": {
+        "result.json": "1f4e050e44d652d4a6672924a7ff83fca1f6d95637c9c10f6286c3227e074b59",
+        "worker_validation.json": "49bfdbcfde932bd8a4fcd6c7494e3765044191b1f16f40f75d00bf61f8c0b525"
+      },
+      "candidate": "polars",
+      "workload": "W2-10000-s20261201-frozen-v1",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "correctness": {
+        "input_rows": 10000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          },
+          "stream": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          }
+        }
+      },
+      "trial_id": "P1-bulk-polars-193321-494bd4",
+      "end_to_end_including_engine_setup_s": 116.81070159999945,
+      "driver_file": "processor_backfill_trial.py",
+      "repetition": 1,
+      "finished_at": "2026-12-18T19:35:29.249617+00:00"
+    },
+    {
+      "hashes": {
+        "result.json": "3ea90a6e4257d50a2e9e46194eb02f80572e6f0ac6336d9d72259c3156623c43",
+        "worker_validation.json": "d2af49ebafabb544805521fdd0cac3b3062f226d1a7dc07f81d311bce6aec976"
+      },
+      "candidate": "storm",
+      "workload": "W2-10000-s20261201-frozen-v1",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "correctness": {
+        "input_rows": 10000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          },
+          "stream": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          }
+        }
+      },
+      "trial_id": "P1-bulk-storm-192951-945e2b",
+      "end_to_end_including_engine_setup_s": 142.31210149400067,
+      "driver_file": "processor_backfill_trial.py",
+      "repetition": 1,
+      "finished_at": "2026-12-18T19:32:27.974226+00:00"
+    },
+    {
+      "hashes": {
+        "result.json": "c15f83d5e8c75338959b18438218f08d6c633881cf445dfe578a05ae57420794",
+        "worker_validation.json": "d54dd72a8d0af07ea1ca7886a88adeccc3fa000dbd2edbc79870cf5009d627d9"
+      },
+      "candidate": "kafkastreams",
+      "workload": "W2-10000-s20261201-frozen-v1",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "correctness": {
+        "input_rows": 10000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          },
+          "stream": {
+            "articles": 140,
+            "events": 70,
+            "linked": 70,
+            "pending": 70
+          }
+        }
+      },
+      "trial_id": "P1-bulk-kafkastreams-192507-51591b",
+      "end_to_end_including_engine_setup_s": 133.6816701509997,
+      "driver_file": "processor_backfill_trial.py",
+      "repetition": 1,
+      "finished_at": "2026-12-18T19:27:33.560666+00:00"
+    }
+  ]
+}

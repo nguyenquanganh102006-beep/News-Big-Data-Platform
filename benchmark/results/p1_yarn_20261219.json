@@ -1,0 +1,34 @@
+{
+  "id": "P1-yarn-185837-b63b0f",
+  "status": "passed",
+  "engine": "yarn",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "scope": "Actual HDFS input/output and scheduled YARN MapReduce example; no accident NLP, distributed matching, throughput or cluster HA claim",
+  "fixture": "tai nạn giao thông\nroad crash road\ntai nạn\n",
+  "expected_word_counts": {
+    "tai": 2,
+    "nạn": 2,
+    "giao": 1,
+    "thông": 1,
+    "road": 2,
+    "crash": 1
+  },
+  "examples_jar_sha256": "c73e12e7473f645caea4a329d95e69d6642cb7de015c0eb3accfb469459de766",
+  "application_id": "application_1797620312096_0001",
+  "actual_word_counts": {
+    "crash": 1,
+    "giao": 1,
+    "nạn": 2,
+    "road": 2,
+    "tai": 2,
+    "thông": 1
+  },
+  "active_nodes": 1,
+  "business_source_unchanged": true,
+  "production_pointer_unchanged": true,
+  "lifecycle_sha256": "0afff4dd418b60b526b853a51b90b395efe986d39dc251c14033a4b3bbe86eb2",
+  "worker_sha256": "ab184a168241447a095a7a13dc3937e955db2f83e1e3ce9fe8133e79344b8197",
+  "image_id": "sha256:75df460214c53afdeed3b433d5210d993128b3aa7ec4a5f79106b24c61172e00",
+  "final_status": "SUCCEEDED",
+  "cleanup_exit_code": 0
+}

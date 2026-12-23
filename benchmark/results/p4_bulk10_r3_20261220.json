@@ -1,0 +1,160 @@
+{
+  "profiles": [
+    {
+      "trial_id": "P4-redis1-bulk-283c77e64c56",
+      "candidate": "redis1",
+      "repetition": 3,
+      "input_rows": 10000,
+      "wire_sha256": "6dafde6714d9adfb9e402c8a2f9b706934eb9d3929cf6582f07e9f923fb4a05f",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 10000,
+          "p50": 113.66288599000109,
+          "p95": 246.23473322200152,
+          "p99": 259.47037978900335,
+          "max": 265.9228405449976
+        },
+        "commits": 10000,
+        "peak_attempted_uncommitted": 10000,
+        "tail_after_last_send_s": 265.9228405449976
+      },
+      "duration_s": 356.9644159239979,
+      "after_enqueue_s": 325.36162971799786,
+      "throughput": 28.013996784847944,
+      "broker_committed": 10000,
+      "durability": "Redis AOF always, one node",
+      "counts": {
+        "batch": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        },
+        "stream": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        }
+      },
+      "broker_samples": {
+        "cpu_s": 8.859731,
+        "peak_working_bytes": 31920128,
+        "samples": 177,
+        "sampled_s": 353.39817690849304,
+        "rx_bytes": 24761128,
+        "tx_bytes": 13597842
+      },
+      "enqueue_s": 31.60278620600002,
+      "journal_drain_s": 265.917782916993,
+      "post_journal_s": 59.44384680100484,
+      "replay_s": 392.2526096319998
+    },
+    {
+      "trial_id": "P4-kafka-bulk-acec8fde5ce3",
+      "candidate": "kafka",
+      "repetition": 3,
+      "input_rows": 10000,
+      "wire_sha256": "6dafde6714d9adfb9e402c8a2f9b706934eb9d3929cf6582f07e9f923fb4a05f",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 10000,
+          "p50": 33.523134518000006,
+          "p95": 63.077686327000265,
+          "p99": 64.0526927289975,
+          "max": 64.06734935800341
+        },
+        "commits": 21,
+        "peak_attempted_uncommitted": 10000,
+        "tail_after_last_send_s": 63.99599651800236
+      },
+      "duration_s": 115.7407702030032,
+      "after_enqueue_s": 111.61109191000287,
+      "throughput": 86.39997800654453,
+      "broker_committed": 10000,
+      "durability": "Kafka RF1 acks=all",
+      "counts": {
+        "batch": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        },
+        "stream": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        }
+      },
+      "broker_samples": {
+        "cpu_s": 22.121758,
+        "peak_working_bytes": 444391424,
+        "samples": 58,
+        "sampled_s": 114.36735582351685,
+        "rx_bytes": 11949629,
+        "tx_bytes": 12171907
+      },
+      "enqueue_s": 4.129678293000325,
+      "journal_drain_s": 63.98787022400211,
+      "post_journal_s": 47.62322168600076,
+      "replay_s": 7.670836114004487
+    },
+    {
+      "trial_id": "P4-redis512-bulk-d6e5e4483b04",
+      "candidate": "redis512",
+      "repetition": 3,
+      "input_rows": 10000,
+      "wire_sha256": "6dafde6714d9adfb9e402c8a2f9b706934eb9d3929cf6582f07e9f923fb4a05f",
+      "dataset_sha256": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 10000,
+          "p50": 50.95027367500006,
+          "p95": 63.922139107002295,
+          "p99": 64.65842587200314,
+          "max": 64.83055789400532
+        },
+        "commits": 20,
+        "peak_attempted_uncommitted": 10000,
+        "tail_after_last_send_s": 63.885497469003894
+      },
+      "duration_s": 146.81948742099485,
+      "after_enqueue_s": 112.16703374999634,
+      "throughput": 68.11084942236369,
+      "broker_committed": 10000,
+      "durability": "Redis AOF always, one node",
+      "counts": {
+        "batch": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        },
+        "stream": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        }
+      },
+      "broker_samples": {
+        "cpu_s": 5.04704,
+        "peak_working_bytes": 50163712,
+        "samples": 73,
+        "sampled_s": 144.57993292808533,
+        "rx_bytes": 19048097,
+        "tx_bytes": 12902542
+      },
+      "enqueue_s": 34.65245367099851,
+      "journal_drain_s": 63.88215194000077,
+      "post_journal_s": 48.28488180999557,
+      "replay_s": 5.896512610001082
+    }
+  ],
+  "plan_sha256": "0280aac117a6cece8c64dc70882810356843acbec9352fe61b37d925d049a85b",
+  "source": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "scope": "One W2 round, 10000 messages per candidate. Synchronous Redis submissions. Not a ranking."
+}

@@ -1,0 +1,23 @@
+name: news-role-benchmark
+services:
+  dynamo-worker:
+    profiles: ["dynamo"]
+    extends:
+      file: compose.yaml
+      service: worker
+    image: news-role-worker:roles-dynamo-v1
+    build:
+      context: ../..
+      dockerfile: benchmark/roles/Dockerfile.dynamo
+    environment:
+      AWS_EC2_METADATA_DISABLED: "true"
+    cpus: 1
+    mem_limit: 3584m
+  serving-dynamo:
+    profiles: ["dynamo"]
+    image: amazon/dynamodb-local:2.5.2
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/tmp"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx768m"
+    cpus: 1
+    mem_limit: 1536m

@@ -4,6 +4,8 @@
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><hadoop.version>3.5.0</hadoop.version></properties>
   <dependencies>
     <dependency><groupId>org.apache.pig</groupId><artifactId>pig</artifactId><version>0.18.0</version></dependency>
+    <!-- Pig's local ORDER job uses the legacy CircularFifoBuffer class. -->
+    <dependency><groupId>commons-collections</groupId><artifactId>commons-collections</artifactId><version>3.2.2</version></dependency>
     <dependency><groupId>org.apache.hadoop</groupId><artifactId>hadoop-common</artifactId><version>${hadoop.version}</version></dependency>
     <dependency><groupId>org.apache.hadoop</groupId><artifactId>hadoop-mapreduce-client-core</artifactId><version>${hadoop.version}</version></dependency>
     <dependency><groupId>org.apache.hadoop</groupId><artifactId>hadoop-mapreduce-client-jobclient</artifactId><version>${hadoop.version}</version></dependency>

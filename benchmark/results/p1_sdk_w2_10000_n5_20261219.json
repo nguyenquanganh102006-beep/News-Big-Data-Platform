@@ -1,0 +1,354 @@
+{
+  "queue": "p1_sdk_full_flow_v9_j1_y1_c1",
+  "plan_sha256": "e1dbae07d6cacaf428e10e30767a9bf39df00f965efce4b6180738835a493311",
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "rounds": 5,
+  "size": 10000,
+  "protocol_sha256": "0dd9a8c513042d85adc991cd8dfb8699d5e6153e0415f1aa81b2c41f267366e2",
+  "cohort": {
+    "dataset": "2395bdea0da44aa2b165ecb7c9b1d28aacffebc759cd76816d3288222ffc06d3",
+    "models": "d7333c322216cc76374eebbf46ed8d865ae7e88b2b84ae95344462366528a499",
+    "runtime": {
+      "python": "3.11.11 (main, Apr  8 2025, 01:39:46) [GCC 12.2.0]",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "packages": {
+        "polars": "2.0.0",
+        "duckdb": "1.5.6",
+        "fastembed": "0.9.1",
+        "kafka-python": "2.2.15",
+        "pyspark": "3.5.6"
+      },
+      "cgroup_limits": {
+        "cpu.max": "200000 100000",
+        "memory.max": "5368709120"
+      }
+    },
+    "harness": {
+      "processor_backfill_trial.py": "dc388c32af8369026c1bb6254d3874b08f8c2ed77e808ba381ddd30fdca3a39c",
+      "bulk_trial.py": "ed8d6cd0a606bda17eae89ec710353e2d04b34c7d556e3014fda4dd4f9790139",
+      "baseline.py": "e294da03825b6380ae966c9c3d56bb4f4bc6b5cc587f6516168483da5bf5cd0b",
+      "artifact_io.py": "b9155bee8ab4d4edb04e9e297caa8dd35783791f629e29f4d1b81f7abcf352e1",
+      "auxiliary.py": "2e09314d538ac8630f8f430c1a170276943cf2d1fcb5d74c28db45c5613c3857"
+    },
+    "correctness": {
+      "input_rows": 10000,
+      "keys_preserved": true,
+      "unique_assignments": true,
+      "counts": {
+        "batch": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        },
+        "stream": {
+          "articles": 140,
+          "events": 70,
+          "linked": 70,
+          "pending": 70
+        }
+      }
+    }
+  },
+  "versions": {
+    "polars": {},
+    "storm": {
+      "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+      "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+      "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+      "sdk_registry.py": "4443daef7b9f779b110ee97510616225e7e5713376724de41313c5e75b3ba47c",
+      "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+      "storm.py": "0d3355fe73f4f2136ef38a093a49aa592ad988a6c31553632d0affd8e3ca21b0",
+      "engine_jar": "2082532d1ec306ea9c1542bbd8ecacba17b002652dac02d1b73a1fb457a99793"
+    },
+    "kafkastreams": {
+      "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+      "kafkastreams.py": "7813a8bd611de4cb42c560e6b499b1a25f5e7d87416bd338c953a25eedb60eab",
+      "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+      "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+      "sdk_registry.py": "4443daef7b9f779b110ee97510616225e7e5713376724de41313c5e75b3ba47c",
+      "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+      "engine_jar": "5291a5ea7f56c186be9110f1657ee5f19c2e3e7c65e9cc51e2bdf7541eecaa2c"
+    }
+  },
+  "trials": [
+    {
+      "engine": "polars",
+      "repetition": 1,
+      "trial": "P1-bulk-polars-193321-494bd4",
+      "sdk_jobs": [],
+      "wall_s": 116.81070159999945,
+      "cpu_s": 149.506955,
+      "peak_bytes": 1680949248,
+      "result_sha256": "1f4e050e44d652d4a6672924a7ff83fca1f6d95637c9c10f6286c3227e074b59",
+      "validation_sha256": "49bfdbcfde932bd8a4fcd6c7494e3765044191b1f16f40f75d00bf61f8c0b525",
+      "resources_sha256": "5653775654ee51d06f272ccfd7ab53585543acf806e781beede6390cc9eb71ee",
+      "finished_at": "2026-12-18T19:35:29.249617+00:00"
+    },
+    {
+      "engine": "storm",
+      "repetition": 1,
+      "trial": "P1-bulk-storm-192951-945e2b",
+      "sdk_jobs": [
+        "role-1d87fe4f-3cdf-4bcf-b917-b3d4dada0f76"
+      ],
+      "wall_s": 142.31210149400067,
+      "cpu_s": 181.729756,
+      "peak_bytes": 2580307968,
+      "result_sha256": "3ea90a6e4257d50a2e9e46194eb02f80572e6f0ac6336d9d72259c3156623c43",
+      "validation_sha256": "d2af49ebafabb544805521fdd0cac3b3062f226d1a7dc07f81d311bce6aec976",
+      "resources_sha256": "ccd3208d35d9620d01a8b549d17ea635ad821acbcd4f8d74b31dad27fb823bd8",
+      "finished_at": "2026-12-18T19:32:27.974226+00:00"
+    },
+    {
+      "engine": "kafkastreams",
+      "repetition": 1,
+      "trial": "P1-bulk-kafkastreams-192507-51591b",
+      "sdk_jobs": [
+        "role-sdk-428241d0-44b7-4576-916b-1ff2c0a975e8"
+      ],
+      "wall_s": 133.6816701509997,
+      "cpu_s": 181.084183,
+      "peak_bytes": 2379395072,
+      "result_sha256": "c15f83d5e8c75338959b18438218f08d6c633881cf445dfe578a05ae57420794",
+      "validation_sha256": "d54dd72a8d0af07ea1ca7886a88adeccc3fa000dbd2edbc79870cf5009d627d9",
+      "resources_sha256": "b949df93228816e22358a4a0f1275c9ff11101ee4d588c1fe36e6bfe891d0b06",
+      "finished_at": "2026-12-18T19:27:33.560666+00:00"
+    },
+    {
+      "engine": "polars",
+      "repetition": 2,
+      "trial": "P1-bulk-polars-194105-4e3fa4",
+      "sdk_jobs": [],
+      "wall_s": 112.36748755299959,
+      "cpu_s": 143.577777,
+      "peak_bytes": 1666187264,
+      "result_sha256": "1438e52414053a390b3e8f6c6e610d131df8017a2c55adb2e7b60e74ff2215b6",
+      "validation_sha256": "aeb9c4e65fd021e2c97c370aea624a8c099551802609abbdf7557b84420abdf9",
+      "resources_sha256": "62886f91313e95223b5c6998717d945793deadee79249b7d53ca72218dfb7884",
+      "finished_at": "2026-12-18T19:43:08.776660+00:00"
+    },
+    {
+      "engine": "storm",
+      "repetition": 2,
+      "trial": "P1-bulk-storm-193730-7cd47f",
+      "sdk_jobs": [
+        "role-45394599-d5b3-4167-94fa-589050dea716"
+      ],
+      "wall_s": 147.4460307779991,
+      "cpu_s": 185.880988,
+      "peak_bytes": 2482315264,
+      "result_sha256": "bd2898525813ebbbef2dc08ead08398fed9d1e19122b518c1214a001d59c592c",
+      "validation_sha256": "d5d581f4bf37dd39fe22e714a2a724f4006a0946b712b91ada89977ad837bb82",
+      "resources_sha256": "e6b6df8671f54935f246add9b47c5fdbe0cca7eaf9ee123c1e17b0fbaaff0cac",
+      "finished_at": "2026-12-18T19:40:09.659539+00:00"
+    },
+    {
+      "engine": "kafkastreams",
+      "repetition": 2,
+      "trial": "P1-bulk-kafkastreams-194402-43d52d",
+      "sdk_jobs": [
+        "role-sdk-2f4a3943-eba3-4099-a558-f62c40829694"
+      ],
+      "wall_s": 123.27973863100124,
+      "cpu_s": 166.103889,
+      "peak_bytes": 2428760064,
+      "result_sha256": "59b2db28379666dbaf0214ab01e9a950aa28f950e501860865c857fd54e714d1",
+      "validation_sha256": "ddde79436b777a1cf2b0b4a38bef57704390b5c0bf8b5cb367cdcaa00bb35feb",
+      "resources_sha256": "e567ac41a795fb0b9e81d93b3e6c59f8807847464667c6850d1a5639932c6040",
+      "finished_at": "2026-12-18T19:46:17.972449+00:00"
+    },
+    {
+      "engine": "polars",
+      "repetition": 3,
+      "trial": "P1-bulk-polars-195406-7c4016",
+      "sdk_jobs": [],
+      "wall_s": 112.30406856399895,
+      "cpu_s": 142.504901,
+      "peak_bytes": 1678524416,
+      "result_sha256": "7052bd8c5841b359a1ad6466b4ec1d49d8d2293730ce35d4241baf73a0703255",
+      "validation_sha256": "7e723c29200e536657af58f70b3aff9e798287d0bb562dd1b38dd1c078f6865e",
+      "resources_sha256": "ccb6b85982fbf3f2c72684891ffe75e52524f0c9cbee3fb2c56e79e0fe9a5b87",
+      "finished_at": "2026-12-18T19:56:09.930108+00:00"
+    },
+    {
+      "engine": "storm",
+      "repetition": 3,
+      "trial": "P1-bulk-storm-195043-91281d",
+      "sdk_jobs": [
+        "role-5b486f39-34eb-4d96-851a-e52b825662f1"
+      ],
+      "wall_s": 135.50160810099987,
+      "cpu_s": 171.91889,
+      "peak_bytes": 2593886208,
+      "result_sha256": "2126f7fbc795de7d3ebc8cd601d2189207753dc014be36cd793672df91652eef",
+      "validation_sha256": "0ccb16125c3f8667b452aa728f8921a5e3f6a41cfcb50b8936ed8b11d00483f3",
+      "resources_sha256": "1d6fcec48295127b37c4ae865b4961e08bbc192ef82206959a1f18cc18696b89",
+      "finished_at": "2026-12-18T19:53:10.945636+00:00"
+    },
+    {
+      "engine": "kafkastreams",
+      "repetition": 3,
+      "trial": "P1-bulk-kafkastreams-194722-a64bfd",
+      "sdk_jobs": [
+        "role-sdk-76e8be0d-1970-42da-9925-abad6cac2a44"
+      ],
+      "wall_s": 128.2241658109997,
+      "cpu_s": 169.563694,
+      "peak_bytes": 2395938816,
+      "result_sha256": "33e6465114f160a1e352bc21c8ad5dcbcb205249e5af78ca03108de876a8ca2c",
+      "validation_sha256": "ed27225223eacdd09ed8516bce0fe03416df5aa986e94f903c36d0c66c870b84",
+      "resources_sha256": "21e558b45f7d84d16980c1e0be562bf9af801d3d234e12355cda3c5747aa19b1",
+      "finished_at": "2026-12-18T19:49:43.348856+00:00"
+    },
+    {
+      "engine": "polars",
+      "repetition": 4,
+      "trial": "P1-bulk-polars-200016-64bf5c",
+      "sdk_jobs": [],
+      "wall_s": 114.0297221639994,
+      "cpu_s": 145.548458,
+      "peak_bytes": 1702641664,
+      "result_sha256": "fa077d0a3a09c3d5c4da322bed42020bbe25c48c30cb4ef1d79943fff42141f7",
+      "validation_sha256": "9360937861b781fae3893476f1e93b28b205b670852f0bde80e1ade8a8fe4bb9",
+      "resources_sha256": "7c731fcf38c7adefe2e28f26d03aa1517f6bef7d9dc5b169b411e98c4fe53e99",
+      "finished_at": "2026-12-18T20:02:22.182114+00:00"
+    },
+    {
+      "engine": "storm",
+      "repetition": 4,
+      "trial": "P1-bulk-storm-200315-39e40b",
+      "sdk_jobs": [
+        "role-46c3e3d8-5e61-48fa-b05e-671bfc3e828a"
+      ],
+      "wall_s": 139.1658545850005,
+      "cpu_s": 169.359534,
+      "peak_bytes": 2130268160,
+      "result_sha256": "bd9a9587bb1fe126c5080c609dfbe105108e5d799a8bf865b6931c7e23560a80",
+      "validation_sha256": "2c4683f8619df410ca25a69e91ce3e05d7bf8778fcb5a8573740c8ef4784fd9f",
+      "resources_sha256": "e5e4e6df86fee2ae6266d3918f02a9e4f176ddceebe74b83ab4dea7869519466",
+      "finished_at": "2026-12-18T20:05:45.466669+00:00"
+    },
+    {
+      "engine": "kafkastreams",
+      "repetition": 4,
+      "trial": "P1-bulk-kafkastreams-195702-dadcce",
+      "sdk_jobs": [
+        "role-sdk-e04a2aa3-fbad-4a73-88c2-38f4c85b0cd7"
+      ],
+      "wall_s": 123.8843289159995,
+      "cpu_s": 168.104871,
+      "peak_bytes": 2414153728,
+      "result_sha256": "ac07f536d83974ac83cfa01a634d943671531fb28adca103775be533c707d979",
+      "validation_sha256": "f658d85d03a59e3757e23ccb74e55de53b2e9891b049115ef76f6c311bf0c4ed",
+      "resources_sha256": "fd75840413ca1fe62eb94d78d97d4a152d5376156b5885c6c442a047520a4b73",
+      "finished_at": "2026-12-18T19:59:18.858793+00:00"
+    },
+    {
+      "engine": "polars",
+      "repetition": 5,
+      "trial": "P1-bulk-polars-201313-dd48a2",
+      "sdk_jobs": [],
+      "wall_s": 111.99587550900105,
+      "cpu_s": 143.33535899999998,
+      "peak_bytes": 1690906624,
+      "result_sha256": "5dc88bdcd24e595a87aeaeb8a775378563d0627e284bb4c55298eca7999b6c04",
+      "validation_sha256": "3f249c1841825906e661064f6e3b9dc91fe4dcf555d784f19c4de5a23d2ca064",
+      "resources_sha256": "ba9310dec22b53f311c85444d317193d4a43303ae7927b01c88f15ad56628565",
+      "finished_at": "2026-12-18T20:15:17.372394+00:00"
+    },
+    {
+      "engine": "storm",
+      "repetition": 5,
+      "trial": "P1-bulk-storm-200639-162c33",
+      "sdk_jobs": [
+        "role-45c2426c-f85c-4f37-bd7c-b791a660e93d"
+      ],
+      "wall_s": 136.3183456530005,
+      "cpu_s": 165.062263,
+      "peak_bytes": 2030825472,
+      "result_sha256": "a0bc31df17ee8429102e284bb4a86161150eec00b54ccb0197a407d392e4cdc2",
+      "validation_sha256": "e3fe54151e7fd5417f466f76ff1616b89235781a8516254663e3fc390d06555c",
+      "resources_sha256": "a2177003cb9cc8e3c932ded876d28fe719650f18614292181922aa4c2310a111",
+      "finished_at": "2026-12-18T20:09:06.934936+00:00"
+    },
+    {
+      "engine": "kafkastreams",
+      "repetition": 5,
+      "trial": "P1-bulk-kafkastreams-201000-b0ff29",
+      "sdk_jobs": [
+        "role-sdk-565bcb0b-ab90-478d-a7a1-88d5152ad416"
+      ],
+      "wall_s": 126.50136630700035,
+      "cpu_s": 166.64412900000002,
+      "peak_bytes": 2447462400,
+      "result_sha256": "c731bc3dcc85d4741be263e93c84a47f0b50e8497152c79bbde6caf1b75fd712",
+      "validation_sha256": "31ea6dcc37d2136b05896dd00f5a3286e0e60065ffc3df3ecccd33f7356780cc",
+      "resources_sha256": "6e602882f4f0dac3c13f8521466e0ccc6ed449f78c30e183af365f39f2d20aa9",
+      "finished_at": "2026-12-18T20:12:19.348483+00:00"
+    }
+  ],
+  "medians": {
+    "polars": {
+      "wall_s": 112.36748755299959,
+      "cpu_s": 143.577777,
+      "peak_bytes": 1680949248
+    },
+    "storm": {
+      "wall_s": 139.1658545850005,
+      "cpu_s": 171.91889,
+      "peak_bytes": 2482315264
+    },
+    "kafkastreams": {
+      "wall_s": 126.50136630700035,
+      "cpu_s": 168.104871,
+      "peak_bytes": 2414153728
+    }
+  },
+  "comparisons": {
+    "storm": {
+      "wall_gain": {
+        "baseline_samples": 5,
+        "candidate_samples": 5,
+        "gain_fraction": -0.23848861993431236,
+        "unpaired_bootstrap_95_interval": [
+          -0.3121769827634018,
+          -0.18830078272153705
+        ],
+        "seed": 20261201,
+        "bootstrap_draws": 5000,
+        "scope": "Descriptive within-series resampling; does not correct time/batch/background-load differences or establish a causal engine advantage"
+      },
+      "secondary_regression": {
+        "cpu_s": 0.19739205880029753,
+        "peak_bytes": 0.4767342125013403
+      },
+      "interval_includes_zero": false,
+      "primary_pass": false,
+      "secondary_pass": false
+    },
+    "kafkastreams": {
+      "wall_gain": {
+        "baseline_samples": 5,
+        "candidate_samples": 5,
+        "gain_fraction": -0.12578263572311643,
+        "unpaired_bootstrap_95_interval": [
+          -0.18968282607499787,
+          -0.08111934582896141
+        ],
+        "seed": 20261201,
+        "bootstrap_draws": 5000,
+        "scope": "Descriptive within-series resampling; does not correct time/batch/background-load differences or establish a causal engine advantage"
+      },
+      "secondary_regression": {
+        "cpu_s": 0.1708279269430395,
+        "peak_bytes": 0.4361847812314201
+      },
+      "interval_includes_zero": false,
+      "primary_pass": false,
+      "secondary_pass": false
+    }
+  },
+  "ranking_eligible": false,
+  "scope": "Cold W2 only. Worker CPU includes setup. Lifetime memory peak includes replay. No role selection."
+}

@@ -1,0 +1,598 @@
+{
+  "interruptions": [
+    {
+      "step": "bulk50_redis512_r3_start",
+      "attempt": 1,
+      "log_sha256": "2cc154b4919f365fafa87777d88cee4d515c3b13b1aad707e193e2df693fb098",
+      "backup_sha256": "a033950ec65e87b074d789faa912eea8f022f6a3ffc90946a64db9fbe12d21ee"
+    },
+    {
+      "step": "bulk50_kafka_r5",
+      "reason": "user_pause",
+      "trial": "bulk50_kafka_r5",
+      "start_sha256": "b01e5006ef9da4b995e0509ff621a7c3f940cfb76417e3572eedf9e230cc08d1",
+      "log_sha256": "2fc9347f1e0c8e9582793d2869908fd37c0c862867c57bc73878151139ec5e70",
+      "backup_sha256": "6052a67cccf4e39c6b98dd26264065b448e6c4d8435e050746dcf3fc3174d8d2",
+      "saved_start": "broker_series/p4_bulk50_n5_v4/bulk50_kafka_r5_start.paused.json"
+    }
+  ],
+  "profile": "bulk50",
+  "trials": {
+    "kafka": [
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 182.40156253200257,
+          "p95": 329.59380652099935,
+          "p99": 342.6317912309969,
+          "max": 343.6380065620033
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 343.5888042989973,
+        "enqueue_s": 22.026189570999122,
+        "journal_drain_s": 343.54930454499845,
+        "post_journal_s": 197.4004610109987,
+        "replay_s": 41.47225267199974,
+        "trial": "P4-kafka-bulk-ead8d49c9e45",
+        "repetition": 1,
+        "worker_cpu_s": 734.400412,
+        "worker_peak_bytes": 2763173888,
+        "startup_s": 15.664031299995258,
+        "broker": {
+          "cpu_s": 107.330084,
+          "peak_working_bytes": 491466752,
+          "samples": 280,
+          "sampled_s": 560.6022999286652,
+          "rx_bytes": 56941786,
+          "tx_bytes": 61004222
+        },
+        "duration_s": 562.9759551269963,
+        "throughput": 88.81373981366751,
+        "drain_s": 540.9497655559971
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 177.61611725100374,
+          "p95": 328.20367034099763,
+          "p99": 341.51053585000045,
+          "max": 342.413148849002
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 342.3600240930027,
+        "enqueue_s": 18.110518462999607,
+        "journal_drain_s": 342.3274229950039,
+        "post_journal_s": 197.8910001789991,
+        "replay_s": 53.89984554100374,
+        "trial": "P4-kafka-bulk-1eb468924b51",
+        "repetition": 2,
+        "worker_cpu_s": 727.7997720000001,
+        "worker_peak_bytes": 2559287296,
+        "startup_s": 18.603558200004045,
+        "broker": {
+          "cpu_s": 103.74841,
+          "peak_working_bytes": 482844672,
+          "samples": 278,
+          "sampled_s": 556.3544430732727,
+          "rx_bytes": 57424204,
+          "tx_bytes": 61007458
+        },
+        "duration_s": 558.3289416370026,
+        "throughput": 89.55294320477388,
+        "drain_s": 540.218423174003
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 178.4709298489979,
+          "p95": 328.7751950460006,
+          "p99": 342.41201363700384,
+          "max": 343.2375955300013
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 343.1754886500057,
+        "enqueue_s": 18.961568081002042,
+        "journal_drain_s": 343.126152746001,
+        "post_journal_s": 192.66992585199478,
+        "replay_s": 42.12545024500287,
+        "trial": "P4-kafka-bulk-3ea6921099b5",
+        "repetition": 3,
+        "worker_cpu_s": 728.035384,
+        "worker_peak_bytes": 2546974720,
+        "startup_s": 17.66990869998699,
+        "broker": {
+          "cpu_s": 105.412026,
+          "peak_working_bytes": 513249280,
+          "samples": 276,
+          "sampled_s": 552.2880499362946,
+          "rx_bytes": 54897164,
+          "tx_bytes": 60967431
+        },
+        "duration_s": 554.7576466789978,
+        "throughput": 90.1294471546631,
+        "drain_s": 535.7960785979958
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 173.39038196099864,
+          "p95": 320.5557165670034,
+          "p99": 333.04539668699726,
+          "max": 333.9968485760037
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 333.94315795600414,
+        "enqueue_s": 18.841678081997088,
+        "journal_drain_s": 333.9130918840019,
+        "post_journal_s": 194.14752236099594,
+        "replay_s": 42.041405893993215,
+        "trial": "P4-kafka-bulk-96e924a69e70",
+        "repetition": 4,
+        "worker_cpu_s": 716.397787,
+        "worker_peak_bytes": 2599018496,
+        "startup_s": 18.09174050000729,
+        "broker": {
+          "cpu_s": 102.351707,
+          "peak_working_bytes": 502378496,
+          "samples": 272,
+          "sampled_s": 544.2662198543549,
+          "rx_bytes": 56173130,
+          "tx_bytes": 60985910
+        },
+        "duration_s": 546.9022923269949,
+        "throughput": 91.42400882478805,
+        "drain_s": 528.0606142449979
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 190.10125975499977,
+          "p95": 345.82732665899675,
+          "p99": 359.73298402699584,
+          "max": 360.6713479289974
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 360.6152549050021,
+        "enqueue_s": 19.673617896994983,
+        "journal_drain_s": 360.58076486700156,
+        "post_journal_s": 204.51225989199884,
+        "replay_s": 54.25146412499453,
+        "trial": "P4-kafka-bulk-7b0700ef7b76",
+        "repetition": 5,
+        "worker_cpu_s": 761.073133,
+        "worker_peak_bytes": 2587303936,
+        "startup_s": 19.320326400047634,
+        "broker": {
+          "cpu_s": 114.942081,
+          "peak_working_bytes": 497233920,
+          "samples": 291,
+          "sampled_s": 582.3065969944,
+          "rx_bytes": 54778442,
+          "tx_bytes": 60962604
+        },
+        "duration_s": 584.7666426559954,
+        "throughput": 85.50419321611994,
+        "drain_s": 565.0930247590004
+      }
+    ],
+    "redis512": [
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 166.98267909499555,
+          "p95": 314.3410452859971,
+          "p99": 327.6202169810058,
+          "max": 329.8833293819989
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 329.8234779080012,
+        "enqueue_s": 8.364886521994777,
+        "journal_drain_s": 329.80378131900216,
+        "post_journal_s": 193.2315262800039,
+        "replay_s": 36.21813486800238,
+        "trial": "P4-redis512-bulk-83272a653d6e",
+        "repetition": 1,
+        "worker_cpu_s": 698.15247,
+        "worker_peak_bytes": 2702049280,
+        "startup_s": 5.706838300044183,
+        "broker": {
+          "cpu_s": 8.234165,
+          "peak_working_bytes": 229437440,
+          "samples": 265,
+          "sampled_s": 530.1704089641571,
+          "rx_bytes": 92987884,
+          "tx_bytes": 60361291
+        },
+        "duration_s": 531.4001941210008,
+        "throughput": 94.09104579403844,
+        "drain_s": 523.035307599006
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 184.600082156001,
+          "p95": 316.38312271000177,
+          "p99": 327.7447211350009,
+          "max": 329.3587087590058
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 329.0290935410012,
+        "enqueue_s": 30.382690589001868,
+        "journal_drain_s": 328.93957436300116,
+        "post_journal_s": 192.08470043799753,
+        "replay_s": 36.14778579599806,
+        "trial": "P4-redis512-bulk-c2c1379399ce",
+        "repetition": 2,
+        "worker_cpu_s": 696.371589,
+        "worker_peak_bytes": 2772537344,
+        "startup_s": 6.078445699997246,
+        "broker": {
+          "cpu_s": 8.454476,
+          "peak_working_bytes": 239833088,
+          "samples": 275,
+          "sampled_s": 550.076169013977,
+          "rx_bytes": 93027567,
+          "tx_bytes": 60460105
+        },
+        "duration_s": 551.4069653900006,
+        "throughput": 90.67712803489138,
+        "drain_s": 521.0242748009987
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 172.12948029300605,
+          "p95": 320.40987235800276,
+          "p99": 333.57260753800074,
+          "max": 336.14703129600093
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 336.0692401920023,
+        "enqueue_s": 8.96570738399896,
+        "journal_drain_s": 336.0296860210001,
+        "post_journal_s": 220.22530132999964,
+        "replay_s": 63.46446954499697,
+        "trial": "P4-redis512-bulk-5c0721b1726b",
+        "repetition": 3,
+        "worker_cpu_s": 719.6891899999999,
+        "worker_peak_bytes": 2663964672,
+        "startup_s": 5.82123339996906,
+        "broker": {
+          "cpu_s": 8.523247,
+          "peak_working_bytes": 241676288,
+          "samples": 281,
+          "sampled_s": 563.5983240604401,
+          "rx_bytes": 94415979,
+          "tx_bytes": 60378359
+        },
+        "duration_s": 565.2206947349987,
+        "throughput": 88.4610214483429,
+        "drain_s": 556.2549873509997
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 165.28229078099685,
+          "p95": 307.41520111400314,
+          "p99": 319.91686214400397,
+          "max": 322.09199558499677
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 322.03627383000276,
+        "enqueue_s": 8.33881459300028,
+        "journal_drain_s": 322.004339744999,
+        "post_journal_s": 193.2023298780041,
+        "replay_s": 36.613275875999534,
+        "trial": "P4-redis512-bulk-e1b0c410dbd7",
+        "repetition": 4,
+        "worker_cpu_s": 692.2672150000001,
+        "worker_peak_bytes": 2679820288,
+        "startup_s": 5.569179600046482,
+        "broker": {
+          "cpu_s": 6.614102,
+          "peak_working_bytes": 252116992,
+          "samples": 261,
+          "sampled_s": 522.1186389923096,
+          "rx_bytes": 92358149,
+          "tx_bytes": 60373051
+        },
+        "duration_s": 523.5454842160034,
+        "throughput": 95.50268602712481,
+        "drain_s": 515.2066696230031
+      },
+      {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 181.45968333499331,
+          "p95": 308.24009025399573,
+          "p99": 321.11682047200156,
+          "max": 323.3506282809976
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 323.2945832519981,
+        "enqueue_s": 41.234199703998456,
+        "journal_drain_s": 323.270107231001,
+        "post_journal_s": 190.7907536060011,
+        "replay_s": 37.06526962300268,
+        "trial": "P4-redis512-bulk-e053dc90678e",
+        "repetition": 5,
+        "worker_cpu_s": 687.97089,
+        "worker_peak_bytes": 2709995520,
+        "startup_s": 5.583481999987271,
+        "broker": {
+          "cpu_s": 9.328592,
+          "peak_working_bytes": 262574080,
+          "samples": 277,
+          "sampled_s": 554.2254040241241,
+          "rx_bytes": 97185318,
+          "tx_bytes": 60454671
+        },
+        "duration_s": 555.2950605410006,
+        "throughput": 90.04221998893185,
+        "drain_s": 514.0608608370021
+      }
+    ]
+  },
+  "producer_control": "bulk-128-outstanding-v1",
+  "redis_minus_kafka_p95_s": {
+    "redis512": {
+      "median": -13.140515453000262,
+      "pairs": [
+        -15.252761235002254,
+        -11.820547630995861,
+        -8.365322687997832,
+        -13.140515453000262,
+        -37.58723640500102
+      ],
+      "bootstrap_95": [
+        -37.58723640500102,
+        -8.365322687997832
+      ]
+    }
+  },
+  "bulk_comparison": {
+    "throughput": {
+      "by_backend": {
+        "kafka": {
+          "median": 89.55294320477388,
+          "minimum": 85.50419321611994,
+          "maximum": 91.42400882478805
+        },
+        "redis512": {
+          "median": 90.67712803489138,
+          "minimum": 88.4610214483429,
+          "maximum": 95.50268602712481
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": 4.078677202336763,
+          "pairs": [
+            5.277305980370926,
+            1.1241848301174997,
+            -1.6684257063201926,
+            4.078677202336763,
+            4.538026772811904
+          ],
+          "bootstrap_95": [
+            -1.6684257063201926,
+            5.277305980370926
+          ]
+        }
+      }
+    },
+    "duration_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 558.3289416370026,
+          "minimum": 546.9022923269949,
+          "maximum": 584.7666426559954
+        },
+        "redis512": {
+          "median": 551.4069653900006,
+          "minimum": 523.5454842160034,
+          "maximum": 565.2206947349987
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -23.35680811099155,
+          "pairs": [
+            -31.575761005995446,
+            -6.921976247002021,
+            10.463048056000844,
+            -23.35680811099155,
+            -29.471582114994817
+          ],
+          "bootstrap_95": [
+            -31.575761005995446,
+            10.463048056000844
+          ]
+        }
+      }
+    },
+    "enqueue_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 18.961568081002042,
+          "minimum": 18.110518462999607,
+          "maximum": 22.026189570999122
+        },
+        "redis512": {
+          "median": 8.96570738399896,
+          "minimum": 8.33881459300028,
+          "maximum": 41.234199703998456
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -9.995860697003081,
+          "pairs": [
+            -13.661303049004346,
+            12.27217212600226,
+            -9.995860697003081,
+            -10.502863488996809,
+            21.560581807003473
+          ],
+          "bootstrap_95": [
+            -13.661303049004346,
+            21.560581807003473
+          ]
+        }
+      }
+    },
+    "drain_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 540.218423174003,
+          "minimum": 528.0606142449979,
+          "maximum": 565.0930247590004
+        },
+        "redis512": {
+          "median": 521.0242748009987,
+          "minimum": 514.0608608370021,
+          "maximum": 556.2549873509997
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -17.9144579569911,
+          "pairs": [
+            -17.9144579569911,
+            -19.194148373004282,
+            20.458908753003925,
+            -12.853944621994742,
+            -51.03216392199829
+          ],
+          "bootstrap_95": [
+            -51.03216392199829,
+            20.458908753003925
+          ]
+        }
+      }
+    },
+    "journal_drain_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 343.126152746001,
+          "minimum": 333.9130918840019,
+          "maximum": 360.58076486700156
+        },
+        "redis512": {
+          "median": 328.93957436300116,
+          "minimum": 322.004339744999,
+          "maximum": 336.0296860210001
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -13.387848632002715,
+          "pairs": [
+            -13.745523225996294,
+            -13.387848632002715,
+            -7.096466725000937,
+            -11.9087521390029,
+            -37.31065763600054
+          ],
+          "bootstrap_95": [
+            -37.31065763600054,
+            -7.096466725000937
+          ]
+        }
+      }
+    },
+    "post_journal_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 197.4004610109987,
+          "minimum": 192.66992585199478,
+          "maximum": 204.51225989199884
+        },
+        "redis512": {
+          "median": 193.2023298780041,
+          "minimum": 190.7907536060011,
+          "maximum": 220.22530132999964
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -4.168934730994806,
+          "pairs": [
+            -4.168934730994806,
+            -5.806299741001567,
+            27.555375478004862,
+            -0.9451924829918426,
+            -13.721506285997748
+          ],
+          "bootstrap_95": [
+            -13.721506285997748,
+            27.555375478004862
+          ]
+        }
+      }
+    },
+    "replay_s": {
+      "by_backend": {
+        "kafka": {
+          "median": 42.12545024500287,
+          "minimum": 41.47225267199974,
+          "maximum": 54.25146412499453
+        },
+        "redis512": {
+          "median": 36.613275875999534,
+          "minimum": 36.14778579599806,
+          "maximum": 63.46446954499697
+        }
+      },
+      "redis_minus_kafka": {
+        "redis512": {
+          "median": -5.428130017993681,
+          "pairs": [
+            -5.25411780399736,
+            -17.75205974500568,
+            21.339019299994106,
+            -5.428130017993681,
+            -17.18619450199185
+          ],
+          "bootstrap_95": [
+            -17.75205974500568,
+            21.339019299994106
+          ]
+        }
+      }
+    }
+  },
+  "secondary_redis_minus_kafka_p95_s": {},
+  "common": [
+    "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+    "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+    "d7333c322216cc76374eebbf46ed8d865ae7e88b2b84ae95344462366528a499",
+    "polars",
+    {
+      "batch": {
+        "articles": 690,
+        "events": 349,
+        "linked": 353,
+        "pending": 337
+      },
+      "stream": {
+        "articles": 690,
+        "events": 349,
+        "linked": 353,
+        "pending": 337
+      }
+    }
+  ],
+  "plan_sha256": "faebfab7c6ed9b00262955bc99d4f504f7d517c67485d6c27795e1b1979cb752",
+  "scope": "Paired journal commit p95 in seconds. Single-node capacities. Broker counters sampled inside inner timer, excluding unsampled edges. Redis1 changes batch size. Bootstrap intervals are descriptive with five pairs."
+}

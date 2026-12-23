@@ -1,0 +1,11 @@
+name: news-role-benchmark
+services:
+  sqoop-worker:
+    profiles: ["workers"]
+    extends:
+      file: compose_hadoop.yaml
+      service: layout-worker
+    image: news-role-worker:roles-sqoop-v1
+    build:
+      context: ../..
+      dockerfile: benchmark/roles/Dockerfile.sqoop

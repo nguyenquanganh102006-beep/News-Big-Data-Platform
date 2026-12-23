@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "trial": "P1-bulk-polars-182129-908b15",
+  "gold_sha256": [
+    "740c4707e31f34511018beed295423eacb6244ea35bfe1c55e798214d9840001",
+    "aed8835b4f3849a903960767834b14c57ec0a78c71b9d7fb8e16e6c01dc8182e"
+  ],
+  "results": {
+    "batch": {
+      "metrics": [
+        "1,495",
+        "766",
+        "842",
+        "10",
+        "806",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "vi": [
+        "307",
+        "183",
+        "158",
+        "1",
+        "211",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "en": [
+        "1,188",
+        "583",
+        "684",
+        "9",
+        "595",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "Quốc gia": "1,495/1,495 vụ tô được theo vùng · 0 vụ thiếu/chưa khớp địa danh. Mỗi sự kiện tính một lần, không cộng số bài báo.",
+      "Tỉnh / bang": "302/307 vụ tô được theo vùng · 5 vụ thiếu/chưa khớp địa danh. Mỗi sự kiện tính một lần, không cộng số bài báo."
+    },
+    "stream": {
+      "metrics": [
+        "1,517",
+        "780",
+        "864",
+        "10",
+        "806",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "vi": [
+        "310",
+        "185",
+        "163",
+        "1",
+        "211",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "en": [
+        "1,207",
+        "595",
+        "701",
+        "9",
+        "595",
+        "0",
+        "Chưa rõ",
+        "Chưa rõ",
+        "0",
+        "0"
+      ],
+      "Quốc gia": "1,517/1,517 vụ tô được theo vùng · 0 vụ thiếu/chưa khớp địa danh. Mỗi sự kiện tính một lần, không cộng số bài báo.",
+      "Tỉnh / bang": "305/310 vụ tô được theo vùng · 5 vụ thiếu/chưa khớp địa danh. Mỗi sự kiện tính một lần, không cộng số bài báo."
+    }
+  },
+  "scope": "Streamlit AppTest of native W3 Gold, including map counts. No browser rendering."
+}

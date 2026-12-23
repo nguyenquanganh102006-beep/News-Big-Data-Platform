@@ -1,0 +1,172 @@
+{
+  "queue": "p4_bulk50_n5_v3",
+  "plan_sha256": "1ef80bcb021175e5a131dddb484526e477d12dae0f6b2228bfc1af24a9dfc160",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "round": 3,
+  "trials": [
+    {
+      "trial_id": "P4-redis1-bulk-0ce5a70c944c",
+      "candidate": "redis1",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 760.6971524010023,
+          "p95": 1188.6453138649995,
+          "p99": 1231.2740966879992,
+          "max": 1240.621722329999
+        },
+        "commits": 50000,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 1240.621722329999
+      },
+      "duration_s": 1697.0182651469986,
+      "throughput": 29.463442454857088,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "processor": "polars",
+      "auxiliary_manifest_sha256": "d7333c322216cc76374eebbf46ed8d865ae7e88b2b84ae95344462366528a499",
+      "enqueue_s": 260.6861564129995,
+      "journal_drain_s": 1240.6177149669984,
+      "post_journal_s": 195.71439376700073,
+      "replay_s": 889.934146779,
+      "proofs": {
+        "_start": "ac226cf91c93f0c9db5c628fd33707a1cf2f977a1ae1bae9194717967a243d0a",
+        "result": "764afa5367dc85dd27f29feca97d182ed665021679f58da450c2911598dcb77c",
+        "_check": "1eb602cbb5b05a8270e586f68264b987608186552b053f2ad08467d12080ba61",
+        "_stop": "1f394081d50f21f7cdb0889577fe148062081b6e294737b40559c0b09f081b90"
+      }
+    },
+    {
+      "trial_id": "P4-kafka-bulk-03df71bb67e8",
+      "candidate": "kafka",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 176.69614036499843,
+          "p95": 325.1629819840018,
+          "p99": 338.194974359998,
+          "max": 339.2070751050014
+        },
+        "commits": 102,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 339.15030268199916
+      },
+      "duration_s": 557.8713611900021,
+      "throughput": 89.62639683339256,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "processor": "polars",
+      "auxiliary_manifest_sha256": "d7333c322216cc76374eebbf46ed8d865ae7e88b2b84ae95344462366528a499",
+      "enqueue_s": 18.995693822002067,
+      "journal_drain_s": 339.0629127739994,
+      "post_journal_s": 199.81275459400058,
+      "replay_s": 39.58316967599967,
+      "proofs": {
+        "_start": "14b6403541ebb0742dea3b1a108068db901375332009366aee7c69f56acbdb02",
+        "result": "8359fc586f223d4e1239d57946beb74ecf22a60cee5585258ff1adf50c84e04e",
+        "_check": "ff26bb6c28fae4ed938c426d2c97b7158caf10178547d1e24ccfc23084e57708",
+        "_stop": "2596bc52f8d9d17e0eb2c99952231e90682485d94b37744e86399cb8691377ee"
+      }
+    },
+    {
+      "trial_id": "P4-redis512-bulk-31b0d3398b28",
+      "candidate": "redis512",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 50000,
+          "p50": 440.69147899999734,
+          "p95": 484.9850707430014,
+          "p99": 489.28047734100255,
+          "max": 491.23478134499965
+        },
+        "commits": 98,
+        "peak_attempted_uncommitted": 50000,
+        "tail_after_last_send_s": 329.4986470500007
+      },
+      "duration_s": 964.6774564599982,
+      "throughput": 51.83079553188804,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "processor": "polars",
+      "auxiliary_manifest_sha256": "d7333c322216cc76374eebbf46ed8d865ae7e88b2b84ae95344462366528a499",
+      "enqueue_s": 439.2271593519981,
+      "journal_drain_s": 329.49437035200026,
+      "post_journal_s": 195.95592675599983,
+      "replay_s": 37.034407519000524,
+      "proofs": {
+        "_start": "c3ac75063370a1bc363c551a05255ee7bbcab3569f27dbccb1fa7f7799ffcfd8",
+        "result": "d9cb219783e55359306d390c7b1754d59deca7a937c985ced2e811940220683e",
+        "_check": "c4e4da729af04360b7d762b2513ffa9032a700edc3101ed958f47ead45eed145",
+        "_stop": "35b83bff1c5652a0e371f0e807549b516633c0bf1777d177d8c8e0c3500a9592"
+      }
+    }
+  ],
+  "ranking_eligible": false,
+  "scope": "One complete W2 50K round. Replay outside measured primary interval. No ranking."
+}

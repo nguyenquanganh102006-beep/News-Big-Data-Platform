@@ -1,0 +1,105 @@
+{
+  "trials": [
+    {
+      "trial_id": "P4-redis1-bulk-4dba07a42bb1",
+      "candidate": "redis1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "duration_s": 1862.2617464079995,
+      "throughput": 26.849072154567896,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "enqueue_s": 415.4845381919986,
+      "journal_drain_s": 1244.5174986420006,
+      "post_journal_s": 202.25970957400023,
+      "replay_s": 857.740198473999
+    },
+    {
+      "trial_id": "P4-redis1-bulk-424950f4aaea",
+      "candidate": "redis1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "duration_s": 1711.834555739999,
+      "throughput": 29.20843012097381,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "enqueue_s": 389.2769307609997,
+      "journal_drain_s": 1132.1734965329997,
+      "post_journal_s": 190.38412844599952,
+      "replay_s": 860.3386289109985
+    },
+    {
+      "trial_id": "P4-redis1-bulk-0ce5a70c944c",
+      "candidate": "redis1",
+      "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+      "wire_sha256": "d26b56954c24bf7fbce42f2edf4692beaf414962e6ee67c68220d094d49e0fca",
+      "duration_s": 1697.0182651469986,
+      "throughput": 29.463442454857088,
+      "correctness": {
+        "input_rows": 50000,
+        "keys_preserved": true,
+        "unique_assignments": true,
+        "counts": {
+          "batch": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          },
+          "stream": {
+            "articles": 690,
+            "events": 349,
+            "linked": 353,
+            "pending": 337
+          }
+        }
+      },
+      "broker_committed": 50000,
+      "replay_unchanged": true,
+      "enqueue_s": 260.6861564129995,
+      "journal_drain_s": 1240.6177149669984,
+      "post_journal_s": 195.71439376700073,
+      "replay_s": 889.934146779
+    }
+  ],
+  "ranking_eligible": false,
+  "scope": "Redis1 rounds 1-3 of 5 in v3 only"
+}

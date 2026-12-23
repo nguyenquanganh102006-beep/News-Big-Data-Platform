@@ -1,0 +1,58 @@
+{
+  "trial": "P1-bulk-polars-200247-be217a",
+  "measurement_attempts": 1,
+  "validation_attempts": 2,
+  "validation_logs": [
+    "b2497205fee0ddd6a67b1bbb53255462f0d5f1a0fc56660f827d1400e7e75549",
+    "d6f127dd9a15eb4b25fd6ddde7cd0762b5a8fc4c399a9980f5185943a580d5df"
+  ],
+  "proof": "564393e165183dd95a4eb7d1cdb3f296328670111788a7a6f01c1971ad4d0e16",
+  "result_sha256": "a3e356d6fc6568565e245424f773b670c1cb2c4aed711886c85f89b7fe235392",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+  "timing": {
+    "wall_s": 3088.524138375,
+    "setup_s": 5.415398932000244,
+    "enqueue_s": 85.46216535299936,
+    "process_publish_s": 2997.6465740900003,
+    "rows_per_s": 77.09377985476176,
+    "cpu_s": 3876.947709,
+    "sampled_cgroup_peak_bytes": 4723228672
+  },
+  "correctness": {
+    "input_rows": 237868,
+    "keys_preserved": true,
+    "unique_assignments": true,
+    "counts": {
+      "batch": {
+        "articles": 3227,
+        "events": 1495,
+        "linked": 1531,
+        "pending": 1696
+      },
+      "stream": {
+        "articles": 3227,
+        "events": 1517,
+        "linked": 1553,
+        "pending": 1674
+      }
+    }
+  },
+  "dashboard": {
+    "passed": true,
+    "batch_events": 1495,
+    "stream_events": 1517,
+    "english_filter": true,
+    "stream_switch": true,
+    "all_sections": true
+  },
+  "replay_unchanged": true,
+  "ranking_eligible": false,
+  "preflight_refusals": [
+    {
+      "free_bytes": 8771276800,
+      "log_sha256": "3977d7ce3183dde5a4b2714ac56c432ba3219c3db4515e0de245461b9a0cecf6"
+    }
+  ],
+  "broker_receipt_sha256": "6a4b3a4ab7025181375922e6969ae86a123a258c462192e188aa37bac9af44a2"
+}

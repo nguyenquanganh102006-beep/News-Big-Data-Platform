@@ -1,0 +1,14 @@
+services:
+  worker:
+    extends: {file: compose.yaml, service: worker}
+  p4-log:
+    extends: {file: compose_broker_series.yaml, service: p4-log}
+  p4-list:
+    extends: {file: compose_broker_series.yaml, service: p4-list}
+networks:
+  default:
+    internal: true
+volumes:
+  role-work:
+  p4-list-data:
+  p4-log-data:

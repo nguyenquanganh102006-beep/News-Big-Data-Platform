@@ -52,8 +52,14 @@ def run(args):
                 payload=base64.b64encode(json.dumps(row,ensure_ascii=False,separators=(',',':')).encode('utf-8')).decode('ascii')
                 stream.write(str(ordinal)+'\t'+payload+'\t'+text64(row.get('source'))+'\n')
         restored=work/'restored';counts=work/'counts'
+        logging=work/'pig-log4j.properties'
+        logging.write_text('log4j.rootLogger=INFO,console\n'
+                           'log4j.appender.console=org.apache.log4j.ConsoleAppender\n'
+                           'log4j.appender.console.layout=org.apache.log4j.PatternLayout\n'
+                           'log4j.appender.console.layout.ConversionPattern=%p %c %m%n\n',encoding='ascii')
         with (artifact/'pig.log').open('w',encoding='utf-8') as log:
-            completed=subprocess.run(['java','-Xmx1536m','-jar',str(jar),str(input_path),str(restored),str(counts)],
+            completed=subprocess.run(['java','-Xmx1536m','-Dlog4j.configuration='+logging.as_uri(),
+                                      '-jar',str(jar),str(input_path),str(restored),str(counts)],
                 cwd=work,stdout=log,stderr=subprocess.STDOUT)
         report['exit_code']=completed.returncode
         assert completed.returncode==0,'Pig local execution failed; inspect pig.log'

@@ -1,0 +1,1041 @@
+{
+  "queue": "p2_shard_sweep_v1_sql2",
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "plan_sha256": "5ff6878c728ce8aa9092f38a454994123577701dd522cdb42a0a14c4c9086a1a",
+  "config": {
+    "input_logical_sha256": "b6cbb1da4e8ac7f759a3c4c873377d5757ccc17318136ce6350e988db37ad0bc",
+    "dataset_sha256": "674dc73f2ad5ff70edf653ddcf83c67fab4603ab2b3d3a3e3c1ce586d87a34ee",
+    "runtime": {
+      "python": "3.11.11 (main, Apr  8 2025, 01:39:46) [GCC 12.2.0]",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "pyarrow": "25.0.1"
+    },
+    "cache_profile": "first read after write and separately warm; OS cache not dropped",
+    "selected_month": "2026-11",
+    "selected_rows": 15788,
+    "parquet_options": {
+      "compression": "NONE",
+      "dictionary": false,
+      "row_group_size": 2048
+    },
+    "input_rows": 50000,
+    "image": "sha256:75df460214c53afdeed3b433d5210d993128b3aa7ec4a5f79106b24c61172e00",
+    "compose": "714c444576e0a2f62f6dfd3687148fe571da52796d4c94f04d8d4971f33ddf14",
+    "sources": {
+      "shard_sweep.py": "d351653b85bbdf67ca30cbe4ef8c822075aaf3a159cfe96612216cda5413b62e",
+      "layout_trial.py": "a9b6af0a5a68e8dfe7b3d4f03198f6ae88d57eaa01897b4de020d646c07c9ed7",
+      "raw_layout.py": "9f0e898ff4e087f09625f6286e414c5d7c96bb4203d12005501ccbf1916fa777",
+      "p2_component_lifecycle.py": "5403c67913787e4ad7b2ddb0b8f5f8906380d1a874338d5b48ef8de606fc683d"
+    }
+  },
+  "trials": [
+    {
+      "id": "P2-smoke-120045-541d04",
+      "repetition": 1,
+      "evidence": "6c148fe871200e16359b4fd531fb4168f0267391c33a6eaa68918afc42639ab2",
+      "measurements": {
+        "layout_hdfs_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 61.92138703399905,
+          "write_cpu_s": 7.350728447,
+          "full_read_s": 2.2693071190005867,
+          "full_read_cpu_s": 2.290014234000001,
+          "warm_full_read_s": 2.029269689999637,
+          "warm_full_read_cpu_s": 1.8405513059999983,
+          "month_projection_read_s": 0.35482479999882344,
+          "month_projection_read_cpu_s": 0.27383835800000256
+        },
+        "layout_hdfs_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 8.260759905999294,
+          "write_cpu_s": 2.6908827750000004,
+          "full_read_s": 0.5778186759998789,
+          "full_read_cpu_s": 0.6946913479999992,
+          "warm_full_read_s": 0.680515005999041,
+          "warm_full_read_cpu_s": 0.7552046170000004,
+          "month_projection_read_s": 0.05955745599931106,
+          "month_projection_read_cpu_s": 0.05588649400000101
+        },
+        "layout_local_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 0.15373865100082185,
+          "write_cpu_s": 0.15401101100000014,
+          "full_read_s": 0.45740146299976914,
+          "full_read_cpu_s": 0.4530950279999999,
+          "warm_full_read_s": 0.27686192599867354,
+          "warm_full_read_cpu_s": 0.2754588290000006,
+          "month_projection_read_s": 0.015107029999853694,
+          "month_projection_read_cpu_s": 0.01494272000000052
+        },
+        "layout_local_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 0.23551022600076976,
+          "write_cpu_s": 0.2362816350000001,
+          "full_read_s": 0.21866855899861548,
+          "full_read_cpu_s": 0.2136323889999998,
+          "warm_full_read_s": 0.2736302760004037,
+          "warm_full_read_cpu_s": 0.26453393300000005,
+          "month_projection_read_s": 0.05064408599901071,
+          "month_projection_read_cpu_s": 0.04791086300000025
+        },
+        "layout_local_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 0.24032509199969354,
+          "write_cpu_s": 0.24157330900000007,
+          "full_read_s": 0.13472148300024855,
+          "full_read_cpu_s": 0.13312405699999985,
+          "warm_full_read_s": 0.2486816450000333,
+          "warm_full_read_cpu_s": 0.24859802499999972,
+          "month_projection_read_s": 0.01683283500096877,
+          "month_projection_read_cpu_s": 0.016707848000000247
+        },
+        "layout_hdfs_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 10.203939754999737,
+          "write_cpu_s": 2.9587047230000003,
+          "full_read_s": 0.6099410059996444,
+          "full_read_cpu_s": 0.7838224239999985,
+          "warm_full_read_s": 0.6757892170007835,
+          "warm_full_read_cpu_s": 0.6534090250000002,
+          "month_projection_read_s": 0.06787362600152846,
+          "month_projection_read_cpu_s": 0.07346753199999867
+        }
+      },
+      "reports": {
+        "layout_hdfs_256": "aacb2218e4bd682ee0f9456869eb2e713e4cfad46040742badc076fe0b0549d4",
+        "layout_hdfs_16384": "2eb4ee035251306c7862053c347816dbb7a04a9bccca9a4417442fb698b84971",
+        "layout_local_16384": "2123c1eb228a32e3ad728e106aaec4d146095e4ee27e49eb577f171f52e28a86",
+        "layout_local_256": "493dda039243096ac02ca6cafe4913cf9f568addebbd9d3149617810f23410b9",
+        "layout_local_2048": "13d0fc096ee7bc0da01916fee45476a9d5e9ac9bc80666f39208be5d520df3d9",
+        "layout_hdfs_2048": "f2a007e3c12670345a652204df3ccf418adaf6102e43ec4d1facc38239e07b53"
+      }
+    },
+    {
+      "id": "P2-smoke-120428-7ecdec",
+      "repetition": 2,
+      "evidence": "dd62d4e6cd5240814ddea9232087e8edfd16ea6c0ab066af0ecba4c0cddd76ba",
+      "measurements": {
+        "layout_local_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 0.2796314129991515,
+          "write_cpu_s": 0.28004363600000026,
+          "full_read_s": 0.49898698600009084,
+          "full_read_cpu_s": 0.4914135970000002,
+          "warm_full_read_s": 0.49488322700017306,
+          "warm_full_read_cpu_s": 0.4866558130000005,
+          "month_projection_read_s": 0.042463017998670693,
+          "month_projection_read_cpu_s": 0.04059667599999983
+        },
+        "layout_local_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 0.22964794600011373,
+          "write_cpu_s": 0.23112822899999985,
+          "full_read_s": 0.1634077270009584,
+          "full_read_cpu_s": 0.1616178589999997,
+          "warm_full_read_s": 0.14844762599932437,
+          "warm_full_read_cpu_s": 0.1479588500000002,
+          "month_projection_read_s": 0.020059468999534147,
+          "month_projection_read_cpu_s": 0.019914521999999657
+        },
+        "layout_hdfs_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 13.513527002000046,
+          "write_cpu_s": 3.215861321,
+          "full_read_s": 1.1227764100003697,
+          "full_read_cpu_s": 1.218235335000001,
+          "warm_full_read_s": 0.9738005960007285,
+          "warm_full_read_cpu_s": 0.8796290329999987,
+          "month_projection_read_s": 0.10681817099975888,
+          "month_projection_read_cpu_s": 0.08966831000000042
+        },
+        "layout_hdfs_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 61.99506364300032,
+          "write_cpu_s": 6.401174515,
+          "full_read_s": 1.85433213000033,
+          "full_read_cpu_s": 2.1983601739999994,
+          "warm_full_read_s": 1.1191569869988598,
+          "warm_full_read_cpu_s": 1.0995256779999991,
+          "month_projection_read_s": 0.26648452900008124,
+          "month_projection_read_cpu_s": 0.2284267970000009
+        },
+        "layout_hdfs_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 11.488116557999092,
+          "write_cpu_s": 2.8455069789999996,
+          "full_read_s": 0.47492735299965716,
+          "full_read_cpu_s": 0.5953459190000014,
+          "warm_full_read_s": 0.42003308499988634,
+          "warm_full_read_cpu_s": 0.5024792840000014,
+          "month_projection_read_s": 0.036727316000906285,
+          "month_projection_read_cpu_s": 0.04338274200000036
+        },
+        "layout_local_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 0.16943030599941267,
+          "write_cpu_s": 0.16897218500000033,
+          "full_read_s": 0.1559327499999199,
+          "full_read_cpu_s": 0.15305763699999986,
+          "warm_full_read_s": 0.15720481800053676,
+          "warm_full_read_cpu_s": 0.15736888699999962,
+          "month_projection_read_s": 0.015583399999741232,
+          "month_projection_read_cpu_s": 0.015297278000000247
+        }
+      },
+      "reports": {
+        "layout_local_256": "800e3b843e9e642477f331d313ca874b3af5e463c5e3a1f1b42a809148f7e0ff",
+        "layout_local_2048": "350f70ef41bd2f51e2135b84adae6fc5c443cdc12bc7732f07961cde50e9b9c7",
+        "layout_hdfs_2048": "05a532393688ce1eaf3bf09494a55a849c643cdd0e21503f255414e886f02d30",
+        "layout_hdfs_256": "0706576cc3ede763d0dc1fce7cb90aae910c3f14031e2668944e7814470146c7",
+        "layout_hdfs_16384": "fa78232e23e74854f52058f2d2290a431d917c4e0e7a9faace84b326b2ba9216",
+        "layout_local_16384": "ecacb2e4c32709e9e9927297c952190cb2c4e223adb0df66e5b7b8d6f095ded2"
+      }
+    },
+    {
+      "id": "P2-smoke-120815-a3fd89",
+      "repetition": 3,
+      "evidence": "a49416eded7565b598a42b7956db5a56710c9f783325f31a36177f766c5d7c78",
+      "measurements": {
+        "layout_hdfs_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 13.276625624999724,
+          "write_cpu_s": 2.9557474589999995,
+          "full_read_s": 0.7147024579990102,
+          "full_read_cpu_s": 0.7494269759999987,
+          "warm_full_read_s": 0.6487282149992097,
+          "warm_full_read_cpu_s": 0.6255430019999988,
+          "month_projection_read_s": 0.04697447600119631,
+          "month_projection_read_cpu_s": 0.05192138700000015
+        },
+        "layout_local_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 0.3478450469992822,
+          "write_cpu_s": 0.3489446439999999,
+          "full_read_s": 0.2823885189991415,
+          "full_read_cpu_s": 0.2757949100000001,
+          "warm_full_read_s": 0.3435026649985957,
+          "warm_full_read_cpu_s": 0.3353978959999999,
+          "month_projection_read_s": 0.0457242699994822,
+          "month_projection_read_cpu_s": 0.04396359299999997
+        },
+        "layout_local_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 0.17579461399873253,
+          "write_cpu_s": 0.1766352569999996,
+          "full_read_s": 0.1278578829987964,
+          "full_read_cpu_s": 0.12604985199999952,
+          "warm_full_read_s": 0.26625338699886925,
+          "warm_full_read_cpu_s": 0.26324497999999963,
+          "month_projection_read_s": 0.01838161600062449,
+          "month_projection_read_cpu_s": 0.017808059000000043
+        },
+        "layout_hdfs_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 66.65445831299985,
+          "write_cpu_s": 7.073600203,
+          "full_read_s": 1.99253952700019,
+          "full_read_cpu_s": 2.1139264230000006,
+          "warm_full_read_s": 1.3357647489992814,
+          "warm_full_read_cpu_s": 1.2996233409999967,
+          "month_projection_read_s": 0.3957005049996951,
+          "month_projection_read_cpu_s": 0.35398586500000206
+        },
+        "layout_local_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 0.16164566299994476,
+          "write_cpu_s": 0.16098032799999995,
+          "full_read_s": 0.3630729260003136,
+          "full_read_cpu_s": 0.36105646599999996,
+          "warm_full_read_s": 0.2930679559995042,
+          "warm_full_read_cpu_s": 0.2919747629999998,
+          "month_projection_read_s": 0.02020488600101089,
+          "month_projection_read_cpu_s": 0.020057279999999622
+        },
+        "layout_hdfs_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 13.281345606999821,
+          "write_cpu_s": 2.900972867,
+          "full_read_s": 0.7994062029993074,
+          "full_read_cpu_s": 1.024529029,
+          "warm_full_read_s": 0.6023936050005432,
+          "warm_full_read_cpu_s": 0.5996162680000001,
+          "month_projection_read_s": 0.06658109599993622,
+          "month_projection_read_cpu_s": 0.07951334200000026
+        }
+      },
+      "reports": {
+        "layout_hdfs_16384": "2297cf156e6ea3c3a6ce7573f38c357265f4cba06130016b0520e80cc53d5aa0",
+        "layout_local_256": "f56807a4269aa73cb4f75b8de5547505d9373aa96df1a3c9c45778b909c506ef",
+        "layout_local_2048": "e4cc8dfabdf4b6d6e39929a25e9a4304d103a0d79d36a843b7727eaa733fa084",
+        "layout_hdfs_256": "1a12de8b6eddae9f1942dcb99799ddab2ea879c12d5e2294e810d98cef8e7046",
+        "layout_local_16384": "f3cb47a0bcc1981d38f72ad797475a0fd3b4e4516fc81e45c15341be4b9c4826",
+        "layout_hdfs_2048": "6c3907ffb19004eeea0856063d500987101e11a90ddac62e21afce3d1c96f7fd"
+      }
+    },
+    {
+      "id": "P2-smoke-121208-32de9e",
+      "repetition": 4,
+      "evidence": "ac3711f9e2349e465b23692a5ee7394c19396880795e7a7a8afa66a5303fb75a",
+      "measurements": {
+        "layout_hdfs_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 11.122826599999826,
+          "write_cpu_s": 3.0128178180000003,
+          "full_read_s": 0.7058654920001572,
+          "full_read_cpu_s": 0.7146727220000013,
+          "warm_full_read_s": 0.9604066150004655,
+          "warm_full_read_cpu_s": 0.8975162789999995,
+          "month_projection_read_s": 0.044208901999809314,
+          "month_projection_read_cpu_s": 0.04576465399999918
+        },
+        "layout_local_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 0.15510321799956728,
+          "write_cpu_s": 0.1555963359999999,
+          "full_read_s": 0.18885192000016104,
+          "full_read_cpu_s": 0.18694015800000008,
+          "warm_full_read_s": 0.20570345600026485,
+          "warm_full_read_cpu_s": 0.20448489199999997,
+          "month_projection_read_s": 0.021544127999732154,
+          "month_projection_read_cpu_s": 0.021373052000000392
+        },
+        "layout_hdfs_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 16.333388777000437,
+          "write_cpu_s": 3.0736692740000002,
+          "full_read_s": 0.5860622780000995,
+          "full_read_cpu_s": 0.749213579000001,
+          "warm_full_read_s": 0.5881085850014642,
+          "warm_full_read_cpu_s": 0.5381647180000009,
+          "month_projection_read_s": 0.10518848700121453,
+          "month_projection_read_cpu_s": 0.08705703900000117
+        },
+        "layout_local_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 0.24481661999925564,
+          "write_cpu_s": 0.2463684100000001,
+          "full_read_s": 0.21885677299906092,
+          "full_read_cpu_s": 0.209855224,
+          "warm_full_read_s": 0.34745697200014547,
+          "warm_full_read_cpu_s": 0.33716540100000003,
+          "month_projection_read_s": 0.05087837300015963,
+          "month_projection_read_cpu_s": 0.048745301000000296
+        },
+        "layout_local_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 0.16911981800149078,
+          "write_cpu_s": 0.1631803569999999,
+          "full_read_s": 0.21209116899990477,
+          "full_read_cpu_s": 0.20691296999999986,
+          "warm_full_read_s": 0.12091494300148042,
+          "warm_full_read_cpu_s": 0.12070065099999994,
+          "month_projection_read_s": 0.017213471999639296,
+          "month_projection_read_cpu_s": 0.01693966800000002
+        },
+        "layout_hdfs_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 69.43927414999962,
+          "write_cpu_s": 6.718469173,
+          "full_read_s": 2.0298399579987745,
+          "full_read_cpu_s": 2.2674019099999985,
+          "warm_full_read_s": 1.401670766999814,
+          "warm_full_read_cpu_s": 1.306708693000001,
+          "month_projection_read_s": 0.5116978290006955,
+          "month_projection_read_cpu_s": 0.4063617750000006
+        }
+      },
+      "reports": {
+        "layout_hdfs_16384": "a05f4931730076fd8769aedc04f5ce8b4b9eafd74950ddac0f493410ed651815",
+        "layout_local_16384": "e000a96ac079b4b59082bd916f72ba2fe1674c71a7daf05249373971aa258489",
+        "layout_hdfs_2048": "554bcc22df217ad3095bb2471bb96ad0827e7703cbe6718d809334ac13682a68",
+        "layout_local_256": "a566dd3bc71cf4a43bc1de9090e34470c51a6b0cbe53beca392f66d601d2ef26",
+        "layout_local_2048": "bcebfc81a8bdec2e869c32e122cbf183dea16ca16510da8407dc3f5e2bde50a4",
+        "layout_hdfs_256": "41231a4bf901cf0fe98c38afcc15a5f87782b8c33e2459b087e9e803ae2ed759"
+      }
+    },
+    {
+      "id": "P2-smoke-121612-7590cf",
+      "repetition": 5,
+      "evidence": "289244f0a71f0cce4ae32e54d837b6a8b297f289654638d87d21ca2781291764",
+      "measurements": {
+        "layout_local_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 0.1774510650011507,
+          "write_cpu_s": 0.17790065500000019,
+          "full_read_s": 0.28161186200122756,
+          "full_read_cpu_s": 0.2795993029999999,
+          "warm_full_read_s": 0.3228786290001153,
+          "warm_full_read_cpu_s": 0.3216716110000002,
+          "month_projection_read_s": 0.029444514999340754,
+          "month_projection_read_cpu_s": 0.02908524699999937
+        },
+        "layout_hdfs_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 64.33009642300021,
+          "write_cpu_s": 7.003444795,
+          "full_read_s": 1.6803433310014952,
+          "full_read_cpu_s": 1.6692514979999995,
+          "warm_full_read_s": 1.1994819840001583,
+          "warm_full_read_cpu_s": 1.154950620000001,
+          "month_projection_read_s": 0.37035978400126623,
+          "month_projection_read_cpu_s": 0.33653056400000025
+        },
+        "layout_local_256": {
+          "files": 236,
+          "output_bytes": 40494903,
+          "month_files": 62,
+          "write_s": 0.29593873399971926,
+          "write_cpu_s": 0.29703001500000026,
+          "full_read_s": 0.4303477989997191,
+          "full_read_cpu_s": 0.4262287780000005,
+          "warm_full_read_s": 0.2371252060002007,
+          "warm_full_read_cpu_s": 0.23037053300000032,
+          "month_projection_read_s": 0.04639862099975289,
+          "month_projection_read_cpu_s": 0.04338881499999925
+        },
+        "layout_hdfs_2048": {
+          "files": 66,
+          "output_bytes": 39503589,
+          "month_files": 8,
+          "write_s": 12.269193336998796,
+          "write_cpu_s": 2.797719418,
+          "full_read_s": 1.1442826309994416,
+          "full_read_cpu_s": 1.3614950659999998,
+          "warm_full_read_s": 0.44588586099962413,
+          "warm_full_read_cpu_s": 0.4306593569999997,
+          "month_projection_read_s": 0.09426457100016705,
+          "month_projection_read_cpu_s": 0.11363089399999993
+        },
+        "layout_hdfs_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 5.172157277998849,
+          "write_cpu_s": 2.294593270000001,
+          "full_read_s": 0.6672830739989877,
+          "full_read_cpu_s": 0.8842933320000004,
+          "warm_full_read_s": 0.6012351270001091,
+          "warm_full_read_cpu_s": 0.5996068250000004,
+          "month_projection_read_s": 0.057704038999872864,
+          "month_projection_read_cpu_s": 0.06348100800000012
+        },
+        "layout_local_16384": {
+          "files": 48,
+          "output_bytes": 39483716,
+          "month_files": 1,
+          "write_s": 0.1595371140010684,
+          "write_cpu_s": 0.16040316,
+          "full_read_s": 0.5396420639990538,
+          "full_read_cpu_s": 0.5389045659999998,
+          "warm_full_read_s": 0.2412467829999514,
+          "warm_full_read_cpu_s": 0.24036423199999923,
+          "month_projection_read_s": 0.016119828998853336,
+          "month_projection_read_cpu_s": 0.015921139000000473
+        }
+      },
+      "reports": {
+        "layout_local_2048": "305bfd6d8e22c769189a199951a934ecad4a0973344220370f7e12f149de5867",
+        "layout_hdfs_256": "f82b78634ee70c903637900c00eafeeea39e6123fc3480099ba9df7b61acd757",
+        "layout_local_256": "21c62d3197c431b990708da313bd23a1c4cd7574521399c33631eeeec47b1459",
+        "layout_hdfs_2048": "f0d82a91704e6eb4435ff5a4246204daa71a8a9e2ed2b9af5e2272206329a7f8",
+        "layout_hdfs_16384": "7cf8e07601ea5826884f04be717fd27947b55f185a042aa73c2b09d1b2860270",
+        "layout_local_16384": "b9c1091ba6a6472af5265bb7a0bef01c1777ac692bd16ddca290faf0cc90c6fb"
+      }
+    }
+  ],
+  "statistics": {
+    "layout_hdfs_256": {
+      "files": {
+        "n": 5,
+        "p50": 236,
+        "p95": 236,
+        "p99": 236,
+        "minimum": 236,
+        "maximum": 236
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 40494903,
+        "p95": 40494903,
+        "p99": 40494903,
+        "minimum": 40494903,
+        "maximum": 40494903
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 62,
+        "p95": 62,
+        "p99": 62,
+        "minimum": 62,
+        "maximum": 62
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 64.33009642300021,
+        "p95": 69.43927414999962,
+        "p99": 69.43927414999962,
+        "minimum": 61.92138703399905,
+        "maximum": 69.43927414999962
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 7.003444795,
+        "p95": 7.350728447,
+        "p99": 7.350728447,
+        "minimum": 6.401174515,
+        "maximum": 7.350728447
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 1.99253952700019,
+        "p95": 2.2693071190005867,
+        "p99": 2.2693071190005867,
+        "minimum": 1.6803433310014952,
+        "maximum": 2.2693071190005867
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 2.1983601739999994,
+        "p95": 2.290014234000001,
+        "p99": 2.290014234000001,
+        "minimum": 1.6692514979999995,
+        "maximum": 2.290014234000001
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 1.3357647489992814,
+        "p95": 2.029269689999637,
+        "p99": 2.029269689999637,
+        "minimum": 1.1191569869988598,
+        "maximum": 2.029269689999637
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 1.2996233409999967,
+        "p95": 1.8405513059999983,
+        "p99": 1.8405513059999983,
+        "minimum": 1.0995256779999991,
+        "maximum": 1.8405513059999983
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.37035978400126623,
+        "p95": 0.5116978290006955,
+        "p99": 0.5116978290006955,
+        "minimum": 0.26648452900008124,
+        "maximum": 0.5116978290006955
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.33653056400000025,
+        "p95": 0.4063617750000006,
+        "p99": 0.4063617750000006,
+        "minimum": 0.2284267970000009,
+        "maximum": 0.4063617750000006
+      }
+    },
+    "layout_hdfs_16384": {
+      "files": {
+        "n": 5,
+        "p50": 48,
+        "p95": 48,
+        "p99": 48,
+        "minimum": 48,
+        "maximum": 48
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 39483716,
+        "p95": 39483716,
+        "p99": 39483716,
+        "minimum": 39483716,
+        "maximum": 39483716
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 11.122826599999826,
+        "p95": 13.276625624999724,
+        "p99": 13.276625624999724,
+        "minimum": 5.172157277998849,
+        "maximum": 13.276625624999724
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 2.8455069789999996,
+        "p95": 3.0128178180000003,
+        "p99": 3.0128178180000003,
+        "minimum": 2.294593270000001,
+        "maximum": 3.0128178180000003
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 0.6672830739989877,
+        "p95": 0.7147024579990102,
+        "p99": 0.7147024579990102,
+        "minimum": 0.47492735299965716,
+        "maximum": 0.7147024579990102
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.7146727220000013,
+        "p95": 0.8842933320000004,
+        "p99": 0.8842933320000004,
+        "minimum": 0.5953459190000014,
+        "maximum": 0.8842933320000004
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 0.6487282149992097,
+        "p95": 0.9604066150004655,
+        "p99": 0.9604066150004655,
+        "minimum": 0.42003308499988634,
+        "maximum": 0.9604066150004655
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.6255430019999988,
+        "p95": 0.8975162789999995,
+        "p99": 0.8975162789999995,
+        "minimum": 0.5024792840000014,
+        "maximum": 0.8975162789999995
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.04697447600119631,
+        "p95": 0.05955745599931106,
+        "p99": 0.05955745599931106,
+        "minimum": 0.036727316000906285,
+        "maximum": 0.05955745599931106
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.05192138700000015,
+        "p95": 0.06348100800000012,
+        "p99": 0.06348100800000012,
+        "minimum": 0.04338274200000036,
+        "maximum": 0.06348100800000012
+      }
+    },
+    "layout_local_16384": {
+      "files": {
+        "n": 5,
+        "p50": 48,
+        "p95": 48,
+        "p99": 48,
+        "minimum": 48,
+        "maximum": 48
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 39483716,
+        "p95": 39483716,
+        "p99": 39483716,
+        "minimum": 39483716,
+        "maximum": 39483716
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 0.1595371140010684,
+        "p95": 0.16943030599941267,
+        "p99": 0.16943030599941267,
+        "minimum": 0.15373865100082185,
+        "maximum": 0.16943030599941267
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 0.16040316,
+        "p95": 0.16897218500000033,
+        "p99": 0.16897218500000033,
+        "minimum": 0.15401101100000014,
+        "maximum": 0.16897218500000033
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 0.3630729260003136,
+        "p95": 0.5396420639990538,
+        "p99": 0.5396420639990538,
+        "minimum": 0.1559327499999199,
+        "maximum": 0.5396420639990538
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.36105646599999996,
+        "p95": 0.5389045659999998,
+        "p99": 0.5389045659999998,
+        "minimum": 0.15305763699999986,
+        "maximum": 0.5389045659999998
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 0.2412467829999514,
+        "p95": 0.2930679559995042,
+        "p99": 0.2930679559995042,
+        "minimum": 0.15720481800053676,
+        "maximum": 0.2930679559995042
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.24036423199999923,
+        "p95": 0.2919747629999998,
+        "p99": 0.2919747629999998,
+        "minimum": 0.15736888699999962,
+        "maximum": 0.2919747629999998
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.016119828998853336,
+        "p95": 0.021544127999732154,
+        "p99": 0.021544127999732154,
+        "minimum": 0.015107029999853694,
+        "maximum": 0.021544127999732154
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.015921139000000473,
+        "p95": 0.021373052000000392,
+        "p99": 0.021373052000000392,
+        "minimum": 0.01494272000000052,
+        "maximum": 0.021373052000000392
+      }
+    },
+    "layout_local_256": {
+      "files": {
+        "n": 5,
+        "p50": 236,
+        "p95": 236,
+        "p99": 236,
+        "minimum": 236,
+        "maximum": 236
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 40494903,
+        "p95": 40494903,
+        "p99": 40494903,
+        "minimum": 40494903,
+        "maximum": 40494903
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 62,
+        "p95": 62,
+        "p99": 62,
+        "minimum": 62,
+        "maximum": 62
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 0.2796314129991515,
+        "p95": 0.3478450469992822,
+        "p99": 0.3478450469992822,
+        "minimum": 0.23551022600076976,
+        "maximum": 0.3478450469992822
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 0.28004363600000026,
+        "p95": 0.3489446439999999,
+        "p99": 0.3489446439999999,
+        "minimum": 0.2362816350000001,
+        "maximum": 0.3489446439999999
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 0.2823885189991415,
+        "p95": 0.49898698600009084,
+        "p99": 0.49898698600009084,
+        "minimum": 0.21866855899861548,
+        "maximum": 0.49898698600009084
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.2757949100000001,
+        "p95": 0.4914135970000002,
+        "p99": 0.4914135970000002,
+        "minimum": 0.209855224,
+        "maximum": 0.4914135970000002
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 0.3435026649985957,
+        "p95": 0.49488322700017306,
+        "p99": 0.49488322700017306,
+        "minimum": 0.2371252060002007,
+        "maximum": 0.49488322700017306
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.3353978959999999,
+        "p95": 0.4866558130000005,
+        "p99": 0.4866558130000005,
+        "minimum": 0.23037053300000032,
+        "maximum": 0.4866558130000005
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.04639862099975289,
+        "p95": 0.05087837300015963,
+        "p99": 0.05087837300015963,
+        "minimum": 0.042463017998670693,
+        "maximum": 0.05087837300015963
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.04396359299999997,
+        "p95": 0.048745301000000296,
+        "p99": 0.048745301000000296,
+        "minimum": 0.04059667599999983,
+        "maximum": 0.048745301000000296
+      }
+    },
+    "layout_local_2048": {
+      "files": {
+        "n": 5,
+        "p50": 66,
+        "p95": 66,
+        "p99": 66,
+        "minimum": 66,
+        "maximum": 66
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 39503589,
+        "p95": 39503589,
+        "p99": 39503589,
+        "minimum": 39503589,
+        "maximum": 39503589
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "minimum": 8,
+        "maximum": 8
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 0.1774510650011507,
+        "p95": 0.24032509199969354,
+        "p99": 0.24032509199969354,
+        "minimum": 0.16911981800149078,
+        "maximum": 0.24032509199969354
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 0.17790065500000019,
+        "p95": 0.24157330900000007,
+        "p99": 0.24157330900000007,
+        "minimum": 0.1631803569999999,
+        "maximum": 0.24157330900000007
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 0.1634077270009584,
+        "p95": 0.28161186200122756,
+        "p99": 0.28161186200122756,
+        "minimum": 0.1278578829987964,
+        "maximum": 0.28161186200122756
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.1616178589999997,
+        "p95": 0.2795993029999999,
+        "p99": 0.2795993029999999,
+        "minimum": 0.12604985199999952,
+        "maximum": 0.2795993029999999
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 0.2486816450000333,
+        "p95": 0.3228786290001153,
+        "p99": 0.3228786290001153,
+        "minimum": 0.12091494300148042,
+        "maximum": 0.3228786290001153
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.24859802499999972,
+        "p95": 0.3216716110000002,
+        "p99": 0.3216716110000002,
+        "minimum": 0.12070065099999994,
+        "maximum": 0.3216716110000002
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.01838161600062449,
+        "p95": 0.029444514999340754,
+        "p99": 0.029444514999340754,
+        "minimum": 0.01683283500096877,
+        "maximum": 0.029444514999340754
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.017808059000000043,
+        "p95": 0.02908524699999937,
+        "p99": 0.02908524699999937,
+        "minimum": 0.016707848000000247,
+        "maximum": 0.02908524699999937
+      }
+    },
+    "layout_hdfs_2048": {
+      "files": {
+        "n": 5,
+        "p50": 66,
+        "p95": 66,
+        "p99": 66,
+        "minimum": 66,
+        "maximum": 66
+      },
+      "output_bytes": {
+        "n": 5,
+        "p50": 39503589,
+        "p95": 39503589,
+        "p99": 39503589,
+        "minimum": 39503589,
+        "maximum": 39503589
+      },
+      "month_files": {
+        "n": 5,
+        "p50": 8,
+        "p95": 8,
+        "p99": 8,
+        "minimum": 8,
+        "maximum": 8
+      },
+      "write_s": {
+        "n": 5,
+        "p50": 13.281345606999821,
+        "p95": 16.333388777000437,
+        "p99": 16.333388777000437,
+        "minimum": 10.203939754999737,
+        "maximum": 16.333388777000437
+      },
+      "write_cpu_s": {
+        "n": 5,
+        "p50": 2.9587047230000003,
+        "p95": 3.215861321,
+        "p99": 3.215861321,
+        "minimum": 2.797719418,
+        "maximum": 3.215861321
+      },
+      "full_read_s": {
+        "n": 5,
+        "p50": 0.7994062029993074,
+        "p95": 1.1442826309994416,
+        "p99": 1.1442826309994416,
+        "minimum": 0.5860622780000995,
+        "maximum": 1.1442826309994416
+      },
+      "full_read_cpu_s": {
+        "n": 5,
+        "p50": 1.024529029,
+        "p95": 1.3614950659999998,
+        "p99": 1.3614950659999998,
+        "minimum": 0.749213579000001,
+        "maximum": 1.3614950659999998
+      },
+      "warm_full_read_s": {
+        "n": 5,
+        "p50": 0.6023936050005432,
+        "p95": 0.9738005960007285,
+        "p99": 0.9738005960007285,
+        "minimum": 0.44588586099962413,
+        "maximum": 0.9738005960007285
+      },
+      "warm_full_read_cpu_s": {
+        "n": 5,
+        "p50": 0.5996162680000001,
+        "p95": 0.8796290329999987,
+        "p99": 0.8796290329999987,
+        "minimum": 0.4306593569999997,
+        "maximum": 0.8796290329999987
+      },
+      "month_projection_read_s": {
+        "n": 5,
+        "p50": 0.09426457100016705,
+        "p95": 0.10681817099975888,
+        "p99": 0.10681817099975888,
+        "minimum": 0.06658109599993622,
+        "maximum": 0.10681817099975888
+      },
+      "month_projection_read_cpu_s": {
+        "n": 5,
+        "p50": 0.08705703900000117,
+        "p95": 0.11363089399999993,
+        "p99": 0.11363089399999993,
+        "minimum": 0.07346753199999867,
+        "maximum": 0.11363089399999993
+      }
+    }
+  },
+  "scope": "Component only. CPU is client process time. OS caches retained. Write includes checksums and manifest commit. No end-to-end replay or architecture selection."
+}

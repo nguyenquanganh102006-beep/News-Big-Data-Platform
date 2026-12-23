@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "transport": "offline",
+  "blocks": 4,
+  "snapshots": 409,
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "production_pointer_unchanged": true,
+  "pointer_sha256": "d7f01d9b3227908c38de6526ed5b7ce6a58ac530f22ff77e3d1c15b04f82d3d6",
+  "logical_sha256": "3c76fb952341c8f8e9e29f1fcd247c2639cb454f0758cd95748c442a1399bfec",
+  "script_sha256": "772469535aa6b008d715eb65b0b49f5fe3bc89ab8c03c2095b7f6da9eb9d5a15",
+  "messages": 39644,
+  "sources": 36,
+  "history_snapshots": 205,
+  "skipped_on_resume": 409,
+  "wire_sha256": "2618a0e99547ce1775728f741d84bebd69380e1a6012db5edc969b368d84a7d7"
+}

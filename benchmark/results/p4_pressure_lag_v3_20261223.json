@@ -1,0 +1,262 @@
+{
+  "queue": "p4_pressure_n5_v3",
+  "dataset": "W1-10000-s20261201-frozen-v1",
+  "rate": 50,
+  "window_s": 200.0,
+  "by_backend": {
+    "kafka": {
+      "trials": [
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 3217,
+          "published_at_end": 6783,
+          "peak_unsent": 150,
+          "peak_awaiting_publication": 3217,
+          "peak_total": 3217,
+          "tail_s": 132.91515742599586,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 42.44219858599536,
+            "p95": 120.92799956899398,
+            "p99": 128.92799956899398,
+            "max": 134.59515742599615
+          },
+          "trial": "P4-kafka-live-a3f8d5f49c62",
+          "hashes": {
+            "message_visibility.json": "d48f6a3cb3248b669131b266e8d5fa655a6c342904da1920e0f1e31ec78d0556",
+            "publications.json": "a034ec0398c4558fc1e49f05082c51c2df294f8d6f55ae24602614b5abe80e3b",
+            "journal_timing.json": "09aa9fd5e8012ccd3a3aa10511facc2b08a7263b378e9261047e71524f725ee7"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 3413,
+          "published_at_end": 6587,
+          "peak_unsent": 150,
+          "peak_awaiting_publication": 3413,
+          "peak_total": 3413,
+          "tail_s": 101.88369022400002,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 42.325807813998836,
+            "p95": 102.96369022400177,
+            "p99": 110.06369022400031,
+            "max": 112.06369022400031
+          },
+          "trial": "P4-kafka-live-970e2c7b2341",
+          "hashes": {
+            "message_visibility.json": "75e6c1f90010ad0a8d426e32645cc50b14527dd27a8de556e917f8cfacd8acc0",
+            "publications.json": "8ed9eb28f802aa67d26bd5bcac75525aa8a25fa2b2a63318b9acffe00c39b9c9",
+            "journal_timing.json": "98325f333a1cd1a04719292241d567c1972aa9b9e173f01522b812145d45fd6b"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 2976,
+          "published_at_end": 7024,
+          "peak_unsent": 125,
+          "peak_awaiting_publication": 3255,
+          "peak_total": 3255,
+          "tail_s": 125.76807700499921,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 41.30368896899745,
+            "p95": 104.46659581999847,
+            "p99": 128.40807700499863,
+            "max": 130.40807700499863
+          },
+          "trial": "P4-kafka-live-a0cbc147fc91",
+          "hashes": {
+            "message_visibility.json": "acc87ebb5f9b62dc8e43e39b748b9b877482367a99c162e4e8c7a7bf613cacfd",
+            "publications.json": "f725f8222d7e08784ca3007a3d4d32da049c8e640c18effadde4e11b39dbb2a5",
+            "journal_timing.json": "1473dc6cb2321394a70ea3ae16deaa2409c4252df8d8be1305c7bd42e240b624"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 3463,
+          "published_at_end": 6537,
+          "peak_unsent": 126,
+          "peak_awaiting_publication": 3463,
+          "peak_total": 3463,
+          "tail_s": 111.88754291400255,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 46.05131357900245,
+            "p95": 110.78526558400335,
+            "p99": 119.06754291400284,
+            "max": 121.06754291400284
+          },
+          "trial": "P4-kafka-live-56c6cb1295f8",
+          "hashes": {
+            "message_visibility.json": "3fd3e5c2400d8cbe5c2aaa354cbf2ec304bd3a4f17d567b2efcca73f9e9d2499",
+            "publications.json": "58ac7aa873eac909fa220cca80c76ad9d29b9b45605c82d7198f45a59e655c99",
+            "journal_timing.json": "5b6e2e2c4b9704c48833bccb28dcdb5daf1a13333e6ea65b82a571284e8ab366"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 3165,
+          "published_at_end": 6835,
+          "peak_unsent": 129,
+          "peak_awaiting_publication": 3493,
+          "peak_total": 3493,
+          "tail_s": 114.43019317799917,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 42.1615591630034,
+            "p95": 104.12237296799867,
+            "p99": 115.77019317799568,
+            "max": 117.77019317799568
+          },
+          "trial": "P4-kafka-live-5e0eb807d331",
+          "hashes": {
+            "message_visibility.json": "3a8985ae63e25edd1a2183d394555faeb879d2239f2a5fb9ee9dcd60d2ffad0e",
+            "publications.json": "3d4cdb30d77cd6f26040b1beb111a99353fd3a09d483aa9a4857b15d4310bd83",
+            "journal_timing.json": "10a7c2b7f420c76887bff42a14b1c890dcf9203a94b90a8af6d964f6f31bf0fe"
+          }
+        }
+      ],
+      "medians": {
+        "unsent_at_end": 0,
+        "awaiting_publication_at_end": 3217,
+        "published_at_end": 6783,
+        "tail_s": 114.43019317799917,
+        "peak_total": 3413
+      }
+    },
+    "redis512": {
+      "trials": [
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 2363,
+          "published_at_end": 7637,
+          "peak_unsent": 113,
+          "peak_awaiting_publication": 2363,
+          "peak_total": 2363,
+          "tail_s": 73.65270910700201,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 21.963419338004314,
+            "p95": 68.4150862259994,
+            "p99": 77.95270910700492,
+            "max": 79.95270910700492
+          },
+          "trial": "P4-redis512-live-7271838464a6",
+          "hashes": {
+            "message_visibility.json": "09544ac66d4b16844955b3576ef37e36809787a8ec5cd0bec9afdf384cfe8ed0",
+            "publications.json": "4cdecc416fc28b0449a79a9a589fb6f9c1c642acd061813169458c4f32a6ef94",
+            "journal_timing.json": "d26af4156f9726c0a68e7d9342d4928f1b6922ac3c2ccb8d15b3596d2a2cb71b"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 2710,
+          "published_at_end": 7290,
+          "peak_unsent": 714,
+          "peak_awaiting_publication": 2710,
+          "peak_total": 2710,
+          "tail_s": 90.65640884699678,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 21.42140720999305,
+            "p95": 80.08489036599349,
+            "p99": 91.65640884699678,
+            "max": 93.65640884699678
+          },
+          "trial": "P4-redis512-live-42083eebd770",
+          "hashes": {
+            "message_visibility.json": "795fa1eeba04467b74482e1b167b07085d4928f2d26fc62762b1fd3a810bb524",
+            "publications.json": "edc8bcc7f41c9e78f304889dc600cd0f9e32010acbdca2672544450feedf29f3",
+            "journal_timing.json": "2f64878a969c8295e62a4b76a46255a9e77ace24be0493afa38b3d992d6f6afe"
+          }
+        },
+        {
+          "unsent_at_end": 44,
+          "awaiting_publication_at_end": 2128,
+          "published_at_end": 7828,
+          "peak_unsent": 182,
+          "peak_awaiting_publication": 2303,
+          "peak_total": 2303,
+          "tail_s": 92.87214856799983,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 21.77387756400276,
+            "p95": 82.1446227829947,
+            "p99": 93.35214856800303,
+            "max": 95.35214856800303
+          },
+          "trial": "P4-redis512-live-b9088faf85a3",
+          "hashes": {
+            "message_visibility.json": "93901d919dbe3540442a25d15a93bafeef7e32243e25499281a718541ef4368c",
+            "publications.json": "ab519cfb1740f9a1c09661f06c7b6cc637de7add571d81b1d5314ae6f29397c3",
+            "journal_timing.json": "c71007d7f7c132144e34c11655c3db2257fd626e2e2b1c93cb59bb1f0ab94c5e"
+          }
+        },
+        {
+          "unsent_at_end": 0,
+          "awaiting_publication_at_end": 2446,
+          "published_at_end": 7554,
+          "peak_unsent": 850,
+          "peak_awaiting_publication": 2808,
+          "peak_total": 2808,
+          "tail_s": 84.69452498899773,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 25.766115140999318,
+            "p95": 82.80135200900258,
+            "p99": 90.65452498899685,
+            "max": 92.65452498899685
+          },
+          "trial": "P4-redis512-live-cfcbe60a209e",
+          "hashes": {
+            "message_visibility.json": "7862e683c40368d6583d3c544605a3b43b63b49ee07e7a10f3f058f400ac0dbe",
+            "publications.json": "ae39b50bfa46f239666518132df3e8fc52280a44df5c931d5ab8f43d2e6c8a32",
+            "journal_timing.json": "4a18eb88d31ad76e0e2fba210d02a2d01649e45d005b718126f5528b1f0e316d"
+          }
+        },
+        {
+          "unsent_at_end": 23,
+          "awaiting_publication_at_end": 2710,
+          "published_at_end": 7267,
+          "peak_unsent": 945,
+          "peak_awaiting_publication": 2740,
+          "peak_total": 2740,
+          "tail_s": 95.79387039499852,
+          "scheduled_to_publication_s": {
+            "n": 10000,
+            "p50": 23.210908474007738,
+            "p95": 85.7912778500031,
+            "p99": 97.25387039499765,
+            "max": 99.25387039499765
+          },
+          "trial": "P4-redis512-live-46fb352aa80b",
+          "hashes": {
+            "message_visibility.json": "03df8e0cb8bf5b7cbc38dd342412c7eae90521b466663e4f956fdbd4cfe96d74",
+            "publications.json": "88b50777762dd0c8036fa472e4f3abfdf13ad2ff728f168c9590eeee7deda4da",
+            "journal_timing.json": "d14b401e02141a3a4b877029a664c6c85bd6895e8737f1556275cb9e84cdab0f"
+          }
+        }
+      ],
+      "medians": {
+        "unsent_at_end": 0,
+        "awaiting_publication_at_end": 2446,
+        "published_at_end": 7554,
+        "tail_s": 90.65640884699678,
+        "peak_total": 2710
+      }
+    }
+  },
+  "legacy_timeout": null,
+  "separate_control": {
+    "outcome": "user_pause",
+    "trial": "P4-redis1-live-694b66ec704e",
+    "ack": 899,
+    "end": 10000,
+    "pause_sha256": "0d64a8cd29abed495b4d0f00dbc396f2a72e0c29487d8a4c7ddb31d8f4845fbd",
+    "ranking_eligible": false
+  },
+  "plan_sha256": "4b594cab4f1a0fdedbde84239f2bc26a8415efe840ef1c9e3c9f67fecc038287",
+  "status": "passed",
+  "scope": "Producer attempt to first catalog publication. Excludes browser refresh."
+}

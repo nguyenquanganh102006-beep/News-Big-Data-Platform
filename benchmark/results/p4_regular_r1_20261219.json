@@ -1,0 +1,211 @@
+{
+  "profiles": [
+    {
+      "trial_id": "P4-kafka-live-f567dc273673",
+      "candidate": "kafka",
+      "input_rows": 1000,
+      "wire_sha256": "5cf063703810a24b6af6622a0c6d1654c0f9f028355a58dd8a8bde312f9bd0f4",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 1000,
+          "p50": 0.9402847519995703,
+          "p95": 2.392736434998369,
+          "p99": 8.767251103003218,
+          "max": 11.011499280000862
+        },
+        "commits": 117,
+        "peak_attempted_uncommitted": 56,
+        "tail_after_last_send_s": 2.767121438999311,
+        "producer_lateness_s": {
+          "n": 1000,
+          "p50": 0.00017657799617154524,
+          "p95": 0.014700174000608968,
+          "p99": 1.009356309998111,
+          "max": 2.4823332659980224
+        },
+        "scheduled_to_journal_s": {
+          "n": 1000,
+          "p50": 0.949921491999703,
+          "p95": 2.611699838998902,
+          "p99": 9.011699839000357,
+          "max": 11.011699839000357
+        }
+      },
+      "duration_s": 205.5105207139968,
+      "after_enqueue_s": 5.705914963997202,
+      "throughput": 4.865930933977204,
+      "broker_committed": 1000,
+      "durability": "Kafka RF1 acks=all",
+      "counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "publications": 118,
+      "dashboard_s": {
+        "n": 1000,
+        "p50": 2.5653075230002287,
+        "p95": 4.904912141002569,
+        "p99": 9.826959122001426,
+        "max": 12.03611487300077
+      },
+      "broker_samples": {
+        "cpu_s": 44.484272,
+        "peak_working_bytes": 443432960,
+        "samples": 102,
+        "sampled_s": 202.82483911514282,
+        "rx_bytes": 1478960,
+        "tx_bytes": 1396835
+      }
+    },
+    {
+      "trial_id": "P4-redis512-live-f11b8860fc7f",
+      "candidate": "redis512",
+      "input_rows": 1000,
+      "wire_sha256": "5cf063703810a24b6af6622a0c6d1654c0f9f028355a58dd8a8bde312f9bd0f4",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 1000,
+          "p50": 0.9883250140010205,
+          "p95": 2.487260365000111,
+          "p99": 9.303073058999871,
+          "max": 11.863727453001047
+        },
+        "commits": 112,
+        "peak_attempted_uncommitted": 60,
+        "tail_after_last_send_s": 1.5727771630008647,
+        "producer_lateness_s": {
+          "n": 1000,
+          "p50": 0.0001829330030886922,
+          "p95": 0.019647779998194892,
+          "p99": 1.4198903020005673,
+          "max": 2.801234664999356
+        },
+        "scheduled_to_journal_s": {
+          "n": 1000,
+          "p50": 1.0019581390006351,
+          "p95": 2.759734257000673,
+          "p99": 9.864004484999896,
+          "max": 11.864004484999896
+        }
+      },
+      "duration_s": 204.26576563900016,
+      "after_enqueue_s": 4.430160635998618,
+      "throughput": 4.895582952296102,
+      "broker_committed": 1000,
+      "durability": "Redis AOF always, one node",
+      "counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "publications": 113,
+      "dashboard_s": {
+        "n": 1000,
+        "p50": 2.680401483001333,
+        "p95": 5.114944482000283,
+        "p99": 11.686172150999482,
+        "max": 12.90871350100133
+      },
+      "broker_samples": {
+        "cpu_s": 2.557716,
+        "peak_working_bytes": 22601728,
+        "samples": 102,
+        "sampled_s": 202.80599403381348,
+        "rx_bytes": 2174023,
+        "tx_bytes": 1254874
+      }
+    },
+    {
+      "trial_id": "P4-redis1-live-cb825e1c63f0",
+      "candidate": "redis1",
+      "input_rows": 1000,
+      "wire_sha256": "5cf063703810a24b6af6622a0c6d1654c0f9f028355a58dd8a8bde312f9bd0f4",
+      "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+      "journal_metrics": {
+        "send_to_journal_s": {
+          "n": 1000,
+          "p50": 610.5408388210017,
+          "p95": 1451.2618574330008,
+          "p99": 1551.0232198949998,
+          "max": 1574.341326636997
+        },
+        "commits": 1000,
+        "peak_attempted_uncommitted": 835,
+        "tail_after_last_send_s": 1574.341326636997,
+        "producer_lateness_s": {
+          "n": 1000,
+          "p50": 0.0001689730015641544,
+          "p95": 0.010483063000719994,
+          "p99": 1.3485565920018416,
+          "max": 2.8757764820002194
+        },
+        "scheduled_to_journal_s": {
+          "n": 1000,
+          "p50": 610.5412794970034,
+          "p95": 1451.262168080004,
+          "p99": 1551.0233049420021,
+          "max": 1574.3414352020009
+        }
+      },
+      "duration_s": 1777.3450122860013,
+      "after_enqueue_s": 1577.541066400001,
+      "throughput": 0.5626369630473778,
+      "broker_committed": 1000,
+      "durability": "Redis AOF always, one node",
+      "counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "publications": 1001,
+      "dashboard_s": {
+        "n": 1000,
+        "p50": 612.2534941060003,
+        "p95": 1453.7975658959986,
+        "p99": 1553.4732324010001,
+        "max": 1576.9862953599986
+      },
+      "broker_samples": {
+        "cpu_s": 19.54454,
+        "peak_working_bytes": 27283456,
+        "samples": 884,
+        "sampled_s": 1775.4998681545258,
+        "rx_bytes": 3486410,
+        "tx_bytes": 1375529
+      }
+    }
+  ],
+  "plan_sha256": "171f557ef5ed87cc14657773402add382b83e77e913a05f0f4b6c9977edb257d",
+  "source": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "scope": "First W1 round only, cold model, 1000 messages at 5/s. Not a ranking."
+}

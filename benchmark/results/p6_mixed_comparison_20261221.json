@@ -1,0 +1,239 @@
+{
+  "status": "passed",
+  "ranking_eligible": false,
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "sequential_sha256": "d4d8a1b3c33d4d11f1a2821396f78e0a08d0b171597584d63307f529d31fc672",
+  "trials": {
+    "mixed_batch_holdout": {
+      "trial_id": "P6-mixed-ad6ab8515555",
+      "proof": "cf9c5998282652dcb079d3292ede5c8e83a006705d29b5e12532529c7c4e3f9f",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 1349.1853985929993,
+          "p95": 1439.177457965001,
+          "p99": 1447.1854672490008,
+          "max": 1449.1854878059967
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.00024513600510545075,
+          "p95": 0.01109024400210501,
+          "p99": 1.0797424169999488,
+          "max": 3.0797075190043017
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1449.1856252610014,
+        "last_live_visible_s": 1449.1856252610014,
+        "drain_s": 1249.3852014629956,
+        "sends_during_history": 1000,
+        "active_s": 1449.1856252610014,
+        "live_new_keys": 1000
+      },
+      "memory_peak_bytes": 4810883072,
+      "container_cpu_s": 1681.859991
+    },
+    "mixed_kappa_holdout": {
+      "trial_id": "P6-mixed-24a114164148",
+      "proof": "5d32c7c781af37741e3987924d1d58c0a5fc88374e5af659c391c7c97c40752d",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 2548.629386581997,
+          "p95": 3844.5083541540007,
+          "p99": 3852.5082719460042,
+          "max": 3854.508393365002
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.00017472500184112505,
+          "p95": 0.01418324500118473,
+          "p99": 0.051007786004632294,
+          "max": 0.19340072200575387
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1243.8645176410064,
+        "last_live_visible_s": 3956.9085344460036,
+        "drain_s": 3757.108311531003,
+        "sends_during_history": 1000,
+        "active_s": 3956.9085344460036,
+        "live_new_keys": 1000
+      },
+      "memory_peak_bytes": 4865716224,
+      "container_cpu_s": 4819.120521
+    },
+    "mixed_lambda_holdout": {
+      "trial_id": "P6-mixed-5a6fff7f50c4",
+      "proof": "1204dd18f3ff496304b877a728abb410c95eaae057ddc57c24b9aaa35cf5be43",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 2443.9952071119988,
+          "p95": 3482.4224873369967,
+          "p99": 3490.4225966329977,
+          "max": 3492.422579760998
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.0001856170041776295,
+          "p95": 0.011444628002937662,
+          "p99": 0.034422779001758386,
+          "max": 0.09371901100239555
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1214.2203775279995,
+        "last_live_visible_s": 3594.8227220490007,
+        "drain_s": 3395.0225634659946,
+        "sends_during_history": 1000,
+        "active_s": 3594.8227220490007,
+        "live_new_keys": 1000
+      },
+      "memory_peak_bytes": 4906876928,
+      "container_cpu_s": 4746.913369
+    },
+    "mixed_batch_overlap": {
+      "trial_id": "P6-mixed-db4b5db00729",
+      "proof": "9dd52d6184ed215fc4a0173a1ba6f9145a8cb14e356ba618623361c5e5769207",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 1305.9915813189946,
+          "p95": 1395.9916922079938,
+          "p99": 1403.9876103289935,
+          "max": 1405.9916046199942
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.0002552409976601666,
+          "p95": 0.0109693099977477,
+          "p99": 0.0372960669992608,
+          "max": 0.07354533199686841
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1405.9918404809941,
+        "last_live_visible_s": 1405.9918404809941,
+        "drain_s": 1206.1916248899943,
+        "sends_during_history": 1000,
+        "active_s": 1405.9918404809941,
+        "live_new_keys": 0
+      },
+      "memory_peak_bytes": 4568518656,
+      "container_cpu_s": 1653.722699
+    },
+    "mixed_kappa_overlap": {
+      "trial_id": "P6-mixed-acbdedfea825",
+      "proof": "16f54df8af84bbd19767f752da1fcbd62571e81c670e45954192e01df7b78f39",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 1197.380448267002,
+          "p95": 1287.0635036879976,
+          "p99": 1295.0632621839977,
+          "max": 1297.0634408320038
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.00018782900296798744,
+          "p95": 0.010064311999304465,
+          "p99": 0.03453230600425883,
+          "max": 0.07740075300243987
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1293.0720694960037,
+        "last_live_visible_s": 1299.9806938700058,
+        "drain_s": 1100.1804822050035,
+        "sends_during_history": 1000,
+        "active_s": 1299.9806938700058,
+        "live_new_keys": 0
+      },
+      "memory_peak_bytes": 4789698560,
+      "container_cpu_s": 1641.213182
+    },
+    "mixed_lambda_overlap": {
+      "trial_id": "P6-mixed-c43be5452c30",
+      "proof": "f2ad483979d34cf0695e0210e6a52a4d91ab4c1ea054008a6f4d1dd5e7215c3c",
+      "counts": {
+        "articles": 3227,
+        "events": 1495,
+        "links": 1531,
+        "reviews": 1696
+      },
+      "metrics": {
+        "live_send_to_visible_s": {
+          "n": 1000,
+          "p50": 1216.4284225209994,
+          "p95": 1306.1343770130043,
+          "p99": 1314.1293781729983,
+          "max": 1316.1338097070038
+        },
+        "offered_schedule_lag_s": {
+          "n": 1000,
+          "p50": 0.00018317500216369353,
+          "p95": 0.012030385997785942,
+          "p99": 0.04880686399992573,
+          "max": 0.1366668580027195
+        },
+        "above_60s": 1000,
+        "peak_pending": 1000,
+        "history_visible_s": 1310.9837483520023,
+        "last_live_visible_s": 1319.0285408440031,
+        "drain_s": 1119.2282668930056,
+        "sends_during_history": 1000,
+        "active_s": 1319.0285408440031,
+        "live_new_keys": 0
+      },
+      "memory_peak_bytes": 4591919104,
+      "container_cpu_s": 1597.343006
+    }
+  },
+  "equivalent_prefixes": {
+    "1000": [
+      "2459159e0db24e62e7facb4a80f848036db4fdc70e2d880e05130970dd571d71",
+      "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef"
+    ],
+    "0": [
+      "f1f74c8263ea0c11b2bff91c12b62dd41d34cff317599ca3da9511db0186c90a",
+      "207332ac4b75ada2cbd912035f87c3db2832b0f884d538fdea00be39e7b17134"
+    ],
+    "512": [
+      "afaa41c16a1608fa6b5c358838face43fb2808e2193963142fb8a6686c670919",
+      "adec27c8cedba6874ec754ce1a363bfa78daecd9b89c49d4de85eee32042c074"
+    ]
+  },
+  "scope": "One functional run per strategy/profile. Dashboard data loader, no browser."
+}

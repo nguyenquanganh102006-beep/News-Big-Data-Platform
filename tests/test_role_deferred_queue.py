@@ -6,11 +6,36 @@ import unittest
 from unittest.mock import Mock,patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'benchmark/roles'))
-from after_queue import same_owner,child_owner
+from after_queue import same_owner,child_owner,run,digest
+from types import SimpleNamespace
 import psutil
 
 
 class DeferredOwner(unittest.TestCase):
+    def test_rearm_preserves_failed_record_and_rejects_active_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            exp=Path(directory).resolve()
+            plan=exp/'next_plan.json'
+            plan.write_text(json.dumps(dict(id='next',requires_queue='parent.json')))
+            owner=dict(pid=1,pid_creation=100,phase='failed')
+            (exp/'parent.json').write_text(json.dumps(owner))
+            original=exp/'next_deferred.json'
+            original.write_text(json.dumps(dict(owner,phase='deferred_failed',plan_sha256=digest(plan))))
+            before=digest(original)
+            args=SimpleNamespace(experiment=str(exp),plan=str(plan),owner_state=None,attempt='retry')
+            with patch('after_queue.current',return_value=exp),patch('after_queue.same_owner',return_value=False):
+                with self.assertRaisesRegex(AssertionError,'Dependency did not finish'):
+                    run(args)
+                self.assertEqual(digest(original),before)
+                self.assertEqual(json.loads((exp/'retry_next_deferred.json').read_bytes())['phase'],'deferred_failed')
+                args.attempt='second'
+                with patch('after_queue.same_owner',side_effect=[False,True]):
+                    with self.assertRaisesRegex(RuntimeError,'already watching'):
+                        run(args)
+                plan.write_text(plan.read_text()+' ')
+                with self.assertRaisesRegex(ValueError,'unchanged'):
+                    run(args)
+
     def test_recycled_pid_is_not_waited_on(self):
         process=Mock();process.create_time.return_value=200
         with patch('after_queue.psutil.Process',return_value=process):

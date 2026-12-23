@@ -9,12 +9,30 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'benchmark/roles'))
 from artifact_io import export_evidence,hydrate_evidence,sha256
 from evict_journal_copies import evict_trial,require_idle
+from verified_cache_inventory import inspect_trial,eligible
 
 
 class EvictJournal(unittest.TestCase):
+    def test_read_only_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            exp,trial,archive=self.fixture(Path(directory))
+            report=inspect_trial(exp,trial,"core")
+            self.assertEqual({x["file"] for x in report["copies"]},{"journal.duckdb","canonical.duckdb"})
+            self.assertTrue(eligible("ui/dashboard_snapshots/a2_001/gold/streaming/provisional.duckdb"))
+            self.assertFalse(eligible("ui/dashboard_snapshots/../gold/streaming/provisional.duckdb"))
+            self.assertFalse(eligible("silver/catalog.parquet"))
+            original=sha256(archive)
+            path=trial/"canonical.duckdb"
+            path.write_bytes(b"x"*path.stat().st_size)
+            with self.assertRaisesRegex(ValueError,"differs"):
+                inspect_trial(exp,trial,"core")
+            self.assertTrue(path.exists())
+            self.assertTrue((trial/"artifact_hydrated.json").exists())
+            self.assertEqual(original,sha256(archive))
+
     def fixture(self,root):
         source=root/'source'/'trial';source.mkdir(parents=True)
-        result={'status':'passed','core_sha256':'core','business_source_unchanged':True,'production_pointer_unchanged':True}
+        result={'status':'passed','trial_id':'trial','core_sha256':'core','business_source_unchanged':True,'production_pointer_unchanged':True}
         (source/'result.json').write_text(json.dumps(result))
         (source/'journal.duckdb').write_bytes(b'journal\x00'*32)
         (source/'canonical.duckdb').write_bytes(b'gold must remain')
@@ -24,7 +42,7 @@ class EvictJournal(unittest.TestCase):
         for name in ('reference','serving','ui','gold'):
             report=trial/(name+'.json');report.write_text(json.dumps({'passed':True}))
             checks.append({'name':name,'report':report.name,'sha256':sha256(report)})
-        (trial/'worker_validation.json').write_text(json.dumps({'passed':True,'checks':checks,'scratch_release':{'complete':True}}))
+        (trial/'worker_validation.json').write_text(json.dumps({'passed':True,'checks':checks,'scratch_release':{'complete':True,'archive_sha256':metadata['sha256']}}))
         return experiment,trial,experiment/metadata['archive_relative_to_experiment']
 
     def test_only_duplicate_removed_and_full_hydration_restores_identical_bytes(self):

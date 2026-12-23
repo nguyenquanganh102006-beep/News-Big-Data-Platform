@@ -1,0 +1,1038 @@
+{
+  "trial_id": "P6-W5-f5785ccfab7a",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "status": "passed",
+  "ranking_eligible": false,
+  "strategies": {
+    "batch": {
+      "initial": {
+        "id": "3b7f560df06c4caa8406ccdd04dbaa26",
+        "parent": null,
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 1,
+        "log_sha256": "3c7903472d1066e16f289968e91c63ca69f4759447c88c55ed33908df89c2073",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 1,
+        "counts": {
+          "articles": 1,
+          "messages": 1,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 2 ng\u01b0\u1eddi t\u1eed vong",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.12044205999700353,
+        "stage_s": 5.681615896995936
+      },
+      "corrected": {
+        "id": "ec635bead05a4312b12e12db516ee816",
+        "parent": "3b7f560df06c4caa8406ccdd04dbaa26",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 2,
+        "log_sha256": "cb859e414381005bde03473ec85712edf0f22ef1b2b13832ad88b6fd9202aef5",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 2,
+        "counts": {
+          "articles": 1,
+          "messages": 2,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.07302178499958245,
+        "stage_s": 0.8148924280030769
+      },
+      "late": {
+        "id": "0c20b92f34e447eda4299456e6b1bb3e",
+        "parent": "ec635bead05a4312b12e12db516ee816",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 3,
+        "log_sha256": "40cee2fbc7a99958efe155a46f904734e531b67c3febf92dff544ba4666e9df5",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 3,
+        "counts": {
+          "articles": 2,
+          "messages": 3,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              2
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "matched"
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.07626367400371237,
+        "stage_s": 0.800939674001711
+      },
+      "retracted": {
+        "id": "a849278f63b448abae9f96372d355e85",
+        "parent": "0c20b92f34e447eda4299456e6b1bb3e",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 4,
+        "log_sha256": "be850622ab04135a00655509cb3ce67702359b61497f2bb794722ef9f42371f0",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 4,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.11497138100094162,
+        "stage_s": 0.8712404350008001
+      },
+      "stale": {
+        "id": "ce835379777841a4afadcf53646b3c21",
+        "parent": "a849278f63b448abae9f96372d355e85",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.0857333540043328,
+        "stage_s": 0.8570591320021776
+      },
+      "fault": {
+        "id": "75dfa2f106d64a908f2454b11fc63ad5",
+        "parent": "ce835379777841a4afadcf53646b3c21",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "fault-injected",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              999,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              999,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.13929608500620816,
+        "stage_s": 0.877434236004774
+      },
+      "repaired": {
+        "id": "4853c471e0bf4efe9ada0411d037324a",
+        "parent": "75dfa2f106d64a908f2454b11fc63ad5",
+        "kind": "serving",
+        "strategy": "batch",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v2",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.08622748099878663,
+        "stage_s": 0.8998801950001507
+      }
+    },
+    "lambda": {
+      "initial": {
+        "id": "bdff22b7c28243d6b73ec69e6ee55797",
+        "parent": null,
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 1,
+        "log_sha256": "3c7903472d1066e16f289968e91c63ca69f4759447c88c55ed33908df89c2073",
+        "version": "v1",
+        "cutoff": 1,
+        "revision": 1,
+        "counts": {
+          "articles": 1,
+          "messages": 1,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 2 ng\u01b0\u1eddi t\u1eed vong",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.028403438998793717,
+        "stage_s": 0.7807496370005538
+      },
+      "corrected": {
+        "id": "b2a0b35898914554988d848d8dd3145d",
+        "parent": "bdff22b7c28243d6b73ec69e6ee55797",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 2,
+        "log_sha256": "cb859e414381005bde03473ec85712edf0f22ef1b2b13832ad88b6fd9202aef5",
+        "version": "v1",
+        "cutoff": 1,
+        "revision": 2,
+        "counts": {
+          "articles": 1,
+          "messages": 2,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.061598929001775105,
+        "stage_s": 0.8388797420047922
+      },
+      "late": {
+        "id": "d047602271484f4db70b0666959a8200",
+        "parent": "b2a0b35898914554988d848d8dd3145d",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 3,
+        "log_sha256": "40cee2fbc7a99958efe155a46f904734e531b67c3febf92dff544ba4666e9df5",
+        "version": "v1",
+        "cutoff": 2,
+        "revision": 3,
+        "counts": {
+          "articles": 2,
+          "messages": 3,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              2
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "matched"
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.06122089800192043,
+        "stage_s": 0.8941747560020303
+      },
+      "retracted": {
+        "id": "1ab87cc8631c4ef180162c8f8970e00c",
+        "parent": "d047602271484f4db70b0666959a8200",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 4,
+        "log_sha256": "be850622ab04135a00655509cb3ce67702359b61497f2bb794722ef9f42371f0",
+        "version": "v1",
+        "cutoff": 2,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 4,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.06828643199696671,
+        "stage_s": 0.8169881769936183
+      },
+      "stale": {
+        "id": "5035cb1bb47844bdbfa6d3cbc488aa06",
+        "parent": "1ab87cc8631c4ef180162c8f8970e00c",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v1",
+        "cutoff": 3,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.07366476400056854,
+        "stage_s": 0.7867767749994528
+      },
+      "fault": {
+        "id": "0b876a3c2e3148c7a9b743096580a758",
+        "parent": "5035cb1bb47844bdbfa6d3cbc488aa06",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "fault-injected",
+        "cutoff": 3,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              999,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              999,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.07523690800007898,
+        "stage_s": 1.0181242280013976
+      },
+      "repaired": {
+        "id": "4082ff2ac9a9411e93f909fd088ab44d",
+        "parent": "0b876a3c2e3148c7a9b743096580a758",
+        "kind": "serving",
+        "strategy": "lambda",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v2",
+        "cutoff": 5,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.07172210400312906,
+        "stage_s": 0.793523289001314
+      }
+    },
+    "kappa": {
+      "initial": {
+        "id": "e9211889d223430a87ab386e3e2e4e41",
+        "parent": null,
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 1,
+        "log_sha256": "3c7903472d1066e16f289968e91c63ca69f4759447c88c55ed33908df89c2073",
+        "version": "v1",
+        "cutoff": 0,
+        "revision": 1,
+        "counts": {
+          "articles": 1,
+          "messages": 1,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 2 ng\u01b0\u1eddi t\u1eed vong",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.09712746600416722,
+        "stage_s": 0.879459781004698
+      },
+      "corrected": {
+        "id": "dac1454e13f34c49927b96affaf24b31",
+        "parent": "e9211889d223430a87ab386e3e2e4e41",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 2,
+        "log_sha256": "cb859e414381005bde03473ec85712edf0f22ef1b2b13832ad88b6fd9202aef5",
+        "version": "v1",
+        "cutoff": 1,
+        "revision": 2,
+        "counts": {
+          "articles": 1,
+          "messages": 2,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.0611732459947234,
+        "stage_s": 0.7937678160014912
+      },
+      "late": {
+        "id": "ecab56f94220491abc8c3c07b39cd513",
+        "parent": "dac1454e13f34c49927b96affaf24b31",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 3,
+        "log_sha256": "40cee2fbc7a99958efe155a46f904734e531b67c3febf92dff544ba4666e9df5",
+        "version": "v1",
+        "cutoff": 2,
+        "revision": 3,
+        "counts": {
+          "articles": 2,
+          "messages": 3,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "Xe t\u1ea3i va ch\u1ea1m xe m\u00e1y t\u1ea1i C\u1ea7u Gi\u1ea5y, H\u00e0 N\u1ed9i, 3 ng\u01b0\u1eddi t\u1eed vong",
+              3,
+              null
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              3,
+              null,
+              2
+            ]
+          ],
+          "links": [
+            [
+              "17f5f8d686f78b19350772d74a6cd0c0dc5b200aff33d5731fca345c3f0c1232",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "matched"
+            ],
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.06512566799938213,
+        "stage_s": 0.7292913019991829
+      },
+      "retracted": {
+        "id": "8d5e1ceabddd4bd3b51afac2d9b691eb",
+        "parent": "ecab56f94220491abc8c3c07b39cd513",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 4,
+        "log_sha256": "be850622ab04135a00655509cb3ce67702359b61497f2bb794722ef9f42371f0",
+        "version": "v1",
+        "cutoff": 3,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 4,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.06586978000268573,
+        "stage_s": 1.0982933449995471
+      },
+      "stale": {
+        "id": "2a3c0d486c0940e0ac388b37513b5d5e",
+        "parent": "8d5e1ceabddd4bd3b51afac2d9b691eb",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v1",
+        "cutoff": 4,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.06403219200001331,
+        "stage_s": 0.5662106960007804
+      },
+      "fault": {
+        "id": "9b9e1cff1abc4b14a9552a295438e7cc",
+        "parent": "2a3c0d486c0940e0ac388b37513b5d5e",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "fault-injected",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              999,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              999,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.10516263900353806,
+        "stage_s": 0.7665497030029655
+      },
+      "repaired": {
+        "id": "fcb850ac910c452494cd54e8ae4232e0",
+        "parent": "9b9e1cff1abc4b14a9552a295438e7cc",
+        "kind": "serving",
+        "strategy": "kappa",
+        "end": 5,
+        "log_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+        "version": "v2",
+        "cutoff": 0,
+        "revision": 4,
+        "counts": {
+          "articles": 2,
+          "messages": 5,
+          "quarantined": 0
+        },
+        "answer": {
+          "articles": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i: 2 ng\u01b0\u1eddi ch\u1ebft khi xe m\u00e1y b\u1ecb \u00f4t\u00f4 t\u1ea3i \u0111\u00e2m",
+              2,
+              null
+            ]
+          ],
+          "events": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "H\u00e0 N\u1ed9i",
+              "C\u1ea7u Gi\u1ea5y",
+              2,
+              null,
+              1
+            ]
+          ],
+          "links": [
+            [
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "f7d813957f3fa994e5db7710dda934be9f5999dd0c3f8536dff3277e90222878",
+              "new_event"
+            ]
+          ],
+          "reviews": []
+        },
+        "journal_s": 0.09234517799632158,
+        "stage_s": 0.7452089219950722
+      }
+    }
+  },
+  "radius_hours": 48,
+  "scope": "Single-writer W5 checkpoint replay and Gold equivalence only. No concurrent traffic or kill.",
+  "equivalent": true,
+  "dataset_sha256": "29f2a82b4070c5dedda138dce8fff5f3c5877d514a5fb06a0fecdd5325390d7a",
+  "business_source_unchanged": true,
+  "production_pointer_unchanged": true,
+  "harness_sha256": {
+    "compose_elastic.yaml": "f66de7713884fc8c5696c6db1ea689089522ff08f0f50f6883aedcaad0280057",
+    "compose_kafka_fault.yaml": "bae0038ee21726c1691ff7c4f4e8a0356b7e904c8715b98952dae5938a46e0ad",
+    "compose_presto.yaml": "6ada97956a6bb8b1aff0d20b5da859816f74af6ab72d18b58af6e3867d8167a8",
+    "dashboard_queries.py": "93139a29ecf168e80953e7510ff5e38c3f5f0e0b922c6ef73db6ff78d0c26273",
+    "elastic_probe.py": "d50e16c2d64b19655f3fb169cff530e74c746e766aadaae21bfe6270181eaebf",
+    "elastic_titles.py": "3e63757271919e7309bcfa4cdc5fdf9469f3836bad6bbb1077faf287a3b4bae5",
+    "kafka_fault_lifecycle.py": "6ea7dbe415526f6f62a1e51ac7b5394b3e3adc61e45c1d6735cc7b7e15410e39",
+    "kafka_recovery.py": "7ce1727a2d80f5eca496944abca8cd2378bd457dbbb761152e4986efa7990f0f",
+    "presto_probe.py": "557f822cf263c8df5bbb0ed7b289b479bb2111106a9f2971e023e770f3816943",
+    "presto_queries.py": "00acfc2652737e19bffceffb2f3ab62d112510707c5be46b01a49a90b821c6c0",
+    "query_pack.py": "1cb08ffcabd71be78f2a4a8b7913d895b70840272fe4387aabc1553ad53c9544",
+    "query_service.py": "ae1433b9e7c24d1379cd53bbb8b80a4bd5a67b23b9cf89c5a547a6e832e9ef26",
+    "replay_clock.py": "8c35dd0e21dab12963644919bfa94f387a784bc8dc55cc2db6b44a52c7096fe5",
+    "replay_generations.py": "0509c14e072a0e95bad50831170a1bd67f989735bb1abfe0891723d71d1192ce",
+    "replay_inputs.py": "13af49dc4438e9a7f4522fdb04514917b6b653fd31a3524efc0bf45726cf863a",
+    "replay_ledger.py": "f3e2af3d04a770d2d184a40de22776d09c5d24551e5d73d1f4cd3e6aa31ddff1",
+    "replay_w5.py": "fc4484d3aedd242ddc9a23a218ad5f22b5cb3b03141d91f81abc60232ea5f23d"
+  }
+}

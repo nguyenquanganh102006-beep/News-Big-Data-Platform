@@ -40,7 +40,7 @@ services:
     cpus: 1
     mem_limit: 512m
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8020),2).close()"]
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('namenode',8020),2).close()"]
       interval: 10s
       timeout: 10s
       retries: 30

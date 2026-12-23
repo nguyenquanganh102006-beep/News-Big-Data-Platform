@@ -1,0 +1,1803 @@
+{
+  "experiment": "roles_20261201_v3",
+  "source_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "plan_sha256": "7f67daf5be4f153ee9100fc760590f8a7fa5c4f9d5c509a77897ef662f2db6c6",
+  "queue_sha256": "80d30c83cc106a4bf6e1ef0cbff34c1419e4b93f975849ac1f37a0618238d774",
+  "target_seconds": 60,
+  "scope": "W1 historical release to first classified private publication; excludes crawl/browser latency. Cold/warm remain separate; N5 does not replace remaining P1 candidates, pressure, recovery, full-history and integration gates.",
+  "selection_status": "no_role_winner_selected",
+  "trials": [
+    {
+      "processor": "flink",
+      "cache": "warm",
+      "trial": "P0-A2-live-140143-1ecd47",
+      "repetition": 1,
+      "finished_at": "2026-12-02T14:05:45.684393+00:00",
+      "result_sha256": "f600409965979bcbc175827b2100f518ee230ea6cb722a6811c2c89cae00ab5e",
+      "post_validation_sha256": "2f6d5d62b0228d8350dd3935def98ac000f26223ae86591dd143442eb1f62855",
+      "visibility_sha256": "680254d580bdfda59d047528922c9cd719cd84de24d8ab4fcb88d549a09435cf",
+      "publications_sha256": "d8c1f805deef69f0314d459bc6dcf619323b462843880cf8db35596dc06187f6",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.5238669679993109,
+      "model_warmup_seconds": 3.605932340000436,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79620324500047,
+        "observed_release_rate_per_s": 5.0000950156944395,
+        "first_send_to_last_visible_s": 229.83661045700046,
+        "observed_visible_rate_per_s": 4.3509169318657674,
+        "drain_after_last_send_s": 30.04040721199999,
+        "latency_p50_s": 29.73359510499995,
+        "latency_p95_s": 40.510156567000195,
+        "latency_p99_s": 42.710096152000006,
+        "peak_sent_not_yet_visible": 223,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 23.711861689000216
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 40.510156567000195,
+      "p99_seconds": 42.710096152000006,
+      "end_to_end_seconds": 239.60224976799964,
+      "cpu_seconds": 273.776053,
+      "cgroup_lifetime_peak_bytes": 2680750080,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "warm",
+      "trial": "P0-A2-live-142649-3d2775",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:30:46.261096+00:00",
+      "result_sha256": "87cfb49280366f877deb9bfc31b584b3fdd9d3c4cc6be79938cac71ac09163ef",
+      "post_validation_sha256": "6a629640fdfeb0ecd1835202a1a7cc9bc655cfad61d5f59b0888cedc60fed480",
+      "visibility_sha256": "b7f01ef44da9c0c4b77d9beb9d99a0fb30f2bd7a2b5287d4382c773bf8f55a90",
+      "publications_sha256": "92bb19388ec08a5889b59171dd30070b58d305f41d3f02e919433a6a84854bb8",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.928791029000422,
+      "model_warmup_seconds": 4.175248998000825,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7976691060012,
+        "observed_release_rate_per_s": 5.000058331361152,
+        "first_send_to_last_visible_s": 223.48046753000017,
+        "observed_visible_rate_per_s": 4.474663987651446,
+        "drain_after_last_send_s": 23.682798423998975,
+        "latency_p50_s": 28.76855353300016,
+        "latency_p95_s": 39.275774564999665,
+        "latency_p99_s": 42.42078661800042,
+        "peak_sent_not_yet_visible": 223,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 22.999768088000565
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 39.275774564999665,
+      "p99_seconds": 42.42078661800042,
+      "end_to_end_seconds": 234.4912146830011,
+      "cpu_seconds": 275.136327,
+      "cgroup_lifetime_peak_bytes": 2631147520,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "warm",
+      "trial": "P0-A2-live-170149-891105",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:05:53.875107+00:00",
+      "result_sha256": "564b46bc69d2270378b7c8f57eadbe4a6b9d2723d67aa37e038633733813c124",
+      "post_validation_sha256": "9cbde0a22c7664bf9686f53f2457a6b1180ea5b5f01a777cc2ecd9bcb7555a57",
+      "visibility_sha256": "314200850b8b271e935cbcc0189cdd0c8678d10517fa28b157b45696e15c4986",
+      "publications_sha256": "fe29a80aae00524d894372bf2b51660bc399c623241019aa581544c0836e1f50",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.5598732040007235,
+      "model_warmup_seconds": 4.782794382999782,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79484529599995,
+        "observed_release_rate_per_s": 5.0001289999247085,
+        "first_send_to_last_visible_s": 226.75031214799947,
+        "observed_visible_rate_per_s": 4.410137258586449,
+        "drain_after_last_send_s": 26.955466851999518,
+        "latency_p50_s": 31.806120365000424,
+        "latency_p95_s": 45.22057734200007,
+        "latency_p99_s": 48.15553756999998,
+        "peak_sent_not_yet_visible": 247,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 12,
+        "largest_publication_gap_s": 29.08498716000031
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 45.22057734200007,
+      "p99_seconds": 48.15553756999998,
+      "end_to_end_seconds": 238.72516974599966,
+      "cpu_seconds": 259.06308900000005,
+      "cgroup_lifetime_peak_bytes": 2701807616,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "warm",
+      "trial": "P0-A2-live-173543-a00e96",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:39:32.774536+00:00",
+      "result_sha256": "4b8d47dd6ef287aa09d2a6c7580e8317f0396d3ffb5573fb0edac71fdc38c445",
+      "post_validation_sha256": "077503aa5a7c0af02a56c6f0b5f3e01912cdf4d45181f8887eab02d6c81031b2",
+      "visibility_sha256": "37708af1a33b2912fe8ae4b024c3363996fbe73d9edfc91f7410726ec66ee8bb",
+      "publications_sha256": "26ba82573076738a5f8c41f35b2702f81be33cf13312ec5e86178b8875225992",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.7084758840001086,
+      "model_warmup_seconds": 4.258716786999685,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79767159600033,
+        "observed_release_rate_per_s": 5.0000582690474085,
+        "first_send_to_last_visible_s": 216.54378637799982,
+        "observed_visible_rate_per_s": 4.618003669033455,
+        "drain_after_last_send_s": 16.746114781999495,
+        "latency_p50_s": 27.39117503199941,
+        "latency_p95_s": 37.991142971000045,
+        "latency_p99_s": 40.88958548299979,
+        "peak_sent_not_yet_visible": 213,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 21.711727374000475
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 37.991142971000045,
+      "p99_seconds": 40.88958548299979,
+      "end_to_end_seconds": 227.0733328490005,
+      "cpu_seconds": 263.698373,
+      "cgroup_lifetime_peak_bytes": 2665709568,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "polars",
+      "cache": "warm",
+      "trial": "P0-A2-live-140639-8f85f5",
+      "repetition": 1,
+      "finished_at": "2026-12-02T14:10:16.472975+00:00",
+      "result_sha256": "d97c83315706d7503b626105d2b937cd901517558598efc7b87d87029e738e5d",
+      "post_validation_sha256": "caf45ac77d18263dbde88a86e6f7104ec28de2e017cb9c7088035ba900545c7b",
+      "visibility_sha256": "54f5a5c1514ca9fd84a9191a4597f9939b9533dccc3059851c574e198da518a6",
+      "publications_sha256": "3196056384ff6e46bf31ab7d4e80ccbd81e62c3f244968022fcd87974d29da22",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": 4.650049134000255,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7966013819996,
+        "observed_release_rate_per_s": 5.000085051947252,
+        "first_send_to_last_visible_s": 204.11588743500033,
+        "observed_visible_rate_per_s": 4.899177680710645,
+        "drain_after_last_send_s": 4.319286053000724,
+        "latency_p50_s": 2.5704564099996787,
+        "latency_p95_s": 9.218163280000226,
+        "latency_p99_s": 16.6181909120005,
+        "peak_sent_not_yet_visible": 90,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 114,
+        "largest_publication_gap_s": 16.015057185999467
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 9.218163280000226,
+      "p99_seconds": 16.6181909120005,
+      "end_to_end_seconds": 214.2729256120001,
+      "cpu_seconds": 166.566826,
+      "cgroup_lifetime_peak_bytes": 2191249408,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "warm",
+      "trial": "P0-A2-live-144952-614723",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:53:26.702162+00:00",
+      "result_sha256": "7a31c708e0178534babd8b0aa039cbf434557a6ad579030b8bdc88ad095c2289",
+      "post_validation_sha256": "f37e50672ab8a1aafde4dfc9bfc2dd020ad2d498eb16ec3dab148dac51d83b48",
+      "visibility_sha256": "318e29c47872a0834633cea0f4ad37a2800014f5d80992e7af3c44feca278039",
+      "publications_sha256": "15ae94d07e5f6493fc20a57d0940c417c4a2b84e20517fe64b07a6dfdccfe410",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": 3.4051343930004805,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79675785400104,
+        "observed_release_rate_per_s": 5.00008113610135,
+        "first_send_to_last_visible_s": 203.37695750000057,
+        "observed_visible_rate_per_s": 4.916977873464338,
+        "drain_after_last_send_s": 3.580199645999528,
+        "latency_p50_s": 2.465005399999427,
+        "latency_p95_s": 4.856339498001034,
+        "latency_p99_s": 6.6111432739999145,
+        "peak_sent_not_yet_visible": 38,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 128,
+        "largest_publication_gap_s": 6.242286508000689
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 4.856339498001034,
+      "p99_seconds": 6.6111432739999145,
+      "end_to_end_seconds": 212.46409746300014,
+      "cpu_seconds": 176.158385,
+      "cgroup_lifetime_peak_bytes": 2292551680,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "warm",
+      "trial": "P0-A2-live-171159-a40b63",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:15:47.984324+00:00",
+      "result_sha256": "69b5f70f03805ae68042439af77aaa3741483b4a95835ec92fba6aab4beac1db",
+      "post_validation_sha256": "2f3402c0939b789adeae4a619981d446cf7fa0ffcb131bd85a02fbb25f4ad934",
+      "visibility_sha256": "ba6561d9f69e1fb12f59f975b747071ac3eb62712c1ec845baf3e4863ba9b781",
+      "publications_sha256": "84093fd44251bf5314af8fdbfd1fb8c838a7250f59196839fa80b18e8af0d242",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": 6.825302173999262,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79700558600052,
+        "observed_release_rate_per_s": 5.000074936408349,
+        "first_send_to_last_visible_s": 207.9180147370007,
+        "observed_visible_rate_per_s": 4.809588054526772,
+        "drain_after_last_send_s": 8.12100915100018,
+        "latency_p50_s": 3.5912810279996847,
+        "latency_p95_s": 13.516773968000052,
+        "latency_p99_s": 18.11655190500005,
+        "peak_sent_not_yet_visible": 97,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 83,
+        "largest_publication_gap_s": 15.161456807000832
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 13.516773968000052,
+      "p99_seconds": 18.11655190500005,
+      "end_to_end_seconds": 221.885980389,
+      "cpu_seconds": 146.932242,
+      "cgroup_lifetime_peak_bytes": 1985609728,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "warm",
+      "trial": "P0-A2-live-173104-fc1753",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:34:41.005652+00:00",
+      "result_sha256": "9f45ab4f07b8e724290f581f8a757e9f352780361e3ac84ba044981cfd65fb81",
+      "post_validation_sha256": "12528a10a076d5a3856ee98b8083f768533466b6f2686e34cd9f61fe8331aff1",
+      "visibility_sha256": "780af95d13987f430956d5c690da40087854ebd9bfcb9bc83b15d963ada2d19f",
+      "publications_sha256": "c0f229a275c30bd00e3af7ab11cb1d2f288c4ad580bc4c192eab4a8913c6477d",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": 4.566773765000107,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79489381200074,
+        "observed_release_rate_per_s": 5.00012778574822,
+        "first_send_to_last_visible_s": 204.1318570580006,
+        "observed_visible_rate_per_s": 4.898794408732915,
+        "drain_after_last_send_s": 4.336963245999868,
+        "latency_p50_s": 2.6672563080001055,
+        "latency_p95_s": 4.720409417000155,
+        "latency_p99_s": 7.226545364000231,
+        "peak_sent_not_yet_visible": 42,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 114,
+        "largest_publication_gap_s": 7.073266894999506
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 4.720409417000155,
+      "p99_seconds": 7.226545364000231,
+      "end_to_end_seconds": 214.23783542599995,
+      "cpu_seconds": 167.17306200000002,
+      "cgroup_lifetime_peak_bytes": 2218508288,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "warm",
+      "trial": "P0-A2-live-134229-92dd69",
+      "repetition": 1,
+      "finished_at": "2026-12-02T13:46:16.236044+00:00",
+      "result_sha256": "0886c762596a84580f0a11c580b212ec75d3814433c1e7be8b56da39d12c399e",
+      "post_validation_sha256": "62fde7f21138b4f2894cf99047af4830c34899710fc7ef0ea7903b96a88e84c2",
+      "visibility_sha256": "59a95d7d2a1bc1c4c958f71ed75f358bbdd1abd96209579672cc478b0a51135a",
+      "publications_sha256": "d2211a7c8f456b7cac0fde904cfa6ec183d2b30f67300ef3ad4f6038e7e077fe",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 2.776839541999834,
+      "model_warmup_seconds": 3.4465148030003547,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79680310599997,
+        "observed_release_rate_per_s": 5.000080003632449,
+        "first_send_to_last_visible_s": 208.91703809800038,
+        "observed_visible_rate_per_s": 4.786589016884839,
+        "drain_after_last_send_s": 9.120234992000405,
+        "latency_p50_s": 3.5035319329999766,
+        "latency_p95_s": 7.998054793999472,
+        "latency_p99_s": 12.339484216000528,
+        "peak_sent_not_yet_visible": 72,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 84,
+        "largest_publication_gap_s": 9.59208349400069
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 7.998054793999472,
+      "p99_seconds": 12.339484216000528,
+      "end_to_end_seconds": 221.79920059800043,
+      "cpu_seconds": 222.985113,
+      "cgroup_lifetime_peak_bytes": 2716839936,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "warm",
+      "trial": "P0-A2-live-143613-fe4cca",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:39:53.228884+00:00",
+      "result_sha256": "f941edac709b8524e69b33a2fe5a59f8d66f9f82d26f3e8b78d3c3f7df89fbb9",
+      "post_validation_sha256": "b3a7555ad994e3d39a4bb14e1c22ada300f00f68a8ada47bb722022074c1b9d4",
+      "visibility_sha256": "8c59d2ea601fa5bdc4b02f24bb71760e964803af78190afa7ce92870b82ef63d",
+      "publications_sha256": "51d9a10a1b5ab1aa1203c3fe90918f1b5322b961cf59b689514b73d292a8d8ac",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 3.0802122829991276,
+      "model_warmup_seconds": 3.409039764001136,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.80282820400134,
+        "observed_release_rate_per_s": 4.999929225125921,
+        "first_send_to_last_visible_s": 204.3506354000001,
+        "observed_visible_rate_per_s": 4.893549746212336,
+        "drain_after_last_send_s": 4.547807195998757,
+        "latency_p50_s": 3.0222772910001368,
+        "latency_p95_s": 5.715381795000212,
+        "latency_p99_s": 8.347151763999136,
+        "peak_sent_not_yet_visible": 52,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 99,
+        "largest_publication_gap_s": 5.858470831000886
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 5.715381795000212,
+      "p99_seconds": 8.347151763999136,
+      "end_to_end_seconds": 216.91789035699912,
+      "cpu_seconds": 233.010721,
+      "cgroup_lifetime_peak_bytes": 2924695552,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "warm",
+      "trial": "P0-A2-live-165633-b2bbdd",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:00:19.974915+00:00",
+      "result_sha256": "570f409fb588e9d7aff6d4cacb1f3b09cc5c006444cce760884ff7b131b84b2e",
+      "post_validation_sha256": "02ca6c493752b0af3e8c880bfd429b03209f8d41f838bbf06ee7bdec7b17664a",
+      "visibility_sha256": "36b757cfcdcd69c633dd0a89d4ff22540ac56414958066bf1765867e91a4e331",
+      "publications_sha256": "800edf2b156365dda3dd24069c6e243d0489892e1aca04b57295b9e999e0b210",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 4.4196274890000495,
+      "model_warmup_seconds": 6.222586894999949,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7945760319999,
+        "observed_release_rate_per_s": 5.000135738619832,
+        "first_send_to_last_visible_s": 203.9428229969999,
+        "observed_visible_rate_per_s": 4.903335088260059,
+        "drain_after_last_send_s": 4.1482469649999985,
+        "latency_p50_s": 4.467673430000104,
+        "latency_p95_s": 10.568997120999484,
+        "latency_p99_s": 14.553473022000162,
+        "peak_sent_not_yet_visible": 83,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 67,
+        "largest_publication_gap_s": 9.387006567000299
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 10.568997120999484,
+      "p99_seconds": 14.553473022000162,
+      "end_to_end_seconds": 221.40547845799983,
+      "cpu_seconds": 199.36691499999998,
+      "cgroup_lifetime_peak_bytes": 2729897984,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "warm",
+      "trial": "P0-A2-live-174943-7c947d",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:53:27.964848+00:00",
+      "result_sha256": "da43f1a021d72f76f434d55420bde80b182e70d7c0bca72c1a09e56aaa986fc4",
+      "post_validation_sha256": "b2ecd1ffcc82c0ad3cafa0717f8d0d7feed7219adb1b30c2972abbb65482f613",
+      "visibility_sha256": "6392ea49a86195f763a2d5f7b8032693fac14cb0bd9f3b21d54644a2566fd59d",
+      "publications_sha256": "609597b914e66e0d6fcaf4fbea1b091d2ebb2a619c43a86c888c21437fe39658",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 4.550568855000165,
+      "model_warmup_seconds": 4.987134633000096,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7953307609996,
+        "observed_release_rate_per_s": 5.000116850553579,
+        "first_send_to_last_visible_s": 204.1974448310002,
+        "observed_visible_rate_per_s": 4.8972209266753035,
+        "drain_after_last_send_s": 4.402114070000607,
+        "latency_p50_s": 3.3135802739998326,
+        "latency_p95_s": 7.191538356999445,
+        "latency_p99_s": 10.591521390999333,
+        "peak_sent_not_yet_visible": 63,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 89,
+        "largest_publication_gap_s": 6.913097429000118
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 7.191538356999445,
+      "p99_seconds": 10.591521390999333,
+      "end_to_end_seconds": 220.27192579100029,
+      "cpu_seconds": 229.99819100000002,
+      "cgroup_lifetime_peak_bytes": 2890903552,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "warm",
+      "trial": "P0-A2-live-135221-57acec",
+      "repetition": 1,
+      "finished_at": "2026-12-02T13:56:04.358828+00:00",
+      "result_sha256": "a9bab6f38a86003e27885f4f0e8eb5161ac0fe1130df0cd71d2c7880f97603cb",
+      "post_validation_sha256": "4a23ae9c7553501d4e0021250035b1df51245ae807806766f49584c32b904edc",
+      "visibility_sha256": "72600649ed84c20f60b52d38ec9e88721fd8e8b6d25dba017829a43090f2c9e3",
+      "publications_sha256": "3381b6573ed52c45e39014989d712e04a6659b21e3dcb00496353d51b674b97e",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 4.7664271960002225,
+      "model_warmup_seconds": 3.420407501000227,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.80077988599987,
+        "observed_release_rate_per_s": 4.999980483409516,
+        "first_send_to_last_visible_s": 204.77208029200028,
+        "observed_visible_rate_per_s": 4.883478248470314,
+        "drain_after_last_send_s": 4.97130040600041,
+        "latency_p50_s": 4.077611613000045,
+        "latency_p95_s": 9.742423744999542,
+        "latency_p99_s": 12.345563326999581,
+        "peak_sent_not_yet_visible": 72,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 73,
+        "largest_publication_gap_s": 8.958389598000394
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 9.742423744999542,
+      "p99_seconds": 12.345563326999581,
+      "end_to_end_seconds": 218.72418685499997,
+      "cpu_seconds": 231.096387,
+      "cgroup_lifetime_peak_bytes": 2918465536,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "warm",
+      "trial": "P0-A2-live-155405-d73e6c",
+      "repetition": 2,
+      "finished_at": "2026-12-18T15:58:01.450970+00:00",
+      "result_sha256": "d2f6b7dbceb3d681fa23a4ad39c852fc6d49fc54e80e2db67f26e29de6feb170",
+      "post_validation_sha256": "b3f95ea6c2b92f8ef457c7d69e2cd652ea3a81014ba37fbf204a3769a4fcb086",
+      "visibility_sha256": "f95fc1f06401547fae617de46913e1b864044346a9f9c07950cb7e35ff15bbc1",
+      "publications_sha256": "fbb1d542fb377e7c5fd3cb8cf61e28543297cf14d5013309c7ae70a8e86a6d06",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 7.401678664000002,
+      "model_warmup_seconds": 7.5903931579999835,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.78113124600003,
+        "observed_release_rate_per_s": 5.000472235638128,
+        "first_send_to_last_visible_s": 205.18556604500003,
+        "observed_visible_rate_per_s": 4.873637163057981,
+        "drain_after_last_send_s": 5.404434799000001,
+        "latency_p50_s": 18.812095252999995,
+        "latency_p95_s": 51.296886051,
+        "latency_p99_s": 59.26393541099998,
+        "peak_sent_not_yet_visible": 307,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 21,
+        "largest_publication_gap_s": 34.614766239999994
+      },
+      "messages_over_target": 7,
+      "p95_seconds": 51.296886051,
+      "p99_seconds": 59.26393541099998,
+      "end_to_end_seconds": 228.016875104,
+      "cpu_seconds": 243.190401,
+      "cgroup_lifetime_peak_bytes": 2863218688,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "warm",
+      "trial": "P0-A2-live-160412-67c03b",
+      "repetition": 3,
+      "finished_at": "2026-12-18T16:08:10.039886+00:00",
+      "result_sha256": "3c94fa14a34597d61ad53a3520b6cc2218ae57ae3438dd8972a7188602c3ad18",
+      "post_validation_sha256": "efcbe085ee3b19d74913dd9ec791db20ce55ad767817e52ccdb91e10c1539b87",
+      "visibility_sha256": "fbf4c77323068d4c3a4220f84ef93b8df316535e0d5dd723bfe282152faa8f91",
+      "publications_sha256": "84e9ed458a143407646cfb259650008341538c5a7fa687f5d4321814f841c744",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 6.353451629000006,
+      "model_warmup_seconds": 4.652021823000041,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7972394599999,
+        "observed_release_rate_per_s": 5.0000690835370785,
+        "first_send_to_last_visible_s": 214.03081534199987,
+        "observed_visible_rate_per_s": 4.672224410312599,
+        "drain_after_last_send_s": 14.233575881999968,
+        "latency_p50_s": 15.433537649999835,
+        "latency_p95_s": 71.43343955,
+        "latency_p99_s": 79.433487249,
+        "peak_sent_not_yet_visible": 393,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 32,
+        "largest_publication_gap_s": 42.553271990999974
+      },
+      "messages_over_target": 108,
+      "p95_seconds": 71.43343955,
+      "p99_seconds": 79.433487249,
+      "end_to_end_seconds": 233.137823077,
+      "cpu_seconds": 196.76236,
+      "cgroup_lifetime_peak_bytes": 2701357056,
+      "freshness_gate_met": false,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "warm",
+      "trial": "P0-A2-live-175424-5f4e08",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:58:06.291151+00:00",
+      "result_sha256": "a1d8999eb41d8241f326c337a9d48947d3b6364c0c42eec0a42fc84db7aa1517",
+      "post_validation_sha256": "36c46a03d6c041f8d8de63c3281f2b1733a7bbdf178f0222678ca74cfbc7703c",
+      "visibility_sha256": "0de3e246038d114606c9793aaf31a24a085a347be6af1ecd8614da8a8f1cdc0b",
+      "publications_sha256": "6e9234e40dacce63d5ca1c83cf1adfb7bfba42929ec99b5305af09b01f043a08",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 4.978878224999789,
+      "model_warmup_seconds": 4.191081208000469,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7966954859994,
+        "observed_release_rate_per_s": 5.000082696913293,
+        "first_send_to_last_visible_s": 203.35420267300015,
+        "observed_visible_rate_per_s": 4.917528070998517,
+        "drain_after_last_send_s": 3.5575071870007378,
+        "latency_p50_s": 3.834455215000162,
+        "latency_p95_s": 12.721034811999743,
+        "latency_p99_s": 16.720944417000283,
+        "peak_sent_not_yet_visible": 90,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 76,
+        "largest_publication_gap_s": 10.654680954000469
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 12.721034811999743,
+      "p99_seconds": 16.720944417000283,
+      "end_to_end_seconds": 218.48427763400014,
+      "cpu_seconds": 235.631995,
+      "cgroup_lifetime_peak_bytes": 3041550336,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "flink",
+      "cache": "cold",
+      "trial": "P0-A2-live-134746-56caeb",
+      "repetition": 1,
+      "finished_at": "2026-12-02T13:51:37.718758+00:00",
+      "result_sha256": "81804e8e4918ce05626514f61892bb977f3438873c33d4b13fe8cffc9cca5bc9",
+      "post_validation_sha256": "37250f219d21c7fcaddde0f5235927e6189c5afb952ddc74d8bb3d157293c198",
+      "visibility_sha256": "e0baf5a2d93ba714a636e06b95965dbf3857443cbdc0130f3f45f3bbf730824c",
+      "publications_sha256": "530e886dad3aa79267f7b999dcded09a8066aea00bae7e509c5f2fe8976caf21",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 2.031087386000763,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79784899300012,
+        "observed_release_rate_per_s": 5.0000538295835195,
+        "first_send_to_last_visible_s": 217.21202418899975,
+        "observed_visible_rate_per_s": 4.603796699255855,
+        "drain_after_last_send_s": 17.414175195999633,
+        "latency_p50_s": 27.233553437999944,
+        "latency_p95_s": 45.797216824000316,
+        "latency_p99_s": 50.997279797000374,
+        "peak_sent_not_yet_visible": 265,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 29.692573237000033
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 45.797216824000316,
+      "p99_seconds": 50.997279797000374,
+      "end_to_end_seconds": 225.36573547200078,
+      "cpu_seconds": 258.246812,
+      "cgroup_lifetime_peak_bytes": 2697383936,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "cold",
+      "trial": "P0-A2-live-143138-bcf857",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:35:29.629605+00:00",
+      "result_sha256": "874923b49b703f5410ee4d3fc825b9e608281fbcc6cca9bf49e2f1b185046b8e",
+      "post_validation_sha256": "99a952e4318239c45322dd94718aef8ff84c5d5e51fa02fc083ba8afd7128cf4",
+      "visibility_sha256": "db0d41fe9ed5e0d6fe7c01c414ca87613ba7f41bb9f1340a9089d60fa4d32b42",
+      "publications_sha256": "cfabe128130c55c3254249dc0d1ca2ff52172e55dcc2c6edc50fed5ed20c4e3c",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.7616107470003044,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79730331300016,
+        "observed_release_rate_per_s": 5.000067485570504,
+        "first_send_to_last_visible_s": 222.41494628300097,
+        "observed_visible_rate_per_s": 4.496100719452546,
+        "drain_after_last_send_s": 22.617642970000816,
+        "latency_p50_s": 24.43314761399961,
+        "latency_p95_s": 37.19048871800078,
+        "latency_p99_s": 41.233250579000014,
+        "peak_sent_not_yet_visible": 217,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 15,
+        "largest_publication_gap_s": 22.164036382999257
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 37.19048871800078,
+      "p99_seconds": 41.233250579000014,
+      "end_to_end_seconds": 228.5885372850007,
+      "cpu_seconds": 276.84538299999997,
+      "cgroup_lifetime_peak_bytes": 2626695168,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "cold",
+      "trial": "P0-A2-live-172147-25e660",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:25:32.948513+00:00",
+      "result_sha256": "7db4dc855fff73c8c5bdbbcb5d16c2e4536efa99687a18f8029f137c3c4dfe19",
+      "post_validation_sha256": "f52364ca1f12389751c23e3d73e98a9da4ae4bf5374a8a97ddc344d9c52085da",
+      "visibility_sha256": "7fc2098e015b13ee0c88dc73f77bb5186d9f98903edcfc81e968c3e437040d8a",
+      "publications_sha256": "7e1e3d1940206619a485f70ad360ca46db2dceada33c04f02ab9666974dc7f63",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.4205865990006714,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79788918800023,
+        "observed_release_rate_per_s": 5.000052823681179,
+        "first_send_to_last_visible_s": 216.528138615,
+        "observed_visible_rate_per_s": 4.618337396683855,
+        "drain_after_last_send_s": 16.730249426999762,
+        "latency_p50_s": 27.410670070999913,
+        "latency_p95_s": 38.078004335000514,
+        "latency_p99_s": 42.49291254400032,
+        "peak_sent_not_yet_visible": 223,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 24.296796627999356
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 38.078004335000514,
+      "p99_seconds": 42.49291254400032,
+      "end_to_end_seconds": 222.37707611099995,
+      "cpu_seconds": 259.00296000000003,
+      "cgroup_lifetime_peak_bytes": 2637795328,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "flink",
+      "cache": "cold",
+      "trial": "P0-A2-live-174028-a451c4",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:44:20.336947+00:00",
+      "result_sha256": "19aff0adf26a0a0290319b403b7d7094918ca4d570340d4b240d1578d5c4603f",
+      "post_validation_sha256": "7ca73d620a20ada0a92ccf6bd97f3b7625c31ea403b217aef876f26eeb592df1",
+      "visibility_sha256": "e5f616243c8d2eb7d5aa6237ccd0afec00a33e9fa312705572144856ac11774f",
+      "publications_sha256": "2ad9920114a57906f073594f1c84515635c535ce0e18a61001b25b989a19b778",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 0.6125993120003841,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79755657199985,
+        "observed_release_rate_per_s": 5.000061147594647,
+        "first_send_to_last_visible_s": 222.199988501,
+        "observed_visible_rate_per_s": 4.50045027790584,
+        "drain_after_last_send_s": 22.40243192900016,
+        "latency_p50_s": 28.513745062000453,
+        "latency_p95_s": 39.42670947700026,
+        "latency_p99_s": 42.826776396999776,
+        "peak_sent_not_yet_visible": 225,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 13,
+        "largest_publication_gap_s": 23.308039501000167
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 39.42670947700026,
+      "p99_seconds": 42.826776396999776,
+      "end_to_end_seconds": 228.53913613999975,
+      "cpu_seconds": 263.769165,
+      "cgroup_lifetime_peak_bytes": 2612891648,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "flink.py": "ee4d94205d970a975686141bdb5180fa43c7065c94d616598726cb24dfc4781e",
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "row_file_server.py": "7165d44b13e2fa0e7d1f2af056037b375b282606f9348deb64ea4ae4f1b682a9",
+        "row_server.py": "65bfde3c969ab220fa7d93e470f4cd417a3f968b80bef2dd39c0fde071bda17d",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+      },
+      "engine_jar": "02679dd6bcb98c580e6870a1471eba7b605b79670748c6ffaf177357ec106985"
+    },
+    {
+      "processor": "polars",
+      "cache": "cold",
+      "trial": "P0-A2-live-141115-3605e1",
+      "repetition": 1,
+      "finished_at": "2026-12-02T14:15:06.533598+00:00",
+      "result_sha256": "0ed19372f9e1b8f4c965d631c38fb48a807cffc04dd949985c3a943a9e385abf",
+      "post_validation_sha256": "44e0999b43674aef7f3f1853f2c5c0ea82464e987a091913e2ec27388149b1a8",
+      "visibility_sha256": "ddc518495a1be94208b084b3cf95e832fd3249a0efc43f2b36086b4d9fc167e0",
+      "publications_sha256": "c23e73bce893adc7c5ac99101351d3108271628a9d02d5a74586e56d8a02cc06",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79737655100053,
+        "observed_release_rate_per_s": 5.0000656527389085,
+        "first_send_to_last_visible_s": 221.65050403200075,
+        "observed_visible_rate_per_s": 4.51160715545057,
+        "drain_after_last_send_s": 21.85312748100023,
+        "latency_p50_s": 2.6579969410004196,
+        "latency_p95_s": 9.402375055000448,
+        "latency_p99_s": 11.968200268000146,
+        "peak_sent_not_yet_visible": 59,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 110,
+        "largest_publication_gap_s": 12.678311401000428
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 9.402375055000448,
+      "p99_seconds": 11.968200268000146,
+      "end_to_end_seconds": 228.76808955499928,
+      "cpu_seconds": 165.38269499999998,
+      "cgroup_lifetime_peak_bytes": 2129891328,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "cold",
+      "trial": "P0-A2-live-144516-3553d5",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:48:48.871423+00:00",
+      "result_sha256": "db0c1c806b70a44da0a2578b22741a4cb6e1908a53e3ae7cf4e28b23af083765",
+      "post_validation_sha256": "1c58c1f29b7e9960e597af71b797ce037064c13449309b04e461d3ce6f23f110",
+      "visibility_sha256": "b603d06766927984af897baba5d635863247d679096d8647cd70fcbc2077861f",
+      "publications_sha256": "c3e198c62d4e8be77e1af91591531d85b6ab2895f29600ec108ebd9ff590af3d",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79757323299964,
+        "observed_release_rate_per_s": 5.000060730642547,
+        "first_send_to_last_visible_s": 203.47071738500017,
+        "observed_visible_rate_per_s": 4.914712116082212,
+        "drain_after_last_send_s": 3.673144152000532,
+        "latency_p50_s": 2.4684599920001347,
+        "latency_p95_s": 9.301308344998688,
+        "latency_p99_s": 11.133405294000113,
+        "peak_sent_not_yet_visible": 60,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 114,
+        "largest_publication_gap_s": 10.601772182999412
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 9.301308344998688,
+      "p99_seconds": 11.133405294000113,
+      "end_to_end_seconds": 209.60058555899923,
+      "cpu_seconds": 166.125188,
+      "cgroup_lifetime_peak_bytes": 2222837760,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "cold",
+      "trial": "P0-A2-live-155923-00843a",
+      "repetition": 3,
+      "finished_at": "2026-12-18T16:02:57.161342+00:00",
+      "result_sha256": "4b203ca4fea69d9b2221f77bc15334c5bf935b29d5c3e0d965d7234280f1d9a4",
+      "post_validation_sha256": "95215defb6b78314a07de9b02e0426ea69987b997e32539595f43d5221df938c",
+      "visibility_sha256": "32a670ddd2bcdd8d20d1f8bab863aa77700db1c5ae3dd5f922f277dfbf86a2b8",
+      "publications_sha256": "58d036db7e35cc4007a6e1b51f53e7a59b1f47738f291568ad0cff10eb2e3ea5",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.794828081,
+        "observed_release_rate_per_s": 5.0001294307527795,
+        "first_send_to_last_visible_s": 204.09075382899994,
+        "observed_visible_rate_per_s": 4.899781010353183,
+        "drain_after_last_send_s": 4.295925747999945,
+        "latency_p50_s": 4.385478751000051,
+        "latency_p95_s": 14.06907758500006,
+        "latency_p99_s": 16.459419939999975,
+        "peak_sent_not_yet_visible": 90,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 70,
+        "largest_publication_gap_s": 13.664014390000034
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 14.06907758500006,
+      "p99_seconds": 16.459419939999975,
+      "end_to_end_seconds": 210.44024912999998,
+      "cpu_seconds": 151.968362,
+      "cgroup_lifetime_peak_bytes": 1702576128,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "polars",
+      "cache": "cold",
+      "trial": "P0-A2-live-174510-0d95f6",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:48:43.504043+00:00",
+      "result_sha256": "d0d910fd3c1e9b2c81268d7b17d644ee25e77f02dd970203642d61c795b59187",
+      "post_validation_sha256": "d2cd059911c1bb4c314eca615fc83c6e26a66ca85794b4b5d7e98eb0d7671cba",
+      "visibility_sha256": "82a689eabbc2cb4d95e1f528999bc86995cc63dc5338d7ebb2d2771f3b3678b0",
+      "publications_sha256": "c89264536c3d85bd6560c4e4e33648828b99bd1dddd2a5ef2fbeb6c1e5b470d2",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": null,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7980033190006,
+        "observed_release_rate_per_s": 5.000049967491322,
+        "first_send_to_last_visible_s": 204.04742094500034,
+        "observed_visible_rate_per_s": 4.900821560834839,
+        "drain_after_last_send_s": 4.24941762599974,
+        "latency_p50_s": 2.737423282999771,
+        "latency_p95_s": 5.191843842000708,
+        "latency_p99_s": 10.336710785999458,
+        "peak_sent_not_yet_visible": 58,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 109,
+        "largest_publication_gap_s": 10.2477127559996
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 5.191843842000708,
+      "p99_seconds": 10.336710785999458,
+      "end_to_end_seconds": 209.85849542400047,
+      "cpu_seconds": 162.706097,
+      "cgroup_lifetime_peak_bytes": 2155294720,
+      "freshness_gate_met": true,
+      "processor_identity": {},
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "cold",
+      "trial": "P0-A2-live-141647-8c178d",
+      "repetition": 1,
+      "finished_at": "2026-12-02T14:21:10.062492+00:00",
+      "result_sha256": "f905056ae6db531d806b8a844ec1684be5b5936dcc95529fbb059a20a3164696",
+      "post_validation_sha256": "fa2d7b99ca7d37053bc321562dd73a854751660e6179a25b6dccbbe5a1e29c57",
+      "visibility_sha256": "6fe4d949ad46ff8c356f29311e72c8b56c01c5975d61a8175d00904a07123edd",
+      "publications_sha256": "09706eb47f4d9f641acd1717bccce980e9d7174ec661a5f04a9b8c30bc834e6f",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 26.889138180998998,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79794634100108,
+        "observed_release_rate_per_s": 5.000051393396092,
+        "first_send_to_last_visible_s": 210.32395427200026,
+        "observed_visible_rate_per_s": 4.754570174668529,
+        "drain_after_last_send_s": 10.526007930999185,
+        "latency_p50_s": 13.51616378899962,
+        "latency_p95_s": 37.11949005199858,
+        "latency_p99_s": 41.806882177999796,
+        "peak_sent_not_yet_visible": 220,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 23,
+        "largest_publication_gap_s": 33.974435602000085
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 37.11949005199858,
+      "p99_seconds": 41.806882177999796,
+      "end_to_end_seconds": 249.48724462800055,
+      "cpu_seconds": 140.235164,
+      "cgroup_lifetime_peak_bytes": 2579386368,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "cold",
+      "trial": "P0-A2-live-142221-0ad41c",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:25:56.872260+00:00",
+      "result_sha256": "812c11036f22134d5cebad6382f929194b99e5270c61048fe2a7f11b0d2dcf13",
+      "post_validation_sha256": "4df2066b34edb8c8c7a90498e7b9817c624363b41ca2fc2d49121a786032375f",
+      "visibility_sha256": "b5b0733038d2319bc053c976eb614445cb08a9b4a147b0c73a3b54ceec099d27",
+      "publications_sha256": "bd352068944603ae6da653205cc2090a2b0393a3ef2b58d76e38a8e5c71ff3ec",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 3.4720130039986543,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79774755499966,
+        "observed_release_rate_per_s": 5.000056368127967,
+        "first_send_to_last_visible_s": 203.37446290799926,
+        "observed_visible_rate_per_s": 4.917038185135226,
+        "drain_after_last_send_s": 3.5767153529995994,
+        "latency_p50_s": 3.826559179000469,
+        "latency_p95_s": 12.431679389999772,
+        "latency_p99_s": 16.432532586999514,
+        "peak_sent_not_yet_visible": 92,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 76,
+        "largest_publication_gap_s": 11.252332252999622
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 12.431679389999772,
+      "p99_seconds": 16.432532586999514,
+      "end_to_end_seconds": 212.7263009570015,
+      "cpu_seconds": 214.93467099999998,
+      "cgroup_lifetime_peak_bytes": 2848243712,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "cold",
+      "trial": "P0-A2-live-171708-1f8de8",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:20:50.101026+00:00",
+      "result_sha256": "62f28e8688da1cd36c83b7150485ee8fa220a8e70120d50b162f96cf6bb53ba0",
+      "post_validation_sha256": "7552e8d9c6a158f98d17d3ee0a9f80262be7aef4bb1f6452a725dd3baf43fae7",
+      "visibility_sha256": "32fcaa5d05424c57a9594cfbe767f663b4fad4ace13181fc63e7fe61464b0deb",
+      "publications_sha256": "2b15847bfd8ed2c1b208a7c9ff54bb61975135c53494bb2f7699d18761a63282",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 3.4071956309999223,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.79780240699984,
+        "observed_release_rate_per_s": 5.000054995424716,
+        "first_send_to_last_visible_s": 207.85575520600014,
+        "observed_visible_rate_per_s": 4.811028681928616,
+        "drain_after_last_send_s": 8.057952799000304,
+        "latency_p50_s": 3.8612995380008215,
+        "latency_p95_s": 10.76316688299994,
+        "latency_p99_s": 13.563215049999599,
+        "peak_sent_not_yet_visible": 78,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 75,
+        "largest_publication_gap_s": 10.53939298000023
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 10.76316688299994,
+      "p99_seconds": 13.563215049999599,
+      "end_to_end_seconds": 217.63526576200002,
+      "cpu_seconds": 211.622757,
+      "cgroup_lifetime_peak_bytes": 2873274368,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "spark",
+      "cache": "cold",
+      "trial": "P0-A2-live-175904-648ba9",
+      "repetition": 4,
+      "finished_at": "2026-12-18T18:02:41.343027+00:00",
+      "result_sha256": "357d0f4f85dcf3d3f8648b16a64c84d4e8e7fef84df558fc1d26e9c984027239",
+      "post_validation_sha256": "508631b015b23f8769e5def16e401bb3f5fd80705b3b79b7bbb76a1fa157932a",
+      "visibility_sha256": "e95ec68fd3fd11f0f1ccc6c456253371841d59c6253083cb8d56bc734d283dfd",
+      "publications_sha256": "cb2ae02c3bff067784c6f3fa41a0d3b92cecb36673b652eff0807617a31c3fe1",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 3.3555737890001183,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7981311450003,
+        "observed_release_rate_per_s": 5.000046768580591,
+        "first_send_to_last_visible_s": 203.53438972999993,
+        "observed_visible_rate_per_s": 4.9131746302261625,
+        "drain_after_last_send_s": 3.736258584999632,
+        "latency_p50_s": 3.621636920000128,
+        "latency_p95_s": 15.490131269999438,
+        "latency_p99_s": 19.490174992999528,
+        "peak_sent_not_yet_visible": 106,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 79,
+        "largest_publication_gap_s": 14.396197529999881
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 15.490131269999438,
+      "p99_seconds": 19.490174992999528,
+      "end_to_end_seconds": 212.8887833179997,
+      "cpu_seconds": 212.494332,
+      "cgroup_lifetime_peak_bytes": 2897117184,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "cold",
+      "trial": "P0-A2-live-135704-03da22",
+      "repetition": 1,
+      "finished_at": "2026-12-02T14:00:44.771560+00:00",
+      "result_sha256": "e3069e3edebd78f1b7b70d41a151442af81aa94f186e25786b39492a8eebe88e",
+      "post_validation_sha256": "452a4b2721d110905be2187edb155005378225e66f396366d41d8033ad335483",
+      "visibility_sha256": "ea5eb4c822e9cc09eb460c29ecb94e914109864de9a9db8f2a0181eff8584979",
+      "publications_sha256": "8eeff956005b3f2b4a8f62e2309b417819610681aa3ccdfe52cbbc9027ed1754",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 5.601501482999993,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.80648355099947,
+        "observed_release_rate_per_s": 4.999837754238896,
+        "first_send_to_last_visible_s": 204.723765275,
+        "observed_visible_rate_per_s": 4.884630754308014,
+        "drain_after_last_send_s": 4.9172817240005315,
+        "latency_p50_s": 3.7860963879993506,
+        "latency_p95_s": 8.359944159999941,
+        "latency_p99_s": 14.267693038999823,
+        "peak_sent_not_yet_visible": 82,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 79,
+        "largest_publication_gap_s": 10.53007346800041
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 8.359944159999941,
+      "p99_seconds": 14.267693038999823,
+      "end_to_end_seconds": 216.7038791670002,
+      "cpu_seconds": 245.20891400000002,
+      "cgroup_lifetime_peak_bytes": 2943860736,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "cold",
+      "trial": "P0-A2-live-144046-d0794f",
+      "repetition": 2,
+      "finished_at": "2026-12-02T14:44:24.118133+00:00",
+      "result_sha256": "65ceb7027fb69ec7553b57e4cfb7038f4468e3259b9cdb2ad89486b05253e3e2",
+      "post_validation_sha256": "e42e38a617cd2245c6d7b1be6281a3cfb178b827db341aa59cfabd9c8c039f48",
+      "visibility_sha256": "c5d9f45d18a9396f136814d7ca79de7d8da44c06ba378404a55e923e8092be11",
+      "publications_sha256": "c508f8a2c05ac0167de11280c06de0e09dda7bb914dc48edc12998bbcf5c5e39",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 5.3298247559996526,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7973712489984,
+        "observed_release_rate_per_s": 5.000065785425133,
+        "first_send_to_last_visible_s": 204.51031712999975,
+        "observed_visible_rate_per_s": 4.88972886079061,
+        "drain_after_last_send_s": 4.71294588100136,
+        "latency_p50_s": 3.6023546010001155,
+        "latency_p95_s": 12.222650118999809,
+        "latency_p99_s": 16.222615929000312,
+        "peak_sent_not_yet_visible": 90,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 81,
+        "largest_publication_gap_s": 10.856435022000369
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 12.222650118999809,
+      "p99_seconds": 16.222615929000312,
+      "end_to_end_seconds": 215.75264448000053,
+      "cpu_seconds": 248.592957,
+      "cgroup_lifetime_peak_bytes": 3018948608,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "cold",
+      "trial": "P0-A2-live-170702-9377b6",
+      "repetition": 3,
+      "finished_at": "2026-12-18T17:10:44.652611+00:00",
+      "result_sha256": "d9e1919c3559ca88e8bfa60464a7fa841569b714b359b80de81aa5b3ec6dd74d",
+      "post_validation_sha256": "91093e85c234e99b668344336af1b18e726b1fb62a36b01c2e38029b082a21e7",
+      "visibility_sha256": "3a9f141f0ef46037557a524207f27c9ac01e34a000d254c366515b0a1754c632",
+      "publications_sha256": "b097c4145190b5faf079443eaf2f3fbbb661bda612b48de9cec847eece7557ef",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 5.8992583310000555,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7978245229997,
+        "observed_release_rate_per_s": 5.000054441959153,
+        "first_send_to_last_visible_s": 204.27559861400005,
+        "observed_visible_rate_per_s": 4.895347299359058,
+        "drain_after_last_send_s": 4.477774091000356,
+        "latency_p50_s": 4.044733950000591,
+        "latency_p95_s": 14.33658067899978,
+        "latency_p99_s": 18.33665609199943,
+        "peak_sent_not_yet_visible": 98,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 72,
+        "largest_publication_gap_s": 11.53057270699992
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 14.33658067899978,
+      "p99_seconds": 18.33665609199943,
+      "end_to_end_seconds": 216.95569282399993,
+      "cpu_seconds": 246.628098,
+      "cgroup_lifetime_peak_bytes": 3009089536,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    },
+    {
+      "processor": "structured",
+      "cache": "cold",
+      "trial": "P0-A2-live-172621-b32579",
+      "repetition": 4,
+      "finished_at": "2026-12-18T17:30:01.111177+00:00",
+      "result_sha256": "cf5d3bf12d73df3d8633cfa124afc3b7d42aede7765b8b40d7d48850f1527397",
+      "post_validation_sha256": "3184b701c048b007fd994b45de42b797c70e222e36d24a4c2ca7c52e66430e2c",
+      "visibility_sha256": "32ba9fdc62479a5fc73e244140e26084538a91737b3cd7addb918a29e2149862",
+      "publications_sha256": "3712c93a3b164a85f56cc3f8af8f94bbefce91f16f7ad481467b24c4439e0cc4",
+      "kafka_committed": 1000,
+      "output_counts": {
+        "batch": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        },
+        "stream": {
+          "articles": 14,
+          "events": 8,
+          "linked": 8,
+          "pending": 6
+        }
+      },
+      "processor_startup_seconds": 5.149921838999944,
+      "model_warmup_seconds": null,
+      "visibility": {
+        "samples": 1000,
+        "producer_release_span_s": 199.7956867339999,
+        "observed_release_rate_per_s": 5.0001079419198335,
+        "first_send_to_last_visible_s": 204.9776025179999,
+        "observed_visible_rate_per_s": 4.878581794867983,
+        "drain_after_last_send_s": 5.181915784000012,
+        "latency_p50_s": 4.159975955999471,
+        "latency_p95_s": 17.135220721000223,
+        "latency_p99_s": 21.13523329199961,
+        "peak_sent_not_yet_visible": 116,
+        "scope": "First classified private publication per article; pending visibility includes processing/publish, is not Kafka consumer lag, and does not prove label accuracy or browser latency",
+        "publication_count": 69,
+        "largest_publication_gap_s": 14.529368493999755
+      },
+      "messages_over_target": 0,
+      "p95_seconds": 17.135220721000223,
+      "p99_seconds": 21.13523329199961,
+      "end_to_end_seconds": 216.25030965099995,
+      "cpu_seconds": 236.181237,
+      "cgroup_lifetime_peak_bytes": 3012063232,
+      "freshness_gate_met": true,
+      "processor_identity": {
+        "partition.py": "719a59966792881e0c81fe6e818a3ce7b23972d701fea58a3d262f3bd301c3fe",
+        "spark.py": "ff073462369034efc78b2b6859b08f35df6c170beadcf706b7a4ea395771c807",
+        "spark_exec.py": "049527ee231d1f836d4dfd732accb5f94b3317923d4ee55b90345d95ec28e04b",
+        "structured.py": "84311fda674de38394108e53e364c3bc25fa48374d0c56dba97e585fbbf62651"
+      },
+      "engine_jar": null
+    }
+  ]
+}

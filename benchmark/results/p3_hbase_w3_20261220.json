@@ -1,0 +1,208 @@
+{
+  "status": "passed",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "candidate": "hbase",
+  "trial_id": "P3-hbase-b46f5834629149b88def418ffd1d818f",
+  "origin_trial": "P1-bulk-polars-182129-908b15",
+  "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+  "fixture_sha256": "b6746dff4050d6a4283b88ba385aec0f03ce61bffe7a88df7521835868efce8e",
+  "base_image": "sha256:d19ad2290696b69c5d8309f8066ecc147e73c67d1e2d5802e63e126498caf395",
+  "scope": "P3 standalone HBase with local files and embedded ZooKeeper. No HDFS durability or HA claim.",
+  "image_id": "sha256:03112495bc3566100826785935a5bdd6b9ed3da613ec8fab5e22a6799a46f27a",
+  "server": "news-role-worker:roles-hbase-v1",
+  "server_image": "sha256:03112495bc3566100826785935a5bdd6b9ed3da613ec8fab5e22a6799a46f27a",
+  "server_id": "3ac7c06f7ea32a7ac751ff847e936d9ac2e69441a643eadf798b93d5de432196",
+  "checks": {
+    "status": "passed",
+    "version": "2.6.1-hadoop3",
+    "branches": {
+      "canonical": {
+        "counts": {
+          "facts": 12673,
+          "events_by_day": 1495,
+          "events_by_province_month": 1495,
+          "articles_by_event": 1531,
+          "reviews_by_status": 1696
+        },
+        "partitions": {
+          "facts": 53,
+          "events_by_day": 317,
+          "events_by_province_month": 186,
+          "articles_by_event": 1495,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61758412,
+          "events_by_day": 91553,
+          "events_by_province_month": 97331,
+          "articles_by_event": 175993,
+          "reviews_by_status": 239136
+        },
+        "row_amplification": 1.4905705042215733,
+        "logical_byte_amplification": 1.0097802547125079,
+        "pointer": "{\"generation\":\"f9401460ea384ba8818c027e2e82650a\",\"manifest\":\"98deb460a0eec4460b0db2fcfd947a71630294f0e8ee7e96254cdce619aef1d1\",\"version\":3}",
+        "writes_s": {
+          "facts": 2.440975839999737,
+          "events_by_day": 0.15384297700074967,
+          "events_by_province_month": 0.1903642109973589,
+          "articles_by_event": 0.1764663779977127,
+          "reviews_by_status": 0.07624045199918328
+        },
+        "reads_s": {
+          "facts": 1.0574283310052124,
+          "events_by_day": 0.651046104998386,
+          "events_by_province_month": 0.41826188300183276,
+          "articles_by_event": 1.6824777660003747,
+          "reviews_by_status": 0.057726229999389034
+        }
+      },
+      "provisional": {
+        "counts": {
+          "facts": 12717,
+          "events_by_day": 1517,
+          "events_by_province_month": 1517,
+          "articles_by_event": 1553,
+          "reviews_by_status": 1674
+        },
+        "partitions": {
+          "facts": 54,
+          "events_by_day": 318,
+          "events_by_province_month": 186,
+          "articles_by_event": 1517,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61295423,
+          "events_by_day": 92891,
+          "events_by_province_month": 98748,
+          "articles_by_event": 178523,
+          "reviews_by_status": 236034
+        },
+        "row_amplification": 1.4923330974286388,
+        "logical_byte_amplification": 1.0098897433173761,
+        "pointer": "{\"generation\":\"71ebdc6acf7a45fcb020de1559d7074f\",\"manifest\":\"6d5503eebf3acb5dae703493c5ccd68a464396ffd235b3a4525a6e185ccd56d7\",\"version\":1}",
+        "writes_s": {
+          "facts": 1.6192499210010283,
+          "events_by_day": 0.08880779700120911,
+          "events_by_province_month": 0.046623606998764444,
+          "articles_by_event": 0.0810544799969648,
+          "reviews_by_status": 0.039650345002883114
+        },
+        "reads_s": {
+          "facts": 0.7807691250054631,
+          "events_by_day": 0.36040451000008034,
+          "events_by_province_month": 0.19115529900591355,
+          "articles_by_event": 1.5848688449987094,
+          "reviews_by_status": 0.04317806999461027
+        }
+      }
+    },
+    "reopened": false
+  },
+  "cleanup_exit_code": 0,
+  "business_source_unchanged": true,
+  "production_pointer_unchanged": true,
+  "fixture_unchanged": true,
+  "baseline_image_unchanged": true,
+  "phases": [
+    {
+      "phase": "crash",
+      "exit_code": 73,
+      "evidence_sha256": "123d0fe17e2aa71da4e72e84a97cfbaff99654a41b0f93db250014006190330b"
+    },
+    {
+      "phase": "verify",
+      "exit_code": 0,
+      "evidence_sha256": "8a6c51c571a4da542bfb744ba6af60e41e014339b05ea64874a925d9bbc7c44c"
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "evidence_sha256": "bac343049028e0ee850b09f5cfda64fae3c523d18db1be0523a7927cb61166f2"
+    }
+  ],
+  "reopened": {
+    "status": "passed",
+    "version": "2.6.1-hadoop3",
+    "branches": {
+      "canonical": {
+        "counts": {
+          "facts": 12673,
+          "events_by_day": 1495,
+          "events_by_province_month": 1495,
+          "articles_by_event": 1531,
+          "reviews_by_status": 1696
+        },
+        "partitions": {
+          "facts": 53,
+          "events_by_day": 317,
+          "events_by_province_month": 186,
+          "articles_by_event": 1495,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61758412,
+          "events_by_day": 91553,
+          "events_by_province_month": 97331,
+          "articles_by_event": 175993,
+          "reviews_by_status": 239136
+        },
+        "row_amplification": 1.4905705042215733,
+        "logical_byte_amplification": 1.0097802547125079,
+        "pointer": "{\"generation\":\"f9401460ea384ba8818c027e2e82650a\",\"manifest\":\"98deb460a0eec4460b0db2fcfd947a71630294f0e8ee7e96254cdce619aef1d1\",\"version\":3}",
+        "writes_s": {},
+        "reads_s": {
+          "facts": 2.079735690000234,
+          "events_by_day": 1.2865233219999936,
+          "events_by_province_month": 0.6423374969963334,
+          "articles_by_event": 1.8287381330010248,
+          "reviews_by_status": 0.03398934900178574
+        }
+      },
+      "provisional": {
+        "counts": {
+          "facts": 12717,
+          "events_by_day": 1517,
+          "events_by_province_month": 1517,
+          "articles_by_event": 1553,
+          "reviews_by_status": 1674
+        },
+        "partitions": {
+          "facts": 54,
+          "events_by_day": 318,
+          "events_by_province_month": 186,
+          "articles_by_event": 1517,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61295423,
+          "events_by_day": 92891,
+          "events_by_province_month": 98748,
+          "articles_by_event": 178523,
+          "reviews_by_status": 236034
+        },
+        "row_amplification": 1.4923330974286388,
+        "logical_byte_amplification": 1.0098897433173761,
+        "pointer": "{\"generation\":\"71ebdc6acf7a45fcb020de1559d7074f\",\"manifest\":\"6d5503eebf3acb5dae703493c5ccd68a464396ffd235b3a4525a6e185ccd56d7\",\"version\":1}",
+        "writes_s": {},
+        "reads_s": {
+          "facts": 1.1259404070005985,
+          "events_by_day": 0.35105621000548126,
+          "events_by_province_month": 0.19999455899960594,
+          "articles_by_event": 1.7588010039980873,
+          "reviews_by_status": 0.0827317720031715
+        }
+      }
+    },
+    "reopened": true
+  },
+  "harness_sha256": {
+    "compose_hbase.yaml": "e4ab6e9b5e170b9b58989d2df989939cae469d1ddc905c5213c80b9c174b65ec",
+    "dynamo_lifecycle.py": "dd2b7154583046ce2d61c21f24082eee121b87c7f62e764c8608026579700d86",
+    "serving_hbase.py": "3cc9a29bfae85c1cdb040bc6c022398dd41f23cffb097d9c3e736bacc994ecc3",
+    "wide_facts.py": "7ccae66685bafd07ea6f52bb269f1477a785a10096173710cd71f1e008495817",
+    "wide_probe.py": "6fb19542ce37fb2ddd440193ef9042c7a9c3af5c3ac1b83a596eb8cc4d92be8d",
+    "Dockerfile.hbase": "0caa4bc38fd918131caf75cb5162b68c9ad3a7db4c85580771d6077e32682e9a",
+    "hbase-site.xml": "590e481075787dcf5ea23b6d0b650be8ce62407cbd8b262ca7d5a5323edf78aa"
+  }
+}

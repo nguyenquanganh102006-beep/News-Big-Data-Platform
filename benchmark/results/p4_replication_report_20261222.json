@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "ranking_eligible": false,
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset_sha256": "0176db06e96d6d3968e5d3533934a4740caf6ddffe2ad7d52b79b1b413a7801e",
+  "wire_sha256": "5036c1c00498c2d5083174478036f81de9877a8c28241308d525892af4a0dfcd",
+  "journal": {
+    "deliveries_sha256": "116814135b0b5d7336bbf74c63d3291e0357a578553d1eca64db1e7a64f9c985",
+    "facts_sha256": "018bce600a9598fd7979c95662730ec9036db31519796f99556c35a43b27fdd0"
+  },
+  "messages": 1000,
+  "replayed_after_commit": 512,
+  "scope": "Journal equivalence only. Redis manual promotion, Kafka elected leader. One Docker host.",
+  "proofs": {
+    "kafka_rf1": "df96258b75f073f692754d25c66189e9396f7cc6400e301376edf1a4afce2154",
+    "redis": "65aa68570835372ed540c30ece618818019857481c7e21ee1df4b4a66a7324a7",
+    "kafka_rf3": "61e1727f51f67b44982edfc97f90431c70323fbd6d8e5dbc3d5ad61aa5928d9a"
+  }
+}

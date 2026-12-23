@@ -85,8 +85,13 @@ def run(args):
     pointer=ROOT/'data_artifacts/dashboard_current.json';pointer_sha=digest(pointer)
     repetition=getattr(args,'repetition',0)
     seed=getattr(args,'seed',20261202)
-    specifications=jobs(args.dataset)
-    if repetition:
+    sweep=getattr(args,'shard_sweep',False)
+    if sweep:
+        from shard_sweep import cases
+        specifications=cases(args.dataset,repetition,seed)
+    else:
+        specifications=jobs(args.dataset)
+    if repetition and not sweep:
         rng=random.Random(seed+repetition)
         formats=specifications[:3];layouts=specifications[3:5]
         rng.shuffle(formats);rng.shuffle(layouts)
@@ -97,6 +102,8 @@ def run(args):
         'scope':'Functional format/layout/Delta and clean DataNode restart on one host; no N5, full NLP replay, abrupt in-flight failure, HA or P2 selection claim',
         'compose_sha256':digest(ROOT/'benchmark/roles/compose_hadoop.yaml'),
         'harness_sha256':freeze_harness(target)}
+    if sweep:
+        report.update(engine='p2-shard-sweep',scope='Matched Parquet file size trials on local volume and single-node HDFS. No Delta, recovery or pipeline selection.')
     atomic_json(target/'component_validation.json',report)
     with (target/'lifecycle.log').open('w',encoding='utf-8') as log:
         try:
@@ -150,6 +157,14 @@ def run(args):
                 if value.get('production_pointer_unchanged') is False:raise ValueError('Probe changed dashboard pointer')
                 step.update(status='passed',report=str(output),report_sha256=digest(output))
                 atomic_json(target/'component_validation.json',report)
+            if sweep:
+                from shard_sweep import validate
+                children=[]
+                for step in report['steps']:
+                    child=Path(step['report'])
+                    assert digest(child)==step['report_sha256']
+                    children.append(json.loads(child.read_bytes()))
+                report['files_by_limit']=validate(children,repetition)
             report['status']='passed'
         except BaseException as error:report.update(status='failed',error=repr(error));raise
         finally:
@@ -173,6 +188,7 @@ if __name__=='__main__':
     parser.add_argument('--build-queue',default='p1_hadoop_utilities_v3.json')
     parser.add_argument('--dataset',default='W0-500-s20261201-dated-v1')
     parser.add_argument('--repetition',type=int,default=0);parser.add_argument('--seed',type=int,default=20261202)
+    parser.add_argument('--shard-sweep',action='store_true')
     args=parser.parse_args()
     if args.repetition<0:parser.error('repetition must be nonnegative')
     run(args)

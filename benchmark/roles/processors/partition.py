@@ -19,9 +19,7 @@ class PartitionProcessor:
     def prepare(self,frame,directory,annotations=None,enrich=False):
         if enrich:raise ValueError('Network enrichment is excluded from processor comparison')
         import a2.processing as production
-        from config import EXTRACT_SCHEMA
         from config.article_sources import ARTICLE_LANGUAGES
-        from events.adapter import json_text
         from filters.run import write_parquet_atomic
         directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
         stamp=production.version();cache_path=directory/'catalog.parquet';stamp_path=directory/'processing_version.json'
@@ -31,13 +29,44 @@ class PartitionProcessor:
         frame=frame.drop([column for column in frame.columns if column.startswith('prefilter_') or column in
                           ('rss_review_priority','rss_final_keep','english_scope_classification_required')])
         started=time.perf_counter();tagged=production.history_duplicates(frame);dedup_seconds=time.perf_counter()-started
+        execution_started=time.perf_counter()
+        # Keep global deduplication above the transport boundary. Only independent
+        # row work may be sliced. Release each Python/JSON expansion before the next.
+        size=getattr(self,"transport_rows",None)
+        blocks=tagged.iter_slices(size) if size and tagged.height>size else (tagged,)
+        parts=[]
+        dirty_count=0
+        for block in blocks:
+            part,changed=self._prepare_block(block,cached,annotations,stamp)
+            parts.append(part)
+            dirty_count+=changed
+        catalog=pl.concat(parts,how="vertical_relaxed",rechunk=False) if len(parts)>1 else parts[0]
+        del parts,part
+        catalog=catalog.with_columns(pl.col('source').replace_strict(ARTICLE_LANGUAGES).alias('language'))
+        write_parquet_atomic(catalog,cache_path)
+        production.atomic_json(stamp_path,dict(version=stamp,review_reference=str(production.REVIEW)))
+        paths={}
+        for source in sorted(catalog['source'].unique().to_list()):
+            part=catalog.filter(pl.col('source')==source)
+            write_parquet_atomic(part,directory/'deduplicated'/f'{source}.parquet')
+            write_parquet_atomic(part.filter(~pl.col('is_duplicate')),directory/'filtered'/source/'classified.parquet')
+            path=directory/'accidents'/f'{source}.parquet'
+            write_parquet_atomic(part.filter(~pl.col('is_duplicate')&(pl.col('accident_label')=='accident')),path)
+            paths[source]=path
+        self.calls.append(dict(rows=tagged.height,dirty=dirty_count,dedup_driver_seconds=dedup_seconds,
+                               row_execution_and_output_seconds=time.perf_counter()-execution_started))
+        return catalog,paths
+
+    def _prepare_block(self,tagged,cached,annotations,stamp):
+        import a2.processing as production
+        from config import EXTRACT_SCHEMA
+        from events.adapter import json_text
         rows=tagged.to_dicts();dirty=[]
         for row in rows:
             old=cached.get(row['article_key'])
             if old and old['input_fingerprint']==row['input_fingerprint'] and old['is_duplicate']==row['is_duplicate']:
                 row.update({name:old.get(name) for name in production.OUTPUT})
             else:dirty.append(row)
-        execution_started=time.perf_counter()
         fresh={}
         if dirty:
             encoded=[json_text(row) for row in dirty]
@@ -58,18 +87,5 @@ class PartitionProcessor:
         catalog=pl.DataFrame(result,infer_schema_length=None,schema_overrides={'pub_date':tagged.schema['pub_date']})
         catalog=catalog.with_columns([pl.col(name).cast(dtype) for name,dtype in EXTRACT_SCHEMA.items()]+
                                     [pl.col(name).cast(pl.String) for name in ('body_fetch_status','body_fetch_url')])
-        catalog=catalog.with_columns(pl.col('source').replace_strict(ARTICLE_LANGUAGES).alias('language'))
-        write_parquet_atomic(catalog,cache_path)
-        production.atomic_json(stamp_path,dict(version=stamp,review_reference=str(production.REVIEW)))
-        paths={}
-        for source in sorted(catalog['source'].unique().to_list()):
-            part=catalog.filter(pl.col('source')==source)
-            write_parquet_atomic(part,directory/'deduplicated'/f'{source}.parquet')
-            write_parquet_atomic(part.filter(~pl.col('is_duplicate')),directory/'filtered'/source/'classified.parquet')
-            path=directory/'accidents'/f'{source}.parquet'
-            write_parquet_atomic(part.filter(~pl.col('is_duplicate')&(pl.col('accident_label')=='accident')),path)
-            paths[source]=path
-        self.calls.append(dict(rows=len(rows),dirty=len(dirty),dedup_driver_seconds=dedup_seconds,
-                               row_execution_and_output_seconds=time.perf_counter()-execution_started))
-        return catalog,paths
+        return catalog,len(dirty)
 

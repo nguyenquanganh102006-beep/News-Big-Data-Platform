@@ -1,0 +1,207 @@
+{
+  "status": "passed",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "candidate": "cassandra",
+  "trial_id": "P3-cassandra-ec5b2770ba934b5c8c4103f4598c9232",
+  "origin_trial": "P1-bulk-polars-182129-908b15",
+  "dataset_sha256": "f1575a9394e7de9ff9ab28781e244e3d6bc258ac2e7d1789e0553a3aee8e0b17",
+  "fixture_sha256": "b6746dff4050d6a4283b88ba385aec0f03ce61bffe7a88df7521835868efce8e",
+  "base_image": "sha256:d19ad2290696b69c5d8309f8066ecc147e73c67d1e2d5802e63e126498caf395",
+  "scope": "P3 query projections, conditional publication, one node RF1, no HA or N5 claim",
+  "image_id": "sha256:3da814b95e609b206484f81938f68f1e7033f6cab4b0b153d6128d397c52c696",
+  "server": "cassandra:4.1.7",
+  "server_image": "sha256:17850cb6e5f96a58bce0d9c7e3fbe470b6b73a554e1abe2b8d300552baa6cf43",
+  "server_id": "45730b64c449bccfd88064401d5f0fa3dbe7d5258ae90e1954dea7a23b83d8e3",
+  "checks": {
+    "status": "passed",
+    "version": "4.1.7",
+    "branches": {
+      "canonical": {
+        "counts": {
+          "facts": 12673,
+          "events_by_day": 1495,
+          "events_by_province_month": 1495,
+          "articles_by_event": 1531,
+          "reviews_by_status": 1696
+        },
+        "partitions": {
+          "facts": 53,
+          "events_by_day": 317,
+          "events_by_province_month": 186,
+          "articles_by_event": 1495,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61758412,
+          "events_by_day": 91553,
+          "events_by_province_month": 97331,
+          "articles_by_event": 175993,
+          "reviews_by_status": 239136
+        },
+        "row_amplification": 1.4905705042215733,
+        "logical_byte_amplification": 1.0097802547125079,
+        "pointer": "{\"generation\":\"12394dd36a7b48419870e3274dc95a91\",\"manifest\":\"98deb460a0eec4460b0db2fcfd947a71630294f0e8ee7e96254cdce619aef1d1\",\"version\":3}",
+        "writes_s": {
+          "facts": 19.941823257999204,
+          "events_by_day": 1.9893480720056687,
+          "events_by_province_month": 1.9001564630016219,
+          "articles_by_event": 1.318297490994155,
+          "reviews_by_status": 1.2002457340058754
+        },
+        "reads_s": {
+          "facts": 1.1070206399963354,
+          "events_by_day": 1.2027934569996432,
+          "events_by_province_month": 0.48138953799934825,
+          "articles_by_event": 2.0994407940015662,
+          "reviews_by_status": 0.009552192001137882
+        }
+      },
+      "provisional": {
+        "counts": {
+          "facts": 12717,
+          "events_by_day": 1517,
+          "events_by_province_month": 1517,
+          "articles_by_event": 1553,
+          "reviews_by_status": 1674
+        },
+        "partitions": {
+          "facts": 54,
+          "events_by_day": 318,
+          "events_by_province_month": 186,
+          "articles_by_event": 1517,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61295423,
+          "events_by_day": 92891,
+          "events_by_province_month": 98748,
+          "articles_by_event": 178523,
+          "reviews_by_status": 236034
+        },
+        "row_amplification": 1.4923330974286388,
+        "logical_byte_amplification": 1.0098897433173761,
+        "pointer": "{\"generation\":\"2a342f4bfb1b49e7b9dd4e3e81d448af\",\"manifest\":\"6d5503eebf3acb5dae703493c5ccd68a464396ffd235b3a4525a6e185ccd56d7\",\"version\":1}",
+        "writes_s": {
+          "facts": 13.337214168001083,
+          "events_by_day": 0.8119551139971009,
+          "events_by_province_month": 1.2009815109995543,
+          "articles_by_event": 1.1028930940010468,
+          "reviews_by_status": 0.5782373410038417
+        },
+        "reads_s": {
+          "facts": 0.8638971440013847,
+          "events_by_day": 0.48500406299717724,
+          "events_by_province_month": 0.4809497440000996,
+          "articles_by_event": 1.6731171690043993,
+          "reviews_by_status": 0.006011247998685576
+        }
+      }
+    },
+    "reopened": false
+  },
+  "cleanup_exit_code": 0,
+  "business_source_unchanged": true,
+  "production_pointer_unchanged": true,
+  "fixture_unchanged": true,
+  "baseline_image_unchanged": true,
+  "phases": [
+    {
+      "phase": "crash",
+      "exit_code": 73,
+      "evidence_sha256": "3b457882bd8a82ccc719311ce2c66955a189ff2e0ba0c2be61d5f5e6d2ff76f2"
+    },
+    {
+      "phase": "verify",
+      "exit_code": 0,
+      "evidence_sha256": "11317fb5fe59f0b46afb750a7e7c88edaf781be6dd0c48da4e4e1b8d6705b768"
+    },
+    {
+      "phase": "reopen",
+      "exit_code": 0,
+      "evidence_sha256": "ef0dc79fd061165230b351b263022a63b6ad26c5c2282eb0348fb64facf3d1c1"
+    }
+  ],
+  "reopened": {
+    "status": "passed",
+    "version": "4.1.7",
+    "branches": {
+      "canonical": {
+        "counts": {
+          "facts": 12673,
+          "events_by_day": 1495,
+          "events_by_province_month": 1495,
+          "articles_by_event": 1531,
+          "reviews_by_status": 1696
+        },
+        "partitions": {
+          "facts": 53,
+          "events_by_day": 317,
+          "events_by_province_month": 186,
+          "articles_by_event": 1495,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61758412,
+          "events_by_day": 91553,
+          "events_by_province_month": 97331,
+          "articles_by_event": 175993,
+          "reviews_by_status": 239136
+        },
+        "row_amplification": 1.4905705042215733,
+        "logical_byte_amplification": 1.0097802547125079,
+        "pointer": "{\"generation\":\"12394dd36a7b48419870e3274dc95a91\",\"manifest\":\"98deb460a0eec4460b0db2fcfd947a71630294f0e8ee7e96254cdce619aef1d1\",\"version\":3}",
+        "writes_s": {},
+        "reads_s": {
+          "facts": 1.80099594299827,
+          "events_by_day": 1.6991418359975796,
+          "events_by_province_month": 0.5620194279981661,
+          "articles_by_event": 3.6180928829999175,
+          "reviews_by_status": 0.00800812800298445
+        }
+      },
+      "provisional": {
+        "counts": {
+          "facts": 12717,
+          "events_by_day": 1517,
+          "events_by_province_month": 1517,
+          "articles_by_event": 1553,
+          "reviews_by_status": 1674
+        },
+        "partitions": {
+          "facts": 54,
+          "events_by_day": 318,
+          "events_by_province_month": 186,
+          "articles_by_event": 1517,
+          "reviews_by_status": 1
+        },
+        "logical_bytes": {
+          "facts": 61295423,
+          "events_by_day": 92891,
+          "events_by_province_month": 98748,
+          "articles_by_event": 178523,
+          "reviews_by_status": 236034
+        },
+        "row_amplification": 1.4923330974286388,
+        "logical_byte_amplification": 1.0098897433173761,
+        "pointer": "{\"generation\":\"2a342f4bfb1b49e7b9dd4e3e81d448af\",\"manifest\":\"6d5503eebf3acb5dae703493c5ccd68a464396ffd235b3a4525a6e185ccd56d7\",\"version\":1}",
+        "writes_s": {},
+        "reads_s": {
+          "facts": 0.5639950620025047,
+          "events_by_day": 0.4669301159956376,
+          "events_by_province_month": 0.40180610500101466,
+          "articles_by_event": 2.80932102999941,
+          "reviews_by_status": 0.006069663999369368
+        }
+      }
+    },
+    "reopened": true
+  },
+  "harness_sha256": {
+    "compose_cassandra.yaml": "72995d9c3fd9404a33864cfb840e1501261fcbe65972d77349fe8129a80421f7",
+    "dynamo_lifecycle.py": "dd2b7154583046ce2d61c21f24082eee121b87c7f62e764c8608026579700d86",
+    "serving_cassandra.py": "29ed00ddde15c5f0bcbe52072b5e4eb1c8e184d542bb35d1f05c517a3ac87af5",
+    "wide_facts.py": "7ccae66685bafd07ea6f52bb269f1477a785a10096173710cd71f1e008495817",
+    "wide_probe.py": "6fb19542ce37fb2ddd440193ef9042c7a9c3af5c3ac1b83a596eb8cc4d92be8d",
+    "Dockerfile.cassandra": "17939ff12af0ace3647c6ada89b530245860d1500d2081fd5a0f35828a8e5ea8"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "trial_id": "P6-mixed-24a114164148",
+  "proof": "5d32c7c781af37741e3987924d1d58c0a5fc88374e5af659c391c7c97c40752d",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "counts": {
+    "articles": 3227,
+    "events": 1495,
+    "links": 1531,
+    "reviews": 1696
+  },
+  "answer_sha256": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+  "metrics": {
+    "live_send_to_visible_s": {
+      "n": 1000,
+      "p50": 2548.629386581997,
+      "p95": 3844.5083541540007,
+      "p99": 3852.5082719460042,
+      "max": 3854.508393365002
+    },
+    "offered_schedule_lag_s": {
+      "n": 1000,
+      "p50": 0.00017472500184112505,
+      "p95": 0.01418324500118473,
+      "p99": 0.051007786004632294,
+      "max": 0.19340072200575387
+    },
+    "above_60s": 1000,
+    "peak_pending": 1000,
+    "history_visible_s": 1243.8645176410064,
+    "last_live_visible_s": 3956.9085344460036,
+    "drain_s": 3757.108311531003,
+    "sends_during_history": 1000,
+    "active_s": 3956.9085344460036,
+    "live_new_keys": 1000
+  },
+  "cuts": [
+    {
+      "end": 237106,
+      "live": 0,
+      "reused": false,
+      "project_to_poll_s": 1183.960263467001,
+      "dashboard_read_s": 2.051064078004856
+    },
+    {
+      "end": 237618,
+      "live": 512,
+      "reused": false,
+      "project_to_poll_s": 1303.8176263200003,
+      "dashboard_read_s": 1.233682227000827
+    },
+    {
+      "end": 238106,
+      "live": 488,
+      "reused": false,
+      "project_to_poll_s": 1401.5361916109978,
+      "dashboard_read_s": 0.9899965090007754
+    }
+  ],
+  "p95_observation": {
+    "offset": 237668,
+    "end": 238106,
+    "total_s": 3844.5083541540007,
+    "send_to_project_s": 2441.982166034002,
+    "project_to_poll_s": 1401.5361916109978,
+    "dashboard_read_s": 0.9899965090007754
+  },
+  "ranking_eligible": false,
+  "scope": "Single pilot, verified against sequential journal and retained Gold. Cross-strategy comparison pending."
+}

@@ -88,6 +88,9 @@ def run(args):
         assert state['source_sha256']==source and state['plan_sha256']==digest(plan_path)
         backup=experiment/(plan['id']+'-before-'+datetime.now(timezone.utc).strftime('%H%M%S%f')+'.json')
         atomic_json(backup,state)
+        if getattr(args,'resume_paused_broker',False):
+            from broker_pause import prepare
+            prepare(experiment,plan,state,backup)
         state['prior_attempt']=str(backup)
     else:
         state={'source_sha256':source,'plan_sha256':digest(plan_path),'steps':{}}
@@ -167,7 +170,15 @@ def run(args):
             log=experiment/(plan['id']+'-'+name+'-'+str(attempt)+'.log');assert not log.exists()
             if spec['kind']=='worker':
                 container='news-role-benchmark-worker-q-'+name+'-'+uuid4().hex[:8]
-                command=['docker','compose','-f','benchmark/roles/compose.yaml','--profile','workers','run','-T','--rm','--no-deps','--name',container]
+                service=spec.get('worker_service','worker')
+                if service not in ('worker','layout-worker','accelerated-worker'):
+                    raise ValueError('Unknown benchmark worker')
+                compose='compose_hadoop.yaml' if service=='layout-worker' else 'compose.yaml'
+                if service=='accelerated-worker':
+                    if spec['args'][0] not in ('benchmark/roles/replay_serving.py','benchmark/roles/cuda_check.py'):
+                        raise ValueError('Unexpected accelerated workload')
+                    compose='compose_accelerated.yaml'
+                command=['docker','compose','-f','benchmark/roles/'+compose,'--profile','workers','run','-T','--rm','--no-deps','--name',container]
                 for key,reference in spec.get('jar_from_queue',{}).items():
                     jar=external_jar(experiment,reference,key,source)
                     command+=['-e',key+'=/project/data_artifacts/architecture_benchmark/'+jar.relative_to(experiment.parent).as_posix()]
@@ -183,7 +194,7 @@ def run(args):
                     build=json.loads((jar.parent/'build.json').read_text())
                     assert build['status']=='passed' and digest(jar)==build['jar_sha256']
                     command+=['-e',key+'=/project/data_artifacts/architecture_benchmark/'+jar.relative_to(experiment.parent).as_posix()]
-                command+=['worker','python']+[token(value) for value in spec['args']]
+                command+=[service,'python']+[token(value) for value in spec['args']]
             else:
                 assert spec['kind']=='host'
                 command=[sys.executable]+[token(value) for value in spec['args']]
@@ -213,4 +224,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--experiment',required=True);parser.add_argument('--plan',required=True)
     parser.add_argument('--resume',action='store_true');parser.add_argument('--retry-failed',action='store_true')
+    parser.add_argument('--resume-paused-broker',action='store_true',help='Recreate a stopped broker after an explicit user pause with no exported result')
     run(parser.parse_args())

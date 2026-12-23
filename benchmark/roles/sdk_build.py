@@ -15,6 +15,8 @@ def run(args):
     for marker in experiment.glob('*.json'):
         try:state=json.loads(marker.read_text(encoding='utf-8'))
         except (ValueError,OSError):continue
+        # The experiment also retains JSON arrays of past dispatch records.
+        if not isinstance(state,dict):continue
         pid=state.get('pid')
         if not pid or not state.get('pid_creation') or not psutil.pid_exists(pid):continue
         try:

@@ -1,0 +1,34 @@
+{
+  "id": "P1-pig-etl-110956-e8770b",
+  "status": "passed",
+  "engine": "pig",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "dataset": "W0-500-s20261201-dated-v1",
+  "dataset_sha256": "e83e5fcdf9eb402ca33361c5a55f18a5771985d561870748eeab5cf9951f085c",
+  "input_rows": 500,
+  "jar_sha256": "0e5f152002476e3e8bc388f2f2e9be80ee94e7dce1b9ac3bd69e54bf6a778888",
+  "pig_version": "0.18.0",
+  "hadoop_version": "3.5.0",
+  "java_target": 17,
+  "scope": "Actual Pig local ORDER and GROUP/COUNT over source-tagged Base64 raw JSON records; no NLP, HDFS/YARN, native-language parsing or performance-selection claim",
+  "payload_encoding": "UTF-8 JSON -> Base64 to preserve tabs/newlines/Unicode and null/empty; Python verifies every decoded raw value",
+  "exit_code": 0,
+  "output_rows": 500,
+  "source_groups": 77,
+  "all_raw_values_preserved": true,
+  "source_counts_verified": true,
+  "output_files": [
+    {
+      "name": "restored/part-r-00000",
+      "sha256": "d9442b4bd1b354c71e2c0fc76a0f3a2c1e8585ff19849d52d64a709ad1c8e81e"
+    },
+    {
+      "name": "counts/part-r-00000",
+      "sha256": "4079e990b026391eed9af6f515fea133e71b6c69414138e4ec96be6a0d8cdee5"
+    }
+  ],
+  "business_source_unchanged": true,
+  "production_pointer_unchanged": true,
+  "finished_at": "2026-12-19T11:10:16.509242+00:00",
+  "validation_sha256": "eeed8e56a5370446c4b620b234d2d39a425f8244bd82be419e17b7dce37452f9"
+}

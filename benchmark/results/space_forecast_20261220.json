@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-20T06:39:40.491394+00:00",
+  "host_free_bytes": 20988018688,
+  "samples": [
+    {
+      "trial": "P1-bulk-polars-182129-908b15",
+      "workload": "W3-238106-s20261201-frozen-v1",
+      "archive_bytes": 960822893,
+      "hydrated_bytes": 1218427376,
+      "shared_bytes": 492519424,
+      "estimated_new_bytes": 2671769693
+    },
+    {
+      "trial": "P4-kafka-bulk-7e45ae00c223",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "archive_bytes": 257942169,
+      "hydrated_bytes": 463346460,
+      "shared_bytes": 0,
+      "estimated_new_bytes": 721288629
+    },
+    {
+      "trial": "P4-redis512-bulk-327b4b76963b",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "archive_bytes": 257638840,
+      "hydrated_bytes": 461892406,
+      "shared_bytes": 0,
+      "estimated_new_bytes": 719531246
+    },
+    {
+      "trial": "P4-redis1-bulk-4dba07a42bb1",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "archive_bytes": 262505673,
+      "hydrated_bytes": 469290218,
+      "shared_bytes": 0,
+      "estimated_new_bytes": 731795891
+    },
+    {
+      "trial": "P4-redis512-bulk-3e0dad9d78b4",
+      "workload": "W2-50000-s20261201-frozen-v1",
+      "archive_bytes": 257875520,
+      "hydrated_bytes": 463291115,
+      "shared_bytes": 0,
+      "estimated_new_bytes": 721166635
+    }
+  ],
+  "forecast": [
+    {
+      "queue": "p4_bulk50_n5_v3",
+      "remaining": 11,
+      "reserve_bytes": 8589934592,
+      "estimated_bytes_per_trial": 731795891,
+      "estimated_start_free": 20988018688,
+      "estimated_additional_bytes_needed": 0,
+      "estimated_starts_before_guard": 11
+    },
+    {
+      "queue": "p4_bulk50_n5_v4",
+      "remaining": 10,
+      "reserve_bytes": 8589934592,
+      "estimated_bytes_per_trial": 731795891,
+      "estimated_start_free": 12938263887,
+      "estimated_additional_bytes_needed": 2237833724,
+      "estimated_starts_before_guard": 6
+    },
+    {
+      "queue": "p1_full_history_v1",
+      "remaining": 10,
+      "reserve_bytes": 15604514816,
+      "estimated_bytes_per_trial": 2671769693,
+      "estimated_start_free": 5620304977,
+      "estimated_additional_bytes_needed": 34030137076,
+      "estimated_starts_before_guard": 0
+    }
+  ],
+  "scope": "Host exports only. Assumes largest sampled allocation per workload and independent copies. Excludes Docker growth, intervening jobs and other disk users. No bytes reclaimed."
+}

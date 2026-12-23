@@ -1,0 +1,24 @@
+name: news-role-benchmark
+services:
+  accelerated-worker:
+    extends: {file: compose.yaml, service: worker}
+    cpus: 16
+    mem_limit: 5g
+    gpus: all
+    network_mode: none
+    environment:
+      PYTHONPATH: /opt/ort:/project/src
+      LD_LIBRARY_PATH: /opt/ort/nvidia/cudnn/lib:/opt/ort/nvidia/cuda_runtime/lib:/opt/ort/nvidia/cublas/lib:/opt/ort/nvidia/cufft/lib:/opt/ort/nvidia/curand/lib:/usr/local/nvidia/lib64
+      POLARS_MAX_THREADS: "16"
+      MALLOC_ARENA_MAX: "2"
+      MALLOC_CONF: "dirty_decay_ms:500,muzzy_decay_ms:500"
+      OMP_NUM_THREADS: "8"
+      OPENBLAS_NUM_THREADS: "8"
+      ROLE_CUDA: "1"
+    volumes:
+      - ort-cu12:/opt/ort:ro
+volumes:
+  role-work:
+  ort-cu12:
+    external: true
+    name: news-role-ort123-cu12

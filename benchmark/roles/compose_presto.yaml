@@ -1,0 +1,23 @@
+name: news-role-benchmark
+services:
+  presto-worker:
+    profiles: ["presto"]
+    extends:
+      file: compose.yaml
+      service: worker
+    cpus: 1
+    mem_limit: 2g
+  serving-presto:
+    profiles: ["presto"]
+    image: prestodb/presto:0.291
+    cpus: 1
+    mem_limit: 3g
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        cd /opt/presto-server
+        test -d plugin/memory
+        printf 'connector.name=memory\n' > etc/catalog/memory.properties
+        sed -i 's/^-Xmx.*/-Xmx1664m/' etc/jvm.config
+        printf '\n-XX:ActiveProcessorCount=2\n-Duser.timezone=UTC\n' >> etc/jvm.config
+        exec bin/launcher run

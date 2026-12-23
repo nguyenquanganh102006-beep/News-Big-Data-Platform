@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "reference": "19fc243b5812e3dde87ba3598c04db9e1d5190082ab8e5f39a33c65f89bfa66d",
+  "articles": 3228,
+  "vectors": 3170,
+  "config": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "ort": "1.23.2",
+    "threads": 16,
+    "cpu_max": "1600000 100000",
+    "memory_max": 5368709120
+  },
+  "ranking_eligible": false
+}

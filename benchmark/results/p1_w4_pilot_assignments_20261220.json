@@ -1,0 +1,57 @@
+{
+  "trial_id": "P0-matching-121511-ee37ed",
+  "reference_sha256": "19fc243b5812e3dde87ba3598c04db9e1d5190082ab8e5f39a33c65f89bfa66d",
+  "archive_sha256": "41229d210b38042daaf8e6c633531ee13af09433444a7155a67bc4cf48b95b16",
+  "evidence_sha256": "89963ff67cac431f3aa6e843407bbfdb116cb58a2ea64a3be0827c3c9549a4f9",
+  "counts": {
+    "batch": {
+      "articles": 3228,
+      "events": 1496,
+      "linked": 1533,
+      "pending": 1695
+    },
+    "stream": {
+      "articles": 3228,
+      "events": 1518,
+      "linked": 1555,
+      "pending": 1673
+    }
+  },
+  "differences": {
+    "articles": {
+      "both_pending": 1673,
+      "same_group": 1533,
+      "stream_only_linked": 22
+    },
+    "total": 3228,
+    "changed_assignment_or_anchor": 22,
+    "same_event_pairs": {
+      "both": 49,
+      "batch_only": 0,
+      "stream_only": 0
+    }
+  },
+  "stream_only": {
+    "articles": 22,
+    "batch_reasons": {
+      "ambiguous_or_insufficient_match": 22
+    },
+    "stream_reasons": {
+      "low_similarity": 12,
+      "no_candidates": 9,
+      "conflicting_incident_evidence": 1
+    },
+    "review_threshold": 0.6,
+    "review_signals": {
+      "score+shared_places": 8,
+      "score": 12,
+      "shared_places": 2
+    },
+    "review_candidate_time": {
+      "all_over_24h": 12,
+      "any_within_24h": 10
+    }
+  },
+  "ranking_eligible": false,
+  "scope": "One shared-process W4 pilot. Assignment comparison only."
+}

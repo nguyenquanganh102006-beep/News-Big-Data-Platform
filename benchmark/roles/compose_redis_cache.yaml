@@ -1,0 +1,20 @@
+name: news-role-benchmark
+services:
+  redis-cache-worker:
+    profiles: ["redis-cache"]
+    extends:
+      file: compose.yaml
+      service: worker
+    cpus: 1
+    mem_limit: 4g
+  serving-query-redis:
+    profiles: ["redis-cache"]
+    image: redis:7.4.2
+    command: ["redis-server", "--bind", "0.0.0.0", "--protected-mode", "no", "--appendonly", "no", "--save", "", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    cpus: 1
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

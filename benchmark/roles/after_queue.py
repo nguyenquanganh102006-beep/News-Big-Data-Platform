@@ -60,7 +60,19 @@ def run(args):
     assert owner_state.parent==experiment
     observed=json.loads(owner_state.read_text())
     owner_script='after_queue.py' if args.owner_state else 'gate_queue.py'
-    report_path=experiment/(spec['id']+'_deferred.json')
+    attempt=getattr(args,'attempt',None)
+    if attempt is not None:
+        if not re.fullmatch(r'[a-zA-Z0-9_-]{1,32}',attempt):
+            raise ValueError('Unexpected deferred attempt label')
+        previous=json.loads((experiment/(spec['id']+'_deferred.json')).read_bytes())
+        if (previous['phase']!='deferred_failed' or previous['plan_sha256']!=frozen
+                or same_owner(previous,'after_queue.py') or (experiment/(spec['id']+'.json')).exists()):
+            raise ValueError('Only an unstarted, unchanged dependent plan may be re-armed')
+        for marker in experiment.glob('*_'+spec['id']+'_deferred.json'):
+            if same_owner(json.loads(marker.read_bytes()),'after_queue.py'):
+                raise RuntimeError('A deferred continuation is already watching this plan')
+    stem=(attempt+'_' if attempt else '')+spec['id']
+    report_path=experiment/(stem+'_deferred.json')
     assert not report_path.exists(),'Deferred attempt already exists; inspect it before creating another'
     report={'phase':'waiting_for_observed_owner','pid':psutil.Process().pid,
             'pid_creation':psutil.Process().create_time(),'plan':str(plan),'plan_sha256':frozen,
@@ -89,7 +101,7 @@ def run(args):
         observer=observer_output=None
         if resolved:
             report.update(child_pid=resolved[0],child_creation=resolved[1])
-            observer_log=experiment/(spec['id']+'_deferred_observer.log')
+            observer_log=experiment/(stem+'_deferred_observer.log')
             observer_output=observer_log.open('x',encoding='utf-8')
             observer=subprocess.Popen([sys.executable,str(Path(__file__).with_name('host_resources.py')),
                 '--experiment',str(experiment),'--observed-owner',str(resolved[0]),
@@ -116,4 +128,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--experiment',required=True);parser.add_argument('--plan',required=True)
     parser.add_argument('--owner-state',help='Optional already-live after_queue marker for a transitive dependency not yet created')
+    parser.add_argument('--attempt',help='Preserve a failed deferred record and write a separately named continuation')
     run(parser.parse_args())

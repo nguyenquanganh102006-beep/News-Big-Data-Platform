@@ -1,0 +1,32 @@
+{
+  "origin": "P3-neo4j-graph-115525-011ec6.evidence.zip",
+  "archive_sha256": "a10f8b248884ef8b3b49576efee434dd5a3b03304d04d955b539c75cbce7b292",
+  "answers": {
+    "event_evidence": {
+      "rows": 1495,
+      "sha256": "24478fb4896f66aeaa7960368c274b1d6e838a90e6cb03536373d9ed94db3554"
+    },
+    "country_casualties": {
+      "rows": 10,
+      "sha256": "4f552463b2146a14c813136e201aa23b0ad62b8471a4e26946424f97865c72e6"
+    },
+    "source_event_evidence": {
+      "rows": 137,
+      "sha256": "39f112eb3e765bcaf9a65f70b050a3ea6c3b8b4975b4388c2d181ec0e201c4d1"
+    },
+    "source_places": {
+      "rows": 747,
+      "sha256": "bae6eb581091377bc53c6cf346aae36fadf383ab1f9b961525459c9384329a06"
+    }
+  },
+  "verified_prior_cypher": [
+    "event_evidence",
+    "country_casualties",
+    "source_event_evidence"
+  ],
+  "independent_graph_traversal": [
+    "source_places"
+  ],
+  "scope": "W3 archived data. Fourth query has SQL and Python traversal checks only. No new Neo4j timing.",
+  "ranking_eligible": false
+}

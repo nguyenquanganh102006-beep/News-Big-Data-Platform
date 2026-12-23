@@ -1,0 +1,198 @@
+{
+  "ranking_eligible": false,
+  "scope": "Single run per profile. Different CPU limits, allocator and CUDA. Includes reconnected Kappa holdout.",
+  "trials": {
+    "mixed_batch_holdout": {
+      "cpu": {
+        "id": "P6-mixed-ad6ab8515555",
+        "peak_bytes": 4810883072,
+        "cpu_s": 1681.859991,
+        "p95_s": 1439.177457965001,
+        "last_s": 1449.1856252610014,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-daa887894a58",
+        "peak_bytes": 5224464384,
+        "cpu_s": 1068.455911,
+        "p95_s": 1449.6316690929962,
+        "last_s": 1459.7666418539957,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 1
+    },
+    "mixed_kappa_holdout": {
+      "cpu": {
+        "id": "P6-mixed-24a114164148",
+        "peak_bytes": 4865716224,
+        "cpu_s": 4819.120521,
+        "p95_s": 3844.5083541540007,
+        "last_s": 3956.9085344460036,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-85bcdfa22f49",
+        "peak_bytes": 5368709120,
+        "cpu_s": 2878.688642,
+        "p95_s": 3000.4077745319955,
+        "last_s": 3112.8090844369945,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 3
+    },
+    "mixed_lambda_holdout": {
+      "cpu": {
+        "id": "P6-mixed-5a6fff7f50c4",
+        "peak_bytes": 4906876928,
+        "cpu_s": 4746.913369,
+        "p95_s": 3482.4224873369967,
+        "last_s": 3594.8227220490007,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-32d015a4aa0c",
+        "peak_bytes": 5317877760,
+        "cpu_s": 2923.562758,
+        "p95_s": 2804.8706984759992,
+        "last_s": 2917.2708561149993,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 3
+    },
+    "mixed_lambda_overlap": {
+      "cpu": {
+        "id": "P6-mixed-c43be5452c30",
+        "peak_bytes": 4591919104,
+        "cpu_s": 1597.343006,
+        "p95_s": 1306.1343770130043,
+        "last_s": 1319.0285408440031,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-fb33224867b3",
+        "peak_bytes": 5266731008,
+        "cpu_s": 947.720812,
+        "p95_s": 867.5819167189984,
+        "last_s": 881.628203019005,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 3
+    },
+    "mixed_kappa_overlap": {
+      "cpu": {
+        "id": "P6-mixed-acbdedfea825",
+        "peak_bytes": 4789698560,
+        "cpu_s": 1641.213182,
+        "p95_s": 1287.0635036879976,
+        "last_s": 1299.9806938700058,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-71c68b0ba2fc",
+        "peak_bytes": 5359431680,
+        "cpu_s": 948.949949,
+        "p95_s": 934.1914752379962,
+        "last_s": 949.5244657129952,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 3
+    },
+    "mixed_batch_overlap": {
+      "cpu": {
+        "id": "P6-mixed-db4b5db00729",
+        "peak_bytes": 4568518656,
+        "cpu_s": 1653.722699,
+        "p95_s": 1395.9916922079938,
+        "last_s": 1405.9918404809941,
+        "above_60s": 1000
+      },
+      "accelerated": {
+        "id": "P6-mixed-99ec22509d26",
+        "peak_bytes": 5239218176,
+        "cpu_s": 979.5782,
+        "p95_s": 977.4178010420073,
+        "last_s": 987.4182932430049,
+        "above_60s": 1000
+      },
+      "config": {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "ort": "1.23.2",
+        "threads": 16,
+        "cpu_max": "1600000 100000",
+        "memory_max": 5368709120
+      },
+      "answer": "e0898e22f8348d4af26090ee0e78cda3dd2aeef783f6e93aa9a65211420cebef",
+      "facts": "c94fedd57c38a50dc6a3f5a679bb5c732a65b57246b999f5c30ce557292f530a",
+      "publications": 1
+    }
+  }
+}

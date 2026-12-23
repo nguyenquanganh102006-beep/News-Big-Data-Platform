@@ -1,0 +1,607 @@
+{
+  "report_date": "2026-12-18",
+  "created_at": "2026-12-18T16:08:02.585110+00:00",
+  "status": "running",
+  "experiment": "roles_20261201_v3",
+  "objective_scope": "Entire P0-P8 role architecture plan, not just the current queue",
+  "business_core_sha256": "71c60cacaef1bc6a090b980d0cd502d11579f3ca844c3a5898a7839cf91203f7",
+  "selection_status": "no_role_winner_selected",
+  "prior_snapshot": "roles_progress_20261208.json",
+  "main_streaming": {
+    "planned": 40,
+    "fully_checked": 17,
+    "phase_at_snapshot": "live_structured_warm_r3",
+    "counts": {
+      "spark/warm": 2,
+      "flink/cold": 2,
+      "structured/warm": 2,
+      "structured/cold": 2,
+      "flink/warm": 2,
+      "polars/warm": 2,
+      "polars/cold": 3,
+      "spark/cold": 2
+    },
+    "trials": [
+      {
+        "trial_id": "P0-A2-live-134229-92dd69",
+        "processor": "spark",
+        "cache_profile": "warm",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 7.998054793999472,
+        "end_to_end_including_engine_setup_s": 221.79920059800043,
+        "result_sha256": "0886c762596a84580f0a11c580b212ec75d3814433c1e7be8b56da39d12c399e",
+        "post_validation_sha256": "62fde7f21138b4f2894cf99047af4830c34899710fc7ef0ea7903b96a88e84c2",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "3675a7969023fc2004d13e6513d8f99a11542ee42b5a350e59ffa796ca6dd419"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "94b6e421b19f684aaebb2340f0eef2132d22330965357d3c56773ca496c5e601"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "ddfe54106a1d688187d0c5ed87eb8e541f0adc10efb043473c6ef92da90dff66"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-134746-56caeb",
+        "processor": "flink",
+        "cache_profile": "cold",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 45.797216824000316,
+        "end_to_end_including_engine_setup_s": 225.36573547200078,
+        "result_sha256": "81804e8e4918ce05626514f61892bb977f3438873c33d4b13fe8cffc9cca5bc9",
+        "post_validation_sha256": "37250f219d21c7fcaddde0f5235927e6189c5afb952ddc74d8bb3d157293c198",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "f9688b8c28ef83f4c323d2a90de942e62cae052313b6d2669212d77c6e09feec"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "0fce61216e579eeaf3e1f01f139127eca7233742ed92da8132c468eeff1a1c54"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "b3fb1804c2e8b914a23a2e9a6f3aba16e79a35bbb71e7a068691e20c2527a240"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-135221-57acec",
+        "processor": "structured",
+        "cache_profile": "warm",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 9.742423744999542,
+        "end_to_end_including_engine_setup_s": 218.72418685499997,
+        "result_sha256": "a9bab6f38a86003e27885f4f0e8eb5161ac0fe1130df0cd71d2c7880f97603cb",
+        "post_validation_sha256": "4a23ae9c7553501d4e0021250035b1df51245ae807806766f49584c32b904edc",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "6eb354de332d15024c145bd2c8a823d2796bb8147523570cb54ee9c6058e0259"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "ba00ef51b5116d7ae39a06436edbfbee9fa1fea487337f6cf682b3f758dbc610"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "3f3d63d421cb8ce51e9f4b6ed8d3099f48745a73dfe9bdbebdf5e2d40e31da99"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-135704-03da22",
+        "processor": "structured",
+        "cache_profile": "cold",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 8.359944159999941,
+        "end_to_end_including_engine_setup_s": 216.7038791670002,
+        "result_sha256": "e3069e3edebd78f1b7b70d41a151442af81aa94f186e25786b39492a8eebe88e",
+        "post_validation_sha256": "452a4b2721d110905be2187edb155005378225e66f396366d41d8033ad335483",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "7069680d7330fe856a21a0b569cb78be701b7731e0176ad3caf5d610dec71e08"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "aa3dcd89ab1a444ab4543e6ad268a69a767dcaf5b62c29e0cd771764503a8c42"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "36d491f027eb714d376c781adf6552766f45f3ca2fac4d5fca3bb77ff6fae758"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-140143-1ecd47",
+        "processor": "flink",
+        "cache_profile": "warm",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 40.510156567000195,
+        "end_to_end_including_engine_setup_s": 239.60224976799964,
+        "result_sha256": "f600409965979bcbc175827b2100f518ee230ea6cb722a6811c2c89cae00ab5e",
+        "post_validation_sha256": "2f6d5d62b0228d8350dd3935def98ac000f26223ae86591dd143442eb1f62855",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "00e09916fd531c1508f7558326d741199dc957eb7d99e2dca018c7dc06438c03"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "01f419ff950cc2a46c11160d35d9f60b38872fdee3f35e755603ee6dee11ad64"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "63b4b1d4fe61f2ee5a6584826dcdbde08a5fc599fd834101015b9ead0c1a797e"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-140639-8f85f5",
+        "processor": "polars",
+        "cache_profile": "warm",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 9.218163280000226,
+        "end_to_end_including_engine_setup_s": 214.2729256120001,
+        "result_sha256": "d97c83315706d7503b626105d2b937cd901517558598efc7b87d87029e738e5d",
+        "post_validation_sha256": "caf45ac77d18263dbde88a86e6f7104ec28de2e017cb9c7088035ba900545c7b",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "43bdc2b83bd2143c09a108fecafb4015ac181f1e60c920442d7ac86a561b7d2b"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "2c48874691a319cac9cb57846bb6f91a1c66b57b0bd843427e7b2437d43d4268"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "a89c1b26c9d5059ba6d6db99f02bc95cfee0bbc0de708dc378e2e25f2adb0bdc"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-141115-3605e1",
+        "processor": "polars",
+        "cache_profile": "cold",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 9.402375055000448,
+        "end_to_end_including_engine_setup_s": 228.76808955499928,
+        "result_sha256": "0ed19372f9e1b8f4c965d631c38fb48a807cffc04dd949985c3a943a9e385abf",
+        "post_validation_sha256": "44e0999b43674aef7f3f1853f2c5c0ea82464e987a091913e2ec27388149b1a8",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "00ac9c885cb19675b9f71a0762bcb58566b696afd5664e405a14bc88419f9645"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "dc38006b56d58f71bc95233483265d8682d1dba60f8e93e9819830718106cef4"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "9448ebeddfaf4785ce0dea9918e9fbf5512ab945635d0bc2ee3308b0bfaa3e28"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-141647-8c178d",
+        "processor": "spark",
+        "cache_profile": "cold",
+        "repetition": 1,
+        "input_rows": 1000,
+        "live_latency_p95_s": 37.11949005199858,
+        "end_to_end_including_engine_setup_s": 249.48724462800055,
+        "result_sha256": "f905056ae6db531d806b8a844ec1684be5b5936dcc95529fbb059a20a3164696",
+        "post_validation_sha256": "fa2d7b99ca7d37053bc321562dd73a854751660e6179a25b6dccbbe5a1e29c57",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "60e02992b5943ecdf96c4f76b61190662b0061ecb6bcc7e122f5ee7908e5f4bd"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "41a713a23896b9e5e5ecef6583041ad81c12b85540ff57d2551676a8dd259fc5"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "0de8ee52b4c5cdb61093aad565f5e99ed98f94ea7b83db62341ff93b9733c70c"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-142221-0ad41c",
+        "processor": "spark",
+        "cache_profile": "cold",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 12.431679389999772,
+        "end_to_end_including_engine_setup_s": 212.7263009570015,
+        "result_sha256": "812c11036f22134d5cebad6382f929194b99e5270c61048fe2a7f11b0d2dcf13",
+        "post_validation_sha256": "4df2066b34edb8c8c7a90498e7b9817c624363b41ca2fc2d49121a786032375f",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "b641b08b8e3d102e3a8d5dca36610149648cdd9d1826e05cf1f8aa8f48033a5a"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "3490153467833e32683fa8178b8f7099ae68fd823e74e1a258ca8317d1e01ae2"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "4328124f0cfcc7a9d0d6c2c61789988a3ec14f230d4e4ef11f98096e0c8e2988"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-142649-3d2775",
+        "processor": "flink",
+        "cache_profile": "warm",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 39.275774564999665,
+        "end_to_end_including_engine_setup_s": 234.4912146830011,
+        "result_sha256": "87cfb49280366f877deb9bfc31b584b3fdd9d3c4cc6be79938cac71ac09163ef",
+        "post_validation_sha256": "6a629640fdfeb0ecd1835202a1a7cc9bc655cfad61d5f59b0888cedc60fed480",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "c9f082130e4c9ce631cb34e940d14937097876927676d1410464a54bfa49d659"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "d7b13d2f2200edd2e1764e773abc4858321038c82be44b93a2a6423cd447775c"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "1e570ea3c39fdb7d54bed75d26f0a1df6720d068ef71fc31effd30bdf931dbb7"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-143138-bcf857",
+        "processor": "flink",
+        "cache_profile": "cold",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 37.19048871800078,
+        "end_to_end_including_engine_setup_s": 228.5885372850007,
+        "result_sha256": "874923b49b703f5410ee4d3fc825b9e608281fbcc6cca9bf49e2f1b185046b8e",
+        "post_validation_sha256": "99a952e4318239c45322dd94718aef8ff84c5d5e51fa02fc083ba8afd7128cf4",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "4deb6daee4ad35b6c2ddb76bdfac944cae5f511bf4143a0771954e49454601ab"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "41f718f5545b7bc4ef528b4c259a6fc1e7d8aa0e40e629b24d5c812a5459997c"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "fabbc3e6afe167ec63a8d5c4637b7baf167572c2aa6b2067e63a9cb7cb0c0d28"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-143613-fe4cca",
+        "processor": "spark",
+        "cache_profile": "warm",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 5.715381795000212,
+        "end_to_end_including_engine_setup_s": 216.91789035699912,
+        "result_sha256": "f941edac709b8524e69b33a2fe5a59f8d66f9f82d26f3e8b78d3c3f7df89fbb9",
+        "post_validation_sha256": "b3a7555ad994e3d39a4bb14e1c22ada300f00f68a8ada47bb722022074c1b9d4",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "309f529f90772a81c495af3e249e3f78495c894d1b20d8111aa4fea9e86e6f8d"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "e6170a0f76b882678ffbc3dcd4f105ffbd4f022541d36d155ffa9571d2bf24aa"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "6f796a15f4edbed69cac4eb34aa372062f6f6ba06f150dc1a7053e172f81baa5"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-144046-d0794f",
+        "processor": "structured",
+        "cache_profile": "cold",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 12.222650118999809,
+        "end_to_end_including_engine_setup_s": 215.75264448000053,
+        "result_sha256": "65ceb7027fb69ec7553b57e4cfb7038f4468e3259b9cdb2ad89486b05253e3e2",
+        "post_validation_sha256": "e42e38a617cd2245c6d7b1be6281a3cfb178b827db341aa59cfabd9c8c039f48",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "587e2a00641abd9a7e20882a84b06658614bfa7d067636f9dc7a87ab7a568e7b"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "4af531e682ced3e9a083c02cce71b73d3c0ca2780dc972a3ae08d72b1eca0ba6"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "11accafa3ed91b91d8cfdea40bfc6d8c5fb6feb8a63f682f3fd58867220b0915"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-144516-3553d5",
+        "processor": "polars",
+        "cache_profile": "cold",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 9.301308344998688,
+        "end_to_end_including_engine_setup_s": 209.60058555899923,
+        "result_sha256": "db0c1c806b70a44da0a2578b22741a4cb6e1908a53e3ae7cf4e28b23af083765",
+        "post_validation_sha256": "1c58c1f29b7e9960e597af71b797ce037064c13449309b04e461d3ce6f23f110",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "b5b2e62747e92bdc3776747a89948c11415ec5fcee176072d200f244ca4cc4ae"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "549a19a1f5d8d51ac373dd61637d00977253e67e5a1b4957b473e2849e5ef472"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "767bdb13aa3538e8eae05e2ac14045fb1fcc4236cdfec921f5d1956a105041cc"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-144952-614723",
+        "processor": "polars",
+        "cache_profile": "warm",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 4.856339498001034,
+        "end_to_end_including_engine_setup_s": 212.46409746300014,
+        "result_sha256": "7a31c708e0178534babd8b0aa039cbf434557a6ad579030b8bdc88ad095c2289",
+        "post_validation_sha256": "f37e50672ab8a1aafde4dfc9bfc2dd020ad2d498eb16ec3dab148dac51d83b48",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "7394623b0e8adb3aed28d6d9a25ff3064ee6e8edcd60241e0379ecad20a1f8be"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "9622f34df84a651f8e82d58e336ffae834b5b4cd7c8654f69b86ece02050c92b"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "f3bc37d00f9fe0ab4915f0289bed4b8ed2616a7213a9f2e6715b758827f95b6c"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-155405-d73e6c",
+        "processor": "structured",
+        "cache_profile": "warm",
+        "repetition": 2,
+        "input_rows": 1000,
+        "live_latency_p95_s": 51.296886051,
+        "end_to_end_including_engine_setup_s": 228.016875104,
+        "result_sha256": "d2f6b7dbceb3d681fa23a4ad39c852fc6d49fc54e80e2db67f26e29de6feb170",
+        "post_validation_sha256": "b3f95ea6c2b92f8ef457c7d69e2cd652ea3a81014ba37fbf204a3769a4fcb086",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "c4810ca40994291d2b7f4a4aaead366ac0ead922faa954aaebf69f9f76380aee"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "500191b26087b9697d4f22dbd02ab3980fc9c34efc6dc7285e784b3c6212572d"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "e2a27722196afb1bbfc4a3398d8cf0093b13e49ee0d34a2f076dd3747da062c8"
+          }
+        ]
+      },
+      {
+        "trial_id": "P0-A2-live-155923-00843a",
+        "processor": "polars",
+        "cache_profile": "cold",
+        "repetition": 3,
+        "input_rows": 1000,
+        "live_latency_p95_s": 14.06907758500006,
+        "end_to_end_including_engine_setup_s": 210.44024912999998,
+        "result_sha256": "4b203ca4fea69d9b2221f77bc15334c5bf935b29d5c3e0d965d7234280f1d9a4",
+        "post_validation_sha256": "95215defb6b78314a07de9b02e0426ea69987b997e32539595f43d5221df938c",
+        "gates": [
+          {
+            "name": "reference",
+            "report": "direct_reference_validation.json",
+            "sha256": "b05ab5592caac5ffe8d62327e1d0b05c0c312acddce4c4495fb3fc4d954e4e97"
+          },
+          {
+            "name": "serving",
+            "report": "geography_serving_probe.json",
+            "sha256": "1fa6376345e1089773205714c071553cf05180452bd572cf66bb74e086492ad7"
+          },
+          {
+            "name": "ui",
+            "report": "dashboard_validation.json",
+            "sha256": "8f00169487d001e545ed420d33796a29fc548a4b62ef1439a9be4837095a5c56"
+          },
+          {
+            "name": "gold",
+            "report": "gold_reference_validation.json",
+            "sha256": "b4af5f1446fc6518a20fb91346bbd2afeb2d2f17b781ac96fcb4bc637f0bbd1e"
+          }
+        ]
+      }
+    ]
+  },
+  "cache_controls": [
+    {
+      "queue": "p5_memcached_control_v1",
+      "status": "verified_waiting_controller",
+      "native_service_result": "not_run",
+      "ranking_eligible": false
+    },
+    {
+      "queue": "p5_redis_cache_control_v1",
+      "status": "verified_waiting_controller",
+      "native_service_result": "not_run",
+      "ranking_eligible": false
+    }
+  ],
+  "limitations": [
+    "Multi-week pause and service restart separate old and resumed measurements; matched finalist reruns required before causal selection.",
+    "Cache controls are queued functional probes, not N5 latency or production integration.",
+    "No architecture role or entire P0-P8 goal has been accepted complete by this progress snapshot."
+  ]
+}
