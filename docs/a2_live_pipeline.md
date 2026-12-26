@@ -1,145 +1,112 @@
-# Luồng chính A2: Kafka, Python/Polars và DuckDB
+# A2 · Từ bài báo đến sự kiện tai nạn
 
-## Luồng thực tế
+Streaming đưa tin mới lên dashboard ngay sau khi xử lý. Batch kiểm tra lại nội dung và cách ghép sự kiện mỗi 15 phút khi có thay đổi. Ví dụ, hai báo đăng cùng một bản tin cách nhau 6 giờ có thể tạo hai vụ tạm. Batch có thể loại một bản sao hoặc ghép hai bài vào cùng vụ dựa trên bằng chứng. Hai bài cùng nêu 2 người chết không làm tổng tăng thành 4.
+
+## Sơ đồ vận hành
 
 ```mermaid
-flowchart LR
-    C["Crawler RSS / nhập lịch sử"] --> B["Bronze Parquet bất biến"]
-    B --> P["Producer quét Bronze<br/>outbox + checkpoint từng snapshot"]
-    P --> K["Kafka topic của thế hệ A2"]
-    K --> J["Consumer tối đa 512 message<br/>journal DuckDB + ledger offset"]
-    J --> N["Chuẩn hóa URL, giữ bản chụp mới nhất<br/>không xóa body khi RSS thiếu body"]
-    N --> S["Silver: khử trùng nội dung<br/>lọc phạm vi và trích xuất dùng chung"]
-    R["Quyết định review có fingerprint"] -.-> S
-    S --> T["Streaming matching<br/>cửa sổ 24 giờ, chỉ ứng viên quá khứ"]
-    S --> D["Batch đối soát<br/>cửa sổ 48 giờ theo logic giai đoạn 3"]
-    T --> V["DuckDB provisional"]
-    D --> G["DuckDB canonical"]
-    V --> U["Snapshot dashboard bất biến"]
-    G --> U
+flowchart TD
+  RSS[Python RSS · 5 phút] --> B[Bronze Parquet]
+  H[Lịch sử theo năm] --> B
+  B --> P[Producer · quét 5 giây · kiểm tra phiên bản]
+  P --> K[Kafka]
+  K --> C[Consumer · chuẩn hóa URL và ngày đăng]
+  C --> J[DuckDB journal · bản Bronze chuẩn hóa và offset]
+  J --> F[Chỉ bài thay đổi · lọc và trích xuất]
+  F --> S[Silver stream · Parquet theo ngày UTC]
+  S --> M[MatchingService · 4 giờ trước bài]
+  M --> V[Provisional Gold · DuckDB]
+  T[Python scheduler · 15 phút] --> D
+  J --> D[Đọc cửa sổ 72 giờ hoặc ngày lịch sử cần xử lý]
+  S --> D
+  D --> X[Khử trùng nội dung · kiểm tra fingerprint và phiên bản]
+  X --> A[Lọc và trích xuất lại khi cần]
+  A --> Y[Silver batch · Parquet theo ngày UTC]
+  Y --> G[MatchingService · tối đa 72 giờ]
+  G --> Z[Canonical Gold · DuckDB]
+  V --> U[Serving · nền canonical và thay đổi đang chờ]
+  S --> U
+  Z --> U
+  U --> I[Snapshot bất biến và manifest]
+  I --> W[Streamlit]
 ```
 
-Producer chỉ đọc **Bronze**. Silver được tạo phía consumer; file review là metadata
-quyết định phân loại, không phải nguồn bài được producer gửi. Review chỉ áp dụng
-khi fingerprint nội dung/tiêu đề/mô tả/link/ngày đăng khớp; bài thay đổi được phân
-loại lại, không ép dùng nhãn cũ.
+## Cách đọc hai nhánh
 
-Đây là xử lý nghiệp vụ thật: khử trùng TF-IDF, bộ lọc tai nạn, bộ trích xuất,
-matching, embedding mặc định và tổng hợp sự kiện. Không dùng transform rút gọn
-hoặc dữ liệu tổng hợp của benchmark.
-
-## Streaming và batch khác nhau ở đâu?
-
-| Phần | Streaming | Batch |
+| Bước | Streaming | Batch |
 |---|---|---|
-| Đầu vào bài | Bronze qua Kafka | Silver của cùng thế hệ, do consumer tạo |
-| Làm sạch/lọc/trích xuất | Dùng chung `a2.processing`, có cache theo fingerprint và phiên bản | Tái sử dụng Silver đã xử lý; không chạy lại NLP trên bài không đổi |
-| Matching | `MatchingService`, bán kính 24 giờ, `past_only=True` | `run_batch`, cấu hình giai đoạn 3, bán kính 48 giờ |
-| Kho | `provisional.duckdb` | `canonical.duckdb` |
-| Kích hoạt | Khi nhận bài mới/thay đổi | Kiểm tra theo lịch, xây lại khi revision thay đổi; có thể ép bằng `--once` |
+| Đầu vào | Bài mới hoặc thay đổi từ Kafka | Bản Bronze đã chuẩn hóa trong journal và Silver của các ngày liên quan |
+| Trùng lặp | Offset, URL chuẩn hóa, nguồn, fingerprint. Nội dung mang trạng thái `unchecked` | Thuật toán khử trùng nội dung hiện có, gồm TF-IDF, cosine và kiểm tra dữ kiện |
+| Lọc và trích xuất | Chạy cho bài thay đổi | Dùng lại khi cùng khóa, fingerprint và processing_version. So sánh nội dung sau bổ sung thân bài |
+| Thời gian | Từ lúc đăng trừ 4 giờ tới lúc đăng | Cửa sổ chạy thông thường từ hiện tại trừ 72 giờ tới hiện tại. Mỗi bài tìm ứng viên tối đa 72 giờ về trước |
+| Đầu ra | Sự kiện tạm hoặc yêu cầu xem xét | Sự kiện đã đối soát hoặc yêu cầu xem xét |
 
-Trong đợt backfill, consumer ghi journal theo các transaction nhỏ rồi dựng các
-projection khi bắt kịp watermark Kafka, tránh dựng lại toàn bộ lịch sử sau mỗi lô.
-Trong chế độ live, mỗi lô mới kích hoạt cập nhật Silver và projection streaming.
-Batch dùng cùng Silver để đối soát toàn bộ. Projection được dựng vào file tạm,
-đóng/checkpoint rồi thay thế file đích, nên cập nhật bài không để lại sự kiện cũ
-do lần phân loại trước.
+Cả hai nhánh giới hạn cả thời điểm bài neo lẫn thành viên làm bằng chứng. Tham số mở rộng cho tin cập nhật cũng bị giới hạn ở 4 hoặc 72 giờ. Mô hình so sánh dùng văn bản của bài và các ứng viên liên quan. Chỉ các nhóm bị tác động được tổng hợp lại bằng `aggregate_members`. Khi bài neo bị rút, các thành viên còn lại được xét lại.
 
-**Thời gian 24/48 giờ là cửa sổ tìm ứng viên matching, không phải lịch chạy.**
-Các khoảng quét/gom lô không phải cam kết độ trễ end-to-end: NLP, khử trùng toàn
-catalog và matching cần thêm thời gian; dịch vụ ghi rõ phase đang xử lý.
+Batch dùng chung đầu vào đã chuẩn hóa với consumer. Nếu Kafka ngừng, Bronze mới vẫn được giữ trên đĩa nhưng Batch chưa thấy bài đó cho tới khi consumer ghi journal. Bài quá 72 giờ được đối soát theo ngày UTC tăng dần, có thêm ngày trước để so sánh bản sao qua nửa đêm. Cờ `late` cho biết bài đã đi qua đường lịch sử. Bài mang ngày tương lai được giữ tạm đến khi tới thời điểm đăng. Khi sửa ngày đăng, cả partition cũ và mới được cập nhật.
 
-## Lịch mặc định
+## Kho và phục hồi
 
-- Poll Kafka: tối đa 512 message, chờ tối đa một giây khi chưa có tin.
-- Quét outbox Bronze: năm giây. Snapshot đã ACK và không đổi không được gửi lại.
-- Crawl bảy RSS: năm phút; mỗi nguồn lỗi được ghi riêng, không làm mất snapshot đã lưu.
-- Đối soát batch: 15 phút khi có revision mới. Chạy backfill/`--once` sẽ đối soát ngay.
-- Dashboard: kiểm tra pointer snapshot mỗi 10 giây, cập nhật trạng thái dịch vụ định kỳ.
-- Dữ liệu mới hơn batch được xem mặc định qua kho streaming; không cộng hai kho
-  vì chúng có thể mô tả cùng vụ tai nạn.
+| Đường dẫn | Nội dung |
+|---|---|
+| `data/bronze/<nguồn>/`, `history_YYYY/`, `english/rss/`, `english/expanded/` | Parquet gốc chỉ đọc. Các file phát hiện URL chưa có bài bị bỏ qua |
+| `data_artifacts/a2/<run>/bronze_outbox.{json,duckdb}` | Dấu vết snapshot và phiên bản bài đã được Kafka xác nhận |
+| `data/gold/a2/<run>/state.duckdb` | `raw_articles`, `kafka_messages`, `processing_state`, `runtime_meta` |
+| `data/silver/a2/<run>/{stream,batch}/YYYY-MM-DD.parquet` | Khóa bài, nguồn, URL, tiêu đề, mô tả, nội dung, thời gian UTC, nhãn, trạng thái trùng, địa điểm, ngày xảy ra, phương tiện, thương vong, bằng chứng, fingerprint và phiên bản |
+| `data/gold/a2/<run>/{provisional,canonical}.duckdb` | Bảng có tiền tố tương ứng cho articles, events, event_articles và match_reviews |
+| `data/gold/a2/<run>/merged.duckdb` | Bản phục vụ dashboard, dùng schema canonical |
+| `data_artifacts/dashboard_current.json` | Trỏ tới thư mục snapshot gồm manifest, số liệu từng bước và bản sao Gold hợp nhất |
 
-Ví dụ đổi lịch:
+Một tiến trình giữ khóa ghi. Producer đánh dấu phiên bản sau ACK. Consumer ghi offset và thay đổi bài trong cùng giao dịch journal. Hai cờ chờ xử lý độc lập được xóa sau khi ghi partition và Gold thành công. Kafka chỉ được commit sau khi xuất bản thành công cho lượt đó. Nếu dừng giữa chừng, chạy lại cùng thế hệ để phát lại an toàn. Offset cũ mang nội dung khác sẽ bị chặn. Bài lỗi định dạng được giữ trong journal để kiểm tra.
 
-```powershell
-.venv/Scripts/python.exe -m main --crawl-seconds 300 --scan-seconds 5 --batch-seconds 900
-```
+Serving áp dụng thay đổi mới lên nền Canonical bằng cửa sổ 4 giờ. Nếu hai nhánh chọn bài neo khác nhau, liên kết Provisional với một nhóm đã xác nhận được dùng để nhận diện cùng vụ qua bài chung. Khi Batch xong, Serving lấy lại nền Canonical và áp dụng phần còn chờ. Dashboard đọc một kho duy nhất. Con trỏ chỉ đổi sau khi bản sao đã đóng và manifest đã ghi xong.
 
-## Chạy và dừng
+## Vận hành trên PowerShell
+
+Chỉ chạy các lệnh xử lý dưới đây khi muốn đưa dữ liệu vào A2. Crawler lịch sử chạy độc lập, theo dõi ở `data_artifacts/history_500k/progress.json`. Tên thư mục giữ nguyên để dùng lại checkpoint dù mục tiêu đã tăng lên 1 triệu.
 
 ```powershell
-$env:PYTHONPATH='src'
-$env:PYTHONUTF8='1'
+$env:PYTHONPATH = 'src'
+$env:PYTHONUTF8 = '1'
 docker compose up -d --wait kafka
+# Lần đầu chuyển từ kiến trúc cũ, tạo thế hệ mới và nhập lịch sử
+.venv/Scripts/python.exe -m main --rebuild --history --once
+# Chạy liên tục trên thế hệ vừa tạo
 .venv/Scripts/python.exe -m main
 ```
 
-Đọc lại toàn bộ Bronze vào một thế hệ mới, crawl thêm một lượt, chạy cả hai kho
-và publish dashboard rồi thoát:
+Mở terminal thứ hai để chạy dashboard.
 
 ```powershell
-.venv/Scripts/python.exe -m main --rebuild --history --crawl-once --once
+$env:PYTHONPATH = 'src'
+.venv/Scripts/python.exe -m streamlit run src/dashboard/app.py
 ```
 
-Không dùng `--rebuild` khi chỉ muốn tiếp tục sau khi dừng: chạy lại lệnh bình
-thường sẽ dùng checkpoint cũ. Gửi yêu cầu dừng an toàn từ terminal khác:
+- Dừng A2 bằng `.venv/Scripts/python.exe -m main --stop`. Lệnh này không dừng crawler lịch sử độc lập.
+- Tiếp tục backfill bị ngắt bằng `--history --once` trên cùng thế hệ. Dùng `--history` nếu muốn daemon tiếp tục quét cả thư mục lịch sử.
+- `--crawl-once --once` thu thêm một đợt RSS và đối soát ngay. `--no-network-enrichment` bỏ truy vấn bổ sung thân bài.
+- Theo dõi `data_artifacts/a2/live_status.json`. Các tham số thời gian nằm trong `src/a2/config.py`. Khi phiên bản xử lý thay đổi, tạo thế hệ mới để tránh trộn kết quả.
+
+## Kiểm thử và giới hạn
 
 ```powershell
-.venv/Scripts/python.exe -m main --stop
+$env:PYTHONPATH = 'src;tests'
+.venv/Scripts/python.exe -m unittest test_a2 test_a2_incremental test_event_database test_event_matching test_event_retrieval test_dashboard_a2_generations
 ```
 
-Một tiến trình giữ khóa writer của A2; không chạy hai dịch vụ trên cùng bộ dữ liệu.
-`python -m streaming.run` cũng trỏ tới A2. Giao diện `enqueue_article(article)`
-mặc định lưu Bronze hoàn chỉnh để outbox gửi Kafka. Redis chỉ còn là giao diện
-legacy khi truyền client/queue Redis tường minh; không thuộc đường chạy chính.
+Kiểm thử Kafka thật dùng broker riêng trên 127.0.0.1 cổng 39092, đặt `KAFKA_BOOTSTRAP_SERVERS=127.0.0.1:39092` và `A2_TEST_KAFKA=1` trước khi chạy. Dữ liệu kiểm thử nằm trong thư mục tạm, tắt embedding và tải thân bài cho các ca A2 gia tăng.
 
-`python -m main --step ...` giữ các lệnh bảo trì cũ, không phải đường chạy live A2.
+Silver thay từng file ngày bị tác động. Snapshot dashboard vẫn sao chép file Gold hợp nhất khi công bố, nên cần theo dõi dung lượng. Các thế hệ cũ được giữ lại. Hai nhánh dùng chung một tiến trình nên Batch dài có thể làm chậm lượt nhận tin tiếp theo. Chưa đo hiệu năng với một triệu bài.
 
-## Lưu trữ, checkpoint và phục hồi
+### Kết quả ngày 26/12/2026
 
-- Broker riêng từ `compose.yaml`: Kafka `127.0.0.1:29092`, named volume
-  `a2-kafka-data`, chính sách restart `unless-stopped`. Không dùng Kafka/Redis
-  của bộ benchmark.
-- `data_artifacts/a2/current.json`: topic, consumer group và đường dẫn thế hệ đang dùng.
-- `data_artifacts/a2/<run_id>/bronze_outbox.json`: SHA256, số dòng và ACK từng snapshot.
-  Snapshot chỉ checkpoint sau khi các future gửi Kafka thành công. Gửi lại sau
-  crash có thể tạo message mới nhưng không tạo thêm bài theo URL.
-- `data/gold/a2/<run_id>/state.duckdb`: bài gốc chuẩn hóa, fingerprint, nguồn Bronze,
-  ledger `(topic, partition, offset)` và revision các projection.
-- `data/silver/a2/<run_id>/`: catalog, dấu trùng, classified và extraction từng nguồn.
-- `data/gold/a2/<run_id>/provisional.duckdb`, `canonical.duckdb`: hai kho sự kiện thật.
-- `data_artifacts/dashboard_current.json`: trỏ duy nhất tới snapshot đã publish;
-  dashboard không đọc file DB đang được ghi.
+Đã chạy 126 kiểm thử, 121 đạt, 5 bỏ qua do cần Redis của luồng cũ. Cả 7 ca trong `test_a2_incremental.py` đều đạt, gồm Kafka thật trên broker riêng, khởi động lại, phát lại, lỗi giữa lúc công bố, lỗi khi chuyển nền Batch, thay đổi ngày đăng, rút bài, kiểm tra biên 4 giờ và 72 giờ, giữ lịch sử và tránh cộng trùng thương vong. Chưa chạy trên bộ dữ liệu sản xuất.
 
-Journal và ledger offset commit cùng transaction. Offset Kafka chỉ được ACK sau
-khi Silver và projection streaming đã hoàn tất, đồng thời batch nếu đến lịch.
-Nếu lỗi sau journal commit nhưng trước khi dựng xong projection, dữ liệu vẫn có
-revision chờ xử lý; phát lại Kafka không nhân bản bài. Nếu lỗi sau khi file
-projection hoàn tất nhưng trước ACK, projection có thể được dựng lại an toàn.
-Fingerprint message giúp phát hiện offset bị tái dùng với payload khác; không
-âm thầm coi dữ liệu mới là bản phát lại.
+### Các file thay đổi
 
-Payload không hợp lệ được lưu cùng lỗi trong `kafka_messages`, trạng thái
-`quarantined`; lỗi xử lý/network/DB không bị biến thành ACK thành công. Offset hết
-hạn không tự nhảy qua dữ liệu: cần khôi phục broker hoặc dùng `--rebuild` từ Bronze.
-
-Chọn bản chụp mới nhất theo thời gian crawl/capture, không theo thứ tự duyệt file.
-RSS không có body không được xóa body đã crawl. Body lịch sử có thể bổ sung cho
-headline mới hơn mà không ghi đè headline đó.
-
-## Theo dõi và các giới hạn
-
-- `data_artifacts/a2/live_status.json`: PID, heartbeat, phase, revision và số message.
-- `data_artifacts/a2/last_run.json`: thống kê lần chạy gần nhất.
-- `data_artifacts/a2/first_history_and_crawl.json`: bằng chứng lượt backfill và crawl
-  mới đầu tiên của đợt chuyển A2; các lần kiểm tra replay sau đó có báo cáo riêng.
-- `data_artifacts/a2_full_run.log`, `a2_reconcile.log`: log chạy thật.
-
-Nguồn RSS có thể chỉ có tiêu đề/mô tả; thân bài thiếu sẽ được đánh dấu, không suy
-diễn thương vong bằng 0. Enrichment dateline VnExpress giữ cách xử lý hiện có.
-Các bài cần xem xét không được tính tự động thành sự kiện chắc chắn.
-
-Đây là triển khai một máy, một Kafka broker và writer được điều phối trong một
-dịch vụ Python. Không tuyên bố chịu lỗi mất cả broker/máy hoặc exactly-once trong
-mọi tình huống. Sau reboot cần khởi động dịch vụ Python lại; container Kafka có
-restart policy nhưng không tự khởi động chương trình Python trên Windows.
+- `src/a2/config.py`, `producer.py`, `state.py`, `runtime.py` quản lý lịch, phiên bản đầu vào, checkpoint và thứ tự xử lý.
+- `src/a2/processing.py`, `windows.py`, `gold.py`, `serving.py` tách nghiệp vụ chung, Silver theo ngày, ghép sự kiện và công bố.
+- `src/events/repository.py` cho phép đọc theo khóa và giới hạn thời gian thành viên.
+- `src/dashboard/accidents.py` và `src/dashboard/data.py` nhận diện kho hợp nhất.
+- `tests/test_a2.py`, `tests/test_a2_incremental.py` kiểm tra lịch chạy và phục hồi.
+- `docs/a2_live_pipeline.md` mô tả kiến trúc và vận hành. `scripts/crawl_history_500k.py` là script crawl độc lập đã tăng mục tiêu lên một triệu.

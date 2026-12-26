@@ -1,0 +1,56 @@
+"""Build an exact set of normalized URL fingerprints for the historical backfill."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'src'))
+from preprocessors.utils import dedup_normalize_article_url
+
+HOME = ROOT/'data_artifacts/history_500k'
+BRONZE = ROOT/'data/bronze'
+
+
+def key(link):
+    url = dedup_normalize_article_url(link)
+    if not url:
+        return None
+    return sha256(url.split('://', 1)[1].removeprefix('www.').encode()).digest()[:16]
+
+
+def inventory():
+    import pyarrow.parquet as pq
+    from events.locking import writer_lock
+    HOME.mkdir(exist_ok=True, parents=True)
+    with writer_lock(HOME/'inventory'):
+        hashes = set()
+        art = ROOT/'data_artifacts'
+        current = json.loads((art/'dashboard_current.json').read_bytes())
+        files = [art/current['path']/'articles.parquet', *BRONZE.rglob('*.parquet')]
+        for i, file in enumerate(files):
+            if file.name.startswith('backfill500k_') or file.name=='discovered.parquet':
+                continue
+            with pq.ParquetFile(file) as reader:
+                names = reader.schema_arrow.names
+                if 'title' not in names:
+                    continue
+                for field in ('link','url'):
+                    if field in names:
+                        for link,title in zip(*[c.to_pylist() for c in reader.read(columns=[field,'title']).columns]):
+                            if not title:
+                                continue
+                            value = key(link)
+                            if value:
+                                hashes.add(value)
+                        break
+            if i%1000==0:
+                print(i,len(files),len(hashes),flush=True)
+        temp = HOME/'existing.tmp'
+        temp.write_bytes(b''.join(hashes))
+        temp.replace(HOME/'existing_articles.bin')
+        print('indexed',len(hashes),flush=True)
+
+
+if __name__=='__main__':
+    inventory()

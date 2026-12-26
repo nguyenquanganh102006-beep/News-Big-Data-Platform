@@ -21,7 +21,7 @@ def signature(row):
 
 
 def observed_at(raw, envelope):
-    value = raw.get("crawled_at") or raw.get("system_created_at")
+    value = raw.get("crawled_at") or raw.get("collected_at") or raw.get("system_created_at")
     if not value:
         match = re.search(r"/(\d{8}_\d{6})", envelope.get("bronze_reference", ""))
         if match:
@@ -34,7 +34,7 @@ class State:
     def __init__(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = duckdb.connect(str(path))
-        self.db.execute("SET threads=2")
+        self.db.execute("SET threads=2; SET TimeZone='UTC'")
         self.db.execute("""CREATE TABLE IF NOT EXISTS raw_articles(
             article_key VARCHAR PRIMARY KEY, payload JSON NOT NULL, fingerprint VARCHAR NOT NULL,
             bronze_reference VARCHAR NOT NULL, first_seen TIMESTAMPTZ DEFAULT current_timestamp,
@@ -42,8 +42,14 @@ class State:
             CREATE TABLE IF NOT EXISTS kafka_messages(topic VARCHAR, partition_id INTEGER, offset_id BIGINT,
                 article_key VARCHAR, status VARCHAR NOT NULL, error VARCHAR, raw_message VARCHAR,
                 PRIMARY KEY(topic,partition_id,offset_id));
+            CREATE TABLE IF NOT EXISTS processing_state(
+                article_key VARCHAR PRIMARY KEY, published_at TIMESTAMPTZ NOT NULL,
+                stream_at TIMESTAMPTZ, batch_at TIMESTAMPTZ,
+                stream_dirty BOOLEAN DEFAULT true, batch_dirty BOOLEAN DEFAULT true,
+                source VARCHAR, label VARCHAR, duplicate BOOLEAN, late BOOLEAN DEFAULT false);
+            CREATE INDEX IF NOT EXISTS publication_idx ON processing_state(published_at);
             CREATE TABLE IF NOT EXISTS runtime_meta(key VARCHAR PRIMARY KEY,value BIGINT NOT NULL);
-            INSERT INTO runtime_meta VALUES ('revision',0),('stream_revision',-1),('batch_revision',-1),('published_revision',-1)
+            INSERT INTO runtime_meta VALUES ('revision',0),('reset_overlay',0),('stream_revision',-1),('batch_revision',-1),('published_revision',-1)
             ON CONFLICT DO NOTHING;""")
         self.db.execute("ALTER TABLE kafka_messages ADD COLUMN IF NOT EXISTS message_fingerprint VARCHAR")
 
@@ -112,6 +118,10 @@ class State:
                             VALUES (?,?,?,?) ON CONFLICT(article_key) DO UPDATE SET payload=excluded.payload,
                             fingerprint=excluded.fingerprint,bronze_reference=excluded.bronze_reference,last_seen=now()""",
                             [key, json_text(row), digest, envelope["bronze_reference"]])
+                        self.db.execute("""INSERT INTO processing_state(article_key, published_at, source)
+                            VALUES (?, ?, ?) ON CONFLICT(article_key) DO UPDATE SET
+                            published_at=excluded.published_at, stream_dirty=true, batch_dirty=true""",
+                            [key, row["pub_date"], row["source"]])
                         revision += 1
                 except (ValueError, TypeError, KeyError) as failure:
                     status, error = "quarantined", str(failure)

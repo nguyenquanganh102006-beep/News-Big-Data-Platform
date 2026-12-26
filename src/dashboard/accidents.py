@@ -82,17 +82,22 @@ def render(table):
         st.caption("Toàn bộ lịch sử trong bản dữ liệu hiện hành")
         # Prefer the reconciled batch view. Never concatenate overlapping stores.
         batch_lagging = manifest.get("architecture") == "A2" and manifest.get("batch_revision", -1) < manifest.get("revision", 0)
-        preferred = "streaming" if batch_lagging else "batch"
+        preferred = manifest.get("serving") or ("streaming" if batch_lagging else "batch")
         names = sorted(databases, key=lambda name: (preferred not in name, name))
         selected = st.selectbox("Kho tai nạn", names, key="event_store_" + root.name) if names else None
-        st.caption("Batch là kết quả tổng hợp; Streaming là kết quả tạm thời. Hai kho được xem riêng để tránh đếm trùng.")
+        if preferred == "merged":
+            st.caption("Kết quả Batch và các bài mới đang chờ đối soát.")
+        else:
+            st.caption("Batch là kết quả tổng hợp; Streaming là kết quả tạm thời. Hai kho được xem riêng để tránh đếm trùng.")
         if st.button("Đọc lại dashboard", width="stretch"):
             st.rerun()
     st.title("Theo dõi tai nạn giao thông")
     st.markdown("Số vụ, thương vong và địa phương — từ các sự kiện đã được hệ thống tổng hợp.")
     if manifest.get("architecture") == "A2":
         st.caption(f"A2 · Kafka → Python/Polars → DuckDB · snapshot {manifest.get('published_at', '')} · tự kiểm tra bản mới mỗi 10 giây.")
-        if batch_lagging:
+        if batch_lagging and preferred == "merged":
+            st.info("Đã bổ sung bài mới vào lịch sử. Batch sẽ đối soát theo lịch.")
+        elif batch_lagging:
             st.info("Streaming đã có dữ liệu mới hơn kỳ batch gần nhất. Dashboard ưu tiên kho tạm thời; batch sẽ đối soát theo lịch.")
         status_path = Path(config.DATA_DIR).resolve().parent / "data_artifacts/a2/live_status.json"
         if status_path.exists():

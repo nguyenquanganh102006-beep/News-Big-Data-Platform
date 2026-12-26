@@ -76,6 +76,8 @@ def read_database(path, *, lightweight=False):
                 ("", "accident_events", "Giai đoạn 3")):
             if event_table not in tables:
                 continue
+            if path.name == "merged.duckdb":
+                kind = "Hợp nhất · Batch và Streaming"
             event_view=prefix+'dashboard_events' if prefix+'dashboard_events' in tables else event_table
             article_view=prefix+'dashboard_articles' if prefix+'dashboard_articles' in tables else prefix+'articles'
             events = c.execute(f"SELECT * FROM {event_view} ORDER BY anchor_published_at DESC").fetchdf()

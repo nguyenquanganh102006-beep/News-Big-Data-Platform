@@ -139,9 +139,11 @@ class EventRepository:
         columns = [c[0] for c in cursor.description]
         return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
-    def read_articles(self):
+    def read_articles(self, keys=None):
+        condition = "" if keys is None else "WHERE a.article_key IN (SELECT unnest(?)) "
         rows = self._rows("SELECT a.*, u.field_timestamps FROM articles a "
-                          "LEFT JOIN article_updates u USING(article_key) ORDER BY article_key")
+                          "LEFT JOIN article_updates u USING(article_key) " + condition +
+                          "ORDER BY article_key", [] if keys is None else [list(keys)])
         for row in rows:
             row["vehicles"] = json.loads(row["vehicles"])
             row["flags"] = json.loads(row["flags"])
@@ -220,11 +222,13 @@ class EventRepository:
 
     def find_candidates(self, article, config, articles):
         radius = timedelta(hours=config.followup_radius_hours)
+        past_only = getattr(self, "past_only", False)
+        end = article["published_at"] if past_only else article["published_at"] + radius
         catalog = self.connection.execute(
             "SELECT event_id, province, anchor_published_at FROM accident_events "
             "WHERE province IS NOT DISTINCT FROM ? AND anchor_published_at BETWEEN ? AND ? "
             "ORDER BY anchor_published_at, event_id",
-            [article["province"], article["published_at"] - radius, article["published_at"] + radius],
+            [article["province"], article["published_at"] - radius, end],
         ).pl()
         # Keep the same 3.1 rules when moving from the fake catalog to DuckDB.
         result = (retrieve_candidates(article, catalog, radius_hours=config.followup_radius_hours)
@@ -236,9 +240,15 @@ class EventRepository:
             ).fetchone()[0]
             if not compatible_location(article,articles[identity]):
                 continue
-            keys = self.connection.execute(
-                "SELECT article_key FROM event_articles WHERE event_id = ? ORDER BY article_key", [row["event_id"]]
-            ).fetchall()
+            if past_only:
+                keys = self.connection.execute(
+                    "SELECT article_key FROM event_articles JOIN articles USING(article_key) "
+                    "WHERE event_id=? AND published_at BETWEEN ? AND ? ORDER BY article_key",
+                    [row["event_id"], article["published_at"] - radius, end]).fetchall()
+            else:
+                keys = self.connection.execute(
+                    "SELECT article_key FROM event_articles WHERE event_id = ? ORDER BY article_key", [row["event_id"]]
+                ).fetchall()
             members = [articles[key] for (key,) in keys]
             delta = abs((article["published_at"] - row["anchor_published_at"]).total_seconds()) / 3600
             evidence = compare_profiles(article, articles[identity])

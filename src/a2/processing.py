@@ -29,7 +29,7 @@ def version():
     root = Path(__file__).resolve().parents[1]
     paths = [root / name for name in ("a2/processing.py", "filters/accident.py", "filters/classifier.py", "filters/body_fetch.py", "config/filters.py", "extractors/accident.py", "config/extractors.py", "preprocessors/content_dedup.py", "streaming/message.py", "streaming/pipeline.py", "a2/state.py", "events/profile.py", "events/matching.py", "events/service.py", "config/events.py")]
     digest = hashlib.sha256(b"".join(path.read_bytes() for path in paths))
-    for name in ('extractors/english.py', 'extractors/temporal.py', 'events/location.py',
+    for name in ('a2/windows.py', 'a2/gold.py', 'a2/config.py', 'extractors/english.py', 'extractors/temporal.py', 'events/location.py',
                  'events/adapter.py', 'events/repository.py', 'events/similarity.py',
                  'extractors/geography.py', 'config/geonames_admin1.json',
                  'config/geonames_supplement.json'):
@@ -76,6 +76,21 @@ def prepare(frame, directory, annotations=None, enrich=True):
     frame = frame.drop([c for c in frame.columns if c.startswith('prefilter_') or c in
                        ('rss_review_priority', 'rss_final_keep', 'english_scope_classification_required')])
     tagged = history_duplicates(frame)
+    catalog = process_rows(tagged, directory, annotations, enrich, cached)
+    write_parquet_atomic(catalog, cache_path)
+    atomic_json(stamp_path, {"version": stamp, "review_reference": str(REVIEW) if REVIEW.exists() else None})
+    paths = {}
+    for source in sorted(catalog['source'].unique().to_list()):
+        part = catalog.filter(pl.col("source") == source)
+        write_parquet_atomic(part, directory / "deduplicated" / f"{source}.parquet")
+        write_parquet_atomic(part.filter(~pl.col("is_duplicate")), directory / "filtered" / source / "classified.parquet")
+        path = directory / "accidents" / f"{source}.parquet"
+        write_parquet_atomic(part.filter((~pl.col("is_duplicate")) & (pl.col("accident_label") == "accident")), path)
+        paths[source] = path
+    return catalog, paths
+
+
+def process_rows(tagged, directory, annotations, enrich, cached):
     results, vne_new = [], []
     for row in tagged.iter_rows(named=True):
         # Establish optional payload fields before both fresh processing and
@@ -131,14 +146,4 @@ def prepare(frame, directory, annotations=None, enrich=True):
     catalog = catalog.with_columns(pl.col('source').replace_strict(
         ARTICLE_LANGUAGES
     ).alias('language'))
-    write_parquet_atomic(catalog, cache_path)
-    atomic_json(stamp_path, {"version": stamp, "review_reference": str(REVIEW) if REVIEW.exists() else None})
-    paths = {}
-    for source in sorted(catalog['source'].unique().to_list()):
-        part = catalog.filter(pl.col("source") == source)
-        write_parquet_atomic(part, directory / "deduplicated" / f"{source}.parquet")
-        write_parquet_atomic(part.filter(~pl.col("is_duplicate")), directory / "filtered" / source / "classified.parquet")
-        path = directory / "accidents" / f"{source}.parquet"
-        write_parquet_atomic(part.filter((~pl.col("is_duplicate")) & (pl.col("accident_label") == "accident")), path)
-        paths[source] = path
-    return catalog, paths
+    return catalog

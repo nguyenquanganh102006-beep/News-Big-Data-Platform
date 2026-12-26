@@ -5,7 +5,12 @@ from io import BytesIO
 from pathlib import Path
 from datetime import datetime, timezone
 
+import duckdb
 import polars as pl
+from config.main import DATA_BRONZE_DIR
+from streaming.message import normalize_article
+from streaming.pipeline import clean_article
+from .state import observed_at, signature
 from kafka import KafkaProducer
 from kafka.admin import KafkaAdminClient, NewTopic
 from kafka.errors import TopicAlreadyExistsError
@@ -34,18 +39,59 @@ def producer():
                          value_serializer=lambda value: json.dumps(value, ensure_ascii=False, default=str, allow_nan=False).encode("utf-8"))
 
 
+def additional_snapshots(settings):
+    root = Path(settings.get("bronze", DATA_BRONZE_DIR))
+    if settings.get("history"):
+        for pattern in ("history_????/*/*.parquet", "english/expanded/*/*/bodies.parquet"):
+            for file in root.glob(pattern):
+                yield file.parent.name, file
+    if settings.get("layout") == 2 or settings.get("history"):
+        for file in root.glob("english/rss/*/*.parquet"):
+            yield file.stem, file
+
+
+def changed_version(db, raw, envelope):
+    """Compare cleaned fields, retaining previously sent bodies for RSS-only updates."""
+    try:
+        item = clean_article(normalize_article(dict(raw, description=raw.get("description") or "",
+                                                   content=raw.get("content") or "")))
+        captured = observed_at(raw, envelope)
+    except (ValueError, TypeError, KeyError):
+        return True  # the consumer records the original malformed input in quarantine
+    key = item["article_key"]
+    body = hashlib.sha256(item["content"].encode()).hexdigest() if item.get("content") else None
+    header = signature(dict(item, content="", link=item["normalized_url"]))
+    old = db.execute("SELECT header,body,captured FROM sent WHERE article_key=?", [key]).fetchone()
+    if old:
+        if captured and old[2] and captured < old[2]:
+            if old[1] or not body:
+                return False
+            header, captured = old[0], old[2]
+        body = body or old[1]
+    db.execute("INSERT OR REPLACE INTO sent VALUES (?,?,?,?)", [key, header, body, captured])
+    return not old or (header, body) != old[:2]
+
+
 def publish_bronze(settings):
     path = Path(settings["outbox"])
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     files = [(source, file) for source, paths in bronze_snapshots(fingerprint_cache=_FINGERPRINT_CACHE).items() for file in paths]
+    extra = {file: source for source, file in additional_snapshots(settings)}
+    files.extend((source, file) for file, source in extra.items())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = duckdb.connect(str(path.with_suffix(".duckdb")))
+    db.execute("""CREATE TABLE IF NOT EXISTS sent(article_key VARCHAR PRIMARY KEY,
+                header VARCHAR,body VARCHAR,captured TIMESTAMPTZ)""")
     # Historical capture first; RSS snapshots can then update the same URL.
-    files.sort(key=lambda item: (not item[1].name.startswith("history_"), item[1].name, item[0]))
+    files.sort(key=lambda item: (not (item[1] in extra or item[1].name.startswith("history_")), item[1].name, item[0]))
     stats = dict(snapshots=0, messages=0, skipped_snapshots=0)
     client = None
     metadata_changed = False
     try:
         for source, file in files:
             identity = source + "/" + file.name
+            if file in extra:
+                identity = file.relative_to(settings.get("bronze", DATA_BRONZE_DIR)).as_posix()
             stamp = file.stat()
             previous = state.get(identity, {})
             if previous.get("size") == stamp.st_size and previous.get("mtime_ns") == stamp.st_mtime_ns:
@@ -63,11 +109,22 @@ def publish_bronze(settings):
             frame = pl.read_parquet(BytesIO(raw_bytes))
             if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
                 raise RuntimeError(f"Bronze changed during reading; retry later: {file}")
+            db.execute("BEGIN")
             pending = []
             for index, row in enumerate(frame.iter_rows(named=True)):
-                row["source"] = source
+                if file in extra:
+                    row["source"] = row.get("source") or row.get("source_domain") or source
+                    row["link"] = row.get("link") or row.get("url")
+                    row["pub_date"] = row.get("pub_date") or row.get("published_at")
+                    row["description"] = row.get("description") or ""
+                    if file.name == "bodies.parquet" and not row.get("content"):
+                        continue
+                else:
+                    row["source"] = source
                 envelope = {"schema_version": 1, "article": row, "bronze_reference": identity + f":{index}",
                             "bronze_sha256": digest, "sent_at": datetime.now(timezone.utc).isoformat()}
+                if not changed_version(db, row, envelope):
+                    continue
                 pending.append(client.send(settings["topic"], value=envelope))
                 if len(pending) >= 512:
                     for future in pending:
@@ -77,13 +134,15 @@ def publish_bronze(settings):
             for future in pending:
                 future.get(timeout=120)
             client.flush(timeout=120)
-            state[identity] = {"sha256": digest, "rows": frame.height,
+            db.execute("COMMIT")
+            state[identity] = {"source": source, "sha256": digest, "rows": frame.height,
                                "size": stamp.st_size, "mtime_ns": stamp.st_mtime_ns,
                                "acknowledged_at": datetime.now(timezone.utc).isoformat()}
             atomic_json(path, state)
             stats["snapshots"] += 1
             print(f"[A2 Bronze->Kafka] {identity} total_sent={stats['messages']}", flush=True)
     finally:
+        db.close()
         if client:
             client.close(timeout=15)
     if metadata_changed:

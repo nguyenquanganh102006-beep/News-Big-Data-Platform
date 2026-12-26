@@ -171,16 +171,14 @@ class A2Tests(unittest.TestCase):
         self.assertEqual(saved["content"], "Original body")
 
     def test_stream_publishes_before_scheduled_batch_then_batch_catches_up(self):
-        config = MatchConfig(radius_hours=24, semantic_model=None)
         runtime = Runtime.__new__(Runtime)
         runtime.state, runtime.batch_seconds, runtime.enrich = self.state, 900, False
         runtime.last_batch, runtime.annotations, runtime.stats = 0, {}, {}
         runtime.settings = {"run_id": "test", "topic": "test", "silver": str(self.root / "silver"),
                             "stream": str(self.root / "stream.duckdb"), "canonical": str(self.root / "canonical.duckdb")}
         runtime.heartbeat = lambda *a, **k: None
-        with patch("a2.runtime.HOME", self.root / "artifacts"), patch("a2.publish.DATA_ARTIFACTS_DIR", self.root / "artifacts"), \
-             patch("a2.runtime.stream_projection", side_effect=lambda p, f, d: stream_projection(p, f, d, config)), \
-             patch("a2.runtime.canonical_projection", side_effect=lambda p, d: canonical_projection(p, d, config)):
+        runtime.settings["semantic_model"] = None
+        with patch("a2.runtime.HOME", self.root / "artifacts"), patch("a2.publish.DATA_ARTIFACTS_DIR", self.root / "artifacts"):
             self.state.ingest([record()])
             runtime.materialize(True)
             self.state.ingest([record(1, link="https://tuoitre.vn/a2-next.htm",

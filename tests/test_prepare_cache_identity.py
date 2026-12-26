@@ -2,19 +2,28 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import json
+from types import SimpleNamespace
 import polars as pl
+from a2.state import State
 from a2.processing import prepare
 from events.adapter import fingerprint, json_text
-from benchmark.roles.processor_check import input_frame
 
 
 class PrepareCacheIdentityTests(unittest.TestCase):
     def test_reopened_cache_preserves_exact_payload_and_repository_fingerprint(self):
-        raw = pl.DataFrame([dict(source='vnexpress', title='Hai xe tải va chạm tại Hà Nội, một người chết',
+        article = dict(source='vnexpress', title='Hai xe tải va chạm tại Hà Nội, một người chết',
                                 description='Vụ tai nạn xảy ra sáng nay trên đường Nguyễn Trãi.', content='',
-                                link='https://vnexpress.net/cache-contract-123.html', pub_date='2026-11-30T03:05:06+00:00')])
-        frame = input_frame(raw, 'isolated-cache-regression')
+                                link='https://vnexpress.net/cache-contract-123.html', pub_date='2026-11-30T03:05:06+00:00')
+        envelope = dict(article=article, bronze_reference='isolated-cache-regression')
+        record = SimpleNamespace(topic='test', partition=0, offset=0, value=json.dumps(envelope).encode())
         with TemporaryDirectory() as directory:
+            state = State(Path(directory) / 'journal.duckdb')
+            try:
+                self.assertEqual(state.ingest([record])['inserted'], 1)
+                frame = state.frame()
+            finally:
+                state.close()
             fresh, _ = prepare(frame, Path(directory), enrich=False)
             # prepare reads Parquet/version from disk on each call; this is the
             # same cache-reopening path used after the owner process restarts.

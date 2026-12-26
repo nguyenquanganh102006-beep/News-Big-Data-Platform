@@ -9,17 +9,17 @@ import signal
 import time
 
 from kafka import KafkaConsumer, TopicPartition
-import polars as pl
+
 
 from config import RSS_SOURCES
 from crawlers.rss_crawler import crawl_rss_sources
 from events.locking import writer_lock
-from .config import current, HOME, BOOTSTRAP, atomic_json
+from .config import current, HOME, BOOTSTRAP, atomic_json, BATCH_SECONDS, CRAWL_SECONDS, SCAN_SECONDS
 from .producer import ensure_topic, publish_bronze
 from .state import State
-from .processing import prepare, review_annotations, version
-from .projection import stream_projection, canonical_projection
-from .publish import publish
+from .processing import review_annotations, version
+from .windows import stream_changes, batch_changes
+from .serving import publish_live, reset_overlay
 
 STOP = HOME / "stop.request"
 STATUS = HOME / "live_status.json"
@@ -48,8 +48,15 @@ def crawl_once():
 
 
 class Runtime:
-    def __init__(self, settings, batch_seconds=900, enrich=True):
+    def __init__(self, settings, batch_seconds=BATCH_SECONDS, enrich=True):
         self.settings, self.batch_seconds, self.enrich = settings, batch_seconds, enrich
+        if settings.get("layout") != 2:
+            raise RuntimeError("Legacy A2 generation preserved. Start a new one with --rebuild --history")
+        self.version = version()
+        stamp = Path(settings["silver"]) / "processing_version.json"
+        if stamp.exists() and json.loads(stamp.read_text())["version"] != self.version:
+            raise RuntimeError("Processing version changed. Use --rebuild --history")
+        atomic_json(stamp, {"version": self.version})
         ensure_topic(settings["topic"])
         self.state = State(settings["state"])
         self.consumer = KafkaConsumer(bootstrap_servers=BOOTSTRAP, group_id=settings["group"],
@@ -67,13 +74,9 @@ class Runtime:
             self.consumer.seek(self.tp, 0)
             self.last_ack = 0
         self.annotations = review_annotations()
-        self.last_batch = 0.0
+        self.last_batch = time.monotonic()
         previous = HOME / settings["run_id"] / "materialization.json"
         self.stats = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
-        stamp_file = Path(settings["silver"]) / "processing_version.json"
-        if not stamp_file.exists() or json.loads(stamp_file.read_text())["version"] != version():
-            for key in ("stream_revision", "batch_revision", "published_revision"):
-                self.state.mark(key, -1)
         self.heartbeat("starting")
 
     def heartbeat(self, phase, **extra):
@@ -88,48 +91,41 @@ class Runtime:
     def outbox(self):
         self.heartbeat("publishing_bronze")
         result = publish_bronze(self.settings)
-        inventory = json.loads(Path(self.settings["outbox"]).read_text(encoding="utf-8"))
+        path = Path(self.settings["outbox"])
+        inventory = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         self.stats["bronze_inventory"] = {"records": sum(row["rows"] for row in inventory.values()),
-                                         "snapshots": len(inventory), "sources": len({key.split('/')[0] for key in inventory})}
+                                         "snapshots": len(inventory), "sources": len({row.get("source", key.split("/")[0]) for key, row in inventory.items()})}
         return result
 
     def materialize(self, force_batch=False):
         revision = self.state.meta("revision")
-        cache = Path(self.settings["silver"]) / "catalog.parquet"
-        stream_changed = self.state.meta("stream_revision") != revision or not cache.exists()
-        due = force_batch or time.monotonic() - self.last_batch >= self.batch_seconds or not Path(self.settings["canonical"]).exists()
-        if (not stream_changed and self.state.meta("published_revision") == revision
-                and not (due and self.state.meta("batch_revision") != revision)):
-            if due:
-                self.last_batch = time.monotonic()
+        if not revision:
             return None
-        if stream_changed:
-            self.heartbeat("dedup_filter_extract", target_revision=revision)
-            frame = self.state.frame()
-            if frame.is_empty():
-                return None
-            catalog, paths = prepare(frame, self.settings["silver"], self.annotations, self.enrich)
-            self.heartbeat("stream_matching", target_revision=revision)
-            self.stats["stream"] = stream_projection(paths, catalog, self.settings["stream"])
-            atomic_json(HOME / self.settings["run_id"] / "materialization.json", self.stats)
-            self.state.mark("stream_revision", revision)
-        else:
-            catalog = pl.read_parquet(cache)
-            paths = {source: Path(self.settings["silver"]) / "accidents" / f"{source}.parquet"
-                     for source in catalog['source'].unique().to_list()}
-        batch_changed = due and self.state.meta("batch_revision") != revision
-        if batch_changed:
-            self.heartbeat("batch_matching", target_revision=revision)
-            self.stats["batch"] = canonical_projection(paths, self.settings["canonical"])
-            atomic_json(HOME / self.settings["run_id"] / "materialization.json", self.stats)
-            self.state.mark("batch_revision", revision)
-        if due:
+        if not hasattr(self, "version"):
+            self.version = version()
+        state = self.state
+        serving = Path(self.settings["canonical"]).with_name("merged.duckdb")
+        if state.meta("stream_revision") != revision:
+            state.mark("published_revision", -1)
+            stream_changes(self, serving)
+            state.mark("stream_revision", revision)
+        due = force_batch or time.monotonic() - self.last_batch >= self.batch_seconds
+        if (due and state.meta("batch_revision") != revision) or state.meta("reset_overlay"):
+            if state.db.execute("SELECT 1 FROM processing_state WHERE batch_dirty AND published_at<=now() LIMIT 1").fetchone():
+                state.mark("published_revision", -1)
+                state.mark("reset_overlay", 1)
+                batch_changes(self)
+            if state.meta("reset_overlay"):
+                pending = reset_overlay(self, serving)
+                if not pending:
+                    state.mark("batch_revision", revision)
+                state.mark("reset_overlay", 0)
             self.last_batch = time.monotonic()
-        atomic_json(HOME / self.settings["run_id"] / "materialization.json", self.stats)
-        if stream_changed or batch_changed or self.state.meta("published_revision") != revision:
+        if state.meta("published_revision") != revision:
             self.heartbeat("publishing_dashboard")
-            metadata = publish(self.settings, catalog, self.state.counts(), self.stats, revision, self.state.meta("batch_revision"))
-            self.state.mark("published_revision", revision)
+            atomic_json(HOME / self.settings["run_id"] / "materialization.json", self.stats)
+            metadata = publish_live(self, serving)
+            state.mark("published_revision", revision)
             return metadata
         return None
 
@@ -168,19 +164,6 @@ class Runtime:
             self.last_ack = self.consumer.position(self.tp)
         self.heartbeat("running", kafka_committed=self.last_ack)
 
-    def warm_models(self):
-        from events.run import load_silver_articles
-        from events.similarity import TextModel
-        from config import MatchConfig
-        paths = {source: Path(self.settings["silver"]) / "accidents" / f"{source}.parquet" for source in RSS_SOURCES}
-        if not all(path.exists() for path in paths.values()):
-            return
-        self.heartbeat("warming_matching")
-        articles = load_silver_articles(paths)
-        config = MatchConfig()
-        TextModel([article["text"] for article in articles], semantic_model=config.semantic_model,
-                  cache_dir=config.semantic_cache_dir)
-
     def close(self):
         self.heartbeat("stopped")
         self.consumer.close()
@@ -194,9 +177,9 @@ def main():
     parser.add_argument("--crawl-once", action="store_true")
     parser.add_argument("--once", action="store_true", help="Drain/publish and exit instead of running the continuous service")
     parser.add_argument("--stop", action="store_true", help="Request graceful shutdown of the current A2 service")
-    parser.add_argument("--crawl-seconds", type=int, default=300)
-    parser.add_argument("--scan-seconds", type=int, default=5)
-    parser.add_argument("--batch-seconds", type=int, default=900)
+    parser.add_argument("--crawl-seconds", type=int, default=CRAWL_SECONDS)
+    parser.add_argument("--scan-seconds", type=int, default=SCAN_SECONDS)
+    parser.add_argument("--batch-seconds", type=int, default=BATCH_SECONDS)
     parser.add_argument("--no-network-enrichment", action="store_true")
     args = parser.parse_args()
     if min(args.crawl_seconds, args.scan_seconds, args.batch_seconds) < 1:
@@ -209,6 +192,7 @@ def main():
     with writer_lock(HOME / "runtime"):
         STOP.unlink(missing_ok=True)
         settings = current(args.rebuild)
+        settings["history"] = args.history or args.rebuild
         runtime = Runtime(settings, args.batch_seconds, not args.no_network_enrichment)
         stopping = False
         def stop(*_):
@@ -218,8 +202,10 @@ def main():
             signal.signal(sig, stop)
         progress = {"run_id": settings["run_id"], "settings": settings, "started_at": datetime.now(timezone.utc).isoformat()}
         try:
+            if runtime.state.meta("published_revision") == -1 and runtime.state.meta("stream_revision") > 0:
+                runtime.materialize(False)
             progress["history_producer"] = runtime.outbox()
-            progress["history"] = runtime.drain(True)
+            progress["history"] = runtime.drain(args.once or settings["history"])
             atomic_json(HOME / "last_run.json", progress)
             if args.crawl_once:
                 runtime.heartbeat("crawling_new")
@@ -233,7 +219,6 @@ def main():
                 atomic_json(HOME / "last_run.json", progress)
                 print(json.dumps(progress, ensure_ascii=False, default=str), flush=True)
                 return
-            runtime.warm_models()
             last_scan = last_crawl = time.monotonic()
             # Slow RSS sites must not block Kafka consumption or the batch clock.
             with ThreadPoolExecutor(max_workers=1) as crawl_pool:
