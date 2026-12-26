@@ -73,8 +73,10 @@ class BilingualPublicationTests(unittest.TestCase):
             with patch('config.DATA_DIR',str(root)):
                 app=AppTest.from_file(str(Path('src/dashboard/app.py').resolve()),default_timeout=30).run()
                 self.assertFalse(app.exception)
-                self.assertEqual(app.metric[0].value,'1')
-                self.assertEqual(app.metric[4].value,'0')
+                totals = [m.value for m in app.metric if m.label == 'Vụ tai nạn đã ghi nhận']
+                self.assertEqual(totals, ['1', '0'])  # All days, then today.
+                self.assertEqual(next(m.value for m in app.metric if m.label == 'Quốc gia'), '1')
+                self.assertEqual(next(m.value for m in app.metric if m.label.startswith('Tỉnh/bang')), '1')
                 self.assertTrue(any(v.label=='Quốc gia' for v in app.multiselect))
                 language=next(v for v in app.multiselect if v.label=='Ngôn ngữ nguồn tin')
                 language.set_value(['vi']).run()

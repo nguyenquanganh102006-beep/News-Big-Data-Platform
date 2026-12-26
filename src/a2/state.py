@@ -27,7 +27,9 @@ def observed_at(raw, envelope):
         if match:
             from datetime import datetime
             value = datetime.strptime(match.group(1), "%Y%m%d_%H%M%S")
-    return parse_rss_date(value or raw.get("pub_date"))
+    # Publication can move backwards in a correction. Without capture metadata
+    # use Kafka order instead of treating the new publication date as a stale crawl.
+    return parse_rss_date(value)
 
 
 class State:
@@ -51,6 +53,8 @@ class State:
             CREATE TABLE IF NOT EXISTS runtime_meta(key VARCHAR PRIMARY KEY,value BIGINT NOT NULL);
             INSERT INTO runtime_meta VALUES ('revision',0),('reset_overlay',0),('stream_revision',-1),('batch_revision',-1),('published_revision',-1)
             ON CONFLICT DO NOTHING;""")
+        self.db.execute("ALTER TABLE processing_state ADD COLUMN IF NOT EXISTS duplicate_of VARCHAR")
+        self.db.execute("ALTER TABLE processing_state ADD COLUMN IF NOT EXISTS revisit BOOLEAN DEFAULT false")
         self.db.execute("ALTER TABLE kafka_messages ADD COLUMN IF NOT EXISTS message_fingerprint VARCHAR")
 
     def meta(self, key):
@@ -120,8 +124,10 @@ class State:
                             [key, json_text(row), digest, envelope["bronze_reference"]])
                         self.db.execute("""INSERT INTO processing_state(article_key, published_at, source)
                             VALUES (?, ?, ?) ON CONFLICT(article_key) DO UPDATE SET
-                            published_at=excluded.published_at, stream_dirty=true, batch_dirty=true""",
+                            published_at=excluded.published_at, stream_dirty=true, batch_dirty=true, revisit=false""",
                             [key, row["pub_date"], row["source"]])
+                        if old:
+                            self.db.execute("UPDATE processing_state SET batch_dirty=true WHERE duplicate_of=?", [key])
                         revision += 1
                 except (ValueError, TypeError, KeyError) as failure:
                     status, error = "quarantined", str(failure)

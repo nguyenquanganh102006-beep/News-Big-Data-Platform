@@ -1,3 +1,5 @@
+> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 hiện hành](a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
+
 # Flow
 
 ## Luồng chính

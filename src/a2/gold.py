@@ -1,6 +1,8 @@
 ﻿"""Windowed event updates shared by the two A2 paths."""
 import json
 import re
+from functools import lru_cache
+from uuid import uuid4
 
 import duckdb
 import polars as pl
@@ -8,6 +10,7 @@ import polars as pl
 from batch.repository import CanonicalRepository
 from config import MatchConfig
 from events.adapter import prepare_article
+from .metrics import stage
 from events.repository import DDL
 from events.service import MatchingService
 from events.similarity import TextModel
@@ -50,6 +53,23 @@ def provisional_peers(path, keys, hours):
     return peers
 
 
+@lru_cache(maxsize=32)
+def text_model(corpus, semantic_model, cache_dir):
+    # Same exact texts, encoder and model path only. Never expand the TF-IDF corpus.
+    return TextModel(corpus, semantic_model=semantic_model, cache_dir=cache_dir)
+
+
+def reconcile_decision(decision, shared_events):
+    """An overlapping article is a hint, never an override of MatchingService."""
+    if not shared_events or decision["decision"] == "needs_review":
+        return decision
+    if decision["decision"] == "matched" and shared_events == {decision["event_id"]}:
+        return decision
+    return dict(decision, decision="needs_review", event_id=None,
+                reasons=[*decision["reasons"], "unconfirmed_shared_event"],
+                shared_events=sorted(shared_events))
+
+
 def match(repo, incoming, hours, settings, peers):
     config = MatchConfig(radius_hours=hours, followup_radius_hours=hours,
                          **({"semantic_model": settings["semantic_model"]} if "semantic_model" in settings else {}))
@@ -58,36 +78,40 @@ def match(repo, incoming, hours, settings, peers):
     members = Members(repo)
     touched = set()
     for article in sorted(incoming, key=lambda a: (a["published_at"], a["article_key"])):
-        repo.insert_article(article)
+        with stage("gold_write"):
+            repo.insert_article(article)
         members[article["article_key"]] = article
         candidates = [] if article["reasons"] else repo.find_candidates(article, config, members)
         texts = [m["text"] for c in candidates for m in c["members"]]
         if texts:
             texts.append(article["text"])
-        model = TextModel(texts, semantic_model=config.semantic_model, cache_dir=config.semantic_cache_dir)
+        with stage("text_model", 1):
+            model = text_model(tuple(sorted(set(texts))), config.semantic_model, config.semantic_cache_dir)
         decision = service.decide(article, Selection(candidates), members, model)
         shared = peers.get(article["article_key"])
-        if shared and decision["decision"] == "new_event":
+        if shared:
             links = repo.connection.execute(
                 "SELECT DISTINCT event_id FROM event_articles WHERE article_key IN (SELECT unnest(?))",
                 [shared]).fetchall()
-            if len(links) == 1:
-                decision.update(decision="matched", event_id=links[0][0], reconciliation="shared_article")
-        if decision["decision"] == "needs_review":
-            repo.save_review(article, decision)
-        else:
-            touched.add(repo.save_assignment(article, decision, service.config_id, model.fingerprint))
-    for event_id in touched:
-        repo.refresh_event(event_id, members)
+            decision = reconcile_decision(decision, {row[0] for row in links})
+        with stage("gold_write"):
+            if decision["decision"] == "needs_review":
+                repo.save_review(article, decision)
+            else:
+                touched.add(repo.save_assignment(article, decision, service.config_id, model.fingerprint))
+    with stage("aggregation", len(touched)):
+        for event_id in touched:
+            repo.refresh_event(event_id, members)
 
 
-def apply_gold(path, frame, hours, settings, *, provisional=False, reconcile=False, overlay=False):
+def apply_gold(path, frame, hours, settings, *, provisional=False, reconcile=False, overlay=False, revisit=False):
     repo = (ProvisionalRepository if provisional else CanonicalRepository)(path)
     db = repo.connection
     try:
         # Fresh A2 stores only. DuckDB immediate FK checks prevent replacing a
         # linked group atomically. Keep PK/unique checks and verify links at commit.
         db.execute(re.sub(r" REFERENCES \w+\(\w+\)", "", DDL))
+        db.execute("CREATE TABLE IF NOT EXISTS a2_content(token VARCHAR)")
         db.execute("BEGIN")
         try:
             selected = frame.filter((pl.col("accident_label") == "accident") & ~pl.col("is_duplicate"))
@@ -96,12 +120,21 @@ def apply_gold(path, frame, hours, settings, *, provisional=False, reconcile=Fal
             keys = frame["article_key"].to_list()
             old = db.execute("SELECT article_key,input_fingerprint FROM articles "
                              "WHERE article_key IN (SELECT unnest(?))", [keys]).fetchall()
-            changed = []
-            for key, digest in old:
-                if not reconcile and key in incoming and incoming[key]["input_fingerprint"] == digest:
+            # Only re-evaluate unchanged articles if an earlier candidate
+            # was added/changed in their search area, or a late day changed.
+            same = {k for k, digest in old if k in incoming and incoming[k]["input_fingerprint"] == digest}
+            earliest = {}
+            if reconcile:
+                for key in incoming.keys() - same:
+                    item = incoming[key]
+                    place, stamp = item["province"], item["published_at"]
+                    earliest[place] = min(stamp, earliest.get(place, stamp))
+            for key in same:
+                article = incoming[key]
+                stamp = earliest.get(article["province"])
+                if not revisit and (stamp is None or stamp > article["published_at"]):
                     del incoming[key]
-                else:
-                    changed.append(key)
+            changed = [key for key, _ in old if key not in same or key in incoming]
             if changed:
                 # Keep historical anchors and links outside the update. Only a
                 # removed anchor requires re-evaluating the surviving members.
@@ -121,9 +154,14 @@ def apply_gold(path, frame, hours, settings, *, provisional=False, reconcile=Fal
                 db.execute("DELETE FROM accident_events WHERE event_id IN (SELECT event_id FROM affected WHERE reanchor)")
                 survivors = Members(repo)
                 for (event_id,) in db.execute("SELECT event_id FROM affected WHERE NOT reanchor").fetchall():
-                    repo.refresh_event(event_id, survivors)
+                    with stage("aggregation", 1):
+                        repo.refresh_event(event_id, survivors)
             peers = provisional_peers(settings["stream"], incoming, hours) if overlay and incoming else {}
-            match(repo, incoming.values(), hours, settings, peers)
+            with stage("matching", len(incoming)):
+                match(repo, incoming.values(), hours, settings, peers)
+            if changed or incoming:
+                db.execute("DELETE FROM a2_content")
+                db.execute("INSERT INTO a2_content VALUES (?)", [uuid4().hex])
             counts = repo.counts()
             if (counts["articles"] != counts["event_articles"] + counts["pending_reviews"]
                     or db.execute("""SELECT 1 FROM event_articles l LEFT JOIN articles a USING(article_key)

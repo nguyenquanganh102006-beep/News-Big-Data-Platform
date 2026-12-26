@@ -17,6 +17,26 @@ from a2.config import atomic_json as save_json
 
 
 class HistoryTests(unittest.TestCase):
+    def test_inventory_without_dashboard_catalog_preserves_crawler_checkpoint(self):
+        import history_inventory as inventory
+        import polars as pl
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            bronze = root / "data/bronze/history_2026/example.com"
+            bronze.mkdir(parents=True)
+            archive = root / "data_artifacts"
+            home = archive / "history_500k"
+            home.mkdir(parents=True)
+            progress = home / "progress.json"
+            progress.write_text('{"saved":42}')
+            save_json(archive / "dashboard_current.json", {"path": "snapshots/a2", "serving": "merged"})
+            pl.DataFrame({"title": ["A"], "link": ["https://example.com/article"]}).write_parquet(bronze/"old.parquet")
+            pl.DataFrame({"title": ["B"], "link": ["https://example.com/new"]}).write_parquet(bronze/"backfill500k_X.parquet")
+            with patch.multiple(inventory, ROOT=root, HOME=home, BRONZE=root/"data/bronze"):
+                inventory.inventory()
+            self.assertEqual((home/"existing_articles.bin").read_bytes(), inventory.key("https://example.com/article"))
+            self.assertEqual(progress.read_text(), '{"saved":42}')
+
     def test_resource_and_cross_publisher_boundaries(self):
         self.assertEqual(invalid_history_url('https://example.com/photo.jpg','example.com'),'non_article_resource')
         self.assertEqual(invalid_history_url('https://example.com/photo.jfif','example.com'),'non_article_resource')

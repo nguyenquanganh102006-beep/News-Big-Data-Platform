@@ -2,6 +2,8 @@
 
 Streaming đưa tin mới lên dashboard ngay sau khi xử lý. Batch kiểm tra lại nội dung và cách ghép sự kiện mỗi 15 phút khi có thay đổi. Ví dụ, hai báo đăng cùng một bản tin cách nhau 6 giờ có thể tạo hai vụ tạm. Batch có thể loại một bản sao hoặc ghép hai bài vào cùng vụ dựa trên bằng chứng. Hai bài cùng nêu 2 người chết không làm tổng tăng thành 4.
 
+> [Hợp đồng dữ liệu, cách phục hồi và kiểm thử trên phiên bản hiện tại](a2_baseline_final.md)
+
 ## Sơ đồ vận hành
 
 ```mermaid
@@ -59,7 +61,7 @@ Batch dùng chung đầu vào đã chuẩn hóa với consumer. Nếu Kafka ng�
 
 Một tiến trình giữ khóa ghi. Producer đánh dấu phiên bản sau ACK. Consumer ghi offset và thay đổi bài trong cùng giao dịch journal. Hai cờ chờ xử lý độc lập được xóa sau khi ghi partition và Gold thành công. Kafka chỉ được commit sau khi xuất bản thành công cho lượt đó. Nếu dừng giữa chừng, chạy lại cùng thế hệ để phát lại an toàn. Offset cũ mang nội dung khác sẽ bị chặn. Bài lỗi định dạng được giữ trong journal để kiểm tra.
 
-Serving áp dụng thay đổi mới lên nền Canonical bằng cửa sổ 4 giờ. Nếu hai nhánh chọn bài neo khác nhau, liên kết Provisional với một nhóm đã xác nhận được dùng để nhận diện cùng vụ qua bài chung. Khi Batch xong, Serving lấy lại nền Canonical và áp dụng phần còn chờ. Dashboard đọc một kho duy nhất. Con trỏ chỉ đổi sau khi bản sao đã đóng và manifest đã ghi xong.
+Serving áp dụng thay đổi mới lên nền Canonical bằng cửa sổ 4 giờ. Một bài chung chỉ là dấu hiệu để đối chiếu. Nếu MatchingService không xác nhận đúng sự kiện trong cửa sổ hoặc có mâu thuẫn, Serving chuyển bài sang hàng chờ xem xét. Khi Batch xong, Serving lấy lại nền Canonical và áp dụng phần còn chờ. Dashboard đọc một kho duy nhất. Con trỏ chỉ đổi sau khi bản sao đã đóng và manifest đã ghi xong.
 
 ## Vận hành trên PowerShell
 
@@ -96,17 +98,4 @@ $env:PYTHONPATH = 'src;tests'
 
 Kiểm thử Kafka thật dùng broker riêng trên 127.0.0.1 cổng 39092, đặt `KAFKA_BOOTSTRAP_SERVERS=127.0.0.1:39092` và `A2_TEST_KAFKA=1` trước khi chạy. Dữ liệu kiểm thử nằm trong thư mục tạm, tắt embedding và tải thân bài cho các ca A2 gia tăng.
 
-Silver thay từng file ngày bị tác động. Snapshot dashboard vẫn sao chép file Gold hợp nhất khi công bố, nên cần theo dõi dung lượng. Các thế hệ cũ được giữ lại. Hai nhánh dùng chung một tiến trình nên Batch dài có thể làm chậm lượt nhận tin tiếp theo. Chưa đo hiệu năng với một triệu bài.
-
-### Kết quả ngày 26/12/2026
-
-Đã chạy 126 kiểm thử, 121 đạt, 5 bỏ qua do cần Redis của luồng cũ. Cả 7 ca trong `test_a2_incremental.py` đều đạt, gồm Kafka thật trên broker riêng, khởi động lại, phát lại, lỗi giữa lúc công bố, lỗi khi chuyển nền Batch, thay đổi ngày đăng, rút bài, kiểm tra biên 4 giờ và 72 giờ, giữ lịch sử và tránh cộng trùng thương vong. Chưa chạy trên bộ dữ liệu sản xuất.
-
-### Các file thay đổi
-
-- `src/a2/config.py`, `producer.py`, `state.py`, `runtime.py` quản lý lịch, phiên bản đầu vào, checkpoint và thứ tự xử lý.
-- `src/a2/processing.py`, `windows.py`, `gold.py`, `serving.py` tách nghiệp vụ chung, Silver theo ngày, ghép sự kiện và công bố.
-- `src/events/repository.py` cho phép đọc theo khóa và giới hạn thời gian thành viên.
-- `src/dashboard/accidents.py` và `src/dashboard/data.py` nhận diện kho hợp nhất.
-- `tests/test_a2.py`, `tests/test_a2_incremental.py` kiểm tra lịch chạy và phục hồi.
-- `docs/a2_live_pipeline.md` mô tả kiến trúc và vận hành. `scripts/crawl_history_500k.py` là script crawl độc lập đã tăng mục tiêu lên một triệu.
+Silver thay các file ngày có thay đổi. Dashboard dùng lại file Gold bất biến nếu chỉ số liệu ngoài Gold thay đổi và hệ thống file hỗ trợ hard link. Hai nhánh dùng chung tiến trình. Xem [kết quả đo và giới hạn](a2_baseline_final.md) để biết chi tiết.

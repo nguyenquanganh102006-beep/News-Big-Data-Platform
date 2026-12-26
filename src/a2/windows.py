@@ -11,6 +11,7 @@ from preprocessors.history_dedup import history_duplicates
 
 from .config import BATCH_HOURS, STREAM_HOURS
 from .gold import apply_gold
+from .metrics import stage
 from .processing import process_rows
 
 
@@ -45,7 +46,23 @@ def silver_rows(runtime, start, end, branch, *, context=None):
             frame = frame.with_columns(pl.Series("content", [
                 cached.get(key, {}).get("content") or body for key, body in frame.select("article_key", "content").iter_rows()
             ], dtype=pl.String))
-        tagged = history_duplicates(frame).filter(pl.col("published_at") >= start)
+        with stage("content_dedup", frame.height):
+            tagged = history_duplicates(frame).filter(pl.col("published_at") >= start)
+            # Preserve already verified copies whose original has aged out of
+            # this run. A changed article or changed original invalidates the link.
+            prior = db.execute("""SELECT p.article_key, p.duplicate_of FROM processing_state p
+                JOIN processing_state a ON p.duplicate_of=a.article_key
+                WHERE p.published_at>=? AND p.published_at<? AND a.published_at<?
+                AND (NOT p.batch_dirty OR p.revisit) AND NOT a.batch_dirty AND NOT a.duplicate""",
+                [start, end, context or start]).fetchall()
+            if prior:
+                links = dict(prior)
+                keep = pl.col("article_key").is_in(list(links))
+                tagged = tagged.with_columns(
+                    (keep | pl.col("is_duplicate")).alias("is_duplicate"),
+                    pl.when(keep).then(pl.lit("duplicate")).otherwise(pl.col("duplicate_status")).alias("duplicate_status"),
+                    pl.col("article_key").replace_strict(links, default=pl.col("duplicate_of_article_key"))
+                    .alias("duplicate_of_article_key"))
         # Classification/extraction is independent of the duplicate flag.
         for key, duplicate in tagged.select("article_key", "is_duplicate").iter_rows():
             if key in cached:
@@ -60,18 +77,23 @@ def silver_rows(runtime, start, end, branch, *, context=None):
         path = directory / branch / f"{day}.parquet"
         part = result.filter(pl.col("published_at").dt.date() == day)
         if path.exists():
-            kept = pl.read_parquet(path).join(result.select("article_key"), on="article_key", how="anti")
+            original = pl.read_parquet(path)
+            kept = original.join(result.select("article_key"), on="article_key", how="anti")
             part = pl.concat([kept, part], how="diagonal_relaxed")
-        write_parquet_atomic(part, path)
+            if not stream and original.sort("article_key").equals(part.sort("article_key")):
+                continue
+        with stage("silver_write", part.height):
+            write_parquet_atomic(part, path)
     return result
 
 
 def checkpoint(db, branch, rows, late=False):
     # Mark only after Silver and all affected DuckDB stores have committed.
-    db.register("completed_rows", rows.select("article_key", "accident_label", "is_duplicate").to_arrow())
+    db.register("completed_rows", rows.select("article_key", "accident_label", "is_duplicate", "duplicate_of_article_key").to_arrow())
+    link = "duplicate_of=r.duplicate_of_article_key, revisit=false," if branch == "batch" else ""
     try:
         db.execute(f"""UPDATE processing_state AS p SET {branch}_dirty=false, {branch}_at=p.published_at,
-            label=r.accident_label, duplicate=r.is_duplicate, late=?
+            label=r.accident_label, duplicate=r.is_duplicate, {link} late=?
             FROM completed_rows r WHERE p.article_key=r.article_key""", [late])
     finally:
         db.unregister("completed_rows")
@@ -88,11 +110,13 @@ def stream_changes(runtime, serving):
     for day in pending_days(db, "stream"):
         runtime.heartbeat("stream_delta", day=str(day))
         rows = silver_rows(runtime, day, day + timedelta(days=1), "stream")
-        counts = apply_gold(runtime.settings["stream"], rows, STREAM_HOURS, runtime.settings, provisional=True)
+        with stage("gold_write", rows.height):
+            counts = apply_gold(runtime.settings["stream"], rows, STREAM_HOURS, runtime.settings, provisional=True)
         runtime.stats["stream"] = {"counts": counts}
         # Apply the same delta against the reconciled baseline, including corrections
         # and withdrawals. A canonical article is never appended a second time.
-        apply_gold(serving, rows, STREAM_HOURS, runtime.settings, overlay=True)
+        with stage("serving", rows.height):
+            apply_gold(serving, rows, STREAM_HOURS, runtime.settings, overlay=True)
         checkpoint(db, "stream", rows)
 
 
@@ -102,16 +126,31 @@ def batch_changes(runtime, now=None):
     cutoff = now - timedelta(hours=BATCH_HOURS)
     # Late/backfill days are separate from the live window. Prior context is
     # read-only and included only for content dedup across midnight.
+    # Late arrivals can precede already materialized articles. Revisit only
+    # populated days whose matching could depend on those arrivals.
+    days = pending_days(db, "batch", cutoff)
+    if days:
+        db.execute("""UPDATE processing_state AS p SET batch_dirty=true, revisit=true
+            FROM (SELECT DISTINCT published_at AS t FROM processing_state
+                  WHERE batch_dirty AND NOT revisit AND label='accident' AND published_at<?) d
+            WHERE NOT p.batch_dirty AND p.label='accident'
+              AND p.published_at BETWEEN d.t AND d.t + ? * INTERVAL '1 hour'""",
+            [cutoff, BATCH_HOURS])
+        days = pending_days(db, "batch", cutoff)
     windows = [(day, min(cutoff, day + timedelta(days=1)), day - timedelta(days=1), True)
-               for day in pending_days(db, "batch", cutoff)]
+               for day in days]
     end = now + timedelta(microseconds=1)
     if db.execute("SELECT 1 FROM processing_state WHERE batch_dirty AND published_at BETWEEN ? AND ? LIMIT 1",
                   [cutoff, now]).fetchone():
-        windows.append((cutoff, end, None, False))
+        windows.append((cutoff, end, cutoff - timedelta(days=1) if days else None, False))
     for start, stop, context, late in windows:
         runtime.heartbeat("backfill" if late else "batch_window", start=str(start), end=str(stop))
         rows = silver_rows(runtime, start, stop, "batch", context=context)
-        counts = apply_gold(runtime.settings["canonical"], rows, BATCH_HOURS, runtime.settings, reconcile=True)
+        revisit = db.execute("SELECT 1 FROM processing_state WHERE revisit AND published_at>=? AND published_at<? LIMIT 1",
+                             [start, stop]).fetchone()
+        with stage("gold_write", rows.height):
+            counts = apply_gold(runtime.settings["canonical"], rows, BATCH_HOURS, runtime.settings,
+                                reconcile=True, revisit=bool(revisit))
         runtime.stats["batch"] = {"counts": counts, "input": counts["articles"]}
         checkpoint(db, "batch", rows, late)
     return bool(windows)

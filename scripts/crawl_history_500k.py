@@ -16,7 +16,7 @@ from uuid import uuid4
 import feedparser
 from lxml import html
 import polars as pl
-from history_inventory import HOME, BRONZE, key
+from history_inventory import HOME, BRONZE, key, inventory
 from crawl_history_2026 import (sources, UA, fetch, hostname, sitemap, normalize_url,
                                 invalid_history_url, plausible_article, atomic_json, now)
 from events.locking import writer_lock
@@ -235,8 +235,12 @@ def urls(source, year):
 
 def run():
     global known,attempted
-    raw = (HOME/'existing_articles.bin').read_bytes()
-    assert raw and len(raw)%16==0
+    index = HOME/'existing_articles.bin'
+    if not index.exists():
+        inventory()
+    raw = index.read_bytes()
+    if len(raw) % 16:
+        raise ValueError("Truncated URL index. Rebuild it using scripts/history_inventory.py")
     known = {raw[i:i+16] for i in range(0,len(raw),16)}
     del raw
     by_domain,by_year,by_lang = Counter(),Counter(),Counter()

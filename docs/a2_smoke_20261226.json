@@ -1,0 +1,160 @@
+{
+  "sample": {
+    "vi": 256,
+    "en": 256
+  },
+  "sources": 4,
+  "counts": {
+    "bronze": {
+      "records": 512,
+      "snapshots": 1,
+      "sources": 4
+    },
+    "silver": {
+      "records": 512,
+      "sources": 4
+    },
+    "content_dedup": {
+      "input": 512,
+      "duplicates": 0,
+      "retained": 512,
+      "unchecked": 0
+    },
+    "filter": {
+      "records": 512,
+      "accident": 18,
+      "uncertain": 203,
+      "not_accident": 291,
+      "skipped_video": 0
+    },
+    "extraction": {
+      "records": 18
+    },
+    "gold": {
+      "articles": 18,
+      "accident_events": 4,
+      "event_articles": 4,
+      "match_reviews": 14,
+      "unassigned_articles": 14,
+      "pending_reviews": 14,
+      "events": 4,
+      "input": 18
+    },
+    "streaming": {
+      "articles": 18,
+      "accident_events": 4,
+      "event_articles": 4,
+      "match_reviews": 14,
+      "unassigned_articles": 14,
+      "pending_reviews": 14,
+      "events": 4
+    },
+    "kafka": {
+      "articles": 512,
+      "messages": 512,
+      "quarantined": 0
+    }
+  },
+  "metrics": {
+    "elapsed_s": 69.7088,
+    "messages": 512,
+    "changed_articles": 512,
+    "articles_per_second": 7.345,
+    "kafka_lag": 0,
+    "batch_arrivals": 0,
+    "max_batch_wait_ms": 0,
+    "latency_samples": 512,
+    "p50_ms": 60294.02,
+    "p95_ms": 64576.02,
+    "cpu_seconds": 50.703,
+    "cpu_percent": 72.74,
+    "stages": {
+      "bronze_read": {
+        "seconds": 0.021564,
+        "rows": 512
+      },
+      "kafka_producer": {
+        "seconds": 0.829466,
+        "rows": 512
+      },
+      "kafka_consumer": {
+        "seconds": 0.521613,
+        "rows": 512
+      },
+      "normalization": {
+        "seconds": 40.723554,
+        "rows": 1024
+      },
+      "content_dedup": {
+        "seconds": 2.159949,
+        "rows": 512
+      },
+      "filtering": {
+        "seconds": 1.470679,
+        "rows": 512
+      },
+      "extraction": {
+        "seconds": 18.65758,
+        "rows": 18
+      },
+      "matching": {
+        "seconds": 0.147292,
+        "rows": 54
+      },
+      "aggregation": {
+        "seconds": 0.0752,
+        "rows": 12
+      },
+      "silver_write": {
+        "seconds": 0.086244,
+        "rows": 1024
+      },
+      "gold_write": {
+        "seconds": 2.460269,
+        "rows": 1024
+      },
+      "serving": {
+        "seconds": 0.957302,
+        "rows": 512
+      },
+      "publication": {
+        "seconds": 0.462028,
+        "rows": 0
+      },
+      "text_model": {
+        "seconds": 0.000898,
+        "rows": 54
+      }
+    },
+    "gold": {
+      "articles": 18,
+      "accident_events": 4,
+      "event_articles": 4,
+      "match_reviews": 14,
+      "unassigned_articles": 14,
+      "pending_reviews": 14
+    },
+    "snapshot_bytes": 3682304,
+    "batch_seconds": 3.899944,
+    "stream_blocked_ms": 3899.94,
+    "before_batch": {
+      "articles": 18,
+      "accident_events": 4,
+      "event_articles": 4,
+      "match_reviews": 14,
+      "unassigned_articles": 14,
+      "pending_reviews": 14
+    },
+    "after_batch": {
+      "articles": 18,
+      "accident_events": 4,
+      "event_articles": 4,
+      "match_reviews": 14,
+      "unassigned_articles": 14,
+      "pending_reviews": 14,
+      "events": 4,
+      "input": 18
+    },
+    "rss_mb": 678.8
+  }
+}

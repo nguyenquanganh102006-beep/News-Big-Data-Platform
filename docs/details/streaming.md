@@ -1,3 +1,5 @@
+> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 hiện hành](../a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
+
 # 4.1 và 4.2 — Nhận bài báo qua Redis và tạo sự kiện tạm
 
 ## 1. Kết quả chính

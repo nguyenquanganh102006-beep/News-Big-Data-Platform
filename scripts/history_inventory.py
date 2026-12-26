@@ -26,8 +26,15 @@ def inventory():
     with writer_lock(HOME/'inventory'):
         hashes = set()
         art = ROOT/'data_artifacts'
-        current = json.loads((art/'dashboard_current.json').read_bytes())
-        files = [art/current['path']/'articles.parquet', *BRONZE.rglob('*.parquet')]
+        # Bronze is authoritative. A2 merged Gold contains only accidents,
+        # so using its links as the catalog would miss most of the corpus.
+        files = sorted(BRONZE.rglob('*.parquet'))
+        pointer = art/'dashboard_current.json'
+        if pointer.is_file():
+            current = json.loads(pointer.read_bytes())
+            legacy = art/current['path']/'articles.parquet'
+            if legacy.is_file():
+                files.append(legacy)
         for i, file in enumerate(files):
             if file.name.startswith('backfill500k_') or file.name=='discovered.parquet':
                 continue

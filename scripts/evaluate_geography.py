@@ -16,7 +16,8 @@ from events.adapter import prepare_article
 
 def main():
     pointer=json.loads((ROOT/'data_artifacts/dashboard_current.json').read_text(encoding='utf-8'))
-    catalog=pl.read_parquet(ROOT/'data_artifacts'/pointer['path']/'articles.parquet')
+    from a2.serving import published_accidents
+    catalog, database = published_accidents(ROOT/'data_artifacts'/pointer['path'])
     scope=catalog.filter((pl.col('language')=='en') & (pl.col('accident_label')=='accident') & ~pl.col('is_duplicate'))
     home=ROOT/'data_artifacts/geography_review'/datetime.now(timezone.utc).strftime('trial_%Y%m%d_%H%M%S')
     home.mkdir(parents=True)

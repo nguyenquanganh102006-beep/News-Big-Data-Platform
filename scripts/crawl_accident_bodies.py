@@ -133,14 +133,14 @@ def initialize(db):
     pointer=HOME/'input_manifest.json'
     if pointer.exists():return json.loads(pointer.read_text())
     manifest=json.loads((ROOT/'data_artifacts/dashboard_current.json').read_text())
-    catalog=pl.read_parquet(ROOT/'data_artifacts'/manifest['path']/'articles.parquet')
+    from a2.serving import published_accidents
+    catalog, database = published_accidents(ROOT/'data_artifacts'/manifest['path'])
     selected=catalog.filter((pl.col('accident_label')=='accident') & ~pl.col('is_duplicate'))
-    database=ROOT/'data_artifacts'/manifest['path']/'gold/batch/canonical.duckdb'
     with duckdb.connect(str(database),read_only=True) as gold:
         pending={r[0] for r in gold.execute("SELECT article_key FROM canonical_match_reviews WHERE status='pending'").fetchall()}
     for row in selected.iter_rows(named=True):
         if invalid_history_url(row['link']):continue
-        row['pub_date']=row['pub_date'].isoformat() if row.get('pub_date') else None
+        row['pub_date']=str(row['pub_date']) if row.get('pub_date') else None
         priority=0 if row['article_key'] in pending else 1
         existing=len((row.get('content') or '').strip())>=300 and priority!=0
         db.execute('INSERT OR IGNORE INTO queue(article_key,host,priority,payload,status) VALUES (?,?,?,?,?)',

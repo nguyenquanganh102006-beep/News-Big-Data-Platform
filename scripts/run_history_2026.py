@@ -1,4 +1,5 @@
-"""Drain historical Bronze through Kafka; merge saved history, build both Golds.
+"""Legacy only. Use python -m main --history --once for A2.
+Drain historical Bronze through Kafka; merge saved history, build both Golds.
 
 Repeat this command as new immutable crawler shards arrive. Checkpoints acknowledge
 only broker-ACKed shards; Kafka journal commits before offset acknowledgement.
@@ -43,6 +44,9 @@ def main():
         atomic_json(HOME/'progress.json',status)
         if phase!=last_phase or time.monotonic()-last_print>=10:
             print(json.dumps(status,default=str),flush=True);last_print=time.monotonic();last_phase=phase
+    pointer = ROOT/'data_artifacts/dashboard_current.json'
+    if not pointer.exists() or json.loads(pointer.read_bytes()).get("serving") == "merged":
+        raise SystemExit("For A2 run python -m main --history --once")
     original=HOME/'legacy_manifest.json'
     if not original.exists():
         atomic_json(original,json.loads((ROOT/'data_artifacts/dashboard_current.json').read_text(encoding='utf-8')))

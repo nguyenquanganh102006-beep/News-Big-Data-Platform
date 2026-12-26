@@ -19,6 +19,7 @@ from preprocessors.history_dedup import history_duplicates
 from streaming.pipeline import clean_article
 from streaming.message import normalize_article
 from .state import signature
+from .metrics import measured
 from .config import atomic_json
 
 OUTPUT = ["content", "body_fetch_status", "body_fetch_url", "accident_label", "filter_reason", "filter_evidence", "filter_version", "review_override_applied", *EXTRACT_SCHEMA]
@@ -101,7 +102,7 @@ def process_rows(tagged, directory, annotations, enrich, cached):
         if old and old["input_fingerprint"] == row["input_fingerprint"] and old["is_duplicate"] == row["is_duplicate"]:
             row.update({name: old.get(name) for name in OUTPUT})
         else:
-            decision = classify_article(row["title"], row.get("description"), row.get("content"),
+            decision = measured("filtering", classify_article, row["title"], row.get("description"), row.get("content"),
                                          language=source_language(row['source']), link=row.get('link'))
             row.update(accident_label=decision.label, filter_reason=decision.reason,
                        filter_evidence=decision.evidence, filter_version=decision.version,
@@ -120,14 +121,14 @@ def process_rows(tagged, directory, annotations, enrich, cached):
                     directory / "body_cache" / f"{row['source']}.parquet",
                 ).row(0, named=True)
                 if not row["review_override_applied"]:
-                    decision = classify_article(row["title"], row.get("description"), row.get("content"),
+                    decision = measured("filtering", classify_article, row["title"], row.get("description"), row.get("content"),
                                                  language=source_language(row['source']), link=row.get('link'))
                     row.update(accident_label=decision.label, filter_reason=decision.reason,
                                filter_evidence=decision.evidence, filter_version=decision.version)
                 if row.get("body_fetch_status") in ("video_without_body", "cached_video_without_body"):
                     row.update(accident_label="skipped_video", filter_reason="video_without_body")
             if row["accident_label"] == "accident":
-                row = extract_frame(pl.DataFrame([row], infer_schema_length=None)).row(0, named=True)
+                row = measured("extraction", extract_frame, pl.DataFrame([row], infer_schema_length=None)).row(0, named=True)
                 if row["source"] == "vnexpress":
                     vne_new.append(len(results))
             else:
@@ -137,7 +138,7 @@ def process_rows(tagged, directory, annotations, enrich, cached):
     if enrich and vne_new:
         incoming = pl.DataFrame([results[index] for index in vne_new], infer_schema_length=None)
         locations = fetch_vnexpress_locations(incoming)
-        enriched = extract_frame(incoming, locations)
+        enriched = measured("extraction", extract_frame, incoming, locations)
         for index, row in zip(vne_new, enriched.iter_rows(named=True)):
             results[index] = row
     catalog = pl.DataFrame(results, infer_schema_length=None).with_columns(

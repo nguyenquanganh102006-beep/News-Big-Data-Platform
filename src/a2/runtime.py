@@ -19,7 +19,9 @@ from .producer import ensure_topic, publish_bronze
 from .state import State
 from .processing import review_annotations, version
 from .windows import stream_changes, batch_changes
-from .serving import publish_live, reset_overlay
+from .serving import publish_live, reset_overlay, store_counts
+from .metrics import Metrics, operation, stage, observe
+from batch.repository import CanonicalRepository
 
 STOP = HOME / "stop.request"
 STATUS = HOME / "live_status.json"
@@ -75,7 +77,9 @@ class Runtime:
             self.last_ack = 0
         self.annotations = review_annotations()
         self.last_batch = time.monotonic()
-        previous = HOME / settings["run_id"] / "materialization.json"
+        self.home = Path(settings["artifacts"]) / "a2" if "artifacts" in settings else HOME
+        self.metrics = Metrics(self.home / settings["run_id"] / "metrics.json")
+        previous = self.home / settings["run_id"] / "materialization.json"
         self.stats = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
         self.heartbeat("starting")
 
@@ -85,61 +89,109 @@ class Runtime:
                  "topic": self.settings["topic"], "revision": self.state.meta("revision"),
                  "stream_revision": self.state.meta("stream_revision"), "batch_revision": self.state.meta("batch_revision"),
                  "counts": self.state.counts(), **extra}
-        atomic_json(STATUS, value)
+        atomic_json(self.home / "live_status.json" if "artifacts" in self.settings else STATUS, value)
         return value
 
+    @operation
     def outbox(self):
         self.heartbeat("publishing_bronze")
         result = publish_bronze(self.settings)
         path = Path(self.settings["outbox"])
         inventory = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         self.stats["bronze_inventory"] = {"records": sum(row["rows"] for row in inventory.values()),
-                                         "snapshots": len(inventory), "sources": len({row.get("source", key.split("/")[0]) for key, row in inventory.items()})}
+                                         "snapshots": len(inventory), "sources": len({source for key, row in inventory.items()
+                                            for source in row.get("sources", [row.get("source", key.split("/")[0])])})}
         return result
 
-    def materialize(self, force_batch=False):
-        revision = self.state.meta("revision")
+    def publish_pending(self, serving, revision):
+        if self.state.meta("published_revision") == revision:
+            return None
+        self.heartbeat("publishing_dashboard")
+        with stage("publication"):
+            atomic_json(getattr(self, "home", HOME) / self.settings["run_id"] / "materialization.json", self.stats)
+            metadata = publish_live(self, serving)
+            self.state.mark("published_revision", revision)
+        return metadata
+
+    def materialize(self, force_batch=False, *, stream_only=False):
+        state = self.state
+        revision = state.meta("revision")
         if not revision:
             return None
         if not hasattr(self, "version"):
             self.version = version()
-        state = self.state
         serving = Path(self.settings["canonical"]).with_name("merged.duckdb")
         if state.meta("stream_revision") != revision:
             state.mark("published_revision", -1)
             stream_changes(self, serving)
             state.mark("stream_revision", revision)
-        due = force_batch or time.monotonic() - self.last_batch >= self.batch_seconds
-        if (due and state.meta("batch_revision") != revision) or state.meta("reset_overlay"):
-            if state.db.execute("SELECT 1 FROM processing_state WHERE batch_dirty AND published_at<=now() LIMIT 1").fetchone():
-                state.mark("published_revision", -1)
-                state.mark("reset_overlay", 1)
-                batch_changes(self)
-            if state.meta("reset_overlay"):
-                pending = reset_overlay(self, serving)
-                if not pending:
-                    state.mark("batch_revision", revision)
-                state.mark("reset_overlay", 0)
-            self.last_batch = time.monotonic()
-        if state.meta("published_revision") != revision:
-            self.heartbeat("publishing_dashboard")
-            atomic_json(HOME / self.settings["run_id"] / "materialization.json", self.stats)
-            metadata = publish_live(self, serving)
-            state.mark("published_revision", revision)
+        metadata = None
+        if not state.meta("reset_overlay"):
+            metadata = self.publish_pending(serving, revision)
+        if hasattr(self, "metrics"):
+            self.metrics.published()
+        if stream_only and not state.meta("reset_overlay"):
             return metadata
-        return None
+        due = force_batch or time.monotonic() - self.last_batch >= self.batch_seconds
+        if not state.meta("reset_overlay") and (not due or state.meta("batch_revision") == revision):
+            return metadata
+        self.last_batch = time.monotonic()
+        ready = state.db.execute("SELECT 1 FROM processing_state WHERE batch_dirty AND published_at<=now() LIMIT 1").fetchone()
+        if not ready and not state.meta("reset_overlay"):
+            return metadata
+        start = time.perf_counter()
+        wall_start = time.time() * 1000
+        before = store_counts(serving, CanonicalRepository)
+        state.mark("published_revision", -1)
+        state.mark("reset_overlay", 1)
+        if ready:
+            batch_changes(self)
+        with stage("serving"):
+            pending = reset_overlay(self, serving)
+        if not pending:
+            state.mark("batch_revision", revision)
+        state.mark("reset_overlay", 0)
+        metadata = self.publish_pending(serving, revision)
+        seconds = time.perf_counter() - start
+        if hasattr(self, "metrics"):
+            self.metrics.batch_span = (wall_start, time.time() * 1000)
+        observe(batch_seconds=round(seconds, 6), stream_blocked_ms=round(1000*seconds, 2),
+                before_batch=before, after_batch=metadata["pipeline_counts"]["gold"])
+        self.last_batch = time.monotonic()
+        return metadata
 
+    def receive(self, timeout):
+        with stage("kafka_consumer"):
+            messages = self.consumer.poll(timeout_ms=timeout, max_records=512)
+        records = [record for group in messages.values() for record in group]
+        if not records:
+            return None
+        with stage("normalization", len(records)):
+            stats = self.state.ingest(records)
+        if hasattr(self, "metrics"):
+            self.metrics.rows["kafka_consumer"] += len(records)
+            self.metrics.received(records, stats)
+        return stats
+
+    def acknowledge(self):
+        with stage("kafka_consumer"):
+            self.consumer.commit()
+            self.last_ack = self.consumer.position(self.tp)
+
+    def report_lag(self):
+        lag = max(0, self.consumer.end_offsets([self.tp])[self.tp] - self.last_ack)
+        if hasattr(self, "metrics"):
+            self.metrics.save(lag)
+        return lag
+
+    @operation
     def drain(self, force_batch=True):
         target = self.consumer.end_offsets([self.tp])[self.tp]
         totals = {"received": 0, "inserted": 0, "updated": 0, "unchanged": 0, "replayed": 0, "quarantined": 0}
         while self.consumer.position(self.tp) < target:
-            messages = self.consumer.poll(timeout_ms=1000, max_records=512)
-            # Poll can include messages produced after the initial watermark;
-            # process every returned record before committing its position.
-            records = [record for group in messages.values() for record in group]
-            if not records:
+            stats = self.receive(1000)
+            if not stats:
                 continue
-            stats = self.state.ingest(records)
             for key, count in stats.items():
                 totals[key] += count
             self.heartbeat("consuming", kafka_target=target, kafka_position=self.consumer.position(self.tp), batch=stats)
@@ -147,22 +199,26 @@ class Runtime:
         metadata = self.materialize(force_batch)
         # All journal + Silver + provisional projection commits have succeeded.
         # A crash before this point replays Kafka records; the offset ledger is idempotent.
-        self.consumer.commit()
-        self.last_ack = self.consumer.position(self.tp)
-        self.heartbeat("ready", kafka_target=target, kafka_committed=self.last_ack, lag=0)
+        self.acknowledge()
+        self.heartbeat("ready", kafka_target=target, kafka_committed=self.last_ack, lag=self.report_lag())
         return {"consumed": totals, "counts": self.state.counts(), "kafka_target": target,
                 "kafka_committed": self.last_ack, "dashboard": metadata}
 
+    @operation
     def live_tick(self):
-        messages = self.consumer.poll(timeout_ms=1000, max_records=512)
-        records = [record for group in messages.values() for record in group]
-        if records:
-            self.state.ingest(records)
-        self.materialize(False)
-        if records:
-            self.consumer.commit()
-            self.last_ack = self.consumer.position(self.tp)
-        self.heartbeat("running", kafka_committed=self.last_ack)
+        # Never accept another version before repairing an interrupted partition move.
+        if self.state.meta("published_revision") < 0 and self.state.meta("revision"):
+            self.materialize(stream_only=True)
+        stats = self.receive(1000)
+        if stats:
+            self.materialize(stream_only=True)
+            self.acknowledge()
+        result = self.materialize(False)
+        if stats or result:
+            lag = self.report_lag()
+        else:
+            lag = max(0, self.consumer.highwater(self.tp) or 0) - self.last_ack
+        self.heartbeat("running", kafka_committed=self.last_ack, lag=max(0, lag))
 
     def close(self):
         self.heartbeat("stopped")
@@ -202,7 +258,7 @@ def main():
             signal.signal(sig, stop)
         progress = {"run_id": settings["run_id"], "settings": settings, "started_at": datetime.now(timezone.utc).isoformat()}
         try:
-            if runtime.state.meta("published_revision") == -1 and runtime.state.meta("stream_revision") > 0:
+            if runtime.state.meta("published_revision") == -1 and runtime.state.meta("revision") > 0:
                 runtime.materialize(False)
             progress["history_producer"] = runtime.outbox()
             progress["history"] = runtime.drain(args.once or settings["history"])

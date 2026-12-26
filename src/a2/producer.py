@@ -15,6 +15,7 @@ from kafka import KafkaProducer
 from kafka.admin import KafkaAdminClient, NewTopic
 from kafka.errors import TopicAlreadyExistsError
 
+from .metrics import stage, measured
 from .config import BOOTSTRAP, atomic_json
 from preprocessors.run import bronze_snapshots
 
@@ -75,7 +76,12 @@ def changed_version(db, raw, envelope):
 def publish_bronze(settings):
     path = Path(settings["outbox"])
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    files = [(source, file) for source, paths in bronze_snapshots(fingerprint_cache=_FINGERPRINT_CACHE).items() for file in paths]
+    if "bronze" in settings:
+        root = Path(settings["bronze"])
+        files = [(file.parent.name, file) for file in root.glob("*/*.parquet")]
+    else:
+        files = [(source, file) for source, paths in bronze_snapshots(fingerprint_cache=_FINGERPRINT_CACHE).items()
+                 for file in paths]
     extra = {file: source for source, file in additional_snapshots(settings)}
     files.extend((source, file) for file, source in extra.items())
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -97,7 +103,8 @@ def publish_bronze(settings):
             if previous.get("size") == stamp.st_size and previous.get("mtime_ns") == stamp.st_mtime_ns:
                 stats["skipped_snapshots"] += 1
                 continue
-            raw_bytes = file.read_bytes()
+            with stage("bronze_read"):
+                raw_bytes = file.read_bytes()
             digest = hashlib.sha256(raw_bytes).hexdigest()
             if state.get(identity, {}).get("sha256") == digest:
                 state[identity].update(size=stamp.st_size, mtime_ns=stamp.st_mtime_ns)
@@ -106,8 +113,11 @@ def publish_bronze(settings):
                 continue
             if client is None:
                 client = producer()
-            frame = pl.read_parquet(BytesIO(raw_bytes))
-            if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+            with stage("bronze_read"):
+                frame = pl.read_parquet(BytesIO(raw_bytes))
+            with stage("bronze_read", frame.height):
+                verified = hashlib.sha256(file.read_bytes()).hexdigest()
+            if verified != digest:
                 raise RuntimeError(f"Bronze changed during reading; retry later: {file}")
             db.execute("BEGIN")
             pending = []
@@ -123,19 +133,23 @@ def publish_bronze(settings):
                     row["source"] = source
                 envelope = {"schema_version": 1, "article": row, "bronze_reference": identity + f":{index}",
                             "bronze_sha256": digest, "sent_at": datetime.now(timezone.utc).isoformat()}
-                if not changed_version(db, row, envelope):
+                if not measured("normalization", changed_version, db, row, envelope):
                     continue
-                pending.append(client.send(settings["topic"], value=envelope))
+                pending.append(measured("kafka_producer", client.send, settings["topic"], value=envelope))
                 if len(pending) >= 512:
                     for future in pending:
-                        future.get(timeout=120)
+                        with stage("kafka_producer"):
+                            future.get(timeout=120)
                     pending.clear()
                 stats["messages"] += 1
-            for future in pending:
-                future.get(timeout=120)
-            client.flush(timeout=120)
+            with stage("kafka_producer"):
+                for future in pending:
+                    future.get(timeout=120)
+                client.flush(timeout=120)
             db.execute("COMMIT")
-            state[identity] = {"source": source, "sha256": digest, "rows": frame.height,
+            sources = (frame["source"].drop_nulls().unique().to_list()
+                       if file in extra and "source" in frame.columns else [source])
+            state[identity] = {"source": source, "sources": sorted(sources), "sha256": digest, "rows": frame.height,
                                "size": stamp.st_size, "mtime_ns": stamp.st_mtime_ns,
                                "acknowledged_at": datetime.now(timezone.utc).isoformat()}
             atomic_json(path, state)

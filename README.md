@@ -1,31 +1,32 @@
 # News-Big-Data-Platform
 
-## Luồng chính A2
+## A2 Incremental Medallion
 
-`Bronze → Kafka → Python/Polars → Silver → streaming/batch matching → DuckDB → dashboard`.
+[Kiến trúc, vận hành, khôi phục và kết quả kiểm thử](docs/a2_baseline_final.md)
+
+RSS → Bronze Parquet → Kafka → journal DuckDB → Silver theo ngày → Gold → Streamlit.
+
+Streaming chỉ xử lý bài thay đổi và tìm ứng viên trong 4 giờ trước lúc đăng. Batch đối soát 72 giờ gần nhất mỗi 15 phút nếu có thay đổi. Bài đến muộn được tách theo ngày UTC. Dashboard đọc một bản hợp nhất đã đóng. Crawler RSS chạy mỗi 5 phút, producer kiểm tra Bronze mỗi 5 giây.
+
+### Chạy từ thư mục gốc trên PowerShell
 
 ```powershell
-$env:PYTHONPATH='src'
-$env:PYTHONUTF8='1'
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -e .
+$env:PYTHONPATH = 'src'
+$env:PYTHONUTF8 = '1'
 docker compose up -d --wait kafka
 .venv/Scripts/python.exe -m main
 ```
 
-Dịch vụ tự quét Bronze mỗi 5 giây, crawl RSS mỗi 5 phút và đối soát batch mỗi
-15 phút khi dữ liệu thay đổi. Producer không đọc Silver. Dashboard tự nhận snapshot
-mới, mặc định xem toàn bộ lịch sử: `http://localhost:8501`.
-
-Chạy lại lịch sử và một lượt crawl mới rồi thoát:
+Với thế hệ cũ không tương thích, xem [hướng dẫn chuyển phiên bản](docs/a2_baseline_final.md#van-hanh) trước khi chạy. Mở terminal thứ hai cho dashboard tại http://localhost:8501.
 
 ```powershell
-.venv/Scripts/python.exe -m main --rebuild --history --crawl-once --once
+$env:PYTHONPATH = 'src'
+.venv/Scripts/python.exe -m streamlit run src/dashboard/app.py
 ```
 
-`--rebuild` tạo namespace Kafka và thế hệ dữ liệu dẫn xuất mới, giữ nguyên Bronze
-và các thế hệ cũ. Dừng dịch vụ an toàn: `.venv/Scripts/python.exe -m main --stop`.
-Các lệnh `--step` cũ là công cụ bảo trì legacy, không phải daemon A2.
-
-Chi tiết kiến trúc, checkpoint và cách vận hành: [A2 đang dùng](docs/a2_live_pipeline.md).
-
-Hướng dẫn: [cài đặt](docs/setup.md), [pipeline](docs/flow.md),
-[Redis Queue và Streaming Consumer 4.1–4.2](docs/details/streaming.md).
+- Dừng dịch vụ bằng `.venv/Scripts/python.exe -m main --stop`.
+- Nhập các shard lịch sử và đối soát một lượt bằng `.venv/Scripts/python.exe -m main --history --once`.
+- Crawler lịch sử độc lập chỉ ghi Bronze. Xem tiến độ thật ở `data_artifacts/history_500k/progress.json`. Tên thư mục cũ được giữ để bảo toàn checkpoint.
+- Các lệnh `--step`, [luồng cũ](docs/flow.md), [cài đặt cũ](docs/setup.md) và [Redis Queue](docs/details/streaming.md) phục vụ các giai đoạn trước. A2 chỉ dùng Kafka làm broker.
