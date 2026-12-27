@@ -90,6 +90,10 @@ def run(root):
 
     def audit():
         if not (root/"audit").exists() and (root/"request").exists():
+            if config["fault"]=="F3":
+                replay = inbox.take(end_warm,config["count"])
+                if len(replay)!=config["count"] or writer.state.ingest(replay)["replayed"]!=len(replay):
+                    raise RuntimeError("journal replay failed")
             result = writer.audit()
             writer.close()
             save(root/"audit",result)

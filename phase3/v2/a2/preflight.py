@@ -23,6 +23,13 @@ def main():
                             ("cpu.max","memory.max","memory.swap.max","memory.events","cpu.stat")},
                     python=platform.python_version(),free_bytes=shutil.disk_usage("/work").free,
                     stream_window_hours=4,batch_window_hours=72,batch_interval_hours=24,drain_seconds=600,official=[],pilot=[])
+    for size in (0,50,400,800,5000,20000):
+        stats = json.loads((Path("/work/a2ref")/str(size)/"stats.json").read_bytes())
+        if stats["articles"]!=size or stats["quarantined"]:
+            raise RuntimeError("invalid initial state")
+    from a2.processing import version
+    if version()!=json.loads(Path("/work/a2-settings.json").read_bytes())[0]:
+        raise RuntimeError("processing version drift")
     pilot = {r["article_key"] for r in corpus["pilot"]}
     for mode in ("official","pilot"):
         for plan in suite(mode):

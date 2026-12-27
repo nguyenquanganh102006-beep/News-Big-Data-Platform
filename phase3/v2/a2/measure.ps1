@@ -1,4 +1,5 @@
 # Run in repository root. Never start a second engine in parallel.
+param([int]$HistoryProcess=0, [int]$DiagnosticProcess=0)
 $ErrorActionPreference = 'Stop'
 $env:V2_IMAGE = 'a2v2live'
 $env:V2_CPU = '8'
@@ -18,6 +19,15 @@ function Write-A2Report {
     if ($LASTEXITCODE) { throw 'Report failed' }
 }
 
+foreach ($task in @($HistoryProcess,$DiagnosticProcess)) {
+    if ($task -and (Get-Process -Id $task -ErrorAction SilentlyContinue)) {
+        Write-Output "Waiting for preparation PID $task"
+        Wait-Process -Id $task
+    }
+}
+if (docker ps --filter 'name=a2p3-processor-run-' --format '{{.Names}}') { throw 'Another engine is active' }
+docker compose -f phase3/compose.yaml -f phase3/v2/compose.yaml run --rm -T processor python -m phase3.v2.a2.preflight
+if ($LASTEXITCODE) { throw 'Preflight failed' }
 Invoke-A2Measurement pilot
 Write-A2Report
 if (!(Test-Path "$folder/frozen.json")) { throw 'Incomplete pilot' }

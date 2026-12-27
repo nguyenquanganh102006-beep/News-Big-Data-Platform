@@ -93,6 +93,11 @@ def render(edges, log=None, active=False):
     lines = ["# Tiến độ Streaming A2 · Phase 3 V2", "",
              f"**{status} · {len(done)}/{len(expected)} lượt · còn {len(remaining)} · {len(failed)} lần thử lỗi**", "",
              f"Cập nhật lúc {now:%H:%M:%S ngày %d/%m/%Y} giờ Việt Nam.", ""]
+    if not all_runs:
+        for mode,label in (("pilot","Pilot"),("edges","Kiểm tra biên"),("recovery","Phục hồi")):
+            runs = [entry(f,f.stat().st_mtime_ns) for f in (HERE/"results"/mode).glob("*.json")]
+            lines.extend([f"{label} · {sum(passed(r) for r in runs)}/{len(runs)} lần thử đã ghi đạt yêu cầu.", ""])
+        lines.extend(["Chỉ tính vào B0–B7 sau khi kiểm tra cấu hình đã chốt và phục hồi trên cả năm engine.", ""])
     uid = current(log)
     if uid and not any(r.get("run_id") == uid for r in all_runs):
         lines += [f"{'Đang đo' if active else 'Lượt chưa ghi kết quả'} `{uid}`.", ""]

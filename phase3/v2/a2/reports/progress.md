@@ -2,7 +2,15 @@
 
 **Chưa đủ lượt · 0/265 lượt · còn 265 · 0 lần thử lỗi**
 
-Cập nhật lúc 20:06:42 ngày 27/12/2026 giờ Việt Nam.
+Cập nhật lúc 20:08:57 ngày 27/12/2026 giờ Việt Nam.
+
+Pilot · 0/0 lần thử đã ghi đạt yêu cầu.
+
+Kiểm tra biên · 5/6 lần thử đã ghi đạt yêu cầu.
+
+Phục hồi · 0/0 lần thử đã ghi đạt yêu cầu.
+
+Chỉ tính vào B0–B7 sau khi kiểm tra cấu hình đã chốt và phục hồi trên cả năm engine.
 
 | Engine | B0 | B1 | B2 | B3 | B4 | B5 | B6 | B7 | Tổng |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
