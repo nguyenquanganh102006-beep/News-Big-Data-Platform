@@ -1,0 +1,4 @@
+confluent-kafka>=2.8,<3
+kafka-python==2.2.15
+rstream==1.1.2
+redis==6.4.0

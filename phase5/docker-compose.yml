@@ -1,0 +1,172 @@
+name: a2phase5broker
+
+# The broker reads only its own cgroup and exposes counters over local FIFOs.
+# Each broker retains the image's entrypoint after starting the counter helper.
+x-broker: &broker
+  cpus: ${PHASE5_BROKER_CPU:-1}
+  mem_limit: ${P5_BROKER_MIB:-1280}m
+  memswap_limit: ${P5_BROKER_MIB:-1280}m
+  restart: "no"
+  stop_grace_period: 30s
+  networks: [transport]
+  labels:
+    phase5.run: ${P5_RUN:-unmanaged}
+  entrypoint:
+    - /bin/sh
+    - -ec
+    - |
+      cd /meter
+      rm -f request response
+      mkfifo -m 600 request response
+      (
+        cd /sys/fs/cgroup
+        exec 3<> /meter/request
+        while read -r token <&3; do
+          {
+            for counter in cpu.max memory.max memory.swap.max cpu.stat memory.current memory.swap.current memory.events io.stat; do
+              echo "@$$counter"
+              while IFS= read -r line; do echo "$$line"; done < "$$counter"
+            done
+            echo "@end $$token"
+          } > /meter/response
+        done
+      ) &
+      cd - >/dev/null
+      exec "$$@"
+    - phase5
+
+x-health: &health
+  interval: 1h
+  timeout: 10s
+  start_period: 100s
+  start_interval: 3s
+  retries: 1
+
+services:
+  kafka:
+    <<: *broker
+    image: apache/kafka:3.9.1
+    command: ["/etc/kafka/docker/run"]
+    volumes: [meter:/meter, kafka:/var/lib/kafka/data]
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx${P5_HEAP_MIB:-512}m
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_SEGMENT_BYTES: 134217728
+      KAFKA_LOG_FLUSH_INTERVAL_MESSAGES: ${P5_FLUSH:-1}
+      KAFKA_MESSAGE_MAX_BYTES: 8388608
+    healthcheck:
+      <<: *health
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9092"]
+  redpanda:
+    <<: *broker
+    image: docker.redpanda.com/redpandadata/redpanda:v24.3.6
+    volumes: [meter:/meter, redpanda:/var/lib/redpanda/data]
+    command:
+      - ${P5_RP_ENTRYPOINT:-/entrypoint.sh}
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=${PHASE5_BROKER_CPU:-1}
+      - --memory=${P5_RP_MIB:-960}M
+      - --reserve-memory=0M
+      - --check=false
+      - --node-id=0
+      - --kafka-addr=0.0.0.0:9092
+      - --advertise-kafka-addr=redpanda:9092
+      - --set
+      - redpanda.default_topic_replications=1
+      - --set
+      - redpanda.write_caching_default=false
+      - --set
+      - redpanda.kafka_batch_max_bytes=8388608
+      - --set
+      - redpanda.log_retention_ms=86400000
+    healthcheck:
+      <<: *health
+      test: ["CMD", "rpk", "cluster", "info", "--brokers", "127.0.0.1:9092"]
+  rabbitmq:
+    <<: *broker
+    image: rabbitmq:4.1
+    hostname: rabbitmq
+    volumes: [meter:/meter, rabbitmq:/var/lib/rabbitmq]
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        rabbitmq-plugins enable --offline rabbitmq_stream
+        printf 'stream.advertised_host = rabbitmq\nstream.frame_max = 8388608\n' > /etc/rabbitmq/conf.d/90-phase5.conf
+        exec docker-entrypoint.sh rabbitmq-server
+    environment:
+      RABBITMQ_DEFAULT_USER: ${PHASE5_RABBIT_USER:-phase5}
+      RABBITMQ_DEFAULT_PASS: ${PHASE5_RABBIT_PASSWORD:-}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S ${PHASE5_BROKER_CPU:-1}:${PHASE5_BROKER_CPU:-1}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_listener", "5552"]
+  redis:
+    <<: *broker
+    image: redis:7.4
+    volumes: [meter:/meter, redis:/data]
+    command: ["docker-entrypoint.sh","redis-server","--appendonly","yes",
+              "--appendfsync","${P5_REDIS_FSYNC:-always}","--maxmemory","${P5_REDIS_MIB:-700}mb",
+              "--maxmemory-policy","noeviction","--save","","--dir","/data"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "redis-cli","ping"]
+  client:
+    image: a2phase5broker-client:1
+    cpus: ${PHASE5_CLIENT_CPU:-1}
+    mem_limit: ${P5_CLIENT_MIB:-768}m
+    memswap_limit: ${P5_CLIENT_MIB:-768}m
+    networks: [transport]
+    labels:
+      phase5.run: ${P5_RUN:-unmanaged}
+    environment:
+      PHASE5_BROKER:
+      PHASE5_PROFILE:
+      PHASE5_BROKER_VERSION:
+      PHASE5_BROKER_CPU:
+      PHASE5_CLIENT_CPU:
+      PHASE5_CPU:
+      PHASE5_RAM_BYTES:
+      PHASE5_HARDWARE:
+      PHASE5_DEPLOYMENT:
+      PHASE5_ISOLATION:
+      PHASE5_STARTUP_SECONDS:
+      PHASE5_RABBIT_USER:
+      PHASE5_RABBIT_PASSWORD:
+      GIT_COMMIT:
+    volumes:
+      - ../src:/app/src:ro
+      - .:/app/phase5:ro
+      - ../data_artifacts/phase5:/fixtures:ro
+      - ./results:/results
+      - meter:/meter
+      - ${P5_CONTROL:-../data_artifacts/phase5_control}:/control
+
+networks:
+  transport:
+    internal: true
+
+volumes:
+  kafka:
+  redpanda:
+  rabbitmq:
+  redis:
+  meter:

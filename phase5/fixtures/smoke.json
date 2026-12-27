@@ -1,0 +1,41 @@
+{
+  "arrivals_nonempty_5s_buckets": {
+    "0": 100
+  },
+  "avg_bytes": 1942.4,
+  "changed_raw_fields": 0,
+  "count": 100,
+  "distinct_keys": 100,
+  "first_capture_utc": "2026-12-01T09:42:23.613799+00:00",
+  "format": 1,
+  "histogram_upper_bound_bytes": {
+    "4096": 100
+  },
+  "key_frequency_histogram": {
+    "1": 100
+  },
+  "last_capture_utc": "2026-12-01T09:42:24.568795+00:00",
+  "max_bytes": 3077,
+  "percentile_bytes": {
+    "p50": 1911,
+    "p95": 2831,
+    "p99": 3032
+  },
+  "repeated_raw_fields": 0,
+  "seed": 31,
+  "sha256": "67d8590df146f95339db3fb468540b508da8faf4c94978d22896d41ce5333868",
+  "size": "smoke",
+  "source_counts": {
+    "abc7.com": 3,
+    "auburnexaminer.com": 16,
+    "dantri": 25,
+    "tuoitre": 15,
+    "vietnamplus": 21,
+    "vnexpress": 20
+  },
+  "source_files": 6,
+  "source_set_sha256": "a21add1728e173076d1785a4b418bfed0dda20808c1723b89df0ce5d50e5ae6c",
+  "span_seconds": 0.954996,
+  "total_bytes": 194240,
+  "zlib1_compressed_over_raw": 0.2219264827018122
+}
