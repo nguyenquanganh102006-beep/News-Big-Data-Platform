@@ -1,0 +1,12 @@
+services:
+  processor:
+    image: ${V2_IMAGE:-a2v2}
+    cpus: ${V2_CPU:-8}
+    mem_limit: 5g
+    memswap_limit: 5g
+    environment:
+      POLARS_MAX_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      V2_CPU: ${V2_CPU:-8}

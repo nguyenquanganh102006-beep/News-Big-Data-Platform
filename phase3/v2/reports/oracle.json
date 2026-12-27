@@ -1,0 +1,50 @@
+{
+  "audit": {
+    "checks": {
+      "assignments": true,
+      "gold_input": true,
+      "members": true
+    },
+    "counts": {
+      "assigned": 10,
+      "events": 5,
+      "fatalities": 4,
+      "fatalities_unknown": 3,
+      "gold_articles": 11,
+      "injuries": 12,
+      "injuries_unknown": 2,
+      "pending_reviews": 1
+    },
+    "duplicates": 2,
+    "hashes": {
+      "articles": {
+        "rows": 11,
+        "sha256": "43bb43770feadf84afb36ffa83ab824a5bba3eeff38516d08603e69afa09acde"
+      },
+      "assignments": {
+        "rows": 10,
+        "sha256": "a2dfa46480145014c7cda6ae2d633b89d3e7b901c02de6ea52217cb0c6e5acc4"
+      },
+      "events": {
+        "rows": 5,
+        "sha256": "0d267612836d1b95ea1d371abf228dc39d4d289b8474002dffa29cc12d071e12"
+      },
+      "membership": {
+        "rows": 5,
+        "sha256": "31ed01d26f1e775673d0c01f6faf1f2b979276ce02c24a81c1c3348b54f4cb6b"
+      },
+      "pending_reviews": {
+        "rows": 1,
+        "sha256": "9270db0a485269b97b137d000c5e1860ad5b3849007cd3acaa5260b9be9b2052"
+      },
+      "reviews": {
+        "rows": 1,
+        "sha256": "852b245390fa651b64ee393de11a8a07c2dc54c85de488db7fef5f9045d8ef42"
+      },
+      "silver": {
+        "rows": 15,
+        "sha256": "b997b2d044dcf00ef0096ff6d15b3033a28312d25d473060bc97e1bc32d8e7e6"
+      }
+    }
+  }
+}
