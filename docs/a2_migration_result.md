@@ -55,7 +55,7 @@ Bronze gốc và các thế hệ Silver/Gold cũ được giữ nguyên. Thế h
 - Consumer poll liên tục, chờ tối đa khoảng 1 giây; xử lý gom nhóm message.
 - Producer quét Bronze mỗi 5 giây.
 - Crawler định kỳ 300 giây; chạy ngoài vòng consumer.
-- Batch kiểm tra mỗi 900 giây, tái tổng hợp khi revision đổi.
+- Ở lần chuyển đổi này, Batch kiểm tra mỗi 900 giây. Lịch A2 hiện hành là 86.400 giây khi có thay đổi.
 - Dashboard kiểm tra snapshot mới mỗi 10 giây.
 
 24h/48h là **cửa sổ matching**, không phải chu kỳ chạy. Độ trễ còn phụ thuộc NLP/matching. Streaming tái dựng projection từ tập bài tai nạn hiện hành khi đầu vào đổi để loại bỏ kết quả cũ sai; không bảo đảm độ trễ toàn pipeline là 1 giây.

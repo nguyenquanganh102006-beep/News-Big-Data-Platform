@@ -9,6 +9,7 @@ import time
 import duckdb
 import polars as pl
 
+from a2.config import BATCH_SECONDS
 from a2.state import State, signature
 from a2.processing import prepare, review_annotations
 from a2.projection import stream_projection, canonical_projection
@@ -172,7 +173,7 @@ class A2Tests(unittest.TestCase):
 
     def test_stream_publishes_before_scheduled_batch_then_batch_catches_up(self):
         runtime = Runtime.__new__(Runtime)
-        runtime.state, runtime.batch_seconds, runtime.enrich = self.state, 900, False
+        runtime.state, runtime.batch_seconds, runtime.enrich = self.state, BATCH_SECONDS, False
         runtime.last_batch, runtime.annotations, runtime.stats = 0, {}, {}
         runtime.settings = {"run_id": "test", "topic": "test", "silver": str(self.root / "silver"),
                             "stream": str(self.root / "stream.duckdb"), "canonical": str(self.root / "canonical.duckdb")}
@@ -188,7 +189,7 @@ class A2Tests(unittest.TestCase):
             stream_only = runtime.materialize(False)
             self.assertLess(stream_only["batch_revision"], stream_only["revision"])
             self.assertEqual(self.state.meta("stream_revision"), 2)
-            runtime.last_batch = time.monotonic() - 901
+            runtime.last_batch = time.monotonic() - BATCH_SECONDS - 1
             reconciled = runtime.materialize(False)
             self.assertEqual(reconciled["batch_revision"], reconciled["revision"])
             self.assertEqual(reconciled["pipeline_counts"]["gold"]["articles"], 2)

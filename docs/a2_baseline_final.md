@@ -20,7 +20,7 @@ flowchart TD
         A --> V[(Provisional Gold)]
     end
     subgraph Batch
-        T[Python · 15 phút] --> W[72 giờ gần nhất hoặc ngày lịch sử cần đối soát]
+        T[Python · 24 giờ] --> W[72 giờ gần nhất hoặc ngày lịch sử cần đối soát]
         J --> W
         S --> D[Khử trùng nội dung]
         W --> D
@@ -39,6 +39,8 @@ flowchart TD
 ```
 
 Batch dùng bản Bronze chuẩn hóa đã lưu trong journal. Khi Kafka ngừng, các file mới vẫn nằm ở Bronze nhưng chưa đến Batch. Dịch vụ xử lý trong một tiến trình, có một writer. Chỉ tác vụ crawl RSS chạy ở luồng nền. Số giờ ở hai nhánh là giới hạn tìm ứng viên, độc lập với lịch chạy.
+
+Batch mặc định kiểm tra sau 24 giờ (86.400 giây) khi có dữ liệu cần đối soát. Khoảng cách này tính theo tiến trình, không cố định vào nửa đêm. Cửa sổ ghép Batch vẫn là 72 giờ. Các lệnh đối soát ngay, backfill và phục hồi vẫn có thể chạy trước hạn.
 
 ## Hợp đồng dữ liệu
 

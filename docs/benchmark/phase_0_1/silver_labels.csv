@@ -1,0 +1,16 @@
+﻿language,accident_label,duplicate_status,is_duplicate,n
+vi,not_accident,unique,False,55068
+vi,not_accident,duplicate,True,179
+vi,accident,unique,False,727
+en,not_accident,candidate,False,42
+en,uncertain,unique,False,154934
+en,not_accident,unique,False,22792
+en,accident,unique,False,2489
+vi,uncertain,unique,False,206
+en,accident,duplicate,True,89
+vi,not_accident,candidate,False,55
+vi,accident,duplicate,True,4
+en,not_accident,duplicate,True,776
+en,uncertain,duplicate,True,639
+en,uncertain,candidate,False,94
+en,accident,candidate,False,12

@@ -17,6 +17,7 @@ from a2.windows import batch_changes
 from a2.serving import published_accidents
 from events.repository import EventRepository
 from a2.runtime import Runtime
+from a2.config import BATCH_SECONDS
 from a2.state import State
 from dashboard.data import read_database
 from test_a2 import record
@@ -43,7 +44,7 @@ class IncrementalTests(unittest.TestCase):
         r.settings, r.state = self.settings, State(self.settings["state"])
         self.addCleanup(r.state.close)
         r.annotations, r.enrich, r.stats = {}, False, {}
-        r.batch_seconds, r.last_batch = 900, time.monotonic()
+        r.batch_seconds, r.last_batch = BATCH_SECONDS, time.monotonic()
         r.version = "test"
         return r
 
@@ -148,6 +149,26 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(m["gold_token"], n["gold_token"])
         self.assertEqual(n["articles"], 2)
         self.assertEqual(len(self.snapshot()["articles"]), 1)
+
+    def test_daily_schedule_and_immediate_stream(self):
+        from inspect import signature
+        from a2.config import CRAWL_SECONDS, SCAN_SECONDS, STREAM_HOURS, BATCH_HOURS
+        self.assertEqual(signature(Runtime).parameters["batch_seconds"].default, 86_400)
+        self.assertEqual((CRAWL_SECONDS, SCAN_SECONDS, STREAM_HOURS, BATCH_HOURS), (300, 5, 4, 72))
+        r = self.start()
+        r.last_batch = 0
+        r.state.ingest([record()])
+        with patch("a2.runtime.time") as clock, patch("a2.runtime.batch_changes", wraps=batch_changes) as batch:
+            clock.monotonic.return_value = 900
+            self.assertEqual(r.materialize()["pipeline_counts"]["gold"]["articles"], 1)
+            clock.monotonic.return_value = 86_399
+            self.assertIsNone(r.materialize())
+            batch.assert_not_called()
+            clock.monotonic.return_value = 86_400
+            self.assertEqual(r.materialize()["batch_revision"], 1)
+            clock.monotonic.return_value = 172_801
+            self.assertIsNone(r.materialize())
+            batch.assert_called_once()
 
     def test_exact_boundaries_are_candidates(self):
         observed = set()
@@ -258,7 +279,7 @@ class IncrementalTests(unittest.TestCase):
 
         with patch("a2.runtime.batch_changes", slow):
             for _ in range(10):
-                r.last_batch = time.monotonic() - 901
+                r.last_batch = time.monotonic() - BATCH_SECONDS - 1
                 r.live_tick()
                 if r.last_ack:
                     break

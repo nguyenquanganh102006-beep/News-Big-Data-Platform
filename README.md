@@ -6,7 +6,7 @@
 
 RSS → Bronze Parquet → Kafka → journal DuckDB → Silver theo ngày → Gold → Streamlit.
 
-Streaming chỉ xử lý bài thay đổi và tìm ứng viên trong 4 giờ trước lúc đăng. Batch đối soát 72 giờ gần nhất mỗi 15 phút nếu có thay đổi. Bài đến muộn được tách theo ngày UTC. Dashboard đọc một bản hợp nhất đã đóng. Crawler RSS chạy mỗi 5 phút, producer kiểm tra Bronze mỗi 5 giây.
+Streaming chỉ xử lý bài thay đổi và tìm ứng viên trong 4 giờ trước lúc đăng. Batch đối soát 72 giờ gần nhất mỗi 24 giờ nếu có thay đổi. Bài đến muộn được tách theo ngày UTC. Dashboard đọc một bản hợp nhất đã đóng. Crawler RSS chạy mỗi 5 phút, producer kiểm tra Bronze mỗi 5 giây.
 
 ### Chạy từ thư mục gốc trên PowerShell
 

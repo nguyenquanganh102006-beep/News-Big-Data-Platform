@@ -1,6 +1,6 @@
 # A2 · Từ bài báo đến sự kiện tai nạn
 
-Streaming đưa tin mới lên dashboard ngay sau khi xử lý. Batch kiểm tra lại nội dung và cách ghép sự kiện mỗi 15 phút khi có thay đổi. Ví dụ, hai báo đăng cùng một bản tin cách nhau 6 giờ có thể tạo hai vụ tạm. Batch có thể loại một bản sao hoặc ghép hai bài vào cùng vụ dựa trên bằng chứng. Hai bài cùng nêu 2 người chết không làm tổng tăng thành 4.
+Streaming đưa tin mới lên dashboard ngay sau khi xử lý. Batch kiểm tra lại nội dung và cách ghép sự kiện mỗi 24 giờ khi có thay đổi. Ví dụ, hai báo đăng cùng một bản tin cách nhau 6 giờ có thể tạo hai vụ tạm. Batch có thể loại một bản sao hoặc ghép hai bài vào cùng vụ dựa trên bằng chứng. Hai bài cùng nêu 2 người chết không làm tổng tăng thành 4.
 
 > [Hợp đồng dữ liệu, cách phục hồi và kiểm thử trên phiên bản hiện tại](a2_baseline_final.md)
 
@@ -18,7 +18,7 @@ flowchart TD
   F --> S[Silver stream · Parquet theo ngày UTC]
   S --> M[MatchingService · 4 giờ trước bài]
   M --> V[Provisional Gold · DuckDB]
-  T[Python scheduler · 15 phút] --> D
+  T[Python scheduler · 24 giờ] --> D
   J --> D[Đọc cửa sổ 72 giờ hoặc ngày lịch sử cần xử lý]
   S --> D
   D --> X[Khử trùng nội dung · kiểm tra fingerprint và phiên bản]

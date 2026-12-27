@@ -1,0 +1,655 @@
+﻿country,province,region,city,country_method,language,articles,dates,deaths_known,injuries_known
+United States,,,,publisher_default,en,893,26,206,124
+United States,,,Manchester,publisher_default,en,1,0,0,0
+United States,,,Blaine,gazetteer_context,en,1,0,0,0
+United States,,Texas,,gazetteer_context,en,10,0,2,1
+United States,,South Carolina,,text_context,en,3,0,1,0
+United States,,,Pompano Beach,gazetteer_context,en,5,0,2,0
+United States,,,Torresdale,gazetteer_context,en,1,0,0,0
+United States,,,Woodland,publisher_default,en,4,0,1,0
+United States,,,Garfield Park,gazetteer_context,en,1,0,0,0
+United States,,,Rancho Cucamonga,gazetteer_context,en,2,0,2,0
+United States,,Indiana,,text_context,en,10,0,2,2
+United States,,,Fort Worth,gazetteer_context,en,8,0,1,1
+Vietnam,Nghệ An,Nghệ An,,text_context,vi,22,10,10,15
+,,New Mexico,,,en,1,0,0,0
+United States,,,Chino,publisher_default,en,3,1,3,2
+United States,,Ohio,,text_context,en,4,0,0,2
+United States,,,Beloit,gazetteer_context,en,1,0,1,0
+India,,,Jaipur,gazetteer_context,en,1,0,0,0
+United States,,Oregon,Arlington,gazetteer_context,en,1,0,0,1
+United States,,,East Side,publisher_default,en,1,0,1,0
+United States,,South Carolina,,gazetteer_context,en,5,1,4,2
+United Kingdom,,,Belfast,publisher_default,en,1,1,1,1
+United States,,,Philadelphia,gazetteer_context,en,18,0,9,5
+United States,,,Stockton,publisher_default,en,2,1,1,0
+United States,,,Lincoln Park,publisher_default,en,1,0,0,0
+United States,,Oklahoma,Norman,gazetteer_context,en,1,1,0,1
+United States,,,Encino,publisher_default,en,4,0,3,2
+United States,,Indiana,,gazetteer_context,en,2,0,1,0
+United States,,,Fullerton,publisher_default,en,3,1,0,1
+Vietnam,Lai Châu,Lai Châu,,text_context,vi,1,0,0,0
+United States,,Oklahoma,Davis,gazetteer_context,en,1,1,0,1
+United States,,California,,text_context,en,12,7,2,7
+India,,,,text_context,vi,3,1,0,0
+United States,,Oklahoma,Oklahoma City,gazetteer_context,en,2,1,1,0
+India,,,Ahmedabad,gazetteer_context,en,2,0,1,1
+United States,,,Mid-City,gazetteer_context,en,1,0,1,0
+United States,,,Gary,gazetteer_context,en,2,0,1,0
+United States,,,,text_context,vi,2,1,1,0
+United States,,Massachusetts,,gazetteer_context,en,1,0,0,1
+United States,,Pennsylvania,,gazetteer_context,en,14,3,3,4
+United States,,,Bridgeview,publisher_default,en,2,1,1,1
+United States,,Washington,,publisher_default,en,1,0,0,0
+India,,Uttar Pradesh,,text_context,en,1,0,1,1
+India,,,Tardeo,gazetteer_context,en,1,0,0,0
+United States,,,Pico Rivera,gazetteer_context,en,1,0,0,0
+United States,,,Camden,publisher_default,en,2,0,2,0
+India,,,Mauli Jagran,gazetteer_context,en,1,0,1,0
+United States,,,Paramount,gazetteer_context,en,1,0,1,0
+Egypt,,Giza,Giza,gazetteer_context,en,1,0,1,0
+Zimbabwe,,,,publisher_default,en,1,1,0,1
+Vietnam,Sơn La,Sơn La,,text_context,vi,3,1,0,2
+Vietnam,Đà Nẵng,Đà Nẵng,,text_context,vi,15,3,7,4
+United States,,,Huntley,publisher_default,en,1,0,1,1
+United States,,,Oxnard,gazetteer_context,en,2,0,1,1
+United States,,,Summerville,publisher_default,en,1,0,1,0
+United Kingdom,,England,Maryport,gazetteer_context,en,1,1,0,1
+United States,,,Rapid City,publisher_default,en,1,0,0,1
+United States,,,San Antonio,publisher_default,en,2,0,1,0
+United States,,New York,,gazetteer_context,en,6,1,1,1
+United States,,,Franklin,publisher_default,en,1,0,0,0
+United Kingdom,,,Forfar,publisher_default,en,2,2,0,0
+India,,Tamil Nadu,,text_context,en,1,0,1,1
+United Kingdom,,,Dundee,publisher_default,en,1,0,0,1
+United States,,Colorado,,gazetteer_context,en,3,0,1,0
+United States,,,Waterford,publisher_default,en,1,0,0,1
+Honduras,,,,text_context,en,2,0,0,0
+United Kingdom,,England,Stoke-on-Trent,gazetteer_context,en,1,0,0,0
+United States,,,Lake View Terrace,gazetteer_context,en,1,0,0,0
+United States,,,North Port,gazetteer_context,en,1,0,1,0
+India,,,Chotila,gazetteer_context,en,1,0,1,0
+United States,,,Playa del Rey,gazetteer_context,en,1,0,1,0
+India,,,Mandya,gazetteer_context,en,1,0,1,1
+United States,,,Lakeland,publisher_default,en,1,0,0,0
+United States,,Alabama,,text_context,en,1,0,1,0
+India,,,Moradabad,gazetteer_context,en,1,0,0,1
+India,,Haryana,,text_context,en,1,0,1,0
+United States,,,Mission Hills,gazetteer_context,en,1,0,1,0
+United States,,,La Cañada Flintridge,gazetteer_context,en,1,0,1,1
+Belgium,,,,gazetteer_context,en,1,0,1,1
+United States,,,Lauderhill,gazetteer_context,en,1,0,0,0
+United States,,,Logan,publisher_default,en,1,0,0,0
+United States,,,Eldridge,gazetteer_context,en,2,0,1,0
+United States,,,Wrightwood,gazetteer_context,en,2,0,1,2
+Colombia,,,,gazetteer_context,en,1,0,0,0
+United States,,,Strawberry Mansion,gazetteer_context,en,1,0,0,1
+Egypt,,,,text_context,vi,2,1,1,1
+United States,,Arizona,,text_context,en,2,0,0,0
+United States,,,Jersey Shore,gazetteer_context,en,1,0,1,1
+United States,,,Long Beach,publisher_default,en,5,1,3,1
+United States,,,Westlake,publisher_default,en,1,0,0,1
+United States,,,Bunker Hill,publisher_default,en,2,0,2,0
+United States,,,Olney,publisher_default,en,1,0,0,0
+United States,,,Alvin,publisher_default,en,1,1,1,0
+United States,,,Jersey City,gazetteer_context,en,1,0,0,0
+United States,,,Studio City,gazetteer_context,en,2,0,0,0
+United States,,,Claremont,publisher_default,en,2,0,0,1
+United States,,California,La Puente,gazetteer_context,en,1,0,0,1
+United States,,,San Bernardino,publisher_default,en,2,0,1,0
+United States,,,Brenham,gazetteer_context,en,1,0,1,0
+United States,,,Bensalem,gazetteer_context,en,4,0,1,2
+United States,,,Camarillo,gazetteer_context,en,1,0,1,0
+United States,,,Valley Village,gazetteer_context,en,1,0,0,0
+United States,,,Pico-Union,gazetteer_context,en,1,0,1,0
+United States,,,Eastwick,publisher_default,en,1,0,1,0
+United States,,,Katy,publisher_default,en,2,0,1,0
+United States,,,Santa Ana,publisher_default,en,3,0,1,0
+United States,,,Absecon,gazetteer_context,en,1,0,0,1
+United States,,,Missouri City,gazetteer_context,en,1,0,0,1
+United States,,,Marathon,publisher_default,en,1,0,0,0
+United States,,Massachusetts,Saugus,gazetteer_context,en,1,0,1,0
+United States,,,Plano,gazetteer_context,en,2,0,0,0
+United States,,,Manhattan Beach,publisher_default,en,1,0,1,0
+United States,,,Wellesley,publisher_default,en,1,0,0,0
+United States,,,Queens,publisher_default,en,3,0,1,0
+United States,,Illinois,,gazetteer_context,en,1,0,1,0
+United States,,,Fuller Park,gazetteer_context,en,2,0,1,0
+United States,,,Tracy,publisher_default,en,1,0,1,0
+United States,,,Miami Lakes,gazetteer_context,en,2,0,0,1
+United States,,,Huntington Station,gazetteer_context,en,2,0,0,0
+United States,,,Elysian Park,gazetteer_context,en,1,0,0,0
+United States,,,Lone Tree,publisher_default,en,1,0,0,0
+United States,,,Royal Oak,publisher_default,en,1,0,0,0
+United States,,,Roseville,publisher_default,en,1,0,1,0
+United States,,,Bedford,publisher_default,en,1,0,0,0
+United States,,,Patterson,publisher_default,en,1,0,0,0
+United States,,,Roxborough,publisher_default,en,1,0,1,0
+United States,,,Castaic,gazetteer_context,en,1,0,0,0
+United States,,,West Park,publisher_default,en,1,0,0,0
+United States,,,Pomona,gazetteer_context,en,1,0,1,0
+United States,,,North Miami,gazetteer_context,en,4,0,0,0
+United States,,,San Francisco,publisher_default,en,1,0,0,0
+United States,,,Morrison,publisher_default,en,1,0,0,0
+United States,,Pennsylvania,Royersford,gazetteer_context,en,1,0,0,0
+United States,,,Sunset Park,publisher_default,en,1,0,0,0
+United States,,Florida,Doral,gazetteer_context,en,1,0,0,0
+United States,,,Northlake,gazetteer_context,en,1,0,0,0
+United States,,,Miramar,publisher_default,en,2,0,0,1
+United States,,Wisconsin,,text_context,en,1,0,0,0
+United States,,,Opa-Locka,gazetteer_context,en,1,0,0,1
+United States,,New Hampshire,,text_context,en,2,0,0,1
+United States,,,Collins,publisher_default,en,1,0,0,0
+United States,,,Pilsen,gazetteer_context,en,1,0,0,0
+United States,,Virginia,,text_context,en,1,0,1,0
+Australia,,,,text_context,en,1,0,0,0
+United States,,,Santa Rosa,publisher_default,en,1,1,1,1
+India,,,Nashik,gazetteer_context,en,1,0,1,0
+India,,,Mohali,gazetteer_context,en,1,0,1,0
+United States,,,San Antonio,gazetteer_context,en,1,0,1,0
+India,,,Nagpur,gazetteer_context,en,1,0,0,0
+United States,,South Dakota,,text_context,en,1,1,1,0
+United States,,Tennessee,,text_context,en,1,0,0,1
+Vietnam,Cao Bằng,Cao Bằng,,text_context,vi,1,0,0,0
+Bulgaria,,,,text_context,vi,1,0,0,0
+Vietnam,Đồng Nai,Đồng Nai,,article_dateline,vi,1,1,0,0
+United States,,,West Islip,gazetteer_context,en,1,0,0,0
+United States,,,Lauderdale Lakes,gazetteer_context,en,1,0,0,0
+United States,,,Brooklyn,publisher_default,en,12,0,4,2
+United States,,,Chatsworth,publisher_default,en,9,4,4,2
+United States,,,Irvine,publisher_default,en,4,0,1,0
+United States,,,Hemet,gazetteer_context,en,4,1,3,0
+United States,,,Major,gazetteer_context,en,2,0,1,0
+United States,,Michigan,,text_context,en,8,0,3,0
+United States,,,Denver,publisher_default,en,23,0,7,2
+United States,,,Galt,publisher_default,en,2,0,1,0
+United States,,Florida,,gazetteer_context,en,31,0,12,5
+United States,,New Jersey,,text_context,en,61,5,12,15
+United States,,,Davis,publisher_default,en,1,0,1,1
+United States,,,Commerce,gazetteer_context,en,2,0,2,0
+United States,,,Overtown,publisher_default,en,2,0,0,0
+United States,,,Chelsea,publisher_default,en,2,0,1,0
+United States,,,North Hollywood,gazetteer_context,en,6,1,1,3
+United States,,,Loveland,gazetteer_context,en,2,1,1,0
+United States,,Texas,,text_context,en,10,0,5,2
+United States,,,Carmichael,publisher_default,en,1,0,0,0
+United States,,Michigan,,gazetteer_context,en,6,1,2,1
+Vietnam,Đắk Lắk,Đắk Lắk,,text_context,vi,24,12,13,11
+United States,,,Sacramento,publisher_default,en,8,0,1,1
+,,,,,en,45,2,11,5
+United States,,,Palm Springs,gazetteer_context,en,1,0,0,0
+United States,,,Huber Heights,gazetteer_context,en,1,0,1,0
+United States,,,Arlington,publisher_default,en,2,0,0,1
+United Kingdom,,,Cannock,gazetteer_context,en,1,0,0,0
+Australia,,,Berry Springs,gazetteer_context,en,1,0,1,0
+United States,,,Victorville,gazetteer_context,en,1,1,1,1
+Australia,,,,publisher_default,en,7,0,2,1
+Ireland,,,Callan,publisher_default,en,1,0,0,1
+United States,,,Philadelphia,publisher_default,en,37,0,6,11
+United States,,,North Hills,publisher_default,en,2,0,1,0
+United States,,,Midtown,publisher_default,en,2,1,0,0
+United States,,,Los Angeles,publisher_default,en,17,3,3,2
+United States,,,River Forest,gazetteer_context,en,1,0,0,0
+Brazil,,,,text_context,vi,3,1,0,1
+India,,Telangana,,gazetteer_context,en,1,0,0,0
+Thailand,,,,text_context,vi,2,0,1,0
+Nepal,,,,publisher_default,en,1,0,1,1
+United States,,Illinois,,text_context,en,15,0,2,4
+United States,,Massachusetts,Canton,gazetteer_context,en,1,0,1,0
+United States,,,Reseda,gazetteer_context,en,3,2,1,2
+Vietnam,Ninh Bình,Ninh Bình,,text_context,vi,6,2,3,1
+United States,,,Effort,gazetteer_context,en,1,0,0,0
+India,,,Bhopal,gazetteer_context,en,1,0,0,1
+Nigeria,,,,text_context,en,1,0,1,0
+United States,,,Oak Park,gazetteer_context,en,1,0,0,0
+United States,,,Sherman Oaks,gazetteer_context,en,7,0,2,3
+United States,,Connecticut,,text_context,en,1,1,0,0
+India,,,Guna,publisher_default,en,1,0,1,0
+United States,,,Van Nuys,gazetteer_context,en,4,0,1,1
+United States,,,Jamaica Plain,gazetteer_context,en,5,0,1,1
+United States,,,Independence,publisher_default,en,1,0,1,0
+United States,,,Phoenix,publisher_default,en,2,0,1,1
+United States,,,Atlantic City,gazetteer_context,en,3,0,1,0
+United States,,,New York City,gazetteer_context,en,3,0,3,1
+United States,,,Pacoima,gazetteer_context,en,8,0,2,3
+United States,,Colorado,Georgetown,gazetteer_context,en,1,0,0,1
+United States,,,Silver Spring,gazetteer_context,en,1,1,0,0
+United States,,,Whittier,publisher_default,en,4,0,0,1
+United States,,,Trooper,gazetteer_context,en,1,0,0,1
+United States,,,Whitehall,publisher_default,en,1,0,1,0
+Vietnam,Hà Tĩnh,Hà Tĩnh,,text_context,vi,14,2,5,6
+United Kingdom,,,Larbert,publisher_default,en,1,1,1,0
+United States,,,Le Roy,publisher_default,en,1,1,1,0
+United Kingdom,,,Clydebank,publisher_default,en,1,1,0,0
+United States,,,Delaware,publisher_default,en,1,0,0,0
+Ukraine,,Luhansk,Luhansk,gazetteer_context,en,1,0,0,0
+Kenya,,,,publisher_default,en,1,0,0,0
+Canada,,,,publisher_default,en,3,1,1,1
+Vietnam,Huế,Huế,,text_context,vi,8,2,3,2
+Vietnam,Lạng Sơn,Lạng Sơn,,text_context,vi,7,2,3,4
+Vietnam,Lào Cai,Lào Cai,,text_context,vi,10,4,1,6
+United States,,,Doral,gazetteer_context,en,5,0,1,0
+United States,,,Pontiac,publisher_default,en,1,0,0,0
+United States,,Vermont,,gazetteer_context,en,1,0,1,0
+Canada,,,Brantford,publisher_default,en,1,0,1,0
+United States,,Georgia,Atlanta,publisher_default,en,1,0,0,0
+United States,,,Highland Park,publisher_default,en,3,0,1,0
+United States,,,Hawthorne,publisher_default,en,2,0,1,0
+India,,Jharkhand,,gazetteer_context,en,1,0,0,1
+United States,,,Bloomington,gazetteer_context,en,1,0,1,0
+India,,,Raipur,publisher_default,en,2,0,0,0
+India,,,Ramgarh,gazetteer_context,en,1,0,1,1
+United States,,,Montbello,gazetteer_context,en,1,0,1,0
+United States,,,Anaheim,gazetteer_context,en,3,0,2,2
+United States,,Florida,Oldsmar,gazetteer_context,en,1,0,0,0
+United States,,,Hyde Park,publisher_default,en,1,0,1,1
+Vietnam,Đồng Tháp,Đồng Tháp,,text_context,vi,10,8,5,5
+Vietnam,Bình Định,Bình Định,,text_context,vi,1,0,0,0
+United States,,Iowa,,text_context,en,3,1,2,2
+United States,,,Simi Valley,gazetteer_context,en,1,0,0,0
+United States,,,Lathrup Village,gazetteer_context,en,1,0,1,0
+United States,,,Balboa,publisher_default,en,1,0,1,0
+United States,,,Ontario,publisher_default,en,2,0,2,0
+United States,,,West Hollywood,gazetteer_context,en,4,0,0,0
+United States,,,Brewerytown,gazetteer_context,en,1,0,0,0
+United States,,,Hatboro,gazetteer_context,en,1,0,0,0
+United States,,,Inglewood,publisher_default,en,1,0,1,1
+United States,,New Jersey,,gazetteer_context,en,4,0,1,1
+United States,,Pennsylvania,Levittown,gazetteer_context,en,1,0,0,0
+United States,,,Sylmar,gazetteer_context,en,2,0,0,1
+United States,,,Chinatown,publisher_default,en,2,0,1,2
+Russia,,,,text_context,vi,3,0,1,0
+United States,,,El Monte,publisher_default,en,3,0,2,0
+United States,,Pennsylvania,Doylestown,gazetteer_context,en,1,0,1,0
+United States,,,Wilmington,publisher_default,en,1,0,0,0
+United States,,,Wauconda,gazetteer_context,en,2,0,2,0
+United States,,,Fishtown,gazetteer_context,en,1,0,0,1
+United States,,,Covina,gazetteer_context,en,1,0,0,0
+United States,,,West End,gazetteer_context,en,1,0,0,0
+United States,,,Highland Village,publisher_default,en,1,0,0,0
+United States,,,Boulder,publisher_default,en,3,0,0,0
+United States,,Texas,Conroe,gazetteer_context,en,1,0,0,1
+United States,,,Perris,gazetteer_context,en,1,0,1,1
+United States,,,Glendora,gazetteer_context,en,1,0,0,0
+United States,,,Newton,publisher_default,en,1,0,0,1
+United States,,,Cheltenham,publisher_default,en,1,0,0,0
+United States,,,Fairbanks,gazetteer_context,en,1,0,1,1
+United States,,Texas,Rankin,gazetteer_context,en,1,0,1,0
+United States,,,Miami Gardens,gazetteer_context,en,2,0,0,0
+United States,,,Homewood,publisher_default,en,1,0,0,0
+United States,,,Joliet,gazetteer_context,en,2,0,0,0
+United Kingdom,,,Broad Street,gazetteer_context,en,1,0,0,0
+United States,,,Greenwich Village,gazetteer_context,en,1,0,0,0
+United States,,Washington,Charleroi,gazetteer_context,en,1,0,0,1
+United States,,,Minneapolis,gazetteer_context,en,3,0,1,1
+United States,,,Bloomington,publisher_default,en,3,0,0,0
+United States,,,Dearborn Heights,gazetteer_context,en,1,0,0,0
+United States,,Minnesota,,text_context,en,3,0,2,1
+United States,,,New Lenox,gazetteer_context,en,1,0,0,0
+United States,,,Amarillo,gazetteer_context,en,1,0,0,0
+United States,,,Dania Beach,gazetteer_context,en,1,0,0,0
+United States,,,North Chicago,gazetteer_context,en,1,0,0,1
+United States,,,Royse City,gazetteer_context,en,1,0,0,0
+United States,,,Glenview,publisher_default,en,1,0,0,1
+United States,,,Medford,publisher_default,en,1,0,0,0
+United States,,Minnesota,St. Paul,gazetteer_context,en,2,0,0,0
+United States,,,East Germantown,gazetteer_context,en,1,0,0,0
+United States,,Idaho,,text_context,en,1,0,0,0
+United States,,Illinois,Plainfield,gazetteer_context,en,1,0,0,0
+United States,,,Englewood,gazetteer_context,en,1,0,0,1
+United States,,,West Mifflin,gazetteer_context,en,1,0,0,0
+United States,,,Littleton,publisher_default,en,1,0,0,0
+United States,,,Yonkers,gazetteer_context,en,1,0,0,0
+United States,,,Lindenwold,gazetteer_context,en,1,0,0,0
+United States,,,Kensington,publisher_default,en,2,0,1,0
+United States,,,Sunrise,publisher_default,en,1,0,1,1
+United States,,,Baldwin,publisher_default,en,1,0,0,0
+United States,,,Beverly,gazetteer_context,en,1,0,1,0
+United States,,Maryland,Towson,gazetteer_context,en,1,0,0,1
+United States,,Vermont,,text_context,en,1,1,1,0
+India,,Maharashtra,,text_context,en,1,0,0,0
+United States,,,Brookville,publisher_default,en,1,1,0,0
+United States,,Massachusetts,Southborough,gazetteer_context,en,1,0,1,0
+United States,,,Norton,publisher_default,en,1,0,1,1
+Canada,,,Austin,gazetteer_context,en,1,1,0,0
+United States,,,Taunton,publisher_default,en,1,0,0,1
+United Kingdom,,,Morpeth,publisher_default,en,1,0,0,0
+Nigeria,,,,publisher_default,en,1,0,0,0
+Canada,,British Columbia,,gazetteer_context,en,1,0,0,0
+Vietnam,Khánh Hòa,Khánh Hòa,,text_context,vi,5,0,1,1
+Vietnam,Nghệ An,Nghệ An,,article_dateline,vi,1,0,0,0
+United States,,,Hollywood Hills,gazetteer_context,en,1,0,0,1
+United States,,,Longmont,gazetteer_context,en,1,0,1,0
+United States,,,Harbor Gateway,gazetteer_context,en,1,0,0,0
+United States,,,Homestead,publisher_default,en,1,0,0,0
+United States,,,Irwindale,gazetteer_context,en,4,0,2,0
+United States,,,Waverly,publisher_default,en,1,0,0,0
+United States,,,Baltimore,publisher_default,en,12,0,2,5
+United States,,,Houston,publisher_default,en,32,0,13,4
+United States,,,Central Park,publisher_default,en,4,0,3,0
+United States,,,East Rutherford,gazetteer_context,en,1,0,0,0
+United States,,Maryland,,gazetteer_context,en,19,2,3,2
+United States,,,Linden,publisher_default,en,1,0,0,0
+United States,,,,gazetteer_context,en,93,3,31,14
+United States,,,Hopkinton,gazetteer_context,en,1,0,0,0
+United States,,,Lodi,publisher_default,en,2,0,1,0
+United States,,,Harlem,publisher_default,en,1,0,0,0
+United States,,,West Covina,gazetteer_context,en,3,0,3,0
+United States,,,Germantown,publisher_default,en,3,0,1,0
+India,,,,publisher_default,en,22,1,8,9
+United States,,,Fontana,publisher_default,en,2,0,2,0
+United States,,,Auburn,publisher_default,en,4,3,3,1
+United States,,Louisiana,,text_context,en,4,0,0,0
+Vietnam,Đồng Nai,Đồng Nai,,text_context,vi,19,9,6,2
+United States,,,Apple Valley,gazetteer_context,en,2,0,2,2
+United Kingdom,,,St. James,gazetteer_context,en,1,0,0,0
+United States,,,Kailua,publisher_default,en,2,0,2,0
+United States,,,Florida,gazetteer_context,en,1,0,0,0
+Vietnam,,,,publisher_default,vi,231,24,20,21
+,,,,,vi,72,0,0,0
+Australia,,,Airds,publisher_default,en,1,0,1,0
+United Kingdom,,,,publisher_default,en,18,2,3,3
+Vietnam,Lâm Đồng,Lâm Đồng,,text_context,vi,26,15,17,13
+United States,,Georgia,Hapeville,gazetteer_context,en,1,0,0,0
+Australia,,,Fulham,publisher_default,en,1,0,1,0
+United States,,,Old City,publisher_default,en,2,0,1,0
+United States,,,Lakewood,publisher_default,en,6,0,1,0
+United States,,California,Apple Valley,gazetteer_context,en,2,1,2,2
+United States,,,Lake Forest,gazetteer_context,en,2,0,0,0
+India,,,Jadcherla,gazetteer_context,en,1,0,1,1
+United States,,,Woodland Hills,gazetteer_context,en,2,1,0,1
+United States,,Florida,,text_context,en,15,1,5,2
+United States,,Utah,,text_context,en,2,0,0,0
+United States,,,Center City,gazetteer_context,en,4,0,1,1
+United States,,,San Clemente,publisher_default,en,2,0,2,0
+United States,,,Miami,publisher_default,en,8,0,2,3
+Vietnam,TP Hồ Chí Minh,TP Hồ Chí Minh,,text_context,vi,57,12,27,8
+United States,,,Barrington,publisher_default,en,2,0,1,1
+United States,,California,Compton,gazetteer_context,en,2,0,0,0
+United States,,,Germantown,gazetteer_context,en,2,0,1,1
+India,,Andhra Pradesh,,text_context,en,3,1,3,0
+United States,,,Chatsworth,gazetteer_context,en,1,0,1,1
+United States,,Delaware,,text_context,en,19,0,5,8
+United States,,,Leonardtown,gazetteer_context,en,1,0,0,0
+United States,,,Canoga Park,gazetteer_context,en,2,1,2,0
+Vietnam,Phú Thọ,Phú Thọ,,text_context,vi,15,5,5,4
+United States,,Washington,,gazetteer_context,en,1,0,0,0
+United States,,,Clinton,publisher_default,en,1,0,1,0
+United States,,,Colton,publisher_default,en,2,0,0,0
+United States,,,Orangeburg,gazetteer_context,en,1,0,1,0
+United States,,,Colorado,publisher_default,en,1,0,0,0
+United States,,,Oakland,publisher_default,en,4,0,1,2
+United States,,,New Hartford,gazetteer_context,en,1,1,1,0
+United States,,,Floral Park,publisher_default,en,1,0,0,0
+United Kingdom,,,Kirkcaldy,publisher_default,en,1,1,0,0
+United States,,,Thornton,publisher_default,en,1,0,0,0
+Canada,,,North York,publisher_default,en,1,1,0,1
+United States,,Michigan,Pontiac,gazetteer_context,en,1,0,0,0
+United States,,,Farmington,publisher_default,en,1,0,1,0
+United States,,,Koreatown,publisher_default,en,4,0,2,1
+United States,,,League City,gazetteer_context,en,1,0,0,0
+China,,,,text_context,vi,3,0,0,0
+Australia,,,Warrawong,gazetteer_context,en,1,0,0,0
+India,,Andhra Pradesh,Pakala,gazetteer_context,en,1,0,1,0
+Vietnam,Sóc Trăng,Sóc Trăng,,text_context,vi,1,0,0,0
+United States,,,Hunting Park,gazetteer_context,en,2,0,1,1
+India,,,Kochi,publisher_default,en,1,0,0,0
+United States,,,Near North Side,gazetteer_context,en,1,0,1,0
+India,,,Chennai,gazetteer_context,en,1,0,0,1
+United States,,,Stanton,publisher_default,en,1,0,1,0
+Vietnam,Quảng Trị,Quảng Trị,,text_context,vi,16,6,11,13
+India,,,Nuh,publisher_default,en,1,0,1,1
+United States,,Rhode Island,,text_context,en,1,0,0,0
+United States,,,Leimert Park,gazetteer_context,en,1,0,1,0
+United States,,,Baytown,gazetteer_context,en,2,0,0,1
+United States,,,Pueblo,publisher_default,en,3,0,2,0
+United States,,,Watts,gazetteer_context,en,3,0,1,1
+United States,,,Hollywood,publisher_default,en,1,0,1,0
+India,,,Visakhapatnam,gazetteer_context,en,1,0,0,1
+United States,,,Westwood,publisher_default,en,2,0,0,1
+United States,,,Grand Junction,gazetteer_context,en,1,0,1,0
+United States,,,Chester,publisher_default,en,1,0,0,0
+United States,,,North Philadelphia,gazetteer_context,en,4,0,1,2
+United States,,,Rosemead,gazetteer_context,en,1,0,0,0
+Vietnam,Thái Nguyên,Thái Nguyên,,text_context,vi,2,1,0,0
+United States,,,Humble,gazetteer_context,en,2,0,1,1
+United States,,,Rosenberg,publisher_default,en,1,0,0,0
+Vietnam,Bắc Ninh,Bắc Ninh,,text_context,vi,3,1,2,1
+United States,,Georgia,,publisher_default,en,1,0,0,1
+United States,,Arkansas,,text_context,en,1,0,0,0
+United States,,,Sugar Land,gazetteer_context,en,1,0,0,0
+United States,,,Reading,publisher_default,en,1,0,0,0
+United States,,,Tarzana,gazetteer_context,en,1,0,0,0
+United States,,,Norwalk,gazetteer_context,en,6,0,6,2
+United States,,,Malibu,publisher_default,en,1,0,0,0
+United States,,Pennsylvania,Philadelphia,gazetteer_context,en,1,0,0,0
+United States,,,Summerdale,gazetteer_context,en,1,0,0,0
+United States,,,Northern Liberties,gazetteer_context,en,1,0,0,0
+United States,,,Pearland,gazetteer_context,en,1,0,1,0
+United States,,,Allentown,gazetteer_context,en,1,0,0,1
+United States,,California,Commerce,gazetteer_context,en,1,0,0,0
+United States,,,Mercury,publisher_default,en,1,0,0,0
+United States,,,Deerfield Beach,gazetteer_context,en,3,0,2,1
+United States,,,Loomis,publisher_default,en,1,0,0,0
+United States,,,Panorama City,gazetteer_context,en,4,0,1,2
+United States,,,Ridley Park,gazetteer_context,en,1,0,0,0
+United States,,,Fort Lauderdale,gazetteer_context,en,6,0,2,2
+United States,,,La Puente,gazetteer_context,en,2,0,2,0
+United States,,,Anahuac,publisher_default,en,1,0,0,0
+United States,,,Carteret,publisher_default,en,1,0,0,0
+United States,,,Moreno Valley,gazetteer_context,en,1,0,1,1
+United States,,,Grayslake,gazetteer_context,en,1,0,0,0
+United States,,Kentucky,,text_context,en,1,0,0,0
+United States,,,Cerritos,publisher_default,en,1,0,0,0
+United States,,,Prospect Park,gazetteer_context,en,1,0,0,1
+United States,,,Griffith Park,gazetteer_context,en,1,0,0,0
+United States,,,Dayton,publisher_default,en,1,0,0,0
+United States,,,Newark,publisher_default,en,2,0,1,0
+United States,,Delaware,,gazetteer_context,en,2,0,0,1
+United States,,,North Reading,gazetteer_context,en,1,0,0,0
+United States,,,Spring,publisher_default,en,1,0,1,0
+United States,,,Malden,publisher_default,en,1,0,0,0
+United States,,,Conroe,gazetteer_context,en,1,0,0,0
+United States,,,North Center,gazetteer_context,en,1,0,1,0
+United States,,,Midtown Manhattan,gazetteer_context,en,1,0,0,1
+United States,,,Brockton,publisher_default,en,1,0,0,1
+United States,,,Brooklyn Park,publisher_default,en,1,0,1,0
+United States,,Michigan,Brighton,gazetteer_context,en,1,0,1,0
+United States,,,San Francisco,gazetteer_context,en,1,0,0,0
+United States,,,Frankford,publisher_default,en,2,0,1,0
+United States,,,Boston,publisher_default,en,3,0,1,0
+United States,,,Crystal Lake,publisher_default,en,1,0,0,0
+United States,,,Rosedale,publisher_default,en,1,0,0,0
+United States,,,Commerce City,gazetteer_context,en,3,0,1,0
+United States,,,Turtle Creek,publisher_default,en,1,0,0,0
+United States,,,Dedham,publisher_default,en,2,0,2,0
+United States,,,Centennial,publisher_default,en,1,0,1,0
+United States,,,Tinley Park,gazetteer_context,en,1,0,0,0
+United States,,,Fairplay,publisher_default,en,1,0,1,0
+United States,,,Northbridge,publisher_default,en,1,0,0,0
+United States,,,Raynham,gazetteer_context,en,1,0,1,0
+United States,,,Manteca,gazetteer_context,en,1,0,0,0
+United States,,,Bennett,publisher_default,en,1,0,0,0
+United States,,,Westlake Village,gazetteer_context,en,1,0,0,0
+Thailand,,,,text_context,en,1,0,1,0
+United States,,,South Chicago,gazetteer_context,en,1,0,0,1
+United States,,,East Flatbush,gazetteer_context,en,1,0,1,0
+United States,,,Crown Heights,gazetteer_context,en,1,0,1,0
+United States,,,Flatlands,publisher_default,en,1,0,0,0
+United States,,,Elk Grove,gazetteer_context,en,3,0,2,0
+United States,,,West Sacramento,gazetteer_context,en,1,0,0,0
+United States,,,West Englewood,gazetteer_context,en,1,0,0,0
+United States,,,Plantation,gazetteer_context,en,2,0,0,0
+United States,,,Mesquite,gazetteer_context,en,1,0,0,0
+United States,,,Arlington Heights,gazetteer_context,en,1,0,0,1
+United States,,,Libertyville,gazetteer_context,en,1,0,0,1
+United States,,,Towson,gazetteer_context,en,1,0,0,1
+United States,,Oklahoma,,text_context,en,2,0,1,0
+India,,,Warangal,gazetteer_context,en,1,0,1,1
+United Kingdom,,,Birmingham,publisher_default,en,2,0,0,0
+United States,,,Brooksville,gazetteer_context,en,1,0,1,0
+India,,,Faridabad,gazetteer_context,en,1,0,1,0
+United States,,,East Brunswick,gazetteer_context,en,1,1,0,0
+United Kingdom,,,Moira,publisher_default,en,1,0,0,0
+India,,Jammu and Kashmir,,gazetteer_context,en,1,0,1,1
+Nigeria,,,,text_context,vi,1,0,1,0
+France,,,,text_context,vi,1,1,0,0
+United States,,,New Bedford,gazetteer_context,en,1,0,0,0
+United States,,,South Baltimore,gazetteer_context,en,1,0,0,0
+United States,,,Hegewisch,gazetteer_context,en,1,0,1,0
+United States,,,Marlboro,publisher_default,en,1,0,1,0
+United States,,,Dunnigan,gazetteer_context,en,1,0,0,0
+United States,,,Gold Coast,publisher_default,en,1,0,0,0
+United States,,,Hutchins,gazetteer_context,en,1,0,0,0
+United States,,,Riverside,publisher_default,en,15,2,9,1
+United States,,,Chicago,gazetteer_context,en,18,0,3,4
+United States,,California,,gazetteer_context,en,10,2,3,3
+United States,,,East Garfield Park,gazetteer_context,en,1,0,1,0
+United States,,,Miami Beach,publisher_default,en,2,0,0,0
+United States,,,Fort Collins,gazetteer_context,en,2,0,0,1
+United States,,,Fairfield,publisher_default,en,1,0,1,0
+United States,,,Rialto,publisher_default,en,2,1,2,0
+United States,,,Hillsborough,publisher_default,en,2,0,0,0
+United States,,,Modesto,gazetteer_context,en,1,0,0,0
+United States,,,Fair Oaks,gazetteer_context,en,1,0,1,0
+United States,,,Dallas,publisher_default,en,13,0,3,3
+United States,,,West Palm Beach,gazetteer_context,en,1,1,1,1
+India,,Assam,,text_context,en,1,0,0,0
+United States,,,Aurora,publisher_default,en,7,1,1,0
+United States,,,Canton,publisher_default,en,1,0,0,0
+United States,,,South Jordan,gazetteer_context,en,1,0,1,0
+United States,,Florida,Palm Beach Gardens,gazetteer_context,en,1,0,1,0
+Canada,,,West Kelowna,gazetteer_context,en,1,0,0,0
+India,,,Delhi,publisher_default,en,2,0,0,0
+United Kingdom,,England,,gazetteer_context,en,1,0,1,0
+United Kingdom,,,Crawley,publisher_default,en,1,0,0,0
+Vietnam,Gia Lai,Gia Lai,,text_context,vi,17,6,9,4
+United States,,,Auburn Gresham,gazetteer_context,en,1,0,0,0
+United States,,,Kent,publisher_default,en,1,1,0,1
+Australia,,,Brisbane,gazetteer_context,en,1,0,1,1
+United States,,,Auburn,gazetteer_context,en,1,1,1,0
+United States,,,Stillwater,publisher_default,en,1,1,1,1
+Vietnam,Quảng Ninh,Quảng Ninh,,text_context,vi,8,0,0,2
+India,,Jharkhand,,text_context,en,8,1,4,6
+United States,,,Orange,publisher_default,en,2,0,1,0
+Vietnam,Hà Nội,Hà Nội,,text_context,vi,51,24,17,10
+United States,,,South Los Angeles,gazetteer_context,en,13,1,4,5
+United States,,Colorado,,text_context,en,17,0,6,0
+United States,,,Glencoe,publisher_default,en,1,1,0,1
+United States,,,Chesterton,publisher_default,en,1,0,1,0
+United States,,,Lakeville,publisher_default,en,1,0,0,0
+United States,,,Frankfort,publisher_default,en,1,0,1,1
+United States,,,Murfreesboro,gazetteer_context,en,1,0,0,1
+United States,,,Sunland,publisher_default,en,2,0,1,0
+United States,,,Sugar Grove,gazetteer_context,en,1,0,1,0
+United States,,,Naperville,gazetteer_context,en,1,0,0,0
+United States,,,Boyle Heights,gazetteer_context,en,5,0,0,0
+Vietnam,Hà Giang,Hà Giang,,text_context,vi,1,0,0,0
+United States,,,Ala Moana,gazetteer_context,en,1,0,0,0
+Vietnam,Tây Ninh,Tây Ninh,,text_context,vi,13,1,5,0
+India,,,Nuh,gazetteer_context,en,1,0,1,0
+India,,,Mandi,publisher_default,en,1,0,1,1
+India,,,Uri,publisher_default,en,1,0,1,0
+United States,,,Las Vegas,publisher_default,en,2,0,0,0
+Zimbabwe,,,Mutare,gazetteer_context,en,1,1,1,0
+United States,,,South Gate,gazetteer_context,en,2,0,2,1
+United States,,,Placentia,publisher_default,en,2,0,0,0
+United States,,,Oceanside,gazetteer_context,en,1,0,0,1
+Ireland,,,,publisher_default,en,11,1,1,0
+United States,,,Detroit,gazetteer_context,en,3,0,0,1
+India,,,Bareilly,gazetteer_context,en,1,0,1,1
+Vietnam,Hưng Yên,Hưng Yên,,text_context,vi,10,3,3,4
+United States,,,Cypress,gazetteer_context,en,2,0,1,1
+United States,,,Atascocita,gazetteer_context,en,3,0,0,1
+United Arab Emirates,,Fujairah,,gazetteer_context,en,1,1,0,0
+United Kingdom,,Staffordshire,,publisher_default,en,1,1,1,0
+United States,,,Whitehall Township,gazetteer_context,en,1,1,0,0
+United States,,,Cross,gazetteer_context,en,1,0,0,0
+United States,,,Cheshire,gazetteer_context,en,1,0,1,0
+United States,,New York,Homer,gazetteer_context,en,1,1,0,0
+United Arab Emirates,,,,text_context,en,2,0,2,0
+United States,,,Tampa,gazetteer_context,en,3,0,2,0
+United States,,,Sun Valley,publisher_default,en,3,0,2,2
+India,,Uttar Pradesh,,gazetteer_context,en,2,1,0,1
+United States,,,Wynnefield,gazetteer_context,en,1,0,0,0
+United States,,Connecticut,Hartford,gazetteer_context,en,1,0,0,0
+Australia,,Queensland,,text_context,en,2,1,2,1
+United States,,,Alhambra,publisher_default,en,3,0,0,0
+United States,,,South Philadelphia,gazetteer_context,en,7,0,2,3
+India,,,Hisar,publisher_default,en,1,0,0,1
+United States,,,Azusa,gazetteer_context,en,1,0,0,0
+Vietnam,Quảng Ngãi,Quảng Ngãi,,text_context,vi,7,4,2,2
+United States,,,North Side,publisher_default,en,1,0,1,0
+United States,,,Montclair,publisher_default,en,3,0,2,0
+India,,,Karur,gazetteer_context,en,1,0,1,1
+Vietnam,Thanh Hóa,Thanh Hóa,,text_context,vi,8,5,4,2
+India,,,,gazetteer_context,en,2,0,1,0
+United States,,,Kirby,publisher_default,en,1,0,0,0
+United States,,,Menifee,gazetteer_context,en,2,0,1,0
+United States,,,Garden Grove,gazetteer_context,en,2,0,2,0
+United States,,,Winter Haven,gazetteer_context,en,2,0,0,0
+Vietnam,Hải Phòng,Hải Phòng,,text_context,vi,13,8,12,3
+Vietnam,Tuyên Quang,Tuyên Quang,,text_context,vi,3,1,1,1
+United States,,Texas,Missouri City,gazetteer_context,en,1,0,0,0
+United States,,,Spring Hill,publisher_default,en,1,0,0,0
+United States,,,Gardena,gazetteer_context,en,1,1,0,0
+United States,,New Jersey,Gibbstown,gazetteer_context,en,1,0,1,0
+United States,,,St. Petersburg,publisher_default,en,1,0,0,0
+United States,,Pennsylvania,Warminster,gazetteer_context,en,1,0,0,0
+United States,,Maryland,,text_context,en,6,0,0,0
+United States,,,Pomona,publisher_default,en,1,0,0,0
+United States,,,Culver City,gazetteer_context,en,1,0,0,0
+Malaysia,,,,text_context,vi,1,1,0,0
+United States,,,Pittsburgh,gazetteer_context,en,1,0,0,0
+United States,,,Glendale,publisher_default,en,3,0,2,2
+United States,,,Compton,publisher_default,en,1,0,0,0
+United States,,,Waller,gazetteer_context,en,1,0,1,0
+United States,,,Garland,publisher_default,en,1,0,0,1
+United States,,,Dublin,publisher_default,en,1,0,0,0
+United States,,,Winnetka,gazetteer_context,en,1,0,1,0
+United States,,Pennsylvania,,text_context,en,14,1,1,4
+United States,,,Spring Branch,gazetteer_context,en,1,0,0,1
+United States,,,Burbank,publisher_default,en,3,0,1,2
+United States,,,Holmesburg,gazetteer_context,en,1,0,1,0
+United States,,,North Loop,gazetteer_context,en,1,0,1,0
+United States,,Texas,Atascocita,gazetteer_context,en,1,0,0,1
+United States,,New Jersey,Pleasantville,gazetteer_context,en,1,0,1,0
+United States,,,Fulshear,gazetteer_context,en,1,0,1,1
+United States,,,University Park,publisher_default,en,1,0,0,0
+United States,,,Lockwood,publisher_default,en,1,0,1,0
+United States,,,Lincoln Heights,publisher_default,en,1,0,0,0
+United States,,,Galveston,gazetteer_context,en,1,0,0,0
+United States,,,Oxford Circle,gazetteer_context,en,1,0,1,0
+United States,,,Tioga,publisher_default,en,1,0,0,0
+United States,,,Santa Clarita,gazetteer_context,en,3,0,1,0
+United States,,Ohio,,gazetteer_context,en,1,0,0,1
+United States,,,East Norriton,gazetteer_context,en,1,0,0,0
+United States,,Missouri,,text_context,en,2,0,0,2
+United States,,,Odessa,publisher_default,en,1,0,0,0
+United States,,Delaware,Wilmington,gazetteer_context,en,1,0,0,1
+United States,,Texas,Hockley,gazetteer_context,en,1,0,1,0
+United States,,,West Side,publisher_default,en,1,0,0,0
+United States,,Massachusetts,,text_context,en,19,2,5,4
+United States,,,Rancho Cordova,gazetteer_context,en,1,0,0,0
+United States,,,Lower Manhattan,gazetteer_context,en,3,0,3,0
+United States,,,Exposition Park,gazetteer_context,en,1,0,0,0
+United States,,,Clinton Township,gazetteer_context,en,1,0,0,0
+United States,,,Norwood,publisher_default,en,1,0,0,1
+United States,,,Manhattan,gazetteer_context,en,1,0,1,0
+United States,,,Mays Landing,gazetteer_context,en,2,0,0,0
+United States,,,Farmington Hills,gazetteer_context,en,1,0,0,0
+United States,,,Holbrook,publisher_default,en,1,0,0,0
+United States,,,Nanuet,gazetteer_context,en,1,0,1,0
+United States,,,Monticello,publisher_default,en,1,0,0,0
+United States,,Oklahoma,Moore,gazetteer_context,en,1,0,0,1
+United States,,,Cardwell,gazetteer_context,en,1,0,0,0
+United Kingdom,,,Wolverhampton,publisher_default,en,1,0,1,0
+United States,,,Conway,publisher_default,en,1,0,0,1
+United States,,Iowa,,gazetteer_context,en,1,0,0,0
+Vietnam,Cần Thơ,Cần Thơ,,text_context,vi,1,0,0,0
+Vietnam,Đồng Tháp,Đồng Tháp,,article_dateline,vi,1,0,0,0
+Vietnam,An Giang,An Giang,,text_context,vi,1,0,1,0
+United States,,,Pikesville,gazetteer_context,en,1,0,0,0
+United States,,,Riverbank,publisher_default,en,2,0,0,0
+Switzerland,,,,gazetteer_context,en,1,0,0,0
+United States,,,Valley View,publisher_default,en,1,0,0,0

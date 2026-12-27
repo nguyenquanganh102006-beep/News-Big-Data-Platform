@@ -1,0 +1,15 @@
+﻿field,type,rows,nulls,missing,cardinality,missing_pct
+event_id,VARCHAR,1518,0,0,1518,0.0
+first_published_at,TIMESTAMP WITH TIME ZONE,1518,0,0,1514,0.0
+last_published_at,TIMESTAMP WITH TIME ZONE,1518,0,0,1513,0.0
+time_occurred,TIMESTAMP WITH TIME ZONE,1518,1518,1518,0,100.0
+incident_date,VARCHAR,1518,1309,1309,127,86.2319
+country,VARCHAR,1518,0,0,10,0.0
+province,VARCHAR,1518,1212,1212,33,79.8419
+region,VARCHAR,1518,849,849,84,55.9289
+city,VARCHAR,1518,631,631,474,41.5679
+vehicles_involved,JSON,1518,0,342,128,22.5296
+total_fatalities,BIGINT,1518,977,977,11,64.361
+total_injuries,BIGINT,1518,1159,1159,20,76.3505
+languages,VARCHAR,1518,0,0,2,0.0
+article_count,BIGINT,1518,0,0,5,0.0

@@ -1,0 +1,53 @@
+﻿dim,val,n
+language,en,1188
+language,vi,308
+vehicle,xe máy,216
+vehicle,ô tô,665
+vehicle,xe đạp,39
+vehicle,tàu hỏa,31
+vehicle,xe container,14
+vehicle,xe bồn,7
+vehicle,xe hai bánh chưa rõ loại,61
+vehicle,taxi,19
+vehicle,xe cứu hỏa,6
+vehicle,xe tải,224
+vehicle,xe đầu kéo,126
+vehicle,xe khách,38
+vehicle,xe van,35
+vehicle,xe cứu thương,15
+vehicle,xe đạp điện,39
+vehicle,xe ben,13
+vehicle,xe công trình,1
+vehicle,xe buýt,90
+vehicle,xe máy điện,8
+vehicle,xe ba bánh,3
+vehicle,máy cày,5
+country,India,36
+country,Ukraine,1
+country,Vietnam,308
+country,United Kingdom,19
+country,Egypt,1
+country,Canada,5
+country,Zimbabwe,1
+country,United States,1118
+country,Australia,6
+country,Ireland,1
+articles,1,1467
+articles,2,24
+articles,3,3
+articles,4,1
+articles,5,1
+review_reasons,"[""province_missing""]",153
+review_reasons,"[""ambiguous_or_insufficient_match""]",172
+review_reasons,"[""multiple_events_in_article"", ""missing_incident_details"", ""country_missing""]",3
+review_reasons,"[""province_missing"", ""missing_incident_details""]",73
+review_reasons,"[""country_missing""]",20
+review_reasons,"[""multiple_events_in_article"", ""country_missing""]",19
+review_reasons,"[""multiple_events_in_article""]",2
+review_reasons,"[""scene_agrees_but_road_label_conflicts""]",2
+review_reasons,"[""province_missing"", ""multiple_events_in_article""]",64
+review_reasons,"[""province_missing"", ""multiple_events_in_article"", ""missing_incident_details""]",6
+review_reasons,"[""region_or_city_missing""]",964
+review_reasons,"[""missing_incident_details""]",93
+review_reasons,"[""missing_incident_details"", ""region_or_city_missing""]",120
+review_reasons,"[""missing_incident_details"", ""country_missing""]",4
