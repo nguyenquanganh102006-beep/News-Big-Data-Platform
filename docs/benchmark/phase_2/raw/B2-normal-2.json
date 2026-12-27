@@ -1,0 +1,221 @@
+{
+  "workload": "normal",
+  "engine": "B2",
+  "run": 2,
+  "ok": true,
+  "epoch": 1798356489.0106492,
+  "snapshot": "370baaedc7ce89a3d74e62259ac0ae956f5fd6b05bb373ff845c07313ed3cfdf",
+  "storage": {
+    "read_bytes": 52420369,
+    "read_files": 92,
+    "read_rows": 28406,
+    "write_bytes": 27687070,
+    "write_files": 4,
+    "write_rows": 15776,
+    "retries": 0,
+    "seed": {
+      "files": 105,
+      "logical_bytes": 81582802,
+      "replicated_bytes": 163165604,
+      "partitions": {
+        "bronze": 5,
+        "stream": 96,
+        "batch": 4
+      },
+      "retries": 0
+    },
+    "verified": {
+      "files": 106,
+      "logical_bytes": 87322422,
+      "replicated_bytes": 174644844
+    }
+  },
+  "setup_s": 16.409853380000186,
+  "startup_s": 2.977213551999739,
+  "startup_cpu_s": 6.414095999999999,
+  "seconds": 66.53262432400015,
+  "resources": {
+    "cpu_s": 86.61166300000001,
+    "rx_bytes": 330105380,
+    "tx_bytes": 305374003,
+    "disk_read_bytes": 7352320,
+    "disk_write_bytes": 71385088,
+    "peak_bytes": 3398406144,
+    "temp_bytes": 28546882,
+    "cpu_pct": 32.54480936232843
+  },
+  "stages": {
+    "read": 1.9761587770003644,
+    "prepare": 0.2680671429998256,
+    "reuse": 1.050452736999432,
+    "filter_extract": 0,
+    "dedup": 49.287059684999804,
+    "matching": 11.776318331000311,
+    "reconcile": 0.48103501099967616,
+    "writes": 1.2742674420001094,
+    "commit_publish_other": 0.41926519800063033
+  },
+  "exclusive_s": {
+    "read": 1.9761587770003644,
+    "prepare": 0.2680671429998256,
+    "reuse": 1.050452736999432,
+    "content_dedup": 49.287059684999804,
+    "silver_write": 1.0581904410000789,
+    "silver_layout": 0.048142611000002944,
+    "gold_write": 0.16793439000002763,
+    "text_model": 10.081681909000054,
+    "aggregation": 0.06109080599981098,
+    "matching": 1.6946364220002579,
+    "commit": 0.055137366999588266,
+    "reconcile": 0.4199442049998652,
+    "serving": 0.04414013299992803,
+    "publication": 0.20483839999997144
+  },
+  "rows": {
+    "read": 0,
+    "prepare": 0,
+    "reuse": 12287,
+    "content_dedup": 12287,
+    "silver_write": 15776,
+    "silver_layout": 0,
+    "gold_write": 0,
+    "text_model": 37,
+    "aggregation": 22,
+    "matching": 37,
+    "commit": 0,
+    "reconcile": 12287,
+    "serving": 0,
+    "publication": 0
+  },
+  "new_keys": 3146,
+  "over_target": false,
+  "progress_600": null,
+  "engine_stats": {
+    "workers": 2,
+    "partitions": 2,
+    "tasks": 4,
+    "shuffle_read_bytes": 17231788,
+    "shuffle_write_bytes": 17231788,
+    "jobs": [
+      {
+        "rows": 12287,
+        "workers": 2,
+        "partitions": 2
+      }
+    ],
+    "version": "3.5.5",
+    "master": "local[2]",
+    "application": "local-1798356507703",
+    "stages": {
+      "0": {
+        "tasks": 2,
+        "shuffle_read_bytes": 0,
+        "shuffle_write_bytes": 17231788,
+        "executor_run_ms": 2735
+      },
+      "1": {
+        "tasks": 2,
+        "shuffle_read_bytes": 17231788,
+        "shuffle_write_bytes": 0,
+        "executor_run_ms": 12869
+      }
+    }
+  },
+  "audit": {
+    "counts": {
+      "gold_articles": 257,
+      "events": 125,
+      "assigned": 127,
+      "pending_reviews": 130,
+      "fatalities": 52,
+      "fatalities_unknown": 81,
+      "injuries": 66,
+      "injuries_unknown": 94,
+      "ingestion": {
+        "unchanged": 222,
+        "updated": 42,
+        "inserted": 16887
+      },
+      "batch_dirty": 0,
+      "late": 0,
+      "silver_rows": 16887,
+      "labels": {
+        "not_accident": 7754,
+        "uncertain": 8875,
+        "accident": 258
+      },
+      "retained_labels": {
+        "not_accident": 7734,
+        "uncertain": 8843,
+        "accident": 257
+      },
+      "duplicate_status": {
+        "unique": 16793,
+        "duplicate": 53,
+        "candidate": 41
+      },
+      "excluded_from_gold": 16630
+    },
+    "checks": {
+      "assignments": true,
+      "members": true,
+      "journal_coverage": true,
+      "committed": true,
+      "silver_checkpoint": true,
+      "gold_selection": true
+    },
+    "valid": true,
+    "digests": {
+      "articles": {
+        "rows": 257,
+        "sha256": "22217d376b7b3c9e8fa386777022906f867901d92b33e0b15dbf37397b124803"
+      },
+      "events": {
+        "rows": 125,
+        "sha256": "d01dd40ad75a998d8263023e01fded3ae11cf32f69d701cd62322d57a1d66520"
+      },
+      "assignments": {
+        "rows": 127,
+        "sha256": "ff6ac07021c90d357706abcbe20e3cfeb057c00e487f6535ad14594843739e7f"
+      },
+      "reviews": {
+        "rows": 130,
+        "sha256": "cd1d1b01966b666b70ea2de00663a42a5724ef4fc6b3384ef592a6c7a9c755e8"
+      },
+      "membership": {
+        "rows": 125,
+        "sha256": "027a4888227346e3cf15250e9071f4166df849055cf9c42892d339de129f2a8b"
+      },
+      "pending_reviews": {
+        "rows": 130,
+        "sha256": "631a7a9c5a266b500ae7c91a43149f8999bc06ed25ee6b1afe1fb1485645ba93"
+      },
+      "journal": {
+        "rows": 16887,
+        "sha256": "3c7d1696636395729b01acb5d35afb9881986ac706bc4fa4f36d123874a9ad5e"
+      },
+      "revisions": {
+        "rows": 1,
+        "sha256": "f669e5b19531aefb2aaf08f33b0eefa70187fb6dbe1124831c8ca923c23dfd3e"
+      },
+      "filtering": {
+        "rows": 16887,
+        "sha256": "40ed6643d347a4b9bd0c4e2e7b03518ef1a44cd84d59090ce60e8fd2fd9d2d39"
+      },
+      "extraction": {
+        "rows": 16887,
+        "sha256": "28bff9b336f8819f96fc41d41201ab08845a3671d61b3d02d998cb5f1824347e"
+      },
+      "dedup": {
+        "rows": 16887,
+        "sha256": "6ef7b003425024d06069a845d144b7de3725f7f8a6bc40b4e5e257be89c11b33"
+      },
+      "silver": {
+        "rows": 16887,
+        "sha256": "3fcdaa413897529a65848d6211ff2be401613fdc03741b2d57acf8b98ce68616"
+      }
+    },
+    "sha256": "0a2ebdb7d76d6081e5b2465088b6a06bbbb0c438eb1e0f70a4726a19c9186a5d"
+  },
+  "throughput": 47.28507302943033
+}

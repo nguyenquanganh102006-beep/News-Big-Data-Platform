@@ -1,0 +1,25 @@
+{
+  "workload": "stress",
+  "version": "436f41bed1775d5109e940893cf792f26796d4793ddd836ae59a7f276976b0d4",
+  "annotations": 20745,
+  "history": {
+    "received": 12487,
+    "inserted": 12287,
+    "updated": 31,
+    "unchanged": 169,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "new": {
+    "received": 5148,
+    "inserted": 5099,
+    "updated": 11,
+    "unchanged": 38,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "dirty": 5099,
+  "new_keys": 5099,
+  "sha256": "553e79c70ae82d181a2d6110945617874b83e337a93c88926ce48f95c3a8af95",
+  "seconds": 169.4480491280001
+}

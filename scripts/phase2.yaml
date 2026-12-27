@@ -1,0 +1,26 @@
+name: a2p2
+services:
+  batch:
+    image: a2p2full
+    cpus: 4
+    mem_limit: 5g
+    memswap_limit: 5g
+    environment:
+      HF_HUB_OFFLINE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "31"
+    volumes:
+      - ../src:/app/src:ro
+      - ../scripts:/app/scripts:ro
+      - ../docs/benchmark/phase_0_2:/app/docs/benchmark/phase_0_2:ro
+      - ../data_artifacts/phase_0_2:/app/data_artifacts/phase_0_2:ro
+      - ../data_artifacts/filter_review_20261117/full_review:/app/data_artifacts/filter_review_20261117/full_review:ro
+      - ../data/models:/app/data/models:ro
+      - ../docs/benchmark/phase_2:/results
+      - state:/work
+volumes:
+  state:
+networks:
+  default:
+    external: true
+    name: a2phase1_default

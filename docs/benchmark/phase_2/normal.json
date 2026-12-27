@@ -1,0 +1,25 @@
+{
+  "workload": "normal",
+  "version": "436f41bed1775d5109e940893cf792f26796d4793ddd836ae59a7f276976b0d4",
+  "annotations": 20745,
+  "history": {
+    "received": 13940,
+    "inserted": 13741,
+    "updated": 32,
+    "unchanged": 167,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "new": {
+    "received": 3211,
+    "inserted": 3146,
+    "updated": 10,
+    "unchanged": 55,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "dirty": 3146,
+  "new_keys": 3146,
+  "sha256": "370baaedc7ce89a3d74e62259ac0ae956f5fd6b05bb373ff845c07313ed3cfdf",
+  "seconds": 179.28228872199998
+}
