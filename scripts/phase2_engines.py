@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from scripts.phase2_features import WORKER_ENV, WORKERS
+
 
 def _spark_features(title, description, body):
     from pyspark import TaskContext
@@ -37,10 +39,13 @@ class Engine:
             events.mkdir()
             os.environ["PYSPARK_PYTHON"] = sys.executable
             os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
-            self.spark = (SparkSession.builder.master("local[2]").appName("A2-Phase2")
+            builder = SparkSession.builder.master(f"local[{WORKERS}]").appName("A2-Phase2")
+            for key, value in WORKER_ENV.items():
+                builder = builder.config("spark.executorEnv." + key, value)
+            self.spark = (builder
                           .config("spark.ui.enabled", "false")
                           .config("spark.sql.adaptive.enabled", "false")
-                          .config("spark.sql.shuffle.partitions", 2)
+                          .config("spark.sql.shuffle.partitions", WORKERS)
                           .config("spark.eventLog.enabled", "true")
                           .config("spark.eventLog.dir", events.as_uri())
                           .config("spark.eventLog.compress", "false")
@@ -88,7 +93,7 @@ class Engine:
         compute = udf(_spark_features, "struct<pid:int,part:int,payload:binary>")
         # Collect only computed features. TF-IDF and prior-canonical decisions
         # require the full ordered window back in the shared A2 process.
-        out = df.repartition(2).select("idx", compute("title", "description", "body").alias("f"))
+        out = df.repartition(WORKERS).select("idx", compute("title", "description", "body").alias("f"))
         for idx, feature in out.collect():
             yield idx, *feature
 
@@ -98,19 +103,20 @@ class Engine:
             inputs.mkdir()
             # One split per file. Global numeric order is restored by the
             # Hadoop sort/shuffle with a single streaming identity reducer.
-            for slot in range(min(len(rows), 2)):
+            for slot in range(min(len(rows), WORKERS)):
                 with (inputs / str(slot)).open("w", encoding="utf-8") as f:
-                    for idx in range(slot, len(rows), 2):
+                    for idx in range(slot, len(rows), WORKERS):
                         f.write(json.dumps([idx, rows[idx]], ensure_ascii=False) + "\n")
             args = [str(self.hadoop / "bin/hadoop"), "jar", str(self.jar),
                     "-D", "mapreduce.framework.name=local", "-D", "fs.defaultFS=file:///",
-                    "-D", "mapreduce.local.map.tasks.maximum=2", "-D", "mapreduce.job.reduces=1",
+                    "-D", f"mapreduce.local.map.tasks.maximum={WORKERS}", "-D", "mapreduce.job.reduces=1",
                     "-D", "mapreduce.task.io.sort.mb=32", "-D", f"hadoop.tmp.dir={tmp}/scratch",
                     "-input", str(inputs), "-output", str(output),
                     "-cmdenv", "PYTHONPATH=" + os.environ["PYTHONPATH"],
                     "-mapper", f"{sys.executable} -m scripts.phase2_mapper", "-reducer", "/bin/cat"]
             proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                  text=True, errors="replace", env=dict(os.environ, HADOOP_HEAPSIZE_MAX="1024m"))
+                                  text=True, errors="replace",
+                                  env=dict(os.environ, HADOOP_HEAPSIZE_MAX="1024m", **WORKER_ENV))
             log = proc.stdout
             if proc.returncode or not (output / "_SUCCESS").exists():
                 print(log[-5000:], file=sys.stderr)

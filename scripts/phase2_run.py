@@ -1,5 +1,6 @@
 """One clean container per run. Never connect to the live journal or dashboard."""
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -13,7 +14,7 @@ from a2 import metrics
 from a2.config import atomic_json
 from scripts.phase2_correctness import audit
 from scripts.phase2_engines import Engine
-from scripts.phase2_features import Pool
+from scripts.phase2_features import Pool, WORKERS
 from scripts.phase2_instrument import install, breakdown
 from scripts.phase2_state import ROOT, OUT, inputs, history, make, fingerprint, end
 from scripts.phase2_storage import Store
@@ -31,7 +32,8 @@ def counters():
 
 
 class Monitor:
-    def __init__(self):
+    def __init__(self, result):
+        self.result = result
         self.stop = threading.Event()
         self.peak = self.temp = 0
         self.started = self.progress = None
@@ -53,6 +55,11 @@ class Monitor:
             if self.started and not self.progress and time.perf_counter()-self.started >= 600:
                 self.progress = dict(seconds=time.perf_counter()-self.started, finished_stages=dict(self.m.rows))
                 print("600 s", self.progress)
+            if self.started and WORKERS == 4 and time.perf_counter() - getattr(self,"last",0)>3:
+                self.last = time.perf_counter()
+                self.result["partial"] = dict(seconds=self.last-self.started, peak_bytes=self.peak,
+                    temp_bytes=self.temp, completed=dict(self.m.seconds), rows=dict(self.m.rows))
+                atomic_json(OUT/"v2/progress.json", self.result)
             self.stop.wait(.2)
 
     def finish(self, start, seconds):
@@ -75,11 +82,14 @@ def attempt(name, engine, run, result):
         assert rt.version == info["version"] and rt.annotations
         store = Store(engine)
         try:
+            if WORKERS == 4:
+                result.update(config="v2", hdfs=store.base, new_keys=info["new_keys"])
+                atomic_json(OUT/"v2/progress.json", result)
             store.seed(rt.settings, inputs(history(name))+inputs(name))
             result["storage"] = store.stats
             result["setup_s"] = time.perf_counter()-start
             print("Ready", engine, name, run, store.stats)
-            monitor = Monitor()
+            monitor = Monitor(result)
             initial = counters()
             start = time.perf_counter()
             worker = None if engine == "B0" else Pool() if engine == "B1" else Engine(engine)
@@ -112,7 +122,7 @@ def attempt(name, engine, run, result):
 
 
 def main(name, engine, run):
-    output = OUT/"raw"/f"{engine}-{name}-{run}.json"
+    output = (OUT/"v2" if WORKERS == 4 else OUT)/"raw"/f"{engine}-{name}-{run}.json"
     if output.exists():
         raise FileExistsError(output)
     result = dict(workload=name, engine=engine, run=int(run), ok=False, epoch=time.time())
@@ -122,6 +132,8 @@ def main(name, engine, run):
         result["error"] = traceback.format_exc()
         raise
     finally:
+        if result["ok"]:
+            result.pop("partial", None)
         atomic_json(output, result)
         print(output, result.get("seconds"), result["ok"])
 

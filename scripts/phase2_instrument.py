@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from a2 import windows, metrics, runtime, gold
 from preprocessors import history_dedup
-from scripts.phase2_features import bind
+from scripts.phase2_features import bind, WORKERS, SOURCE, START, FACTS, PLACES, END, cd
 
 
 def wrap(source, first, after, name):
@@ -19,7 +19,23 @@ def wrap(source, first, after, name):
 
 def install(store, engine, now):
     counters = SimpleNamespace(stack=[], seconds=Counter(), rows=Counter(), extra={})
-    if engine:
+    if WORKERS == 4:
+        def feature_stage(block):
+            return '    with stage("features"):\n' + indent(block, "    ")
+
+        # Identical timer boundaries. B0 retains its original column loops.
+        if engine:
+            from scripts.phase2_features import FIELDS
+            block = ("    " + ", ".join(FIELDS)
+                     + " = zip(*dispatch(list(zip(titles, descriptions, bodies))))\n")
+            first, second = feature_stage(block), ""
+        else:
+            first, second = feature_stage(SOURCE[START:FACTS]), feature_stage(SOURCE[PLACES:END])
+        code = SOURCE[:START] + first + SOURCE[FACTS:PLACES] + second + SOURCE[END:]
+        feature_scope = dict(vars(cd), stage=metrics.stage, dispatch=engine.map if engine else None)
+        exec(code, feature_scope)
+        history_dedup.detect_duplicate_articles = feature_scope["detect_duplicate_articles"]
+    elif engine:
         history_dedup.detect_duplicate_articles = bind(engine)
 
     def read(path):
@@ -60,6 +76,9 @@ def breakdown(m, elapsed):
                   filter_extract=s["filtering"]+s["extraction"], dedup=s["content_dedup"],
                   matching=s["matching"]+s["text_model"], reconcile=s["reconcile"]+s["aggregation"],
                   writes=s["silver_write"]+s["silver_layout"]+s["gold_write"])
+    if WORKERS == 4:
+        values["features"] = s["features"]
+        m.rows["features"] = m.rows["content_dedup"]
     values["commit_publish_other"] = elapsed-sum(values.values())
     if values["commit_publish_other"] < 0:
         raise ValueError("overlapping timers")

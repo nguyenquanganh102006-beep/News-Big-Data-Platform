@@ -20,6 +20,8 @@ MANIFEST = json.loads((REF/"manifest.json").read_text())["splits"]
 
 
 def inputs(name):
+    if name not in MANIFEST:
+        MANIFEST.update(extended()["splits"])
     path = Path("data_artifacts/phase_0_2") / (name+".jsonl")
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != MANIFEST[name]["sha256"]:
@@ -28,11 +30,16 @@ def inputs(name):
 
 
 def history(name):
-    return "history" if name == "normal" else "stress_history"
+    return "history" if name == "normal" else name+"_history"
+
+
+def extended():
+    return json.loads((OUT/"extended/manifest.json").read_text())
 
 
 def end(name):
-    return datetime.fromisoformat(CONFIG[name+"_end"]) - timedelta(microseconds=1)
+    when = CONFIG.get(name+"_end") or extended()["workloads"][name]["end"]
+    return datetime.fromisoformat(when) - timedelta(microseconds=1)
 
 
 def fingerprint(path):
@@ -74,10 +81,11 @@ def prepare(name):
     path.mkdir()
     r = make(path, name, True)
     data = inputs(history(name))
-    new = inputs(name)
+    offset = len(data)
     db = r.state.db
     info = dict(workload=name, version=r.version, annotations=len(r.annotations))
     info["history"] = r.state.ingest(list(records(name, data, 0)))
+    del data
     print(info)
     db.execute("""INSERT INTO processing_state(article_key,published_at,source)
         SELECT article_key,(payload->>'pub_date')::TIMESTAMPTZ,payload->>'source' FROM raw_articles""")
@@ -85,16 +93,21 @@ def prepare(name):
     runtime.batch_changes = lambda rt: windows.batch_changes(rt, boundary)
     r.materialize()
     assert not db.execute("SELECT count(*) FROM processing_state WHERE batch_dirty").fetchone()[0]
-    info["new"] = State.ingest(r.state, list(records(name, new, len(data))))
+    info["new"] = State.ingest(r.state, list(records(name, inputs(name), offset)))
     print(info["new"])
     r.materialize(stream_only=True)
     dirty, stream, changed = db.execute("""SELECT count(*) FILTER(WHERE batch_dirty),
         count(*) FILTER(WHERE stream_dirty), count(DISTINCT article_key) FILTER(WHERE batch_dirty AND article_key IN
         (SELECT article_key FROM kafka_messages WHERE offset_id>=? AND status IN ('inserted','updated')))
-        FROM processing_state""", [len(data)]).fetchone()
+        FROM processing_state""", [offset]).fetchone()
     if stream or not changed or info["history"]["quarantined"] or info["new"]["quarantined"]:
         raise ValueError((stream, changed, info))
     assert r.state.meta("revision") == r.state.meta("stream_revision") != r.state.meta("batch_revision")
+    info["window_keys"] = db.execute("""SELECT count(*) FROM processing_state
+        WHERE published_at BETWEEN ? AND ?""", [end(name)-timedelta(hours=72), end(name)]).fetchone()[0]
+    if name in ("high", "extreme"):
+        info["window_observations"] = extended()["workloads"][name]["observed_keys72"]
+        assert info["window_keys"] > 12287
     db.close()
     info.update(dirty=dirty, new_keys=changed, sha256=fingerprint(path), seconds=time.perf_counter()-start)
     atomic_json(OUT/(name+".json"), info)
