@@ -1,0 +1,51 @@
+name: a2p3
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    mem_limit: 1g
+    cpus: 1
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_MESSAGE_MAX_BYTES: 8388608
+  processor:
+    image: ${P3_IMAGE:-a2p3}
+    cpus: 4
+    mem_limit: 5g
+    memswap_limit: 5g
+    environment:
+      HF_HUB_OFFLINE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "31"
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    volumes:
+      - ../src:/app/src:ro
+      - ../scripts:/app/scripts:ro
+      - ../data_artifacts/phase_0_2:/app/data_artifacts/phase_0_2:ro
+      - ../data_artifacts/filter_review_20261117/full_review:/app/data_artifacts/filter_review_20261117/full_review:ro
+      - ../data/models:/app/data/models:ro
+      - .:/app/phase3
+      - state:/work
+      - phase2:/base:ro
+volumes:
+  state:
+  phase2:
+    external: true
+    name: a2p2_state
+networks:
+  default:
+    external: true
+    name: a2phase1_default

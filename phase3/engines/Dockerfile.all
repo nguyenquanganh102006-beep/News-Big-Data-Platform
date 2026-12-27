@@ -1,0 +1,6 @@
+# Shared runtime for all five processing configurations.
+FROM a2p3jvm AS jvm
+FROM a2p3
+COPY --from=jvm /usr/local/lib/python3.11/site-packages/pyflink/lib/ /opt/flink-lib/
+COPY --from=jvm /opt/phase3/ /opt/phase3/
+COPY --from=jvm /opt/spark-kafka/ /opt/spark-kafka/
