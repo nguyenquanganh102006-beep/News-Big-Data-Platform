@@ -1,6 +1,6 @@
 # Đối chiếu Streaming A2 · V2
 
-**Đạt 20/265 lượt chính thức.** Pilot, kiểm tra biên, phục hồi thử và lần thử lỗi được tách riêng. Chỉ sử dụng lượt đúng, đúng cấu hình khóa và có đủ số liệu cho phép tính. Dấu — là chưa có số đo. P95 tính trên từng tin của cùng kịch bản. P99 chỉ báo cáo từ 100 mẫu.
+**Đạt 30/265 lượt chính thức.** Pilot, kiểm tra biên, phục hồi thử và lần thử lỗi được tách riêng. Chỉ sử dụng lượt đúng, đúng cấu hình khóa và có đủ số liệu cho phép tính. Dấu — là chưa có số đo. P95 tính trên từng tin của cùng kịch bản. P99 chỉ báo cáo từ 100 mẫu.
 
 [Theo lượt](runs.csv) · [Kiểm tra](checks.csv) · [Tổng hợp](summary.csv) · [Theo tải](benchmarks.csv) · [Đối chiếu V1](comparison.csv)
 
@@ -44,7 +44,13 @@ Chưa có lượt đạt.
 
 ### B6 · Chờ tin
 
-Chưa có lượt đạt.
+| Tải | Engine | Lượt | Tin/lượt | Tin/s | P95 ms | Lõi TB | Đỉnh MiB | RAM TB MiB | Khởi động s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| idle | S0 | 2 | 0,00 | — | — | 0,06 | 625,47 | 624,71 | 4,01 |
+| idle | S1 | 2 | 0,00 | — | — | 0,07 | 2236,62 | 2233,62 | 3,83 |
+| idle | S2 | 2 | 0,00 | — | — | 0,02 | 1606,62 | 1605,32 | 10,77 |
+| idle | S3 | 2 | 0,00 | — | — | 0,06 | 1706,98 | 1705,46 | 9,59 |
+| idle | S4 | 2 | 0,00 | — | — | 0,18 | 1491,38 | 1479,38 | 7,45 |
 
 ### B7 · Tải liên tục
 
@@ -83,8 +89,8 @@ V2 bỏ khử trùng nội dung trực tuyến, tăng giới hạn từ 4 lên 8
 
 | Dịch vụ | Mẫu | Lõi TB | RAM TB MiB | RAM đỉnh MiB |
 |---|---:|---:|---:|---:|
-| kafka | 40 | 0,04 | 483,15 | 504,30 |
-| hdfs | 40 | 0,09 | 1099,97 | 1120,70 |
+| kafka | 71 | 0,04 | 492,70 | 506,40 |
+| hdfs | 71 | 0,06 | 1102,53 | 1120,70 |
 
 ## Độ nhạy lựa chọn
 
