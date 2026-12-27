@@ -1,0 +1,170 @@
+{
+  "eligible": {
+    "first_utc": "2022-05-31T03:27:50+00:00",
+    "language": {
+      "en": 2501,
+      "vi": 727
+    },
+    "last_utc": "2026-12-01T09:34:19+00:00",
+    "month_utc": {
+      "2022-05": 1,
+      "2025-11": 16,
+      "2025-12": 19,
+      "2026-01": 127,
+      "2026-02": 107,
+      "2026-03": 120,
+      "2026-04": 112,
+      "2026-05": 142,
+      "2026-06": 189,
+      "2026-07": 304,
+      "2026-08": 334,
+      "2026-09": 405,
+      "2026-10": 439,
+      "2026-11": 866,
+      "2026-12": 47
+    },
+    "ordered_keys_sha256": "e7cbf4b7087eb1635c5d1f275a90b008250f69a5eb57f9b05568e2d06021c234",
+    "province": {
+      "(missing)": 2826,
+      "An Giang": 1,
+      "Bình Định": 1,
+      "Bắc Ninh": 3,
+      "Cao Bằng": 1,
+      "Cần Thơ": 1,
+      "Gia Lai": 17,
+      "Huế": 8,
+      "Hà Giang": 1,
+      "Hà Nội": 51,
+      "Hà Tĩnh": 14,
+      "Hưng Yên": 10,
+      "Hải Phòng": 13,
+      "Khánh Hòa": 5,
+      "Lai Châu": 1,
+      "Lào Cai": 10,
+      "Lâm Đồng": 26,
+      "Lạng Sơn": 7,
+      "Nghệ An": 23,
+      "Ninh Bình": 6,
+      "Phú Thọ": 15,
+      "Quảng Ngãi": 7,
+      "Quảng Ninh": 8,
+      "Quảng Trị": 16,
+      "Sóc Trăng": 1,
+      "Sơn La": 3,
+      "TP Hồ Chí Minh": 57,
+      "Thanh Hóa": 8,
+      "Thái Nguyên": 2,
+      "Tuyên Quang": 3,
+      "Tây Ninh": 13,
+      "Đà Nẵng": 15,
+      "Đắk Lắk": 24,
+      "Đồng Nai": 20,
+      "Đồng Tháp": 11
+    },
+    "rows": 3228
+  },
+  "eligible_rows": 3228,
+  "excluded_duplicate_rows": 93,
+  "order": [
+    "pub_date",
+    "article_key"
+  ],
+  "published_snapshot": {
+    "architecture": "bilingual-reviewed-silver",
+    "bronze_inventory": {
+      "discovery_rows": 931869,
+      "parquet_rows": 2404214,
+      "scope": "All Bronze at the Phase 0.1 census, including later imports",
+      "source": "docs/benchmark/phase_0_1",
+      "urls_shared_with_snapshot": 237985,
+      "valid_distinct_urls": 1418382
+    },
+    "canonical": {
+      "all_articles_per_event": 2.157754010695187,
+      "article_revisions": 1,
+      "article_updates": 1,
+      "articles": 3228,
+      "event_articles": 1533,
+      "events": 1496,
+      "linked_articles_per_event": 1.0247326203208555,
+      "pending_reviews": 1695
+    },
+    "extraction": {
+      "confirmed": 3228,
+      "input_matching": 3228,
+      "records": 3228,
+      "stored_reference_rows": 93
+    },
+    "filter": {
+      "accident": 3228,
+      "not_accident": 77957,
+      "records": 236419,
+      "uncertain": 155234
+    },
+    "provisional": {
+      "all_articles_per_event": 2.1264822134387353,
+      "article_revisions": 1,
+      "article_updates": 1,
+      "articles": 3228,
+      "event_articles": 1555,
+      "events": 1518,
+      "linked_articles_per_event": 1.0243741765480896,
+      "pending_reviews": 1673
+    },
+    "run_id": "20261201_101702_b5297a0d",
+    "silver": {
+      "english": 181867,
+      "records": 238106,
+      "sources": 260,
+      "vietnamese": 56239
+    },
+    "snapshot_rss_refresh": {
+      "crawled_records": 9393,
+      "new_unique": 4893
+    }
+  },
+  "rows": 3321,
+  "sha256": "c06ab5bb24bcce3b21b73732912a30be3210732ffba617d218a327ea9b68399a",
+  "smoke": {
+    "first_utc": "2022-05-31T03:27:50+00:00",
+    "language": {
+      "en": 25,
+      "vi": 75
+    },
+    "last_utc": "2026-01-14T13:18:00+00:00",
+    "month_utc": {
+      "2022-05": 1,
+      "2025-11": 16,
+      "2025-12": 19,
+      "2026-01": 64
+    },
+    "ordered_keys_sha256": "e6f12ebdb8c648ec682c49405089a3d053fffba9149078b0ed94cb030b5a75ff",
+    "province": {
+      "(missing)": 62,
+      "Gia Lai": 1,
+      "Huế": 1,
+      "Hà Nội": 2,
+      "Hà Tĩnh": 2,
+      "Hưng Yên": 1,
+      "Hải Phòng": 1,
+      "Khánh Hòa": 1,
+      "Lào Cai": 1,
+      "Lâm Đồng": 5,
+      "Lạng Sơn": 1,
+      "Nghệ An": 2,
+      "Phú Thọ": 1,
+      "Quảng Trị": 1,
+      "TP Hồ Chí Minh": 5,
+      "Thanh Hóa": 1,
+      "Tây Ninh": 1,
+      "Đà Nẵng": 6,
+      "Đồng Nai": 2,
+      "Đồng Tháp": 3
+    },
+    "rows": 100
+  },
+  "smoke_rows": 100,
+  "smoke_sha256": "0cbc46eea7117f99da9527392612bd5fe4a178dcebd7c56e83fecf763ddfd350",
+  "source": "data/silver/bilingual/20261201_101702_b5297a0d/extracted.parquet",
+  "synthetic_rows": 0
+}

@@ -1,0 +1,112 @@
+name: a2phase4gold
+
+# A private named pipe exports just the server's own cgroup counters.
+# No Docker socket, host PID namespace, public port or Phase 3 mounts.
+x-server: &server
+  cpus: ${P4_SERVER_CPU:-1}
+  mem_limit: ${P4_SERVER_MIB:-1024}m
+  memswap_limit: ${P4_SERVER_MIB:-1024}m
+  entrypoint:
+    - bash
+    - -ec
+    - |
+      cd /meter
+      rm -f request response
+      mkfifo -m 600 request response
+      (
+        cd /sys/fs/cgroup
+        exec 3<> /meter/request
+        while read -r token <&3; do
+          {
+            for counter in cpu.max memory.max memory.swap.max cpu.stat memory.current memory.swap.current memory.events io.stat; do
+              echo "@$$counter"
+              while IFS= read -r line; do echo "$$line"; done < "$$counter"
+            done
+            echo "@end $$token"
+          } > /meter/response
+        done
+      ) &
+      cd /
+      exec docker-entrypoint.sh "$$@"
+    - phase4
+  restart: "no"
+  networks: [gold]
+  stop_grace_period: 30s
+
+services:
+  postgres:
+    <<: *server
+    image: postgres:16-bookworm
+    command: ["postgres", "-c", "fsync=on", "-c", "synchronous_commit=on", "-c", "full_page_writes=on"]
+    environment:
+      POSTGRES_DB: gold
+      POSTGRES_USER: phase4
+      POSTGRES_PASSWORD: ${P4_PASSWORD:-}
+    volumes:
+      - meter:/meter
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phase4", "-d", "gold"]
+      interval: 1h
+      start_period: 90s
+      start_interval: 2s
+      timeout: 3s
+      retries: 30
+  mongodb:
+    <<: *server
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rs4", "--bind_ip_all", "--wiredTigerCacheSizeGB", "${P4_WT_GIB:-0.25}"]
+    volumes:
+      - meter:/meter
+      - mongo:/data/db
+      - mongo_config:/data/configdb
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet --eval 'try { rs.status() } catch (e) {
+          if (e.code !== 94) throw e;
+          rs.initiate({_id:"rs4",members:[{_id:0,host:"mongodb:27017"}]}) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)'
+      interval: 1h
+      start_period: 60s
+      start_interval: 3s
+      timeout: 10s
+      retries: 3
+  client:
+    image: a2phase4gold-client:1
+    cpus: ${P4_CLIENT_CPU:-1}
+    mem_limit: ${P4_CLIENT_MIB:-1024}m
+    memswap_limit: ${P4_CLIENT_MIB:-1024}m
+    networks: [gold]
+    environment:
+      PHASE4_POSTGRES_DSN: postgresql://phase4:${P4_PASSWORD:-}@postgres:5432/gold
+      PHASE4_MONGO_URI: mongodb://mongodb:27017/?replicaSet=rs4&w=majority&journal=true
+      PHASE4_DB_DIR: /store
+      POLARS_MAX_THREADS: ${P4_CLIENT_CPU:-1}
+      PHASE4_DB:
+      PHASE4_CPU:
+      PHASE4_RAM_BYTES:
+      PHASE4_ISOLATION:
+      PHASE4_HARDWARE:
+      PHASE4_STARTUP_SECONDS:
+      GIT_COMMIT:
+    volumes:
+      - ../src:/app/src:ro
+      - ../data/models:/app/data/models:ro
+      - .:/app/phase4:ro
+      - ../data_artifacts/phase4:/fixtures:ro
+      - ./results:/results
+      - store:/store
+      - meter:/meter
+
+networks:
+  gold:
+    internal: true
+
+volumes:
+  pg:
+  mongo:
+  mongo_config:
+  store:
+  meter:
