@@ -1,6 +1,10 @@
 # Phase 1 — Lưu trữ cho A2
 
-**Đề xuất giữ Local File System và Parquet Snappy trên máy hiện tại.** Với Bronze, tiếp tục ghi các đợt nhỏ để Producer nhận tin kịp thời, sau đó gộp các tệp đã xác nhận theo ngày UTC. Với Silver, ưu tiên phân vùng theo ngày UTC. Chỉ chia thêm theo giờ ở vùng dữ liệu có nhiều lượt đọc 4 giờ và đã đo được lợi ích. Đề xuất này chưa được áp dụng vào A2.
+**Cấu hình đã chốt cho Phase 1** gồm HDFS với một NameNode, ba DataNode, RF2, ORC Snappy và WebHDFS thử lại có loại trừ node lỗi. Bronze ghi theo đợt, sau đó gộp lịch sử theo ngày UTC. Silver Streaming chia theo ngày và giờ UTC, Silver Batch chia theo ngày UTC.
+
+**Kết quả xác nhận.** Mỗi tầng đọc đủ 17.151 dòng đúng SHA-256 ở cả hai lượt, kể cả khi dừng một DataNode và sử dụng retry. Gộp Bronze từ 12 còn 5 tệp mất trung bình 9,939 giây gồm xác minh. Silver Streaming quét 5 tệp cho cửa sổ 4 giờ trong 0,278 giây. Silver Batch quét 15 tệp cho cửa sổ 72 giờ trong 2,653 giây. Đây là phép đo bố cục trên schema chung Phase 1, chưa chạy xử lý nghiệp vụ Silver.
+
+Xem [kết quả đo xác nhận hai lượt](phase_1_final/report.md) và [hướng dẫn tái lập](phase_1_final/README.md). Các phần dưới lưu lại quá trình khảo sát ban đầu. Khuyến nghị trước khi chốt được giữ làm lịch sử, không thay cho cấu hình cuối cùng. Chưa thay đổi pipeline A2 đang vận hành.
 
 [Hướng dẫn tái lập](phase_1/README.md) · [Dữ liệu từng lượt](phase_1/raw/) · [Trung bình và chênh lệch tuyệt đối](phase_1/summary.csv) · [Nhật ký NameNode rút gọn](phase_1/failure_timeline.csv)
 
@@ -100,10 +104,10 @@ Mỗi lần ghi có thư mục riêng. Phương án tệp nhỏ nhóm theo tệp
 
 Snappy trong hai writer không có mức nén tùy chọn. JSONL dùng UTF-8 gọn và không có mức nén. Vì vậy chênh lệch JSONL so với hai định dạng cột bao gồm cả codec. ORC nhỏ hơn Parquet khoảng 0,27%, nhưng có thời gian đọc toàn bộ tốt nhất và ghi lịch sử nhanh nhất trong nhóm. JSONL ghi thêm nhanh, đổi lại gần gấp đôi dung lượng.
 
-**Vì sao vẫn đề xuất Parquet?** Kết quả cho thấy ORC đáng cân nhắc khi ưu tiên đọc toàn bộ, nhưng bài thử này giải mã mọi cột, chưa đánh giá đọc chọn cột hay chi phí chuyển hệ sinh thái A2. Local Parquet gộp theo đợt được chạy đầu tiên và có thời gian ghi cao bất thường so với cùng codec chia theo ngày. Không thể tách ảnh hưởng của thứ tự chạy, cache và tải nền bằng hai mẫu. Chưa thử ORC chia ngày nên không thể suy ra hiệu năng tổ hợp đó. Lợi ích dung lượng ORC quá nhỏ để tự nó biện minh cho chuyển đổi Producer, Silver và các công cụ phục hồi hiện có.
+**Lý do đề xuất Parquet ở lần khảo sát ban đầu.** Kết quả cho thấy ORC đáng cân nhắc khi ưu tiên đọc toàn bộ, nhưng bài thử này giải mã mọi cột, chưa đánh giá đọc chọn cột hay chi phí chuyển hệ sinh thái A2. Local Parquet gộp theo đợt được chạy đầu tiên và có thời gian ghi cao bất thường so với cùng codec chia theo ngày. Không thể tách ảnh hưởng của thứ tự chạy, cache và tải nền bằng hai mẫu. Lúc đó chưa thử ORC chia ngày nên không thể suy ra hiệu năng tổ hợp đó. Lợi ích dung lượng ORC quá nhỏ để tự nó biện minh cho chuyển đổi Producer, Silver và các công cụ phục hồi hiện có.
 
 
-## 6. Cấu hình đề xuất và điều kiện triển khai
+## 6. Đề xuất ban đầu trước khi chốt cấu hình
 
 | Tầng | Khuyến nghị cho máy hiện tại | Cách bảo toàn nghiệp vụ |
 |---|---|---|
