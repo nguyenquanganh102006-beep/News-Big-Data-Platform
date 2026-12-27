@@ -17,6 +17,16 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(med([{"sample": 0}, {"sample": None}], "sample"))
         self.assertEqual(messages([{"messages": [{"x": 0}, {"x": None}, {}, {"x": 7}]}], "x"), [0, 7])
 
+    def test_two_successful_rate_repeats_required(self):
+        base = dict(benchmark_id="B3", offered_rate=10, sustainable=True,
+                    status="completed", correctness_status="pass", missing_count=0, duplicate_count=0)
+        rows = [dict(base, repeat_id=i) for i in (1, 2)]
+        self.assertIsNone(sustainable(rows[:1]))
+        self.assertIsNone(sustainable(rows[:1]*2))
+        self.assertEqual(sustainable(rows), 10)
+        rows[1]["sustainable"] = False
+        self.assertIsNone(sustainable(rows))
+
     def test_weights_and_missing_runs(self):
         self.assertTrue(all(isclose(sum(w), 100) for _, w in weights()))
         self.assertIsNone(sustainable([]))

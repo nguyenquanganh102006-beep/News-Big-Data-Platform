@@ -25,7 +25,7 @@ Cùng máy, mỗi lúc một engine trong cgroup 4 CPU và 5 GiB gồm tiến tr
 
 ## Kịch bản và ngân sách
 
-[Định nghĩa lịch gửi](scenarios.py) dùng seed mặc định 31. Các chỉ số dưới đây là **kế hoạch**, kết quả hợp lệ phải có JSON chứng minh. Lặp ba lần độc lập cho mỗi engine và kịch bản chính. Vòng kiểm tra nhanh và pilot tách phiên riêng.
+[Định nghĩa lịch gửi](scenarios.py) dùng seed mặc định 31. Các chỉ số dưới đây là **kế hoạch**, kết quả hợp lệ phải có JSON chứng minh. Giữ ba lần B0 đã hoàn tất. Theo yêu cầu thay đổi lúc 18h01, mỗi kịch bản B1–B6 chỉ chạy hai lần độc lập cho từng engine. Tổng cộng 215 lượt, 10.030 bản tin. Với hai lượt, chênh lệch giữa hai số đo chỉ mang tính mô tả. Vòng kiểm tra nhanh và pilot tách phiên riêng.
 
 | Nhóm | Mẫu mỗi lần lặp | Số tin | Phạm vi |
 |---|---|---:|---|
@@ -39,7 +39,7 @@ Cùng máy, mỗi lúc một engine trong cgroup 4 CPU và 5 GiB gồm tiến tr
 
 **Giới hạn tải.** 51 bản tin B1 là một đợt thu thật, không đại diện cho trung bình cả ngày. Phần tăng tốc nén cả quãng trống gần 25 ngày do nạp lịch sử. Mục tiêu 300/ngày tương ứng 288 giây một tin ở tốc độ đều. Lịch `sparse` riêng trong mã kéo dài 7 giờ 55 phút 12 giây cho 100 bài. Chỉ coi lịch này đã đo nếu có raw results tương ứng. Không suy ra chi phí nhàn rỗi 15 phút từ cửa sổ 30 giây. B2 không nhân bản lên 300 vì chỉ có 100 bài mới. B4 chưa kiểm tra lịch sử 10.000–250.000 bài tai nạn. Các mốc 1.000× và 10.000× của B3 kiểm tra giới hạn kỹ thuật, không phải dự báo.
 
-**Ước lượng trước full.** Một vòng một engine có 21 lượt và 947 bản tin. Năm engine chạy ba vòng có 315 lượt, 14.205 bản tin. Tổng khoảng chờ lịch gửi và idle tối thiểu 38,6 phút, chưa tính startup, xử lý khi dồn tin, phục hồi, kiểm tra và xả hàng đợi. Nếu các phần bổ sung mất trung bình 10–60 giây mỗi lượt, tổng ngân sách khoảng 1,5–5,9 giờ. Đây là phân tích độ nhạy theo giả định, chưa phải ETA từ số liệu vận hành. Corpus gốc 1,79 MB. Dự trù ít nhất 10 GiB đĩa trống cho bản sao DB, tệp ORC nhỏ, Kafka log và checkpoint, ngoài model, image và volume Phase 2. Ví dụ, nếu mỗi lượt giữ 20 MiB state thì riêng 315 bản sao cần 6,15 GiB. Cộng trần processor, Kafka và bốn container Hadoop được 8,5 GiB, lớn hơn 7,61 GiB máy ảo Docker đã kiểm kê. Theo dõi mức dùng thực tế và OOM trước khi chạy toàn bộ. Không tăng hạn mức riêng cho một engine.
+**Ước lượng trước full.** Một vòng một engine có 21 lượt và 947 bản tin. Kế hoạch ban đầu cho năm engine chạy ba vòng có 315 lượt, 14.205 bản tin. Tổng khoảng chờ lịch gửi và idle tối thiểu 38,6 phút, chưa tính startup, xử lý khi dồn tin, phục hồi, kiểm tra và xả hàng đợi. Nếu các phần bổ sung mất trung bình 10–60 giây mỗi lượt, tổng ngân sách khoảng 1,5–5,9 giờ. Đây là phân tích độ nhạy theo giả định, chưa phải ETA từ số liệu vận hành. Corpus gốc 1,79 MB. Dự trù ít nhất 10 GiB đĩa trống cho bản sao DB, tệp ORC nhỏ, Kafka log và checkpoint, ngoài model, image và volume Phase 2. Ví dụ, nếu mỗi lượt giữ 20 MiB state thì riêng 315 bản sao cần 6,15 GiB. Cộng trần processor, Kafka và bốn container Hadoop được 8,5 GiB, lớn hơn 7,61 GiB máy ảo Docker đã kiểm kê. Theo dõi mức dùng thực tế và OOM trước khi chạy toàn bộ. Không tăng hạn mức riêng cho một engine.
 
 ### Fault tolerance
 
@@ -91,7 +91,8 @@ Thử kết nối và tính đúng của S0 trước. Dùng các tên phiên m�
 docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.runner --help
 docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.runner --engine S0 --mode quick --session smoke --benchmark B0 --repeats 1 --seed 31
 docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.pilot
-docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.runner --engine all --mode full --session official --benchmark all --repeats 3 --seed 31 --budget 4CPU-5GiB --retry 0
+docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.runner --engine all --mode full --session official --benchmark B0 --repeats 3 --seed 31
+docker compose -f phase3/compose.yaml run --rm -T processor python -m phase3.runner --engine all --mode full --session official --benchmark all --repeats 2 --seed 31 --resume
 ```
 
 Ảnh chung a2p3all chạy tuần tự cả năm engine. Pilot chọn P95 thấp nhất trên 20 tin trong các lượt đúng và lưu vào locked.json. Đây là một lần thử mỗi tham số, kết quả có thể dao động. Runner đọc khóa này khi chạy full. Để tái lập cấu hình đã công bố, giữ nguyên tệp khóa và bỏ qua lệnh pilot. Dùng cùng tên phiên so sánh. Dùng `--resume` để tiếp tục phần còn thiếu. Giới hạn bằng `--benchmark B1 --workload trace --history 400` nếu chỉ cần tái lập một phép đo. Không truyền `--history` khi chạy toàn bộ B4 vì cần so sánh các mức riêng. Giữ cả lượt lỗi. Không chạy tiếp xếp hạng nếu chưa xác nhận B0 của từng engine.
@@ -108,7 +109,7 @@ Wait-Process -Id $observer.Id
 - Lag trong harness đếm số lần gửi đã bắt đầu trừ số thứ tự đã xử lý xong. Chỉ số này bao gồm cả hàng chờ phía producer và khác với hiệu offset của consumer group tại broker. [Monitor](metrics.py) lấy mẫu cgroup khoảng 200 ms một lần. CPU chuẩn hóa theo hạn mức bốn CPU, RAM tính bằng MiB sau khi trừ `inactive_file`, lưu lượng mạng có cả loopback. Đỉnh ngắn hơn chu kỳ lấy mẫu có thể bị bỏ sót.
 - Latency đầu cuối đo từ lúc producer gửi đến sau writer commit. Thời gian này không bao gồm chờ Kafka commit offset sau khi writer trả về. Queue từ lúc gửi đến lúc bắt đầu tiền xử lý có cả truyền mạng, chờ poll và điều phối. Các chỉ số theo bản tin và biến động giữa các lượt là hai phân bố riêng. Không lấy trung bình P95 của nhiều lượt rồi gọi là P95 gộp. P99 cần ít nhất 100 mẫu.
 - Tại B3, định nghĩa đạt tải nếu đầu ra đúng, xử lý được ít nhất 95% tốc độ đặt, xả backlog không quá 5% thời lượng và trung vị lag nửa sau không tăng quá một tin so với nửa đầu. Chỉ ghi nhận mức cao nhất vượt qua mọi lượt. Đây là kiểm tra trên cửa sổ hữu hạn. Không ngoại suy thành giới hạn dài hạn.
-- [Phân tích](analysis.py) kiểm tra đủ ba lượt mỗi kịch bản, tính đúng, ngân sách chung, hash dữ liệu, số bài và seed so với S0. Thiếu chỉ số thì để trống. Nếu chưa có hai cấu hình đủ điều kiện, không xếp hạng.
+- [Phân tích](analysis.py) kiểm tra đủ ba lượt B0 và hai lượt mỗi kịch bản B1–B6, tính đúng, ngân sách chung, hash dữ liệu, số bài và seed so với S0. Thiếu chỉ số thì để trống. Nếu chưa có hai cấu hình đủ điều kiện, không xếp hạng.
 - Điểm gồm P95 trace 30%, tài nguyên 25%, phục hồi 20%, tỷ lệ P95 lịch sử lớn/nhỏ 10%, P95 đợt lớn 10%, tải B3 cao nhất đạt 5%. Tài nguyên lấy trung bình bốn điểm CPU và RAM rỗi, CPU giây mỗi bài và RAM trung bình khi chạy trace. Phục hồi dùng trung bình các trung vị của F1, F2 ở hai điểm dừng cùng F5 và F6.
 - Chuẩn hóa tuyến tính từ 0 đến 100 trong các ứng viên đủ điều kiện. Chi phí thấp được điểm cao, riêng thông lượng thì ngược lại. Bằng nhau cùng 100, số đo bằng 0 vẫn hợp lệ trừ trường hợp chia cho 0. Kiểm tra độ nhạy khi tăng riêng từng trọng số của tải, lỗi hoặc tài nguyên thêm 20 điểm phần trăm, thay hệ số tăng state bằng P95 tuyệt đối mức lớn nhất và dịch 20 điểm từ latency sang burst.
 - Chỉ dùng dữ liệu hợp lệ để vẽ. Nếu chưa xong engine hoặc phép thử bắt buộc thì trạng thái còn **PARTIAL** hoặc **BLOCKED**. Chưa tự động thay công nghệ trong pipeline vận hành.

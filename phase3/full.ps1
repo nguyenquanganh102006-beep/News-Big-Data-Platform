@@ -15,7 +15,8 @@ try {
     Start-Sleep -Seconds 1
     if ($observer.HasExited) { throw "Fault observer exited" }
     foreach ($family in 'B0','all') {
-        docker compose -f phase3/compose.yaml run --rm -T processor python -u -m phase3.runner --mode full --session $Session --engine all --benchmark $family --repeats 3 --seed 31 --resume
+        $repeats = if ($family -eq 'B0') { 3 } else { 2 }
+        docker compose -f phase3/compose.yaml run --rm -T processor python -u -m phase3.runner --mode full --session $Session --engine all --benchmark $family --repeats $repeats --seed 31 --resume
         if ($LASTEXITCODE -ne 0) { throw "Inspect failed run in $Session before resuming" }
     }
 } finally {

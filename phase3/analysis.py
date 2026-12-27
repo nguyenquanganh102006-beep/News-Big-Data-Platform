@@ -127,7 +127,7 @@ def sustainable(rows):
     for r in select(rows, "B3"):
         if number(r.get("offered_rate")):
             by_rate[r["offered_rate"]].append(r)
-    ok = [rate for rate, part in by_rate.items() if len(part) >= 3 and
+    ok = [rate for rate, part in by_rate.items() if {r["repeat_id"] for r in part} == {1, 2} and
           all(good(r) and r.get("sustainable") is True for r in part)]
     return max(ok, default=None)
 
@@ -206,7 +206,7 @@ def gate(rows):
             reference = runs["S0", family, scenario]
             label = family + "/" + scenario
             repeats = {r["repeat_id"] for r in part if good(r)}
-            if len(repeats) < 3:
+            if repeats != ({1, 2, 3} if family == "B0" else {1, 2}):
                 problems.append(f"{label} n={len(repeats)}")
             if any(not good(r) for r in part):
                 problems.append(f"{label} failure")
@@ -350,7 +350,7 @@ def charts(rows, directory):
     save(4, fig, ax, "rates")
     bars(5, "sustainable", rates, "B3 · Mức tải duy trì được trong phép thử", "Tin/s",
          {"rate": "Tốc độ đặt cao nhất qua mọi lượt"}, lambda p, k: sustainable(p),
-         "Cần ít nhất ba lượt cùng đạt. Mức cao nhất đã thử chưa chứng minh giới hạn tuyệt đối.")
+         "Cả hai lượt phải cùng đạt. Mức cao nhất đã thử chưa chứng minh giới hạn tuyệt đối.")
     for idx, data, name, title, note in [
         (6, heavy, "lag", "B3 · Hàng đợi tại tốc độ đặt cao nhất",
          "Mỗi đường là một lượt. Trục ngang tính từ mốc bắt đầu đo."),
@@ -426,7 +426,7 @@ def report(session, folder):
         "Phân vị theo tin dùng hạng làm tròn lên trên toàn bộ tin có số đo cùng kịch bản. "
         "P99 chỉ xuất hiện từ 100 mẫu và cần thận trọng với phần đuôi. Cột rỗng là chưa đo hoặc không đủ mẫu.", "",
         "## Điều kiện so sánh", "",
-        "Mỗi cấu hình cần vượt B0, có đủ kịch bản và ba lượt độc lập mỗi kịch bản trong giới hạn 4 CPU, "
+        "Mỗi cấu hình cần vượt B0, đủ ba lượt B0 và hai lượt độc lập mỗi kịch bản B1–B6 trong giới hạn 4 CPU, "
         "5 GiB. Kiểm tra gồm hash dữ liệu, số bài lịch sử, số tin, kết quả so với S0, tin thiếu và đầu ra trùng. "
         "Các số đo của lượt thành công vẫn được mô tả khi cấu hình chưa đủ điều kiện xếp hạng.", "",
         "| Cấu hình | Đạt / lượt ghi nhận | Đủ dữ liệu chấm điểm |",
