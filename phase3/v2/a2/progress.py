@@ -98,6 +98,7 @@ def render(edges, log=None, active=False):
             runs = [entry(f,f.stat().st_mtime_ns) for f in (HERE/"results"/mode).glob("*.json")]
             lines.extend([f"{label} · {sum(passed(r) for r in runs)}/{len(runs)} lần thử đã ghi đạt yêu cầu.", ""])
         lines.extend(["Chỉ tính vào B0–B7 sau khi kiểm tra cấu hình đã chốt và phục hồi trên cả năm engine.", ""])
+    lines += ["Thứ tự ưu tiên sau B0 · B6 → B1 → B2 → B4 → B3 → B5 → B7", ""]
     uid = current(log)
     if uid and not any(r.get("run_id") == uid for r in all_runs):
         lines += [f"{'Đang đo' if active else 'Lượt chưa ghi kết quả'} `{uid}`.", ""]

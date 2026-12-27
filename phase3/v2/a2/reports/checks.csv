@@ -14,11 +14,11 @@ S3,B0,cross,3,pass,1,0
 S4,B0,cross,1,pass,1,0
 S4,B0,cross,2,pass,1,0
 S4,B0,cross,3,pass,1,0
-S0,B1,trace,1,not_run,0,0
-S0,B1,trace,2,not_run,0,0
-S1,B1,trace,1,not_run,0,0
-S1,B1,trace,2,not_run,0,0
-S2,B1,trace,1,not_run,0,0
+S0,B1,trace,1,pass,1,0
+S0,B1,trace,2,pass,1,0
+S1,B1,trace,1,pass,1,0
+S1,B1,trace,2,pass,1,0
+S2,B1,trace,1,pass,1,0
 S2,B1,trace,2,not_run,0,0
 S3,B1,trace,1,not_run,0,0
 S3,B1,trace,2,not_run,0,0

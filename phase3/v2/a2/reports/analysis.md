@@ -1,6 +1,6 @@
 # Đối chiếu Streaming A2 · V2
 
-**Đạt 15/265 lượt chính thức.** Pilot, kiểm tra biên, phục hồi thử và lần thử lỗi được tách riêng. Chỉ sử dụng lượt đúng, đúng cấu hình khóa và có đủ số liệu cho phép tính. Dấu — là chưa có số đo. P95 tính trên từng tin của cùng kịch bản. P99 chỉ báo cáo từ 100 mẫu.
+**Đạt 20/265 lượt chính thức.** Pilot, kiểm tra biên, phục hồi thử và lần thử lỗi được tách riêng. Chỉ sử dụng lượt đúng, đúng cấu hình khóa và có đủ số liệu cho phép tính. Dấu — là chưa có số đo. P95 tính trên từng tin của cùng kịch bản. P99 chỉ báo cáo từ 100 mẫu.
 
 [Theo lượt](runs.csv) · [Kiểm tra](checks.csv) · [Tổng hợp](summary.csv) · [Theo tải](benchmarks.csv) · [Đối chiếu V1](comparison.csv)
 
@@ -18,7 +18,13 @@
 
 ### B1 · Nhịp crawl
 
-Chưa có lượt đạt.
+| Tải | Engine | Lượt | Tin/lượt | Tin/s | P95 ms | Lõi TB | Đỉnh MiB | P50 ms | P99 ms | Chờ P50 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| trace | S0 | 2 | 51,00 | 1,70 | 485,42 | 0,40 | 1599,16 | 234,02 | 1785,15 | 13,15 |
+| trace | S1 | 2 | 51,00 | 1,69 | 829,87 | 0,51 | 3271,10 | 283,49 | 2034,13 | 22,00 |
+| trace | S2 | 1 | 51,00 | 1,69 | 768,21 | 0,43 | 2648,74 | 346,58 | — | 124,21 |
+
+![B1 · Phân phối độ trễ từ lúc gửi tới ghi bền vững](figures/ecdf.png)
 
 ### B2 · Tin dồn
 
@@ -50,6 +56,9 @@ Trung vị theo tin, đơn vị ms. Chỉ tính tin có số đo. Các bước c
 
 | Tải | Engine | queue | processing | normalize | identity | journal | filter | extract | retrieve | score | gold | silver | commit | recovery |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| trace | S0 | 13,147 | 200,964 | 0,448 | 0,083 | 25,841 | 1,895 | 24,635 | 17,811 | 0,012 | 21,850 | 32,526 | 12,609 | — |
+| trace | S1 | 22,000 | 219,274 | 0,470 | 0,090 | 30,915 | 3,671 | 30,989 | 19,082 | 0,012 | 22,068 | 47,072 | 13,901 | — |
+| trace | S2 | 124,213 | 163,273 | 0,468 | 0,065 | 25,832 | 4,274 | 28,163 | 15,432 | 0,011 | 18,937 | 38,814 | 12,441 | — |
 
 ## So với V1
 
@@ -58,8 +67,11 @@ V2 bỏ khử trùng nội dung trực tuyến, tăng giới hạn từ 4 lên 8
 | Engine | Phiên bản | Lượt trace | Tin/s | P95 ms | Lõi TB | RAM đỉnh MiB |
 |---|---|---:|---:|---:|---:|---:|
 | S0 | V1 | 2 | 1,70 | 4786,98 | 0,41 | 1506,33 |
+| S0 | V2 | 2 | 1,70 | 485,42 | 0,40 | 1599,16 |
 | S1 | V1 | 2 | 1,70 | 7323,82 | 0,49 | 2169,68 |
+| S1 | V2 | 2 | 1,69 | 829,87 | 0,51 | 3271,10 |
 | S2 | V1 | 2 | 1,70 | 4905,26 | 0,41 | 1634,14 |
+| S2 | V2 | 1 | 1,69 | 768,21 | 0,43 | 2648,74 |
 | S3 | V1 | 2 | 1,60 | 10602,65 | 0,75 | 2240,45 |
 | S4 | V1 | 2 | 1,69 | 7020,45 | 0,54 | 2059,43 |
 
@@ -71,8 +83,8 @@ V2 bỏ khử trùng nội dung trực tuyến, tăng giới hạn từ 4 lên 8
 
 | Dịch vụ | Mẫu | Lõi TB | RAM TB MiB | RAM đỉnh MiB |
 |---|---:|---:|---:|---:|
-| kafka | 25 | 0,04 | 483,27 | 504,30 |
-| hdfs | 25 | 0,07 | 1097,96 | 1120,70 |
+| kafka | 40 | 0,04 | 483,15 | 504,30 |
+| hdfs | 40 | 0,09 | 1099,97 | 1120,70 |
 
 ## Độ nhạy lựa chọn
 

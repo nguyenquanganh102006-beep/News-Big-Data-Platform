@@ -267,7 +267,13 @@ def main():
     if mode=="official":
         if quota()!=8 or set(frozen)!=set(ENGINES) or json.loads((HERE/"gate.json").read_bytes())!={"passed":True,"config":frozen}:
             raise RuntimeError("incomplete gate")
-    for plan in suite(mode,len(corpus.get("edges",[]))):
+    plans = list(suite(mode,len(corpus.get("edges",[]))))
+    if mode=="official":
+        # Prioritize short families without changing any locked input or repeat.
+        # B0 stays first on fresh runs. Stable sort keeps original scenario order.
+        priority = ("B0","B6","B1","B2","B4","B3","B5","B7")
+        plans.sort(key=lambda work:priority.index(work["benchmark_id"]))
+    for plan in plans:
         reps = 2 if mode=="pilot" else (3 if plan["benchmark_id"]=="B0" else 2) if mode=="official" else 1
         for engine in engines:
             for i in range(len(GRIDS[engine]) if mode=="pilot" else reps):

@@ -4,6 +4,10 @@
 
 V1 và bản thử L1 trong thư mục cha giữ nguyên. Chỉ dùng số đo mới trong thư mục này. Không thay pipeline thật. Phiên bản này bỏ so trùng văn bản 24 giờ khỏi Streaming, tăng ngân sách 4 lên 8 CPU và đổi cách thực thi theo engine. Chênh lệch với V1 phản ánh cả ba thay đổi. Batch vẫn khử trùng nội dung, đối soát mỗi 24 giờ với cửa sổ 72 giờ.
 
+## Thứ tự chạy
+
+Sau B0 và 5 lượt B1 đã lưu, ưu tiên B6 → phần còn lại của B1 → B2 → B4 → B3 → B5 → B7 theo tổng thời gian còn lại ước tính từ pilot. Giữ thứ tự kịch bản trong từng nhóm.
+
 ## Luồng thực thi
 
 ```text
