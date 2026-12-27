@@ -1,5 +1,7 @@
 # Phase 3 · Benchmark Streaming của A2
 
+**Kế hoạch hiện tại có 265 lượt.** Giữ nguyên 215 lượt mô tả dưới đây. [B4 mở rộng và B7 120 giây](EXTENSION.md) bổ sung 50 lượt riêng. Xem [tiến độ](reports/progress.md).
+
 Mục tiêu là kiểm tra khả năng xử lý, ghi bền vững và phục hồi cho luồng bài tai nạn. [Audit](reports/repository_audit.md), [hồ sơ dữ liệu](reports/dataset_profile.json) và [môi trường ban đầu](reports/environment.json) ghi các phép đo trước benchmark. Xem thêm [kết luận lưu trữ](../docs/benchmark/phase_1_final/report.md) và [quyết định Batch](../docs/benchmark/phase_2/v2/report.md). Mọi lệnh dưới đây chạy từ thư mục gốc bằng PowerShell trên máy thực nghiệm. Dịch vụ, tên topic, volume trạng thái và namespace HDFS phải riêng với A2 đang vận hành.
 
 ## Quy trình đã định trước

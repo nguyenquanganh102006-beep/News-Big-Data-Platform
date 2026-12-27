@@ -1,0 +1,719 @@
+{
+  "b4": {
+    "20000": {
+      "key_order_sha256": "7d0b757975f99f165ca94ea8e6e24c249621f04f0e7ab27172ad014330edb9ae",
+      "languages": {
+        "en": 15193,
+        "vi": 4807
+      },
+      "phase2_stream_labels": {
+        "accident": 800,
+        "not_accident": 9796,
+        "uncertain": 9404
+      },
+      "prior_24h": 5515,
+      "prior_4h": 406,
+      "prior_4h_phase2_accident_labels": 14,
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-27T19:46:22.000000+00:00"
+      },
+      "rows": 20000,
+      "sha256": "bc202fe22ba1826afd45ebeacbfdcb89e89b83f2bcce0fcc0a8e6a8e1d80c5ea",
+      "sources": 272,
+      "urls": 19999
+    },
+    "400": {
+      "key_order_sha256": "aad29f62445cf9b35cdae9ac57b71f2ca9fd19d9ed2a89b42baafcf877456d04",
+      "languages": {
+        "en": 354,
+        "vi": 46
+      },
+      "phase2_stream_labels": {
+        "accident": 400
+      },
+      "prior_24h": 105,
+      "prior_4h": 14,
+      "prior_4h_phase2_accident_labels": 14,
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-29T03:10:00.000000+00:00"
+      },
+      "rows": 400,
+      "sha256": "84195d2cc6fe059ed5750c4f8a7a4c6366a1ab003f5709eaa43f8d89bea98bb7",
+      "sources": 137,
+      "urls": 400
+    },
+    "50": {
+      "key_order_sha256": "8f6ef8290b91bbe0f0040f630d4fa8a7c1caa3274fffa4ddd61be84841300b6c",
+      "languages": {
+        "en": 46,
+        "vi": 4
+      },
+      "phase2_stream_labels": {
+        "accident": 50
+      },
+      "prior_24h": 50,
+      "prior_4h": 14,
+      "prior_4h_phase2_accident_labels": 14,
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-30T11:43:22.000000+00:00"
+      },
+      "rows": 50,
+      "sha256": "2e9bd0bde05d6082391bd3237875029c9db1fc3c34396b07ee46cc1fdea7eddc",
+      "sources": 34,
+      "urls": 50
+    },
+    "5000": {
+      "key_order_sha256": "d00842d7fe945f103413bcd4760e4a9a6394641e885805bda101934d458ca5d5",
+      "languages": {
+        "en": 3986,
+        "vi": 1014
+      },
+      "phase2_stream_labels": {
+        "accident": 800,
+        "not_accident": 2329,
+        "uncertain": 1871
+      },
+      "prior_24h": 4305,
+      "prior_4h": 406,
+      "prior_4h_phase2_accident_labels": 14,
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-27T19:46:22.000000+00:00"
+      },
+      "rows": 5000,
+      "sha256": "0319f64c4fb8dbf0f1ab9101342140401a751ea87a5a6c353a0e5a1eb6bcefd2",
+      "sources": 239,
+      "urls": 5000
+    },
+    "800": {
+      "key_order_sha256": "4dcd23018af2d752ff1893e13d9b8fb9d4f564f6d14280dcb9ba71f10213fdac",
+      "languages": {
+        "en": 723,
+        "vi": 77
+      },
+      "phase2_stream_labels": {
+        "accident": 800
+      },
+      "prior_24h": 105,
+      "prior_4h": 14,
+      "prior_4h_phase2_accident_labels": 14,
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-27T19:46:22.000000+00:00"
+      },
+      "rows": 800,
+      "sha256": "26ace925b1d26768d39aa775014ee2396166f66b9b9f2b96746d01f405484710",
+      "sources": 178,
+      "urls": 800
+    }
+  },
+  "b7": {
+    "120": {
+      "key_order_sha256": "2688c977039678059c58fb8357bff88e51a74110c4266df635b48520723558df",
+      "languages": {
+        "en": 84,
+        "vi": 36
+      },
+      "phase2_stream_labels": {
+        "accident": 5,
+        "not_accident": 59,
+        "uncertain": 56
+      },
+      "publication": {
+        "last": "2026-12-01T00:00:00.000000+00:00",
+        "start": "2026-11-30T23:26:28.000000+00:00"
+      },
+      "rows": 120,
+      "sha256": "4f5b0f4f14fd75f852dcbb7cf8b41cd2b79a89b1b0f8ce1d247d45fa067e7a08",
+      "sources": 45,
+      "urls": 120
+    },
+    "1200": {
+      "key_order_sha256": "d74808890ac32dc43bb0e9a69257f91789d5cd70a2f0d42f8d2c4c4400a10fa7",
+      "languages": {
+        "en": 702,
+        "vi": 498
+      },
+      "phase2_stream_labels": {
+        "accident": 21,
+        "not_accident": 827,
+        "uncertain": 352
+      },
+      "publication": {
+        "last": "2026-12-01T03:48:39.000000+00:00",
+        "start": "2026-11-30T23:26:28.000000+00:00"
+      },
+      "rows": 1200,
+      "sha256": "a443a4c235bdb68546b0741e89918e83333314f4262fb2d1be50541ac52e664d",
+      "sources": 113,
+      "urls": 1200
+    },
+    "600": {
+      "key_order_sha256": "811085d63463f355bebb76afc1b9b21e3db9f7b6f6507b1257e96a739f95791f",
+      "languages": {
+        "en": 385,
+        "vi": 215
+      },
+      "phase2_stream_labels": {
+        "accident": 9,
+        "not_accident": 356,
+        "uncertain": 235
+      },
+      "publication": {
+        "last": "2026-12-01T01:46:50.000000+00:00",
+        "start": "2026-11-30T23:26:28.000000+00:00"
+      },
+      "rows": 600,
+      "sha256": "fad2237ee0c55c7b597978a10fb74071b9d79a5c5ea8f28cf04b89e9d530ce04",
+      "sources": 97,
+      "urls": 600
+    }
+  },
+  "cohorts": {
+    "controls": {
+      "key_order_sha256": "8a0d35e2d703ea994be2ba5fe46a932a0e8a03c5e124e47ebf236355e5941bd2",
+      "languages": {
+        "en": 3,
+        "vi": 7
+      },
+      "phase2_stream_labels": {
+        "not_accident": 10
+      },
+      "publication": {
+        "last": "2026-11-30T23:30:00.000000+00:00",
+        "start": "2026-11-30T23:26:36.000000+00:00"
+      },
+      "rows": 10,
+      "sha256": "6bf0c8a02ab4e14307cae52cf5bfb33e2b6d0458aae608dde06f792b56d31dc3",
+      "sources": 9,
+      "urls": 10
+    },
+    "diagnostic": {
+      "key_order_sha256": "8a8323cc6d05f657023568f113fc8d7a66d4401bea7644eae9894108dab59f4b",
+      "languages": {
+        "en": 261,
+        "vi": 139
+      },
+      "phase2_stream_labels": {
+        "accident": 40,
+        "not_accident": 158,
+        "uncertain": 202
+      },
+      "publication": {
+        "last": "2026-12-01T08:30:00.000000+00:00",
+        "start": "2026-11-28T02:57:08.000000+00:00"
+      },
+      "rows": 400,
+      "sha256": "3167bb828f2a2e6450747c26fe287fbac3b4aa8743b71b748de6fb6e1362cc29",
+      "sources": 97,
+      "urls": 398
+    },
+    "diagnostic_history": {
+      "key_order_sha256": "af67a17d409e0665f22b09853d6f18225f44cf2582babb9d00f25053ba9e468c",
+      "languages": {
+        "en": 3430,
+        "vi": 1570
+      },
+      "phase2_stream_labels": {
+        "accident": 66,
+        "not_accident": 2132,
+        "uncertain": 2802
+      },
+      "publication": {
+        "last": "2026-11-28T02:57:00.000000+00:00",
+        "start": "2026-11-27T23:01:13.000000+00:00"
+      },
+      "rows": 5000,
+      "sha256": "165fa904481c5bc0ec195aafdc516a39985eb1a137b97397a831e8c5cdff9a21",
+      "sources": 225,
+      "urls": 4989
+    },
+    "history": {
+      "key_order_sha256": "7d0b757975f99f165ca94ea8e6e24c249621f04f0e7ab27172ad014330edb9ae",
+      "languages": {
+        "en": 15193,
+        "vi": 4807
+      },
+      "phase2_stream_labels": {
+        "accident": 800,
+        "not_accident": 9796,
+        "uncertain": 9404
+      },
+      "publication": {
+        "last": "2026-11-30T21:50:43.000000+00:00",
+        "start": "2026-11-27T19:46:22.000000+00:00"
+      },
+      "rows": 20000,
+      "sha256": "bc202fe22ba1826afd45ebeacbfdcb89e89b83f2bcce0fcc0a8e6a8e1d80c5ea",
+      "sources": 272,
+      "urls": 19999
+    },
+    "load": {
+      "key_order_sha256": "d74808890ac32dc43bb0e9a69257f91789d5cd70a2f0d42f8d2c4c4400a10fa7",
+      "languages": {
+        "en": 702,
+        "vi": 498
+      },
+      "phase2_stream_labels": {
+        "accident": 21,
+        "not_accident": 827,
+        "uncertain": 352
+      },
+      "publication": {
+        "last": "2026-12-01T03:48:39.000000+00:00",
+        "start": "2026-11-30T23:26:28.000000+00:00"
+      },
+      "rows": 1200,
+      "sha256": "a443a4c235bdb68546b0741e89918e83333314f4262fb2d1be50541ac52e664d",
+      "sources": 113,
+      "urls": 1200
+    },
+    "pilot": {
+      "key_order_sha256": "74005c409c76b27e13ca982d4f5a41eb2e3917620f0493f8258a7532d7c40343",
+      "languages": {
+        "en": 20
+      },
+      "phase2_stream_labels": {
+        "accident": 20
+      },
+      "publication": {
+        "last": "2026-11-27T19:15:10.385000+00:00",
+        "start": "2026-11-27T17:36:51.000000+00:00"
+      },
+      "rows": 20,
+      "sha256": "07cce7766ace65f3e423ecea0fa0432c5d60f693a9fe0a51b7d3587621624fef",
+      "sources": 14,
+      "urls": 20
+    },
+    "stream": {
+      "key_order_sha256": "cf705de949c237d2040c2add8c5155e2f1db68ca90d8af7f71bb85f5a32e8485",
+      "languages": {
+        "en": 79,
+        "vi": 21
+      },
+      "phase2_stream_labels": {
+        "accident": 100
+      },
+      "publication": {
+        "last": "2026-12-01T14:46:24.000000+00:00",
+        "start": "2026-11-30T23:26:28.000000+00:00"
+      },
+      "rows": 100,
+      "sha256": "583f47582165b17f38400bcade170f9ecae76a0d26faedabaa37d3256fc80184",
+      "sources": 56,
+      "urls": 100
+    }
+  },
+  "crawl_files": {
+    "filename": "extension_files.csv",
+    "rows": 3001,
+    "sha256": "01686b3b59789a4f0354458b6380668ddf36600ecb414a44f038a854bac86b64"
+  },
+  "diagnostic_evidence": {
+    "historical_duplicate_pairs_in_phase2": 13,
+    "matched_pairs_in_phase2": 6,
+    "scored_in_phase2": 37
+  },
+  "extended_sha256": "102a82e62408adafe2dd8b16d713131c024069fba41045b6f5af70380b6f2808",
+  "hourly": {
+    "capture_active_hours": {
+      "archive": {
+        "max": 56072,
+        "mean": 1894.4736842105262,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 3314.5999999999926,
+        "p99": null
+      },
+      "backfill": {
+        "max": 1918,
+        "mean": 261.6578947368421,
+        "min": 0,
+        "n": 38,
+        "p50": 33.0,
+        "p95": 919.3999999999999,
+        "p99": null
+      },
+      "capture_observations": {
+        "max": 56072,
+        "mean": 2592.684210526316,
+        "min": 2,
+        "n": 38,
+        "p50": 609.5,
+        "p95": 5930.0499999999965,
+        "p99": null
+      },
+      "capture_observations_24h": {
+        "max": 76055,
+        "mean": 24029.86842105263,
+        "min": 650,
+        "n": 38,
+        "p50": 8443.0,
+        "p95": 75863.6,
+        "p99": null
+      },
+      "first_publication_accidents_4h": {
+        "max": 116,
+        "mean": 19.289473684210527,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 89.74999999999997,
+        "p99": null
+      },
+      "first_publication_keys_24h": {
+        "max": 44522,
+        "mean": 14020.605263157895,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 43588.299999999996,
+        "p99": null
+      },
+      "first_seen_accidents_4h": {
+        "max": 570,
+        "mean": 84.6842105263158,
+        "min": 0,
+        "n": 38,
+        "p50": 28.5,
+        "p95": 543.5,
+        "p99": null
+      },
+      "first_seen_keys": {
+        "max": 52361,
+        "mean": 2335.3684210526317,
+        "min": 0,
+        "n": 38,
+        "p50": 594.5,
+        "p95": 5132.0499999999965,
+        "p99": null
+      },
+      "first_seen_keys_24h": {
+        "max": 69878,
+        "mean": 22322.07894736842,
+        "min": 354,
+        "n": 38,
+        "p50": 8443.0,
+        "p95": 69878.0,
+        "p99": null
+      },
+      "provisional_event_anchors_4h": {
+        "max": 29,
+        "mean": 6.078947368421052,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 27.299999999999997,
+        "p99": null
+      },
+      "rss": {
+        "max": 5608,
+        "mean": 363.8421052631579,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 2096.7499999999973,
+        "p99": null
+      },
+      "supplement": {
+        "max": 2763,
+        "mean": 72.71052631578948,
+        "min": 0,
+        "n": 38,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": null
+      }
+    },
+    "hours_including_gaps": {
+      "archive": {
+        "max": 56072,
+        "mean": 102.54985754985755,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 613.8700000000001
+      },
+      "backfill": {
+        "max": 1918,
+        "mean": 14.163817663817664,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 543.6700000000012
+      },
+      "capture_observations": {
+        "max": 56072,
+        "mean": 140.34472934472936,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 19.899999999999864,
+        "p99": 1915.9800000000018
+      },
+      "capture_observations_24h": {
+        "max": 76055,
+        "mean": 3256.0555555555557,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 8045.399999999972,
+        "p99": 75833.09000000001
+      },
+      "first_publication_accidents_4h": {
+        "max": 116,
+        "mean": 4.8760683760683765,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 40.849999999999795,
+        "p99": 80.99000000000001
+      },
+      "first_publication_keys_24h": {
+        "max": 44522,
+        "mean": 2955.337606837607,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 27210.7,
+        "p99": 41198.0
+      },
+      "first_seen_accidents_4h": {
+        "max": 570,
+        "mean": 5.616809116809117,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 16.899999999999864,
+        "p99": 105.83000000000015
+      },
+      "first_seen_keys": {
+        "max": 52361,
+        "mean": 126.41595441595442,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 1.8999999999998636,
+        "p99": 1790.2500000000007
+      },
+      "first_seen_keys_24h": {
+        "max": 69878,
+        "mean": 2921.764957264957,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 7639.999999999981,
+        "p99": 69869.50000000001
+      },
+      "provisional_event_anchors_4h": {
+        "max": 29,
+        "mean": 1.4145299145299146,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 10.0,
+        "p99": 23.980000000000018
+      },
+      "rss": {
+        "max": 5608,
+        "mean": 19.695156695156694,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "supplement": {
+        "max": 2763,
+        "mean": 3.9358974358974357,
+        "min": 0,
+        "n": 702,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "observed_hours_at_least": {
+      "18000": 1,
+      "3600": 3,
+      "36000": 1
+    },
+    "publication_period": {
+      "archive": {
+        "max": 56072,
+        "mean": 749.8958333333334,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 864.75,
+        "p99": null
+      },
+      "backfill": {
+        "max": 0,
+        "mean": 0,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": null
+      },
+      "capture_observations": {
+        "max": 56072,
+        "mean": 922.6979166666666,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 2861.25,
+        "p99": null
+      },
+      "capture_observations_24h": {
+        "max": 76055,
+        "mean": 21093.25,
+        "min": 0,
+        "n": 96,
+        "p50": 6591.0,
+        "p95": 76055.0,
+        "p99": null
+      },
+      "first_publication_accidents_4h": {
+        "max": 116,
+        "mean": 40.583333333333336,
+        "min": 4,
+        "n": 96,
+        "p50": 33.0,
+        "p95": 83.75,
+        "p99": null
+      },
+      "first_publication_keys_24h": {
+        "max": 44522,
+        "mean": 21185.572916666668,
+        "min": 653,
+        "n": 96,
+        "p50": 22929.5,
+        "p95": 43024.75,
+        "p99": null
+      },
+      "first_seen_accidents_4h": {
+        "max": 570,
+        "mean": 35.666666666666664,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 106.0,
+        "p99": null
+      },
+      "first_seen_keys": {
+        "max": 52361,
+        "mean": 820.84375,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 1938.0,
+        "p99": null
+      },
+      "first_seen_keys_24h": {
+        "max": 69878,
+        "mean": 18798.375,
+        "min": 0,
+        "n": 96,
+        "p50": 4113.0,
+        "p95": 69878.0,
+        "p99": null
+      },
+      "provisional_event_anchors_4h": {
+        "max": 29,
+        "mean": 11.625,
+        "min": 1,
+        "n": 96,
+        "p50": 10.0,
+        "p95": 24.5,
+        "p99": null
+      },
+      "rss": {
+        "max": 5608,
+        "mean": 144.02083333333334,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 270.5,
+        "p99": null
+      },
+      "supplement": {
+        "max": 2763,
+        "mean": 28.78125,
+        "min": 0,
+        "n": 96,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": null
+      }
+    },
+    "table": {
+      "filename": "extension_hours.csv",
+      "rows": 712,
+      "sha256": "bdcbeee13ee71cacc967f4b3c215f1266dea2f3764369f466cee984ca06fec66"
+    }
+  },
+  "locked_inputs": {
+    "extreme": "1776b9df9fa5deb4bbdfd3ea901d435ba0ec1641cf525a5c8ea3962b7aea4d61",
+    "extreme_history": "ea0bdcefacf803ff580563cbf732276bedb15626c23838238be988982bd5f27c"
+  },
+  "observations_per_file": {
+    "max": 11000,
+    "mean": 32.829723425524826,
+    "min": 1,
+    "n": 3001,
+    "p50": 10.0,
+    "p95": 87.0,
+    "p99": 437.0
+  },
+  "original_sha256": "acf403ec53b805457819a17b939424ee894ee0decfe0495a67fb8b6dab87cebf",
+  "prior_decisions": {
+    "accepted_observations": 98522,
+    "dense_calls": null,
+    "historical_batch_confirmed_duplicates": 4364,
+    "ingestion": {
+      "inserted": 88744,
+      "stale_snapshot": 256,
+      "unchanged": 4842,
+      "updated": 4680
+    },
+    "labels": {
+      "accident": 986,
+      "not_accident": 41229,
+      "uncertain": 46529
+    },
+    "matched": 6,
+    "nonempty_candidate_sets": 137,
+    "provisional_duplicate_status": {
+      "unchecked": 88744
+    },
+    "provisional_events": 283,
+    "provisional_l2_articles": 986,
+    "scored_candidates": {
+      "max": 6,
+      "mean": 0.1815415821501014,
+      "min": 0,
+      "n": 986,
+      "p50": 0.0,
+      "p95": 1.0,
+      "p99": 2.0
+    },
+    "semantic_evidence_articles": 137,
+    "semantic_evidence_share_all": 0.0015437663391327865,
+    "semantic_evidence_share_l2": 0.1389452332657201,
+    "stream_keys": 88744,
+    "stream_l2_share": 0.011110610294780492
+  },
+  "raw_observations": 98522,
+  "schema": "phase3-extension-v1",
+  "size_bytes": 60305901,
+  "unique_keys": 88744,
+  "unique_urls": 88678
+}
