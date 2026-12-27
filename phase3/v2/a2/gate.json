@@ -1,0 +1,55 @@
+{
+  "config": {
+    "S0": {
+      "engine": "S0",
+      "partitions": 1,
+      "workers": 1,
+      "batch": 16,
+      "writers": 1,
+      "poll": 0.1,
+      "trigger": 0.05,
+      "checkpoint_ms": 2000
+    },
+    "S1": {
+      "engine": "S1",
+      "partitions": 8,
+      "workers": 8,
+      "batch": 16,
+      "writers": 4,
+      "poll": 0.1,
+      "trigger": 0.05,
+      "checkpoint_ms": 2000
+    },
+    "S2": {
+      "engine": "S2",
+      "partitions": 8,
+      "workers": 2,
+      "batch": 8,
+      "writers": 4,
+      "poll": 0.1,
+      "trigger": 0.05,
+      "checkpoint_ms": 2000
+    },
+    "S3": {
+      "engine": "S3",
+      "partitions": 4,
+      "workers": 2,
+      "batch": 8,
+      "writers": 4,
+      "poll": 0.05,
+      "trigger": 0.5,
+      "checkpoint_ms": 1000
+    },
+    "S4": {
+      "engine": "S4",
+      "partitions": 4,
+      "workers": 2,
+      "batch": 8,
+      "writers": 4,
+      "poll": 0.05,
+      "trigger": 0.025,
+      "checkpoint_ms": 1000
+    }
+  },
+  "passed": true
+}
