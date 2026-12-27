@@ -19,6 +19,9 @@ from scripts.phase2_instrument import install, breakdown
 from scripts.phase2_state import ROOT, OUT, inputs, history, make, fingerprint, end
 from scripts.phase2_storage import Store
 
+DEST = OUT/"v2" if WORKERS == 4 else OUT
+if os.getenv("PHASE2_RETRY") == "1":
+    DEST = DEST/{"max":"unlimited","6":"retry6","5":"retry"}[os.getenv("PHASE2_RAM","5")]
 CG = Path("/sys/fs/cgroup")
 
 
@@ -59,7 +62,7 @@ class Monitor:
                 self.last = time.perf_counter()
                 self.result["partial"] = dict(seconds=self.last-self.started, peak_bytes=self.peak,
                     temp_bytes=self.temp, completed=dict(self.m.seconds), rows=dict(self.m.rows))
-                atomic_json(OUT/"v2/progress.json", self.result)
+                atomic_json(DEST/"progress.json", self.result)
             self.stop.wait(.2)
 
     def finish(self, start, seconds):
@@ -84,7 +87,7 @@ def attempt(name, engine, run, result):
         try:
             if WORKERS == 4:
                 result.update(config="v2", hdfs=store.base, new_keys=info["new_keys"])
-                atomic_json(OUT/"v2/progress.json", result)
+                atomic_json(DEST/"progress.json", result)
             store.seed(rt.settings, inputs(history(name))+inputs(name))
             result["storage"] = store.stats
             result["setup_s"] = time.perf_counter()-start
@@ -122,11 +125,18 @@ def attempt(name, engine, run, result):
 
 
 def main(name, engine, run):
-    output = (OUT/"v2" if WORKERS == 4 else OUT)/"raw"/f"{engine}-{name}-{run}.json"
+    output = DEST/"raw"/f"{engine}-{name}-{run}.json"
     if output.exists():
         raise FileExistsError(output)
     result = dict(workload=name, engine=engine, run=int(run), ok=False, epoch=time.time())
     try:
+        if os.getenv("PHASE2_RETRY"):
+            limit = (CG/"memory.max").read_text().strip()
+            ram = os.getenv("PHASE2_RAM","5")
+            result["limit_bytes"] = None if limit == "max" else int(limit)
+            result["memory_max"] = limit
+            result["swap_max"] = (CG/"memory.swap.max").read_text().strip()
+            assert limit == ("max" if ram == "max" else str(int(ram)*2**30))
         attempt(name, engine, run, result)
     except Exception:
         result["error"] = traceback.format_exc()

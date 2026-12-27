@@ -65,6 +65,13 @@ def render(folder=DEST):
         ready = total == 32 and (folder/file).exists()
         label = f"[{text}](v2/{file})" if ready else text
         lines.append(f"- [{'x' if ready else ' '}] {label}.")
+    if (folder/"retries.md").exists():
+        lines += ["", "## Thử lại các lượt hết RAM", "",
+                  "[Kết quả riêng theo mức RAM](v2/retries.md). Giữ nguyên 32 lượt chính thức.", ""]
+        for sub, title in (("retry", "5 GiB"), ("retry6", "6 GiB"), ("unlimited", "Không đặt trần RAM riêng")):
+            trials = load_runs(folder/sub)
+            passed = sum(classify(r, rows[k[0], "B0", 1]) == "ok" for k,r in trials.items())
+            lines.append(f"- {title} có {passed}/{len(trials)} lượt khớp B0.")
     lines += ["", "Tạo lại từ thư mục gốc bằng `python -m scripts.phase2_progress`. "
               "Tệp trên GitHub phản ánh lần push gần nhất."]
     (folder.parent/"progress.md").write_text("\n".join(lines)+"\n", encoding="utf8")

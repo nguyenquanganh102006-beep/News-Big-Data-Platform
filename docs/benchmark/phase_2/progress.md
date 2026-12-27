@@ -1,6 +1,6 @@
 # Tiến độ Phase 2 · Batch A2
 
-Cập nhật lúc 16:12:15 ngày 27/12/2026 (UTC+7).
+Cập nhật lúc 16:58:52 ngày 27/12/2026 (UTC+7).
 
 **V2 đã ghi nhận 32/32 lượt (100.0%).** 25 lượt khớp B0 lần 1 cùng tải, 7 lượt hết RAM, 0 lượt lỗi khác hoặc chưa xác minh. Còn 0 lượt chưa có kết quả.
 
@@ -28,5 +28,13 @@ B0 dùng Python và Polars. B1 dùng bốn tiến trình worker. B2 dùng Spark 
 - [x] [Tổng hợp CSV](v2/summary.csv).
 - [x] [Biểu đồ quy mô](v2/scale.png).
 - [x] [Báo cáo và lựa chọn công nghệ](v2/report.md).
+
+## Thử lại các lượt hết RAM
+
+[Kết quả riêng theo mức RAM](v2/retries.md). Giữ nguyên 32 lượt chính thức.
+
+- 5 GiB có 0/7 lượt khớp B0.
+- 6 GiB có 2/3 lượt khớp B0.
+- Không đặt trần RAM riêng có 7/7 lượt khớp B0.
 
 Tạo lại từ thư mục gốc bằng `python -m scripts.phase2_progress`. Tệp trên GitHub phản ánh lần push gần nhất.

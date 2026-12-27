@@ -1,0 +1,6 @@
+services:
+  batch:
+    mem_limit: !reset null
+    memswap_limit: !reset null
+    environment:
+      PHASE2_RAM: "max"

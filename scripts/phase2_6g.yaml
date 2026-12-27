@@ -1,0 +1,6 @@
+services:
+  batch:
+    mem_limit: 6g
+    memswap_limit: 6g
+    environment:
+      PHASE2_RAM: "6"

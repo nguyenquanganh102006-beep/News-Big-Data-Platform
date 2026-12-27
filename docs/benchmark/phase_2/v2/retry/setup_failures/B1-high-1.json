@@ -1,0 +1,12 @@
+{
+  "workload": "high",
+  "engine": "B1",
+  "run": 1,
+  "ok": false,
+  "epoch": 1798362781.9288383,
+  "snapshot": "fec046ea6b4a8c92c89db850115ded6d2d1e009fec4eec97345f75812655f667",
+  "config": "v2",
+  "hdfs": "/phase2/B1-89ec5ff5e66f441c847ae32c76e1509a",
+  "new_keys": 7594,
+  "error": "Traceback (most recent call last):\n  File \"/app/scripts/phase2_run.py\", line 133, in main\n    attempt(name, engine, run, result)\n  File \"/app/scripts/phase2_run.py\", line 91, in attempt\n    store.seed(rt.settings, inputs(history(name))+inputs(name))\n  File \"/app/scripts/phase2_storage.py\", line 154, in seed\n    self._transfer(key, encode(group, \"orc\"))\n  File \"/app/scripts/phase2_storage.py\", line 93, in _transfer\n    result.raise_for_status()\n  File \"/usr/local/lib/python3.11/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://172.18.0.5:9864/webhdfs/v1/phase2/B1-89ec5ff5e66f441c847ae32c76e1509a/bronze/day=2026-09-27/part-00001.orc?op=CREATE&user.name=hadoop&namenoderpcaddress=nn:8020&createflag=&createparent=true&overwrite=true&replication=2\n"
+}

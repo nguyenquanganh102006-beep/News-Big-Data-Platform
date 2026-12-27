@@ -4,6 +4,8 @@
 
 [Tiến độ](../progress.md) · [Dữ liệu thực tế](../workload.md) · [Manifest](../extended/manifest.json) · [Tái lập](../README.md) · [Môi trường](environment.json) · [32 JSON](raw/) · [CSV từng lượt, trung bình và độ lệch](summary.csv) · [Đối chiếu](correctness.md)
 
+[Kiểm tra bổ sung bộ nhớ](retries.md) ghi nhận 7/7 lượt lỗi chạy thành công khi gỡ trần RAM riêng của Batch. Kết luận trong báo cáo này vẫn áp dụng cho ngân sách 5 GiB đã khóa.
+
 ## 1. Quyết định
 
 | Cấu hình | Lượt đạt | Nhận xét vận hành | Quyết định |
