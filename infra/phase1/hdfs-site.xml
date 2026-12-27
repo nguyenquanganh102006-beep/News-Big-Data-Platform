@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<configuration>
+  <property><name>dfs.namenode.name.dir</name><value>file:///tmp/phase1-hdfs/name</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file:///tmp/phase1-hdfs/data</value></property>
+  <property><name>dfs.webhdfs.enabled</name><value>true</value></property>
+  <property><name>dfs.permissions.enabled</name><value>false</value></property>
+  <property><name>dfs.replication</name><value>1</value></property>
+  <property><name>dfs.namenode.safemode.extension</name><value>0</value></property>
+  <!-- Accelerated failure detection only for this isolated test cluster. -->
+  <property><name>dfs.heartbeat.interval</name><value>1</value></property>
+  <property><name>dfs.namenode.heartbeat.recheck-interval</name><value>1000</value></property>
+  <property><name>dfs.namenode.redundancy.interval.seconds</name><value>1</value></property>
+  <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>
+</configuration>

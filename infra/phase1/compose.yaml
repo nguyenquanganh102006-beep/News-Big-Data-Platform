@@ -1,0 +1,33 @@
+name: a2phase1
+
+# Ephemeral, single-host benchmark only. Stop/start preserves blocks. Removing
+# the containers discards them. Each scaled DataNode has its own writable layer.
+x-hdfs: &hdfs
+  image: apache/hadoop:3.4.1
+  cpus: 1.0
+  mem_limit: 640m
+  environment:
+    HADOOP_HEAPSIZE_MAX: "320"
+    HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+  entrypoint: ["/bin/bash", "-ec"]
+  volumes:
+    - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+    - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+
+services:
+  nn:
+    <<: *hdfs
+    command:
+      - |
+        if [ ! -f /tmp/phase1-hdfs/name/current/VERSION ]; then
+          hdfs namenode -format -nonInteractive
+        fi
+        exec hdfs namenode
+    ports:
+      - "127.0.0.1:19870:9870"
+  dn:
+    <<: *hdfs
+    depends_on: [nn]
+    command: ["exec hdfs datanode"]
+    ports:
+      - "127.0.0.1::9864"

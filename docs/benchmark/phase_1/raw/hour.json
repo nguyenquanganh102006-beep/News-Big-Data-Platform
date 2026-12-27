@@ -1,0 +1,158 @@
+{
+  "technology": "hour",
+  "contract": {
+    "scenario": "storage",
+    "expected": 3211,
+    "manifest_sha256": "19ccc512280db11592a0194abe419689939c4529153950fed6da206efbafcf91",
+    "config_sha256": "9c82fba65c8bc04f313105d6b959c7a004c39bbcb4aa41e78b108aad8292dc4f",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cores": 16,
+    "ram_bytes": 16869351424
+  },
+  "runs": [
+    {
+      "run": 1,
+      "metrics": {
+        "init_s": 0.00027910000062547624,
+        "prepare_s": 0.29095179997966625,
+        "initial_bytes": 0,
+        "processing_s": 4.55989309999859,
+        "completed": 3211,
+        "completed_by_300s": 3211,
+        "completed_by_600s": 3211,
+        "over_target": false,
+        "articles_per_s": 704.1831748206977,
+        "latency_samples": 3211,
+        "p50_ms": 16.444800014141947,
+        "p95_ms": 22.12040001177229,
+        "p99_ms": 22.12040001177229,
+        "cpu_s": 2.40625,
+        "cpu_percent": 52.76987743420442,
+        "peak_rss_bytes": 495484928,
+        "sampling_errors": 0,
+        "final_bytes": 27618942,
+        "delta_bytes": 27618942
+      },
+      "initial": {
+        "rows": 13940,
+        "sha256": "f9705b9faa141c340cb2af64bcaef7f249975e8766be0f65cf770bd2254c8619"
+      },
+      "output": {
+        "rows": 17151,
+        "sha256": "3dc89415d85a4ce1f44d1b20bcff077dfc9eeae5825550bc2b5846e19dea7971"
+      },
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "init_s": 0.0004929999995511025,
+        "prepare_s": 0.28992909999215044,
+        "initial_bytes": 0,
+        "processing_s": 4.370266799989622,
+        "completed": 3211,
+        "completed_by_300s": 3211,
+        "completed_by_600s": 3211,
+        "over_target": false,
+        "articles_per_s": 734.7377510241766,
+        "latency_samples": 3211,
+        "p50_ms": 16.030899976613,
+        "p95_ms": 24.06570001039654,
+        "p99_ms": 24.06570001039654,
+        "cpu_s": 2.546875,
+        "cpu_percent": 58.27733446402055,
+        "peak_rss_bytes": 497307648,
+        "sampling_errors": 0,
+        "final_bytes": 27618942,
+        "delta_bytes": 27618942
+      },
+      "initial": {
+        "rows": 13940,
+        "sha256": "f9705b9faa141c340cb2af64bcaef7f249975e8766be0f65cf770bd2254c8619"
+      },
+      "output": {
+        "rows": 17151,
+        "sha256": "3dc89415d85a4ce1f44d1b20bcff077dfc9eeae5825550bc2b5846e19dea7971"
+      },
+      "status": "ok"
+    }
+  ],
+  "valid": true,
+  "initial_equal": true,
+  "output_equal": true,
+  "summary": {
+    "init_s": {
+      "mean": 0.0003860500000882894,
+      "abs_diff": 0.00021389999892562628
+    },
+    "prepare_s": {
+      "mean": 0.29044044998590834,
+      "abs_diff": 0.0010226999875158072
+    },
+    "initial_bytes": {
+      "mean": 0.0,
+      "abs_diff": 0
+    },
+    "processing_s": {
+      "mean": 4.465079949994106,
+      "abs_diff": 0.18962630000896752
+    },
+    "completed": {
+      "mean": 3211.0,
+      "abs_diff": 0
+    },
+    "completed_by_300s": {
+      "mean": 3211.0,
+      "abs_diff": 0
+    },
+    "completed_by_600s": {
+      "mean": 3211.0,
+      "abs_diff": 0
+    },
+    "articles_per_s": {
+      "mean": 719.4604629224372,
+      "abs_diff": 30.554576203478973
+    },
+    "latency_samples": {
+      "mean": 3211.0,
+      "abs_diff": 0
+    },
+    "p50_ms": {
+      "mean": 16.237849995377474,
+      "abs_diff": 0.413900037528947
+    },
+    "p95_ms": {
+      "mean": 23.093050011084415,
+      "abs_diff": 1.9452999986242503
+    },
+    "p99_ms": {
+      "mean": 23.093050011084415,
+      "abs_diff": 1.9452999986242503
+    },
+    "cpu_s": {
+      "mean": 2.4765625,
+      "abs_diff": 0.140625
+    },
+    "cpu_percent": {
+      "mean": 55.52360594911248,
+      "abs_diff": 5.5074570298161305
+    },
+    "peak_rss_bytes": {
+      "mean": 496396288.0,
+      "abs_diff": 1822720
+    },
+    "sampling_errors": {
+      "mean": 0.0,
+      "abs_diff": 0
+    },
+    "final_bytes": {
+      "mean": 27618942.0,
+      "abs_diff": 0
+    },
+    "delta_bytes": {
+      "mean": 27618942.0,
+      "abs_diff": 0
+    }
+  }
+}
