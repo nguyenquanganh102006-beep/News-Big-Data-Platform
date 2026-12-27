@@ -13,6 +13,10 @@ Giữ 215 lượt của bộ gốc. Tách 50 lượt mới vào `results/extensi
 
 Tổng 19.600 tin mới phát qua Kafka trong 50 lượt, gồm 19.200 của B7. Phần mở rộng cần ít nhất 60 phút phát tin B7. Trước khi đo, dự trù 65 giây/lượt B4 gồm khởi động, làm nóng, phục hồi, 20 tin và xác minh. Với B7, dự trù 165, 210, 345 giây/lượt theo mức tải. Tổng khoảng 142 phút chưa tính chuẩn bị, chẩn đoán và thử lại. Sau smoke trên 5.000 bài, nạp state mất 3,2–3,9 giây và riêng L1 có trung vị 0,92–0,96 giây/tin. Với chi phí tương tự trên tập hỗn hợp, cập nhật dự toán trước khi chạy chính thức thành 175, 720 và 1.400 giây mỗi lượt B7, cộng khoảng 22 phút B4, tổng gần 6 giờ 45 phút. Bài hỗn hợp có thể khác đáng kể về chi phí quyết định TF-IDF. Đây là dự toán, không phải số đo B7.
 
+## Thứ tự thực hiện
+
+Theo yêu cầu lúc 19h11, ưu tiên cả 30 lượt B7 trước khi tiếp tục B4. Đã lưu chín lượt đạt ở mức 5.000. Runner đã in tên lượt S4 thứ hai (978849da440f) khi dừng để đổi thứ tự, chưa có số đo hợp lệ. Lượt này được xếp lại sau B7. Không đổi hash, dữ liệu hoặc cấu hình.
+
 ## Dữ liệu, trạng thái và độ đúng
 
 Dùng hai phần Extreme đã khóa của Phase 2. Chọn theo thứ tự xuất bản. Lịch sử 5.000 là tập con của 20.000, cả hai giữ 800 bài cũ. Bài bổ sung gồm cả tin thông thường nên tỷ lệ tai nạn có thể khác. Không dùng nhãn tương lai để quyết định trong lúc chạy. B7 dùng các tiền tố của một chuỗi bài thực, không tái sử dụng một đoạn tin để tạo tải. Số theo giờ thu, giờ xuất bản và tệp crawl được lưu riêng. Một tệp có thể chứa cả đợt nhập lịch sử.

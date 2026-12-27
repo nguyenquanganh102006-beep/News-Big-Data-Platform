@@ -228,7 +228,8 @@ def main():
         for engine in conf["tuning"]:
             attempt(conf,corpus,diag,engine,1,"extension_diagnostic",args.retry)
     if args.stage=="official":
-        for plan,engine,repeat in schedule():
+        # Execution order only. Keep the immutable workload and hashes intact.
+        for plan,engine,repeat in sorted(schedule(),key=lambda item:item[0]["benchmark_id"]!="B7"):
             attempt(conf,corpus,plan,engine,repeat,"extension",args.retry)
 
 
