@@ -226,7 +226,7 @@ def charts(folder, averages):
                         v /= divisor
                         max_value = max(max_value, v)
                         ax.bar(x, v, width=width*.9, color=COLORS[eng])
-                    ax.annotate(fmt(v), (x, v or 0), xytext=(0, 4), textcoords="offset points",
+                    ax.annotate(fmt(v), (x, v or 0), xytext=(0, 11 if field == "speedup" else 4), textcoords="offset points",
                                 color=INK, fontsize=8.5, ha="center",
                                 rotation=90 if len(panels) > 1 else 0)
             if field == "speedup":

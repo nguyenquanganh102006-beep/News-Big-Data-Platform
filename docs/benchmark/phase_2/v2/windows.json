@@ -1,0 +1,70 @@
+{
+  "normal": {
+    "articles": 12287,
+    "sources": 155,
+    "vi": 2865,
+    "en": 9422,
+    "dirty": 3146,
+    "accidents": 184,
+    "with_body": 6523,
+    "body_chars": 23196888,
+    "chars": 25279585,
+    "body_p50_p95_p99": [
+      610.0,
+      6594.099999999997,
+      11543.0
+    ],
+    "matching": 37
+  },
+  "stress": {
+    "articles": 9538,
+    "sources": 153,
+    "vi": 2626,
+    "en": 6912,
+    "dirty": 5099,
+    "accidents": 156,
+    "with_body": 5240,
+    "body_chars": 18813245,
+    "chars": 20457192,
+    "body_p50_p95_p99": [
+      671.0,
+      6973.0,
+      11854.929999999991
+    ],
+    "matching": 94
+  },
+  "high": {
+    "articles": 22662,
+    "sources": 153,
+    "vi": 13257,
+    "en": 9405,
+    "dirty": 7594,
+    "accidents": 287,
+    "with_body": 16071,
+    "body_chars": 66811205,
+    "chars": 71273968,
+    "body_p50_p95_p99": [
+      2347.0,
+      8855.900000000001,
+      13374.459999999992
+    ],
+    "matching": 90
+  },
+  "extreme": {
+    "articles": 62015,
+    "sources": 286,
+    "vi": 21379,
+    "en": 40636,
+    "dirty": 7485,
+    "accidents": 686,
+    "with_body": 12377,
+    "body_chars": 38827243,
+    "chars": 47257315,
+    "body_p50_p95_p99": [
+      0.0,
+      3983.2999999999956,
+      8856.86
+    ],
+    "matching": 617
+  }
+}

@@ -1,5 +1,7 @@
 # Phase 2 · Vòng gốc với hai worker
 
+[Xem báo cáo chọn công nghệ trên bốn tải v2](v2/report.md)
+
 Đủ **16/16 lượt khớp B0**. Đây là kết quả v1 giữ nguyên hai bộ Phase 0.2. Tên Stress trong mã và biểu đồ cũ được hiểu là **Backlog Stress**. Chưa dùng hai tải này để chốt công nghệ cho tải cao.
 
 [Phương pháp](README.md) · [Từng lượt](raw/) · [Trung bình và chênh lệch](summary.csv) · [Đối chiếu](correctness.md) · [Môi trường](environment.json)

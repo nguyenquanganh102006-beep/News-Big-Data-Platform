@@ -2,6 +2,8 @@
 
 Đọc [phân tích dữ liệu](../phase_0_1_data_and_system_analysis.md), [quy tắc đo](../phase_0_2_methodology.md), [hợp đồng lưu trữ](../phase_1_final/report.md), [A2](../../a2_baseline_final.md) và [luồng trực tiếp](../../a2_live_pipeline.md). Mã thử nghiệm chỉ chạy trong container riêng. Không trỏ vào Kafka, Journal hoặc dashboard đang phục vụ.
 
+[Tiến độ](progress.md) · [Kết luận v2](v2/report.md) · [Đối chiếu](v2/correctness.md) · [CSV](v2/summary.csv)
+
 ## Bản mở rộng v2
 
 [Xem cách chọn cửa sổ](workload.md) và [giới hạn độ phủ nhãn](coverage.md). Các JSON trong `raw/` là vòng gốc v1. Tệp có tên `stress` luôn là **Backlog Stress**. V2 dùng lại chính hai snapshot Normal và Backlog. Tách High Load và Extreme Load thành hai snapshot mới. Dữ liệu văn bản ở máy cục bộ, không đồng bộ lên Git.
@@ -51,12 +53,15 @@ Kiểm tra đủ 3 DataNode hoạt động trước khi đo. Lệnh chuẩn bị
 Dùng môi trường trên và hai snapshot đã tạo bằng `scripts.phase2_state normal stress`. Có thể bỏ qua suite v1 khi chỉ cần chạy v2. Phải có đủ tám tệp JSONL và cùng SHA-256 với [manifest mở rộng](extended/manifest.json). Nếu cần dựng hai tải mới từ Bronze, xem [quy trình](workload.md). Lưu riêng các JSON kết quả cũ trước khi tái lập trên checkout mới. Giữ nguyên `extended/`, di chuyển các tệp mô tả snapshot và thư mục `v2/` ra ngoài trước khi chạy từ đầu. Dùng đúng image đã khóa trong `environment.json` cho toàn bộ lượt của một máy. Nếu dựng lại trên máy khác, lưu fingerprint image mới bằng bước thu môi trường của suite v1 và ghi kết quả thành một đợt riêng.
 
 ```powershell
+$env:PYTHONPATH = "src"
 python -m scripts.phase2_dataset verify
 python -m scripts.phase2_v2 normal stress
 docker compose -f scripts/phase2.yaml run --rm -T batch python -m scripts.phase2_state high
 docker compose -f scripts/phase2.yaml run --rm -T batch python -m scripts.phase2_state extreme
 python -m scripts.phase2_v2 high extreme
+docker compose -f scripts/phase2.yaml run --rm -T batch python -m scripts.phase2_windows
 python -m scripts.phase2_scale
+python -m scripts.phase2_progress
 ```
 
 Mỗi lệnh suite chạy lần lượt B0 đến B3 cho từng tải trong nhóm, rồi B3 đến B0. Không chạy song song các ứng viên. Suite tự đặt `PHASE2_WORKERS=4` khi khởi chạy container, lưu từng lượt kể cả lỗi. Nếu container chết, lưu trạng thái Docker, thời gian tường và điểm quan sát gần nhất nếu có. Tệp progress tạm lấy mẫu khoảng 3 giây, chỉ cho biết các công đoạn đã kết thúc. Không quy thời gian này thành thời gian chạy thành công. Tách việc dừng tại giới hạn RAM với lỗi ứng dụng bằng cờ OOM và thông báo lỗi. Không thay đổi kích thước bộ dữ liệu.

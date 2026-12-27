@@ -53,7 +53,7 @@ Mọi mốc thời gian trong bảng tính theo **giờ Việt Nam, năm 2026**.
 
 Các khóa quan sát là cặp nguồn và URL chuẩn trong tệp trước khi Streaming giải quyết bài sửa ngày đăng, bài cũ đến muộn và cập nhật cùng URL. Tám khóa Extreme xuất hiện ở cả phần lịch sử và phần mới. Riêng tại ranh giới 72 giờ, 54 khóa có ngày đăng ở cả hai phía. Dù journal giữ ngày cũ cho cả 54 khóa, vẫn còn 61.971 khóa nằm trọn trong 72 giờ. High, Normal và Backlog đều không có khóa vượt ranh giới này.
 
-Khi khóa dữ liệu, script kiểm tra High và Extreme có ít nhất 1,5 lần số khóa 72 giờ của Normal. Số khóa bẩn sau Streaming phải lấy từ journal, còn số bản ghi Batch thực xử lý lấy từ bộ đếm `rows.content_dedup`. Số tin phải lọc và trích xuất lại phụ thuộc fingerprint và phiên bản xử lý của Silver. Bài cần ghép sự kiện còn phụ thuộc nhãn, trùng lặp và trạng thái Gold. Xem [kết quả thực thi](report.md) để đối chiếu.
+Khi khóa dữ liệu, script kiểm tra High và Extreme có ít nhất 1,5 lần số khóa 72 giờ của Normal. Số khóa bẩn sau Streaming phải lấy từ journal, còn số bản ghi Batch thực xử lý lấy từ bộ đếm `rows.content_dedup`. Số tin phải lọc và trích xuất lại phụ thuộc fingerprint và phiên bản xử lý của Silver. Bài cần ghép sự kiện còn phụ thuộc nhãn, trùng lặp và trạng thái Gold. Xem [kết quả thực thi](v2/report.md) để đối chiếu.
 
 ### Cách chọn trước khi đo
 
@@ -75,12 +75,16 @@ Hai tải cao có số tin mới tương tự nhưng ngữ cảnh và độ dài
 
 ## Đối chiếu trạng thái nghiệp vụ
 
-Hai tải cũ xác nhận vì sao cần tách Backlog khỏi thử tải tính toán. Dưới đây là kết quả nghiệp vụ của B0 lượt đầu trong loạt cũ. Số bài trùng và tai nạn tính trên toàn bộ Silver Batch sau đối soát. Cột matching đếm số bài xử lý ở bước ghép trong lượt hiện tại.
+Hai tải cũ xác nhận vì sao cần tách Backlog khỏi thử tải tính toán. Dưới đây là kết quả nghiệp vụ của B0 lượt đầu trong loạt v2. Số bài trùng và tai nạn tính trên toàn bộ Silver Batch sau đối soát. Cột matching đếm số bài xử lý ở bước ghép trong lượt hiện tại.
 
-| Tải | Khóa bẩn sau Stream | Đầu vào dedup | Bài ghép trong lượt | Tổng Silver | Trùng | Nhãn tai nạn |
+| Tải | Khóa chờ đối soát | Đầu vào dedup | Bài ghép trong lượt | Tổng Silver | Trùng | Nhãn tai nạn |
 |---|---:|---:|---:|---:|---:|---:|
-| [Normal](raw/B0-normal-1.json) | 3.146 | 12.287 | 37 | 16.887 | 53 (0,31%) | 258 (1,53%) |
-| [Backlog](raw/B0-stress-1.json) | 5.099 | 9.538 | 94 | 17.386 | 55 (0,32%) | 278 (1,60%) |
+| [Normal](v2/raw/B0-normal-1.json) | 3.146 | 12.287 | 37 | 16.887 | 53 (0,31%) | 258 (1,53%) |
+| [Backlog](v2/raw/B0-stress-1.json) | 5.099 | 9.538 | 94 | 17.386 | 55 (0,32%) | 278 (1,60%) |
+| [High](v2/raw/B0-high-1.json) | 7.594 | 22.662 | 90 | 27.051 | 131 (0,48%) | 344 (1,27%) |
+| [Extreme](v2/raw/B0-extreme-1.json) | 7.485 | 62.015 | 617 | 88.744 | 4.544 (5,12%) | 986 (1,11%) |
+
+Extreme còn 62.015 khóa sau xử lý ngày đăng trong Journal, ít hơn 10 so với lúc tính trên mọi phiên bản. [Thống kê sau Streaming](v2/windows.json) đã được đối chiếu với bộ đếm thực thi.
 
 ## Tái lập
 

@@ -1,0 +1,201 @@
+{
+  "workload": "extreme",
+  "engine": "B0",
+  "run": 2,
+  "ok": true,
+  "epoch": 1798362345.0586345,
+  "snapshot": "60d1cfe2db327b4de4560094f19c55c0db374188bedcf93dcba001b39435b0d2",
+  "config": "v2",
+  "hdfs": "/phase2/B0-d1a2ffced9ee4b80b3e6f5437747b148",
+  "new_keys": 7485,
+  "storage": {
+    "read_bytes": 131604046,
+    "read_files": 91,
+    "read_rows": 160460,
+    "write_bytes": 76333527,
+    "write_files": 5,
+    "write_rows": 88744,
+    "retries": 0,
+    "seed": {
+      "files": 105,
+      "logical_bytes": 206855532,
+      "replicated_bytes": 413711064,
+      "partitions": {
+        "bronze": 5,
+        "stream": 96,
+        "batch": 4
+      },
+      "retries": 0
+    },
+    "verified": {
+      "files": 106,
+      "logical_bytes": 220739798,
+      "replicated_bytes": 441479596
+    }
+  },
+  "setup_s": 27.564881884999522,
+  "startup_s": 0.05575165300069784,
+  "startup_cpu_s": 0.039042999999999495,
+  "seconds": 194.05158501000005,
+  "resources": {
+    "cpu_s": 256.108525,
+    "rx_bytes": 132089818,
+    "tx_bytes": 76836553,
+    "disk_read_bytes": 21557248,
+    "disk_write_bytes": 109355008,
+    "peak_bytes": 4465016832,
+    "temp_bytes": 0,
+    "cpu_pct": 32.99490248775885
+  },
+  "stages": {
+    "read": 3.397168974000124,
+    "prepare": 1.008762509999542,
+    "reuse": 3.4388591290007753,
+    "filter_extract": 0,
+    "dedup": 100.07608869399974,
+    "matching": 61.69727195899213,
+    "reconcile": 1.9307338079997862,
+    "writes": 5.300995243008401,
+    "features": 16.44702791399959,
+    "commit_publish_other": 0.7546767789999649
+  },
+  "exclusive_s": {
+    "read": 3.397168974000124,
+    "prepare": 1.008762509999542,
+    "reuse": 3.4388591290007753,
+    "features": 16.44702791399959,
+    "content_dedup": 100.07608869399974,
+    "silver_write": 2.0240651380008785,
+    "silver_layout": 0.21975473699967552,
+    "gold_write": 3.0571753680078473,
+    "text_model": 36.57835694700498,
+    "aggregation": 0.5474094579994926,
+    "matching": 25.118915011987156,
+    "commit": 0.16509272100029193,
+    "reconcile": 1.3833243500002936,
+    "serving": 0.07068921700010833,
+    "publication": 0.14027694499964127
+  },
+  "rows": {
+    "read": 0,
+    "prepare": 0,
+    "reuse": 62015,
+    "features": 62015,
+    "content_dedup": 62015,
+    "silver_write": 88744,
+    "silver_layout": 0,
+    "gold_write": 0,
+    "text_model": 617,
+    "aggregation": 173,
+    "matching": 617,
+    "commit": 0,
+    "reconcile": 62015,
+    "serving": 0,
+    "publication": 0
+  },
+  "over_target": false,
+  "progress_600": null,
+  "engine_stats": {
+    "workers": 0,
+    "tasks": 0,
+    "partitions": 0
+  },
+  "audit": {
+    "counts": {
+      "gold_articles": 873,
+      "events": 255,
+      "assigned": 263,
+      "pending_reviews": 610,
+      "fatalities": 237,
+      "fatalities_unknown": 152,
+      "injuries": 155,
+      "injuries_unknown": 191,
+      "ingestion": {
+        "updated": 4680,
+        "unchanged": 4842,
+        "inserted": 88744,
+        "stale_snapshot": 256
+      },
+      "batch_dirty": 0,
+      "late": 0,
+      "silver_rows": 88744,
+      "labels": {
+        "not_accident": 41229,
+        "uncertain": 46529,
+        "accident": 986
+      },
+      "retained_labels": {
+        "not_accident": 39048,
+        "uncertain": 44279,
+        "accident": 873
+      },
+      "duplicate_status": {
+        "unique": 84110,
+        "duplicate": 4544,
+        "candidate": 90
+      },
+      "excluded_from_gold": 87871
+    },
+    "checks": {
+      "assignments": true,
+      "members": true,
+      "journal_coverage": true,
+      "committed": true,
+      "silver_checkpoint": true,
+      "gold_selection": true
+    },
+    "valid": true,
+    "digests": {
+      "articles": {
+        "rows": 873,
+        "sha256": "f4645c31078778b8c654c2014a88c54e396a34d67b872a5d8182e2381b0ef4e2"
+      },
+      "events": {
+        "rows": 255,
+        "sha256": "a80435e0c78b6b3b9eea4629949c89785224d4407efd6f06efa61430b7525bdb"
+      },
+      "assignments": {
+        "rows": 263,
+        "sha256": "77ab11089114073d8a1d6cf8d5e2886f685afa937febe2540f8ecad6e5811f5c"
+      },
+      "reviews": {
+        "rows": 610,
+        "sha256": "dfe77767caaf14ffbb1fc6bd7361dadb7baa292ac391377f804ed19235b61d95"
+      },
+      "membership": {
+        "rows": 255,
+        "sha256": "9cfcea9379ad93acc52ecc313484075f09e23dca7454c6add3963c2bb3a118be"
+      },
+      "pending_reviews": {
+        "rows": 610,
+        "sha256": "fe176b2fd18c0841b4ea6f94902ed56f4ea51798b26abfef916df1befe1d9a54"
+      },
+      "journal": {
+        "rows": 88744,
+        "sha256": "d62e6a90e964d6ca379aa34e1feb6aaeada5de25bb00a7b04a4bebb520a4847a"
+      },
+      "revisions": {
+        "rows": 1,
+        "sha256": "b162e63b616c111931962faea8637c9a7fd1b31ca30d7129df41372b65856e9c"
+      },
+      "filtering": {
+        "rows": 88744,
+        "sha256": "5c01b27c437a05a4afe6cab665d3025ed5059b63850c88a939303097618f4684"
+      },
+      "extraction": {
+        "rows": 88744,
+        "sha256": "1f26eeff16f5a02747879b5e933b9a203b8749805b787733bb2a20a87cc8b29e"
+      },
+      "dedup": {
+        "rows": 88744,
+        "sha256": "6373c7c3a845dc96a10039fdbfcd4d0500eb04a999e6de090fed607d5f5ceb4d"
+      },
+      "silver": {
+        "rows": 88744,
+        "sha256": "6fe3237f27b6f6ad41d40107d419ac043b65505f784a1f1ee38576d4eae2576e"
+      }
+    },
+    "sha256": "e3de28109735461b253b0d831444a7cb3a237d856917fb179b507d4593e3fdd3"
+  },
+  "throughput": 38.57221779257446
+}
