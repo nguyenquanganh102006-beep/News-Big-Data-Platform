@@ -26,6 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+phase02 = ["psutil>=5.9"]
 map-build = ["shapely>=2,<3"]
 
 [build-system]

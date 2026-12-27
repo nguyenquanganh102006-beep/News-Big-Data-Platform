@@ -1,0 +1,59 @@
+{
+  "version": "a2-2026-10-v1",
+  "runs": 2,
+  "target_seconds": 600,
+  "overrun": "record_progress_and_continue",
+  "crawl_seconds": 300,
+  "scan_seconds": 5,
+  "stream_hours": 4,
+  "batch_seconds": 86400,
+  "batch_hours": 72,
+  "timezone": "+07:00",
+  "normal_start": "2026-10-17T00:00:00+07:00",
+  "normal_end": "2026-10-18T00:00:00+07:00",
+  "stress_end": "2026-10-19T18:00:00+07:00",
+  "order": [
+    "published_at",
+    "captured_at",
+    "id"
+  ],
+  "scenarios": {
+    "streaming": {
+      "history": "history",
+      "new": "normal",
+      "expected": 3211,
+      "unit": "input_rows",
+      "initial": "history_only",
+      "group_size": 300
+    },
+    "batch": {
+      "history": "history",
+      "new": "normal",
+      "expected": 3211,
+      "unit": "input_rows",
+      "initial": "after_normal_stream"
+    },
+    "storage": {
+      "history": "history",
+      "new": "normal",
+      "expected": 3211,
+      "unit": "input_rows",
+      "initial": "history_only"
+    },
+    "serving": {
+      "history": "history",
+      "new": "normal",
+      "expected": 6,
+      "unit": "queries",
+      "initial": "after_normal_batch"
+    },
+    "stress": {
+      "history": "stress_history",
+      "new": "stress",
+      "expected": 5148,
+      "unit": "input_rows",
+      "initial": "stress_history_only",
+      "delivery": "burst"
+    }
+  }
+}
