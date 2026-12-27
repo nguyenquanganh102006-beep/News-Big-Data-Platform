@@ -1,3 +1,5 @@
+> Bản thử có L1 đã được lưu để đối chiếu. [Phiên bản A2 hiện hành](a2/README.md) dùng 265 lượt và tham chiếu trực tiếp A2.
+
 # Phase 3 V2 · Đánh giá trước khi đo chính thức
 
 V1 dừng theo yêu cầu ở 231/265 lượt. Quix Normal lần hai bị ngắt khi chưa hoàn thành. Giữ bộ cũ tại [báo cáo V1](../reports/official/analysis.md) và [kết quả mở rộng V1](../results/extension/). V2 dùng cùng máy, cùng Kafka, HDFS 3 DataNode RF2, ORC Snappy, CPU tối đa 8 và RAM 5 GiB cho cả cây tiến trình. Phần CPU khác V1 nên phải so sánh thêm cùng engine ở 4 và 8 CPU.

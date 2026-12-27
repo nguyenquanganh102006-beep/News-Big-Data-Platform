@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "checks": {
+      "unchecked": true,
+      "versions": true,
+      "assignment": true,
+      "accident_keys": true,
+      "no_quarantine": true
+    },
+    "silver": "f73c0a1490f3b785212d82cada69efb928e5d8c5e54d3579458a8b89f2eff780",
+    "versions": "376ab073e264d00844c2e93fa2b889a35b30dcac92d67543d8046819a63b0a28",
+    "statuses": "1ca128801151f0f81f55fc4d920a8aa127ca8fdaa35b8e029e8b3eae28093672",
+    "gold": "64cb4aa6d2f32d61c6098619143ebd53905fea67c71ea09a8f9e2b2e46d033d1",
+    "membership": "7db102bc1ff09a075237522e50899ed7514426a29ba1f4f1d5573440c8f92c12",
+    "reviews": "adca84ad0f26caf0247fd578327196be4a30ef8ab4a06475dda45906d081b8af",
+    "aggregates": "1937a83f3ca0810080a3feee6b24f749af02b8d061bc19ab414c63fe2e0e998a",
+    "event_count": 5,
+    "review_count": 2,
+    "link_count": 10,
+    "messages": 19
+  },
+  "statuses": [
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "inserted",
+    "unchanged",
+    "unchanged",
+    "updated",
+    "stale_snapshot"
+  ],
+  "dataset_hash": "06c13908193c925b4312fb8266714e29f985a1f1a435504295f45184f2a32998"
+}
