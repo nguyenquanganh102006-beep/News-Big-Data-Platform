@@ -47,6 +47,10 @@ Bản sao làm tăng rõ nhất dung lượng và lưu lượng nhận. Bộ đ�
 
 ## 3. Điều gì xảy ra khi dừng một DataNode?
 
+> **Cập nhật sau khi đo lại với 3 DataNode.** Cả RF2 và RF3 đều trả đủ 17.151 dòng, đúng SHA-256 trong 2/2 lượt có retry loại trừ node lỗi, và 2/2 lượt đọc sau khi xác nhận từ log NameNode. Cả hai vẫn gặp lỗi khi đọc ngay không retry. Kết quả RF2 chỉ đọc được 2.911 dòng dưới đây phản ánh phép thử cũ, không chứng minh mất dữ liệu. Xem [phân tích mới và log failover](phase_1_fault/report.md). Bảng cũ được giữ để đối chiếu.
+
+### Phép đo ban đầu, đọc một lần khi số DataNode sống giảm
+
 Mỗi lượt chọn DataNode được WebHDFS chỉ định cho tệp lịch sử. Dừng container và chờ NumLiveDataNodes giảm một đơn vị. Đọc từng tệp đúng một lần, sau đó khởi động lại cùng container giữ nguyên ổ đĩa. Tệp không đọc được ở lần đầu không được tự động thử sang bản sao khác. Số dòng khi lỗi được tính từ các tệp thực sự đọc và giải mã được. Mốc phục hồi bắt đầu lúc gọi start, kết thúc khi đã kiểm tra hash đủ 17.151 dòng.
 
 | Cấu hình | Dòng đọc khi lỗi lượt 1 | Lượt 2 | Phát hiện sau stop (s) | Node đăng ký lại (s) | Khôi phục và kiểm tra (s) |

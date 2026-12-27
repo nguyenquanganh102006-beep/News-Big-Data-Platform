@@ -1,0 +1,58 @@
+[
+  {
+    "trial": "rf1-1",
+    "death": "2026-12-27T06:21:19.192556453Z 2026-12-27 06:21:19 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.5:9866, removeBlocksFromBlockMap true",
+    "added": [],
+    "new_copies": 0,
+    "last_add_after_detection_s": null
+  },
+  {
+    "trial": "rf1-2",
+    "death": "2026-12-27T06:24:39.222199873Z 2026-12-27 06:24:39 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.4:9866, removeBlocksFromBlockMap true",
+    "added": [],
+    "new_copies": 0,
+    "last_add_after_detection_s": null
+  },
+  {
+    "trial": "rf2-1",
+    "death": "2026-12-27T06:21:59.206064134Z 2026-12-27 06:21:59 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.3:9866, removeBlocksFromBlockMap true",
+    "added": [
+      "2026-12-27T06:21:59.819357999Z 2026-12-27 06:21:59 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741859_1035 (size=642198)",
+      "2026-12-27T06:21:59.820918856Z 2026-12-27 06:21:59 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741860_1036 (size=595706)",
+      "2026-12-27T06:21:59.907047535Z 2026-12-27 06:21:59 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741861_1037 (size=585050)",
+      "2026-12-27T06:22:00.545615462Z 2026-12-27 06:22:00 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741858_1034 (size=617906)",
+      "2026-12-27T06:22:00.669070206Z 2026-12-27 06:22:00 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741851_1027 (size=20721626)",
+      "2026-12-27T06:22:00.793319605Z 2026-12-27 06:22:00 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741856_1032 (size=448685)"
+    ],
+    "new_copies": 6,
+    "last_add_after_detection_s": 1.587255
+  },
+  {
+    "trial": "rf2-2",
+    "death": "2026-12-27T06:23:19.214217911Z 2026-12-27 06:23:19 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.3:9866, removeBlocksFromBlockMap true",
+    "added": [
+      "2026-12-27T06:23:19.542697128Z 2026-12-27 06:23:19 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741881_1057 (size=562597)",
+      "2026-12-27T06:23:19.802449707Z 2026-12-27 06:23:19 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741884_1060 (size=595706)",
+      "2026-12-27T06:23:19.802513550Z 2026-12-27 06:23:19 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741886_1062 (size=355244)",
+      "2026-12-27T06:23:20.592044653Z 2026-12-27 06:23:20 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.5:9866 is added to blk_1073741875_1051 (size=20721626)",
+      "2026-12-27T06:23:20.803919897Z 2026-12-27 06:23:20 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741878_1054 (size=332694)",
+      "2026-12-27T06:23:20.803930866Z 2026-12-27 06:23:20 INFO  BlockStateChange:3777 - BLOCK* addStoredBlock: 172.18.0.4:9866 is added to blk_1073741882_1058 (size=617906)"
+    ],
+    "new_copies": 6,
+    "last_add_after_detection_s": 1.589713
+  },
+  {
+    "trial": "rf3-1",
+    "death": "2026-12-27T06:22:39.210285535Z 2026-12-27 06:22:39 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.3:9866, removeBlocksFromBlockMap true",
+    "added": [],
+    "new_copies": 0,
+    "last_add_after_detection_s": null
+  },
+  {
+    "trial": "rf3-2",
+    "death": "2026-12-27T06:23:59.218443923Z 2026-12-27 06:23:59 INFO  StateChange:901 - BLOCK* removeDeadDatanode: lost heartbeat from 172.18.0.5:9866, removeBlocksFromBlockMap true",
+    "added": [],
+    "new_copies": 0,
+    "last_add_after_detection_s": null
+  }
+]

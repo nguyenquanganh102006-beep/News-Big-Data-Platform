@@ -1,0 +1,264 @@
+{
+  "rf": 1,
+  "run": 1,
+  "sequence": 1,
+  "valid": false,
+  "metrics": {
+    "before_read_s": 1.045600799989188,
+    "before_blocks_read": 12,
+    "before_unavailable": 0,
+    "before_first_pct": 100.0,
+    "before_final_pct": 100.0,
+    "before_retries": 0,
+    "before_rows": 17151,
+    "before_pct": 100.0,
+    "before_verified": true
+  },
+  "reads": {
+    "before": {
+      "start": "2026-12-27T06:20:14.008137+00:00",
+      "requests": {
+        "base/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.012082+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://20fb96cdc62b:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/base/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.3:9866",
+            "node": "a2phase1-dn-1",
+            "local_port": "50715",
+            "size": 20721626,
+            "seconds": 1.0411236000072677,
+            "finish": "2026-12-27T06:20:15.053828+00:00"
+          }
+        ],
+        "inc00000/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.016209+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://848f236c865f:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc00000/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.4:9866",
+            "node": "a2phase1-dn-2",
+            "local_port": "50722",
+            "size": 419567,
+            "seconds": 0.42899660000693984,
+            "finish": "2026-12-27T06:20:14.445100+00:00"
+          }
+        ],
+        "inc00300/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.021134+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://848f236c865f:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc00300/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.4:9866",
+            "node": "a2phase1-dn-2",
+            "local_port": "50722",
+            "size": 350880,
+            "seconds": 0.41854859999148175,
+            "finish": "2026-12-27T06:20:14.439515+00:00"
+          }
+        ],
+        "inc00600/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.026737+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://20fb96cdc62b:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc00600/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.3:9866",
+            "node": "a2phase1-dn-1",
+            "local_port": "50715",
+            "size": 332694,
+            "seconds": 0.394196400011424,
+            "finish": "2026-12-27T06:20:14.421025+00:00"
+          }
+        ],
+        "inc00900/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.031826+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://5cc655338085:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc00900/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.5:9866",
+            "node": "a2phase1-dn-3",
+            "local_port": "50725",
+            "size": 427719,
+            "seconds": 0.417577899992466,
+            "finish": "2026-12-27T06:20:14.449368+00:00"
+          }
+        ],
+        "inc01200/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.044769+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://5cc655338085:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc01200/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.5:9866",
+            "node": "a2phase1-dn-3",
+            "local_port": "50725",
+            "size": 448685,
+            "seconds": 0.40654450000147335,
+            "finish": "2026-12-27T06:20:14.451007+00:00"
+          }
+        ],
+        "inc01500/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.047948+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://848f236c865f:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc01500/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.4:9866",
+            "node": "a2phase1-dn-2",
+            "local_port": "50722",
+            "size": 562597,
+            "seconds": 0.6155826000031084,
+            "finish": "2026-12-27T06:20:14.662414+00:00"
+          }
+        ],
+        "inc01800/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.054718+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://20fb96cdc62b:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc01800/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.3:9866",
+            "node": "a2phase1-dn-1",
+            "local_port": "50715",
+            "size": 617906,
+            "seconds": 0.42505970000638627,
+            "finish": "2026-12-27T06:20:14.480070+00:00"
+          }
+        ],
+        "inc02100/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.063567+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://5cc655338085:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc02100/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.5:9866",
+            "node": "a2phase1-dn-3",
+            "local_port": "50725",
+            "size": 642198,
+            "seconds": 0.5935983999806922,
+            "finish": "2026-12-27T06:20:14.657222+00:00"
+          }
+        ],
+        "inc02400/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.068829+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://20fb96cdc62b:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc02400/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.3:9866",
+            "node": "a2phase1-dn-1",
+            "local_port": "50715",
+            "size": 595706,
+            "seconds": 0.6289005999860819,
+            "finish": "2026-12-27T06:20:14.697122+00:00"
+          }
+        ],
+        "inc02700/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.071724+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://20fb96cdc62b:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc02700/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.3:9866",
+            "node": "a2phase1-dn-1",
+            "local_port": "50715",
+            "size": 585050,
+            "seconds": 0.6369018999976106,
+            "finish": "2026-12-27T06:20:14.708481+00:00"
+          }
+        ],
+        "inc03000/part-00000.parquet": [
+          {
+            "start": "2026-12-27T06:20:14.075410+00:00",
+            "excluded": [],
+            "ok": true,
+            "nn_http": 307,
+            "dn_http": 200,
+            "location": "http://848f236c865f:9864/webhdfs/v1/phase1/4f229022f3f44531b2dc6ac0b3ec21ee/inc03000/part-00000.parquet?op=OPEN&user.name=hadoop&namenoderpcaddress=nn:8020&offset=0",
+            "target": "172.18.0.4:9866",
+            "node": "a2phase1-dn-2",
+            "local_port": "50722",
+            "size": 355244,
+            "seconds": 0.45135270000901073,
+            "finish": "2026-12-27T06:20:14.526359+00:00"
+          }
+        ]
+      },
+      "read_s": 1.045600799989188,
+      "finish": "2026-12-27T06:20:15.054275+00:00",
+      "blocks_read": 12,
+      "unavailable": 0,
+      "ok": true,
+      "first_pct": 100.0,
+      "final_pct": 100.0,
+      "retries": 0,
+      "rows": 17151,
+      "pct": 100.0,
+      "sha256": "3dc89415d85a4ce1f44d1b20bcff077dfc9eeae5825550bc2b5846e19dea7971",
+      "verified": true,
+      "verification_end": "2026-12-27T06:20:17.089491+00:00"
+    }
+  },
+  "placements": [
+    {
+      "phase": "preflight",
+      "utc": "2026-12-27T06:20:17.239013+00:00",
+      "blocks": 12,
+      "finished": "2026-12-27T06:20:17.340557+00:00",
+      "unavailable": 0,
+      "under_replicated": 0,
+      "replicas": 12
+    }
+  ],
+  "probes": [],
+  "polls": [],
+  "errors": [
+    "AttributeError(\"'int' object has no attribute 'values'\")"
+  ],
+  "expected_sha256": "3dc89415d85a4ce1f44d1b20bcff077dfc9eeae5825550bc2b5846e19dea7971",
+  "manifest_sha256": "19ccc512280db11592a0194abe419689939c4529153950fed6da206efbafcf91",
+  "nodes": {
+    "172.18.0.3:9866": {
+      "host": "20fb96cdc62b",
+      "node": "a2phase1-dn-1",
+      "port": "50715"
+    },
+    "172.18.0.4:9866": {
+      "host": "848f236c865f",
+      "node": "a2phase1-dn-2",
+      "port": "50722"
+    },
+    "172.18.0.5:9866": {
+      "host": "5cc655338085",
+      "node": "a2phase1-dn-3",
+      "port": "50725"
+    }
+  }
+}
