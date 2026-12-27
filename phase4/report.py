@@ -29,12 +29,12 @@ def read_records(folder):
         data = json.loads(file.read_bytes())
         if not isinstance(data, dict) or data.get("workload") not in {f"D{i}" for i in range(7)}:
             continue
-        missing = set((*COHORT, *CELL, "repetition", "status")) - data.keys()
+        missing = set((*COHORT, *CELL, "repetition", "status")) - data.keys() - {"session"}
         if missing:
             raise ValueError(f"{file} missing {sorted(missing)}")
         meta = {k: v for k, v in data.items() if not isinstance(v, (dict, list))}
         meta["file"] = file.relative_to(folder).as_posix()
-        meta["session"] = file.parent.parent.name
+        meta.setdefault("session", file.parent.parent.name)
         if meta["mode"] == "resume":
             meta["mode"] = "official"
         metrics = data.get("metrics") or {}

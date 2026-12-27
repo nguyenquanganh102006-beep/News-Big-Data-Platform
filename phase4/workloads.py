@@ -7,7 +7,7 @@ from statistics import mean
 import threading
 from time import perf_counter as clock, sleep
 
-from .model import apply, candidates, digest, empty, micros, open_adapter, validate
+from .model import TABLES, apply, candidates, digest, empty, micros, open_adapter, validate
 from .resource_monitor import Monitor
 
 
@@ -40,8 +40,8 @@ def require(value,reason):
 def load(db,state):
     db.reset()
     # Setup is private, before readers attach. Bound BSON and transaction sizes.
-    for t,docs in state.items():
-        pairs = list(docs.items())
+    for t in TABLES:
+        pairs = list(state[t].items())
         for i in range(0,len(pairs),100):
             chunk = empty()
             chunk[t] = dict(pairs[i:i+100])
@@ -136,10 +136,20 @@ def recover(engine,name,tape,case):
         apply(state,delta)
         updated = validate(state)
         require(validate(db.export())==(updated if case=="after" else original),"lost or torn transaction")
-        db.write(delta)
+        retries = 0
+        while True:
+            try:
+                db.write(delta)
+                break
+            except Exception as exc:
+                if (engine!="mongodb" or clock()-start>90 or
+                        not getattr(exc,"has_error_label",lambda _:False)("TransientTransactionError")):
+                    raise
+                retries += 1
+                sleep(min(.1*retries,1))
         db.write(delta)
         require(validate(db.export())==updated,"replay inconsistency")
-        return {"recovery_s":clock()-start,"committed_losses":0,"duplicate_outputs":0}
+        return {"recovery_s":clock()-start,"replay_retries":retries,"committed_losses":0,"duplicate_outputs":0}
     finally:
         db.close()
 

@@ -93,7 +93,7 @@ def main():
                 identity = dict(database=engine,dataset=size,workload=family,scenario=scenario,concurrency=n,repetition=rep)
                 if any(t["status"]=="passed" and all(t[k]==v for k,v in identity.items()) for t in existing):
                     continue
-                row = dict(**identity,mode=mode,config_hash=code,dataset_hash=checksum,hardware=machine,
+                row = dict(**identity,session=args.session,mode=mode,config_hash=code,dataset_hash=checksum,hardware=machine,
                            isolation=env["PHASE4_ISOLATION"],git_commit=env["GIT_COMMIT"],resource_config=budget,
                            timestamp=datetime.now(timezone.utc).isoformat(),profile=data["profile"],
                            cache="uncontrolled-first" if rep==0 or family=="D0" else "warm",

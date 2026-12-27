@@ -4,6 +4,23 @@
 
 Các lệnh chạy từ gốc repo trên Windows với Docker Desktop Linux, WSL2, cgroup v2, Compose hỗ trợ start_interval, Python của dự án có Polars, psutil và Docker SDK. Cần file Silver trong manifest, metadata dashboard tương ứng, dữ liệu kiểm kê Phase 0.1 và model FastEmbed đã có ở data/models. Không truy cập Kafka, HDFS hay database đang vận hành.
 
+## Tự nối Phase 3 sang Phase 4
+
+Chạy một lần tại gốc repo khi Phase 3 V2 đã khóa cấu hình. Trình giám sát nhận diện PowerShell và container có sẵn. Nếu Phase 3 dừng thiếu lượt, trình giám sát gọi lại measure.ps1 tối đa hai lần để tiếp tục đúng cấu hình. Nếu cần chủ động dừng Phase 3, hãy tạo tệp STOP bên dưới trước.
+
+```powershell
+$folder = "data_artifacts/phase4/chain"
+New-Item -ItemType Directory -Path $folder -Force | Out-Null
+Start-Process -WindowStyle Hidden -PassThru -FilePath .venv/Scripts/python.exe -ArgumentList "-u -m phase4.chain" -RedirectStandardOutput "$folder/chain.log" -RedirectStandardError "$folder/chain.err"
+Get-Content "$folder/progress.md" -Encoding utf8
+```
+
+Sau khi báo cáo xác nhận đúng 265 khóa và tiến trình Phase 3 kết thúc, trình giám sát đợi đủ tài nguyên. Mỗi phút kiểm tra lại khi thiếu. Tiếp đó tự chuẩn bị Silver, build image, khởi tạo, kiểm tra tính đúng, smoke, pilot, xuất báo cáo và đo chính thức bằng chế độ resume của phiên gold1. Mỗi bước chạy DuckDB, PostgreSQL và MongoDB lần lượt. Khi kết thúc phải có đủ 321 JSON hợp lệ, bao gồm warm-up. Chi tiết từng bước nằm trong thư mục chain. Báo cáo có thư mục riêng theo thời gian trong phase4/reports.
+
+Giữ máy thức và Docker Desktop hoạt động. Trình giám sát chạy cục bộ trong phiên Windows. Sau khi khởi động lại máy, chạy lại lệnh trên. Trình giám sát giữ khóa độc quyền và không tạo thêm engine khi Phase 3 đang chạy. Nếu bước Phase 4 lỗi, xem chain.err và log của bước đó. Không tự bỏ qua lỗi dữ liệu hoặc đổi cấu hình.
+
+Để ngừng tự chuyển bước, tạo tệp `data_artifacts/phase4/chain/STOP`. Tiến trình đang đo vẫn được phép hoàn thành. Gỡ riêng tệp đó trước khi khởi động lại trình giám sát.
+
 ## Trong khi Phase 3 hoạt động
 
 Chỉ kiểm tra nhẹ. Lệnh check chỉ đọc số liệu máy và trạng thái Docker.
@@ -12,7 +29,7 @@ Chỉ kiểm tra nhẹ. Lệnh check chỉ đọc số liệu máy và trạng t
 $py = ".venv/Scripts/python.exe"
 & $py -m phase4.launch check
 & $py -m phase4.prepare
-& $py -m unittest phase4.test_contract phase4.test_matrix
+& $py -m unittest phase4.test_contract phase4.test_matrix phase4.test_chain
 docker compose -f phase4/docker-compose.yml config --quiet
 ```
 
