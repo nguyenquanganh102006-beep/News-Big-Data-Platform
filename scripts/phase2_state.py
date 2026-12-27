@@ -75,25 +75,43 @@ def records(name, rows, offset):
         yield SimpleNamespace(topic=name, partition=0, offset=i, value=json.dumps(envelope).encode())
 
 
-def prepare(name):
+def prepare(name, resume=False):
     start = time.perf_counter()
     path = ROOT/name
-    path.mkdir()
+    path.mkdir(exist_ok=resume)
     r = make(path, name, True)
-    data = inputs(history(name))
-    offset = len(data)
     db = r.state.db
     info = dict(workload=name, version=r.version, annotations=len(r.annotations))
-    info["history"] = r.state.ingest(list(records(name, data, 0)))
-    del data
-    print(info)
-    db.execute("""INSERT INTO processing_state(article_key,published_at,source)
-        SELECT article_key,(payload->>'pub_date')::TIMESTAMPTZ,payload->>'source' FROM raw_articles""")
-    boundary = end("normal") if name == "stress" else end(name)-timedelta(days=1)
-    runtime.batch_changes = lambda rt: windows.batch_changes(rt, boundary)
-    r.materialize()
+    offset = MANIFEST.get(history(name), {}).get("rows")
+    if not offset:
+        offset = extended()["splits"][history(name)]["rows"]
+    phase = OUT / (name+"-preparation.json")
+    if not resume:
+        data = inputs(history(name))
+        info["history"] = r.state.ingest(list(records(name, data, 0)))
+        del data
+        print(info)
+        db.execute("""INSERT INTO processing_state(article_key,published_at,source)
+            SELECT article_key,(payload->>'pub_date')::TIMESTAMPTZ,payload->>'source' FROM raw_articles""")
+        boundary = end("normal") if name == "stress" else end(name)-timedelta(days=1)
+        runtime.batch_changes = lambda rt: windows.batch_changes(rt, boundary)
+        r.materialize()
+        if name in ("high","extreme"):
+            atomic_json(phase, dict(info, history_s=time.perf_counter()-start))
+    else:
+        saved = json.loads(phase.read_text())
+        assert saved["version"] == r.version
+        info.update(saved)
     assert not db.execute("SELECT count(*) FROM processing_state WHERE batch_dirty").fetchone()[0]
-    info["new"] = State.ingest(r.state, list(records(name, inputs(name), offset)))
+    assert db.execute("SELECT count(*) FROM kafka_messages").fetchone()[0] == offset
+    delta = inputs(name)
+    chunk = 512 if name in ("high","extreme") else len(delta)
+    info["new"] = {}
+    for i in range(0, len(delta), chunk):
+        stats = State.ingest(r.state, list(records(name, delta[i:i+chunk], offset+i)))
+        for k, v in stats.items():
+            info["new"][k] = info["new"].get(k, 0)+v
+    del delta
     print(info["new"])
     r.materialize(stream_only=True)
     dirty, stream, changed = db.execute("""SELECT count(*) FILTER(WHERE batch_dirty),
@@ -116,4 +134,4 @@ def prepare(name):
 
 if __name__ == "__main__":
     for workload in sys.argv[1:]:
-        prepare(workload)
+        prepare(workload.removeprefix("resume-"), workload.startswith("resume-"))

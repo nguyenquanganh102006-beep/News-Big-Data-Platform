@@ -1,0 +1,14 @@
+{
+  "workload": "high",
+  "version": "436f41bed1775d5109e940893cf792f26796d4793ddd836ae59a7f276976b0d4",
+  "annotations": 20745,
+  "history": {
+    "received": 19576,
+    "inserted": 19457,
+    "updated": 27,
+    "unchanged": 92,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "bootstrap_failure": "DuckDB OOM before timed batch at new input ingestion in one transaction. Transaction rolled back. Resume with 512 per poll."
+}

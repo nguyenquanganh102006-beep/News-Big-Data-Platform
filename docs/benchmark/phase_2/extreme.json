@@ -1,0 +1,27 @@
+{
+  "workload": "extreme",
+  "version": "436f41bed1775d5109e940893cf792f26796d4793ddd836ae59a7f276976b0d4",
+  "annotations": 20745,
+  "history": {
+    "received": 91037,
+    "inserted": 81267,
+    "updated": 4672,
+    "unchanged": 5098,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "new": {
+    "received": 7485,
+    "inserted": 7477,
+    "updated": 8,
+    "unchanged": 0,
+    "replayed": 0,
+    "quarantined": 0
+  },
+  "window_keys": 62015,
+  "window_observations": 62025,
+  "dirty": 7485,
+  "new_keys": 7485,
+  "sha256": "60d1cfe2db327b4de4560094f19c55c0db374188bedcf93dcba001b39435b0d2",
+  "seconds": 625.0668048139996
+}

@@ -1,0 +1,55 @@
+{
+  "workload": "extreme",
+  "engine": "B2",
+  "run": 1,
+  "ok": false,
+  "epoch": 1798360926.6584141,
+  "snapshot": "60d1cfe2db327b4de4560094f19c55c0db374188bedcf93dcba001b39435b0d2",
+  "config": "v2",
+  "hdfs": "/phase2/B2-e1a11f4e516845f2bcf020053e45d0bd",
+  "new_keys": 7485,
+  "storage": {
+    "read_bytes": 69154785,
+    "read_files": 87,
+    "read_rows": 79193,
+    "write_bytes": 0,
+    "write_files": 0,
+    "write_rows": 0,
+    "retries": 0,
+    "seed": {
+      "files": 105,
+      "logical_bytes": 206855532,
+      "replicated_bytes": 413711064,
+      "partitions": {
+        "bronze": 5,
+        "stream": 96,
+        "batch": 4
+      },
+      "retries": 0
+    }
+  },
+  "setup_s": 27.84287340100036,
+  "startup_s": 4.020967817999917,
+  "startup_cpu_s": 6.8459,
+  "partial": {
+    "seconds": 73.45434498699979,
+    "peak_bytes": 5342507008,
+    "temp_bytes": 55443848,
+    "completed": {
+      "read": 2.415240113999971,
+      "prepare": 0.9726625700004661,
+      "reuse": 1.5572768239999277,
+      "features": 21.784566115000416
+    },
+    "rows": {
+      "read": 0,
+      "prepare": 0,
+      "reuse": 0,
+      "features": 0
+    }
+  },
+  "oom": true,
+  "exit_code": 137,
+  "wall_s": 113.59400000001187,
+  "error": "cgroup OOM"
+}
