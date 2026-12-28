@@ -3,6 +3,9 @@ to stop at the next launch boundary. Never starts or changes earlier phases.
 """
 import argparse
 from contextlib import closing
+from concurrent.futures import ThreadPoolExecutor, wait
+from pathlib import Path
+import psutil
 from datetime import datetime
 import os
 import re
@@ -24,8 +27,20 @@ def status(stage, detail):
     stamp = datetime.now().astimezone().isoformat(timespec="seconds")
     text = f"# Phase 4 → Phase 5\n\n{stage}\n\n{detail}\n\nPID {os.getpid()} · {stamp}\n"
     tmp = STATE / "progress.tmp"
-    tmp.write_text(text, encoding="utf8")
-    tmp.replace(STATE / "progress.md")
+    # Readers on Windows can briefly deny replacement. Keep the old marker intact.
+    for delay in (0, .05, .1, .2, .4, .8, 1.6):
+        if delay:
+            time.sleep(delay)
+        try:
+            tmp.write_text(text, encoding="utf8")
+            tmp.replace(STATE / "progress.md")
+            break
+        except PermissionError:
+            continue
+    else:
+        if stage=="Completed":
+            raise PermissionError("Could not publish validated Phase 5 completion")
+        print("Progress file busy, skipping this heartbeat", file=sys.stderr, flush=True)
     print(stamp, stage, detail, flush=True)
 
 
@@ -100,12 +115,47 @@ def coordinate(reuse_images=False):
     wait_for("smoke", status)
     run("measure", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
                     "-File", "phase5/measure.ps1", "-Session", SESSION, "-Python", PY])
+    complete()
+
+
+def attach(pid, log):
+    """Observe an orphaned PowerShell driver without starting any more jobs."""
+    boundary()
+    if (STATE/"session.txt").read_text(encoding="ascii").strip()!=SESSION:
+        raise ValueError("Session mismatch")
+    if not re.fullmatch(r"[0-9-]+measure[.]log",log) or not (STATE/log).is_file():
+        raise ValueError("Invalid measurement log")
+    worker = psutil.Process(pid)
+    args = worker.cmdline()
+    if (worker.name().lower()!="powershell.exe" or Path(worker.cwd())!=launch.ROOT
+            or args[-6:]!=["-File","phase5/measure.ps1","-Session",SESSION,"-Python",PY]
+            or not worker.is_running()):
+        raise ValueError("Unexpected measurement driver")
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        finished = pool.submit(worker.wait)
+        while not finished.done():
+            count = sum(1 for _ in RESULTS.glob("*/official/*.json"))
+            status("measure", f"{log} · Q1–Q6 JSON {count}/456")
+            wait([finished], timeout=POLL)
+        code = finished.result()
+    if code!=0:
+        raise RuntimeError(f"measure failed · exit {code} · {log}")
+    complete()
+
+
+def complete():
     gates, _ = report.summarize(report.attempts(RESULTS))
     expected = {f"{broker}-{profile}" for broker, profiles in launch.PROFILES.items()
                 for profile in profiles}
     if set(gates) != expected or not all(g["complete"] for g in gates.values()):
         raise RuntimeError("Incomplete or invalid Phase 5 evidence")
-    status("Completed", f"Q0 18/18 · Q1–Q6 456/456 · phase5/reports/{SESSION}")
+    while True:
+        try:
+            status("Completed", f"Q0 18/18 · Q1–Q6 456/456 · phase5/reports/{SESSION}")
+            return
+        except PermissionError:
+            boundary()
+            time.sleep(POLL)
 
 
 def main():
@@ -115,6 +165,7 @@ def main():
     parser.add_argument("--wait-for", choices=("smoke", "pilot", "correctness", "resume"))
     parser.add_argument("--session",default=SESSION)
     parser.add_argument("--reuse-images",action="store_true")
+    parser.add_argument("--attach",nargs=2,metavar=("PID","LOG"))
     parser.add_argument("--carry-from",help="Copy compatible profiles from a stopped v2 session into a new one")
     args = parser.parse_args()
     if not re.fullmatch("[a-zA-Z0-9_-]{1,64}",args.session):
@@ -129,6 +180,13 @@ def main():
     with (STATE / "chain.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        if args.attach:
+            try:
+                attach(int(args.attach[0]),args.attach[1])
+            except RuntimeError as exc:
+                status("Stopped",str(exc))
+                raise
+            return
         try:
             if args.carry_from:
                 from .reuse import carry, session
