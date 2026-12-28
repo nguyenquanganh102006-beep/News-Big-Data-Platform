@@ -40,8 +40,9 @@ def main():
         if json.loads((folder/"approved.json").read_bytes())["approval"]!=settings["approval"]:
             raise SystemExit("Review required")
     meta=datasets.manifest(cell["size"])
+    current=json.loads((folder/"current.json").read_bytes())
     rec=dict(**cell,session=args.session,rep=int(args.rep),run_key=key,run_id=uuid4().hex,timestamp=now(),
-        git=json.loads((folder/"current.json").read_bytes())["git"],engine_config_hash=settings["config"][args.engine],
+        git=current["git"],observed_hardware=current.get("hardware"),engine_config_hash=settings["config"][args.engine],
         hardware=settings["hardware"],dataset_id=meta["id"],dataset_checksum=meta["checksum"],
         watermark=meta["watermark"],samples=[],updates=[],plans={},status="FAIL",error=None,
         correctness=False,version="unknown",metrics={},resources={})

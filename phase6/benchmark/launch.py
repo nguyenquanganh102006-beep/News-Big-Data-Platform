@@ -15,7 +15,7 @@ import psutil
 
 from phase6.guard import check
 from phase6.inventory import checksum
-from .resume import BASE,session,lock,done,require,atomic,fingerprint
+from .resume import BASE,session,lock,done,require,atomic,fingerprint,same_hardware
 from .monitor import stack_summary
 from .workloads import ROOT,CONFIG,cells,pilot_keys
 
@@ -311,7 +311,7 @@ def main():
         if official:
             original=json.loads(path.read_bytes())
             if reduced_scope(original,config["approval"]):
-                if config["hardware"]!=original["hardware"]:
+                if not same_hardware(config["hardware"],original["hardware"]):
                     raise ValueError("Hardware changed since pilot")
                 path=folder/"official-lock.json"
             if (folder/"official-no-reserve.json").exists():
@@ -319,7 +319,10 @@ def main():
                 official_history(folder,json.loads(path.read_bytes()))
                 path=official_path(folder)
         if path.exists():
-            config["git"]=json.loads(path.read_bytes())["git"]
+            prior=json.loads(path.read_bytes())
+            config["git"]=prior["git"]
+            if official and same_hardware(config["hardware"],prior["hardware"]):
+                config["hardware"]=prior["hardware"]
         lock(folder,config,filename=path.name)
         if args.stage!="correctness":
             require(folder,[f"correctness-{eng}-00-1" for eng in CONFIG["engines"]])
@@ -338,7 +341,9 @@ def main():
                         continue
                     guard(args.stage)
                     live=settings(client,env)
-                    atomic(folder/"current.json",dict(git=live["git"]))
+                    atomic(folder/"current.json",dict(git=live["git"],hardware=live["hardware"]))
+                    if official and same_hardware(config["hardware"],live["hardware"]):
+                        live["hardware"]=config["hardware"]
                     if any(config[k]!=live[k] for k in config if k!="git"):
                         raise RuntimeError("Locked environment changed")
                     if official:

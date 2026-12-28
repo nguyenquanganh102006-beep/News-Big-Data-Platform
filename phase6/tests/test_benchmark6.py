@@ -12,6 +12,12 @@ from phase6.v2.calendar import compare
 
 
 class Benchmark(unittest.TestCase):
+    def test_docker_page_drift_only(self):
+        hw=dict(host_cpu=16,docker_ram=8172462080)
+        self.assertTrue(resume.same_hardware(hw,dict(hw,docker_ram=8172466176)))
+        self.assertFalse(resume.same_hardware(hw,dict(hw,docker_ram=8172466177)))
+        self.assertFalse(resume.same_hardware(hw,dict(hw,host_cpu=12)))
+
     def test_preserve_prior_official_measurements(self):
         with TemporaryDirectory() as tmp:
             folder=Path(tmp)

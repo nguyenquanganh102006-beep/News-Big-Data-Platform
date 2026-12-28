@@ -42,6 +42,16 @@ def official_path(folder):
     raise FileNotFoundError(folder/"lock.json")
 
 
+def same_hardware(a,b):
+    """Docker Desktop may report one 4 KiB page more or less after restart."""
+    if a==b:
+        return True
+    if "docker_ram" not in a or "docker_ram" not in b:
+        return False
+    return (abs(a["docker_ram"]-b["docker_ram"])<=4096
+            and dict(a,docker_ram=b["docker_ram"])==b)
+
+
 def official_history(folder, original):
     path=folder/"official-no-reserve.json"
     if not path.is_file():
@@ -49,7 +59,8 @@ def official_history(folder, original):
     current=json.loads(path.read_bytes())
     history=json.loads((folder/"host-policy.json").read_bytes())
     if (history["before"]!=fingerprint(original) or history["after"]!=fingerprint(current)
-            or any(original[k]!=current[k] for k in ("hardware","approval"))
+            or not same_hardware(original["hardware"],current["hardware"])
+            or original["approval"]!=current["approval"]
             or set(original["config"])!=set(current["config"])):
         raise ValueError("Incompatible host policy transition")
     for key,digest in history["checkpoints"].items():
