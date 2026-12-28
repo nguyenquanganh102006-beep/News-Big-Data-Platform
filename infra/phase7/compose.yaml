@@ -32,7 +32,7 @@ services:
     hostname: namenode
     command: ["if [ ! -f /a2/name/current/VERSION ]; then hdfs namenode -format -nonInteractive; fi; exec hdfs namenode"]
     healthcheck:
-      test: ["CMD", "hdfs", "dfsadmin", "-safemode", "get"]
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q 'Safe mode is OFF'"]
       interval: 10s
       timeout: 8s
       retries: 15

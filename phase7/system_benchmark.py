@@ -202,13 +202,29 @@ def consistency(db, analytics, keys):
             "articles": db.articles.count_documents({}),
         }
         catalog = db.catalog.count_documents({"_id": {"$in": sorted(keys)}})
+        affected_events = db.links.distinct("event_id", {"_id": {"$in": sorted(keys)}})
+        same_revision = before == overview["revision"]
+        memberships = {}
+        # Check bounded detail queries outside the measured workload. Report
+        # the coverage so a count match is not mistaken for complete parity.
+        for event_id in sorted(affected_events)[:20]:
+            detail, _ = http(analytics + "/analytics/Q8", {"event_id": event_id})
+            mongo_members = sorted(db.links.distinct("_id", {"event_id": event_id}))
+            duck_members = sorted(row["article_key"] for item in detail["result"] for row in item["members"])
+            same_revision &= detail["revision"] == before
+            memberships[event_id] = {
+                "mongo_members": len(mongo_members), "duckdb_members": len(duck_members),
+                "equal": mongo_members == duck_members,
+            }
         after = mongo_head(db)
-        if before == after == overview["revision"]:
+        if same_revision and before == after:
             observed = {key: overview["result"][0][key] for key in counts}
             return {
                 "revision": after, "mongo": counts, "duckdb": observed,
                 "expected_catalog_keys": len(keys), "seen_catalog_keys": catalog,
-                "equal": counts == observed and len(keys) == catalog,
+                "affected_event_count": len(affected_events), "checked_memberships": memberships,
+                "equal": counts == observed and len(keys) == catalog
+                         and all(row["equal"] for row in memberships.values()),
                 "verification_query_ms": elapsed,
             }
         time.sleep(0.5)

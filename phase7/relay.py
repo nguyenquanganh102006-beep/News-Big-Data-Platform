@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import logging
 import os
 from pathlib import Path
 import time
@@ -93,6 +94,7 @@ def import_parquet(storage, filename):
 
 def main():
     import pika
+    from requests.exceptions import ConnectionError, Timeout
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--import-parquet", type=Path)
@@ -104,8 +106,9 @@ def main():
     client, database = mongo()
     try:
         while True:
-            connection, channel = connect_broker()
+            connection = None
             try:
+                connection, channel = connect_broker()
                 def publish(message):
                     channel.basic_publish(
                         exchange="", routing_key=QUEUE, body=json_bytes(message), mandatory=True,
@@ -116,8 +119,13 @@ def main():
                 count = relay_once(storage, database["relay_receipts"], publish)
                 if count or options.once:
                     print(f"Published {count} article messages", flush=True)
+            except (ConnectionError, Timeout, pika.exceptions.AMQPConnectionError):
+                if options.once:
+                    raise
+                logging.exception("Temporary relay connection failure; retrying from confirmed manifests")
             finally:
-                connection.close()
+                if connection is not None and connection.is_open:
+                    connection.close()
             if options.once:
                 return
             time.sleep(5)

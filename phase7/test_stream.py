@@ -1,10 +1,13 @@
 """Targeted tests for the Phase 7 stream delivery and revision contracts."""
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import polars as pl
 from phase7.a2_kernel import propose_gold
+from phase7.collector import publish_source
 from phase7.relay import envelope, relay_once
 from phase7.storage import Medallion, json_bytes
 from phase7.stream import InvalidArticle, decode, features, normalize
@@ -51,6 +54,15 @@ def message(raw, ordinal=0):
 
 
 class StreamTests(unittest.TestCase):
+    def test_collector_publishes_by_utc_publication_day(self):
+        storage = Medallion(MemoryFiles())
+        captured = datetime(2026, 6, 14, 10, tzinfo=timezone.utc)
+        frame = pl.DataFrame([article(pub_date="2026-06-15T01:00:00+07:00")])
+        self.assertEqual(publish_source(storage, "vnexpress", frame, captured), 1)
+        [(path, manifest)] = list(storage.manifests("bronze"))
+        self.assertTrue(path.startswith("bronze/2026-06-14/"))
+        self.assertEqual(storage.rows(manifest)[0]["crawled_at"], captured.isoformat())
+
     def test_orc_manifest_relay_with_same_id_on_replay(self):
         storage = Medallion(MemoryFiles())
         data = [article(), article(link="https://vnexpress.net/b-2.html")]
