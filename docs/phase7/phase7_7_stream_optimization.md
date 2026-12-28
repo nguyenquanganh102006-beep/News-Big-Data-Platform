@@ -40,4 +40,22 @@ Pilot dùng 32 khóa cùng ngày từ tập S, sắp theo thời gian, tắt t�
 .venv/Scripts/python.exe -m phase7.profile_sweep --project a2phase7-bench-sweep77 --execute --jar phase7/flink/target/phase7-batch77.jar --output data_artifacts/phase77/pilot01
 ```
 
-Lượt micro-batch đầu tiên đã qua Docker thực và khớp checksum nghiệp vụ với lượt tuần tự trên 32 khóa. Ghi nhận 32/32 bản tin, một sự kiện và một bài review. Chờ đủ các nhóm tham số trước khi chọn cấu hình.
+## Kết quả pilot 11/11
+
+[Thông số và kết quả](phase77/pilot01/summary.json) · [Dữ liệu từng lượt](phase77/pilot01/trials.jsonl.gz). Mỗi dòng là một lượt trên 32 khóa, không nhân bản dòng thắng khi chuyển nhóm. Mỗi lượt hoàn tất checkpoint sau khi queue trống, cùng 2 bài tai nạn, 1 liên kết, 1 sự kiện và 1 bài chờ duyệt. Digest các trường kiểm tra khớp. Mẫu nhỏ, chỉ một lần đo mỗi cấu hình, có kiểm thử cục bộ trên host trong lúc chạy. Không suy ra mức tăng chính thức hoặc dự báo tải dài hạn.
+
+| Parallelism | Worker | Số bài/đợt | Flush ms | Commit/s | P95 tới API (s) | RAM GiB | Lõi CPU |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | Tuần tự | — | 1,083 | 30,47 | 2,41 | 2,86 |
+| 1 | 2 | 16 | 250 | 1,622 | 21,35 | 2,44 | 2,93 |
+| 2 | 2 | 16 | 250 | 1,461 | 24,41 | 2,46 | 3,99 |
+| **4** | **2** | **16** | **250** | **1,937** | **17,67** | **2,55** | **2,69** |
+| 4 | 1 | 16 | 250 | 1,484 | 22,29 | 2,60 | 2,45 |
+| 4 | 4 | 16 | 250 | 1,473 | 23,74 | 2,72 | 3,17 |
+| 4 | 2 | 8 | 250 | 1,531 | 21,57 | 2,64 | 3,25 |
+| 4 | 2 | 32 | 250 | 1,525 | 21,72 | 2,71 | 3,68 |
+| 4 | 2 | 64 | 250 | 1,716 | 19,76 | 2,80 | 2,30 |
+| 4 | 2 | 16 | 100 | 1,380 | 25,12 | 2,65 | 3,17 |
+| 4 | 2 | 16 | 500 | 1,608 | 21,26 | 2,61 | 3,26 |
+
+Chọn 4 tác vụ theo khóa, 2 worker, 16 bài và 250 ms để thử các bước tiếp theo. Cấu hình này có throughput cao nhất và P95 nhỏ nhất trong pilot. Tác vụ commit vẫn có parallelism 1. Tệp mã chạy đã được đóng gói trước khi bắt đầu, commit ff6a51e ghi nhận mã đó trong lúc các lượt còn lại đang chạy.

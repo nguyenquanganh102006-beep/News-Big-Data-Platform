@@ -1,0 +1,663 @@
+{
+  "legacy": {
+    "namespace": "sweep77_3dedb6dc10af48bb",
+    "config": {
+      "parallelism": 1,
+      "workers": 1,
+      "batch_size": 0,
+      "flush_ms": 250
+    },
+    "raw": "sweep77_3dedb6dc10af48bb.json",
+    "run_id": "d5a5f0a0b3c448fe8f1c26460097d8d8",
+    "state": {
+      "catalog": {
+        "count": 32,
+        "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+      },
+      "articles": {
+        "count": 2,
+        "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+      },
+      "links": {
+        "count": 1,
+        "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+      },
+      "reviews": {
+        "count": 1,
+        "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+      },
+      "events": {
+        "count": 1,
+        "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+      },
+      "extracted": {
+        "count": 2,
+        "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+      },
+      "changes": {
+        "count": 32,
+        "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+      }
+    },
+    "job": "20764ec4d3e54dfb702eff092b2e16ff",
+    "checkpoints": {
+      "restored": 0,
+      "total": 18,
+      "in_progress": 0,
+      "completed": 18,
+      "failed": 0
+    },
+    "rate": 1.0825832018474013,
+    "p95_ms": 30471.578,
+    "peak_ram_bytes": 2582380544,
+    "peak_cores": 2.8625000000000003
+  },
+  "trials": [
+    {
+      "namespace": "sweep77_f3d6791b0f304927",
+      "config": {
+        "parallelism": 1,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_f3d6791b0f304927.json",
+      "run_id": "0a04b7eabf4d4d7e8e9315acee87b454",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "f1cb8f5d64f10f13bcbc1785022f8be8",
+      "checkpoints": {
+        "restored": 0,
+        "total": 14,
+        "in_progress": 0,
+        "completed": 14,
+        "failed": 0
+      },
+      "rate": 1.6223121456325278,
+      "p95_ms": 21346.322,
+      "peak_ram_bytes": 2622215947,
+      "peak_cores": 2.9281000000000006
+    },
+    {
+      "namespace": "sweep77_fc71a1c4ee684a32",
+      "config": {
+        "parallelism": 2,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_fc71a1c4ee684a32.json",
+      "run_id": "bd45d5b9cd374ce4afb47787611cbefd",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "9af6d9bac724c00ae2d02482efd49081",
+      "checkpoints": {
+        "restored": 0,
+        "total": 19,
+        "in_progress": 0,
+        "completed": 18,
+        "failed": 1
+      },
+      "rate": 1.460646175261474,
+      "p95_ms": 24410.681,
+      "peak_ram_bytes": 2646008136,
+      "peak_cores": 3.9873
+    },
+    {
+      "namespace": "sweep77_08fef5bbda214dd1",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_08fef5bbda214dd1.json",
+      "run_id": "857d4eb0c1ea4b4aba6dd9ac50f3424a",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "a76e6b44203dbf88a727f8ea5d34b3f3",
+      "checkpoints": {
+        "restored": 0,
+        "total": 13,
+        "in_progress": 0,
+        "completed": 13,
+        "failed": 0
+      },
+      "rate": 1.936927350455287,
+      "p95_ms": 17669.965,
+      "peak_ram_bytes": 2739687916,
+      "peak_cores": 2.6874
+    },
+    {
+      "namespace": "sweep77_c4ba1b496df54061",
+      "config": {
+        "parallelism": 4,
+        "workers": 1,
+        "batch_size": 16,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_c4ba1b496df54061.json",
+      "run_id": "f90458311e294a459c1835a48ee0d500",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "802b4ead67a3990ab5c3cd6286a6992d",
+      "checkpoints": {
+        "restored": 0,
+        "total": 17,
+        "in_progress": 0,
+        "completed": 16,
+        "failed": 1
+      },
+      "rate": 1.4836540730708903,
+      "p95_ms": 22291.40645,
+      "peak_ram_bytes": 2789841307,
+      "peak_cores": 2.4475999999999996
+    },
+    {
+      "namespace": "sweep77_76c0755f1e2a4e3f",
+      "config": {
+        "parallelism": 4,
+        "workers": 4,
+        "batch_size": 16,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_76c0755f1e2a4e3f.json",
+      "run_id": "cfb6addd54f64b2380c6f11e20110ae5",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "30712074a8c92f61130cc4dcaf3253c0",
+      "checkpoints": {
+        "restored": 0,
+        "total": 17,
+        "in_progress": 1,
+        "completed": 16,
+        "failed": 0
+      },
+      "rate": 1.4734712551543865,
+      "p95_ms": 23743.14605,
+      "peak_ram_bytes": 2919843757,
+      "peak_cores": 3.1729000000000003
+    },
+    {
+      "namespace": "sweep77_71cf264d656b401a",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 8,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_71cf264d656b401a.json",
+      "run_id": "89d4a020fe7049ef967c636d3e81c06c",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "b59fefc41c92890e85e1991d564269a5",
+      "checkpoints": {
+        "restored": 0,
+        "total": 15,
+        "in_progress": 0,
+        "completed": 15,
+        "failed": 0
+      },
+      "rate": 1.5310444378471315,
+      "p95_ms": 21574.740999999998,
+      "peak_ram_bytes": 2830305854,
+      "peak_cores": 3.2514000000000003
+    },
+    {
+      "namespace": "sweep77_a05878dffb7e4f17",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 32,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_a05878dffb7e4f17.json",
+      "run_id": "3744bda7107a4e2b930bdf6a8b7ba1c4",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "07da31e4ee44afaf6cced8e51e1c5193",
+      "checkpoints": {
+        "restored": 0,
+        "total": 15,
+        "in_progress": 0,
+        "completed": 15,
+        "failed": 0
+      },
+      "rate": 1.5249427741396773,
+      "p95_ms": 21722.482,
+      "peak_ram_bytes": 2912094782,
+      "peak_cores": 3.6806000000000005
+    },
+    {
+      "namespace": "sweep77_198e03c647154f77",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 64,
+        "flush_ms": 250
+      },
+      "raw": "sweep77_198e03c647154f77.json",
+      "run_id": "8afb6a1224c24303a98d79b672fda1cf",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "6dfa0f114607fc35d2007fec737b2b81",
+      "checkpoints": {
+        "restored": 0,
+        "total": 14,
+        "in_progress": 0,
+        "completed": 14,
+        "failed": 0
+      },
+      "rate": 1.7161998594110528,
+      "p95_ms": 19758.621000000003,
+      "peak_ram_bytes": 3008406488,
+      "peak_cores": 2.3002000000000002
+    },
+    {
+      "namespace": "sweep77_f335dddc942f4441",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 100
+      },
+      "raw": "sweep77_f335dddc942f4441.json",
+      "run_id": "4966cb1f95db4cee84e1d43d5f329b2e",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "12b3e6dfb66f82ea8c54cb46a7ab5d50",
+      "checkpoints": {
+        "restored": 0,
+        "total": 15,
+        "in_progress": 0,
+        "completed": 14,
+        "failed": 1
+      },
+      "rate": 1.3801442017791525,
+      "p95_ms": 25119.097,
+      "peak_ram_bytes": 2849673051,
+      "peak_cores": 3.1705999999999994
+    },
+    {
+      "namespace": "sweep77_840874f8d6e140b6",
+      "config": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 500
+      },
+      "raw": "sweep77_840874f8d6e140b6.json",
+      "run_id": "b80efd93f0c6457cad08568db7dba73d",
+      "state": {
+        "catalog": {
+          "count": 32,
+          "sha256": "9c50712d89f33837a719bf2850b38a1b886b35b7532bac8689b8c0a57057ed4c"
+        },
+        "articles": {
+          "count": 2,
+          "sha256": "fe3d43e0fb8311fc38229ffb27a832c183ed8ea282d8a383f7d9d5c5418700da"
+        },
+        "links": {
+          "count": 1,
+          "sha256": "c3364b7c89b6e09e594fe9ac8c8ed83534e8cf9fd62bc859498c4594e2327f82"
+        },
+        "reviews": {
+          "count": 1,
+          "sha256": "a7838771f8b715ed1d1fe740db539962022634622b754317072ffc387c4a5d81"
+        },
+        "events": {
+          "count": 1,
+          "sha256": "9ad144e91b9acc759aaad534195d2e3505477f42ac5c1a256c43caff199bfcb7"
+        },
+        "extracted": {
+          "count": 2,
+          "sha256": "c1e5445c36857cab7b0b41cd0c871ed933c7fa15de62ec04fa4700cf0d864adb"
+        },
+        "changes": {
+          "count": 32,
+          "sha256": "adc680b0be141d86305673c313a34aa3cd52b1db9e50d00034dd2dff3ddcfdd4"
+        }
+      },
+      "job": "146c7ba789ef9471291c881cd82b5949",
+      "checkpoints": {
+        "restored": 0,
+        "total": 15,
+        "in_progress": 0,
+        "completed": 15,
+        "failed": 0
+      },
+      "rate": 1.6078773125295447,
+      "p95_ms": 21261.2895,
+      "peak_ram_bytes": 2800662611,
+      "peak_cores": 3.2583000000000006
+    }
+  ],
+  "rounds": [
+    {
+      "factor": "parallelism",
+      "trials": [
+        "sweep77_f3d6791b0f304927",
+        "sweep77_fc71a1c4ee684a32",
+        "sweep77_08fef5bbda214dd1"
+      ],
+      "chosen": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      }
+    },
+    {
+      "factor": "workers",
+      "trials": [
+        "sweep77_c4ba1b496df54061",
+        "sweep77_08fef5bbda214dd1",
+        "sweep77_76c0755f1e2a4e3f"
+      ],
+      "chosen": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      }
+    },
+    {
+      "factor": "batch_size",
+      "trials": [
+        "sweep77_71cf264d656b401a",
+        "sweep77_08fef5bbda214dd1",
+        "sweep77_a05878dffb7e4f17",
+        "sweep77_198e03c647154f77"
+      ],
+      "chosen": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      }
+    },
+    {
+      "factor": "flush_ms",
+      "trials": [
+        "sweep77_f335dddc942f4441",
+        "sweep77_08fef5bbda214dd1",
+        "sweep77_840874f8d6e140b6"
+      ],
+      "chosen": {
+        "parallelism": 4,
+        "workers": 2,
+        "batch_size": 16,
+        "flush_ms": 250
+      }
+    }
+  ],
+  "selected": {
+    "parallelism": 4,
+    "workers": 2,
+    "batch_size": 16,
+    "flush_ms": 250
+  },
+  "commit": "ff6a51e99bfb17aef72920b07a3d3efa804596cd",
+  "context": {
+    "app_image": "sha256:c51676c467f1da308dd9a2d2ba29569cd172a373224d327e751f7ac3e2be15b3",
+    "compose_hash": "ff3cc7f84933b53834f44650388b817e4c3b6fb8e99fedb42e46b01361f6b081",
+    "fixture_hash": "b0fb6684eb3c8ee210e9e5e7d02dc7bf120c84494240d757cf8aefe5dccee1e9",
+    "jar_hash": "2adfac97d362eeed853fcf75afb9905fa9892da2ede13edfed27248094df4a1d",
+    "profile": "1"
+  },
+  "archive": "trials.jsonl.gz",
+  "archive_sha256": "c594cec473d6f1428152623881ae991eec2ffc82406cb9738000c496d5837cf9",
+  "trial_count": 11
+}
