@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **12:39:19 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **13:19:43 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -13,7 +13,7 @@ Cập nhật **12:39:19 · 28/12/2026** · Giờ Việt Nam
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
 | [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [Dataset S/M/L](phase6_datasets.md) |
-| [6.3 · Benchmark phân tích](phase6_progress.md) | Chuẩn bị Docker | B0 0/5 · pilot 0/15 · chính thức 0/150 |
+| [6.3 · Benchmark phân tích](phase6_progress.md) | Chờ tài nguyên hoặc điều kiện chạy | B0 1/5 · pilot 0/15 · chính thức 0/150 |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
@@ -61,21 +61,21 @@ Phiên `msg8` · còn 0 lượt · 0 lượt lỗi đã ghi. [Hướng dẫn ch�
 
 ## Phase 6 · Analytics
 
-**Chuẩn bị Docker** · phiên `analytics-v3-01` · cập nhật 12:39:16 28/12/2026 (giờ Việt Nam)
+**Chờ tài nguyên hoặc điều kiện chạy** · phiên `analytics-v3-02` · cập nhật 13:19:43 28/12/2026 (giờ Việt Nam)
 
-Vòng tự động đạt **0/20** lượt, còn 20 lượt trước khi lập dự báo.
+Vòng tự động đạt **1/20** lượt, còn 19 lượt trước khi lập dự báo.
 
-**B0 0/5 · pilot 0/15 · chính thức 0/150**. Lỗi và timeout đã ghi nhận **0**.
+**B0 1/5 · pilot 0/15 · chính thức 0/150**. Lỗi và timeout đã ghi nhận **0**.
 
-Log gần nhất · `analytics-v3-01-1798436331763686400-prepare.log`
+Thông báo điều phối · WAITING_FOR_EXECUTION: RAM free 5.44 GiB < 6 GiB
 
 ### Dữ liệu v3
 
 | Tập | Vụ | Bài Gold | Dòng Silver | Trạng thái |
 |---|---:|---:|---:|---|
-| S | 1.496 | 3.228 | 238.106 | Đã kiểm tra |
-| M | 5.000 | 10.788 | 795.808 | Đã kiểm tra |
-| L | 15.000 | 32.365 | 2.387.425 | Đã kiểm tra |
+| S | 1.496 | 3.228 | 238.106 | Đã tạo, chờ kiểm tra |
+| M | 5.000 | 10.788 | 795.808 | Đã tạo, chờ kiểm tra |
+| L | 15.000 | 32.365 | 2.387.425 | Đã tạo, chờ kiểm tra |
 
 ### Từng công nghệ
 
@@ -85,13 +85,13 @@ Log gần nhất · `analytics-v3-01-1798436331763686400-prepare.log`
 | AN1 · Parquet + Polars | 0/1 | 0/3 | 0/30 | 0 |
 | AN2 · DuckDB | 0/1 | 0/3 | 0/30 | 0 |
 | AN3 · ClickHouse | 0/1 | 0/3 | 0/30 | 0 |
-| AN4 · Trino + MongoDB | 0/1 | 0/3 | 0/30 | 0 |
+| AN4 · Trino + MongoDB | 1/1 | 0/3 | 0/30 | 0 |
 
 ### Tiến độ từng kịch bản
 
 | Kịch bản | Tập | Người dùng | AN0 | AN1 | AN2 | AN3 | AN4 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| B0 · Kiểm tra 31 mục và AQ8 | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| B0 · Kiểm tra 31 mục và AQ8 | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 |
 | Pilot · B2+B4 · Truy vấn nóng | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
 | Pilot · B3 · Dashboard đồng thời | S | 4 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
 | Pilot · B5 · Đồng bộ tăng dần | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
