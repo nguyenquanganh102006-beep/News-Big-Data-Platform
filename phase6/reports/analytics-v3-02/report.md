@@ -13,6 +13,8 @@ Ngày 28/12/2026, cả bốn cấu hình đạt B0 (4/4) và pilot (12/12). Khô
 
 [10 lượt chính thức](official_10_runs.csv) · [Truy vấn](official_10_queries.csv) · [Tài nguyên](official_10_stack.csv) · [Độ ổn định](official_10_stability.csv)
 
+**Tiếp tục từ lượt 11.** Từ 14h11, bộ chạy bỏ ngưỡng RAM trống trên máy chủ trước mỗi lượt. Stack vẫn giới hạn 5 GiB. Docker báo tổng RAM tăng 4 KiB sau khi khởi động lại. Bộ kiểm tra cho phép sai lệch tối đa 4 KiB ở trường này và lưu số đo thực tế. Lượt 11 đạt 400/400 yêu cầu. Lượt 12 khởi chạy khi còn 5,98 GiB trống. Xem [tiến độ hiện tại](../../../docs/phase6_progress.md).
+
 ### Dự báo và kết quả pilot
 
 [Dự báo chi tiết](forecast.csv) cho 120 lượt là khoảng 1 giờ 59 phút. Mô hình ngoại suy tuyến tính từ tập S cho M và L, dùng kết quả 4 người dùng làm cơ sở cho tải đồng thời. Thời gian thực tế còn phụ thuộc vào dọn Docker, chờ tài nguyên và thử lại. Chưa dùng pilot để xếp hạng.
