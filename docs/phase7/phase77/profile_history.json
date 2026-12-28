@@ -1,0 +1,55 @@
+{
+  "status": "selection_only",
+  "snapshot": "20261201_101702_b5297a0d",
+  "snapshot_sha256": "ae1395a6cdd15922462c0ddcd54a7702bd982179d19a9270bb75ca37fdb30e01",
+  "cutoff_utc": "2026-12-01T00:00:00+00:00",
+  "live_rows": 224,
+  "live_sha256": "6a6a2ab8d35388ec16cb19291cbf26ec2e9171c1abbae651a7f5c34a53260ed7",
+  "reference_live_gold_keys": 2,
+  "inventory": {
+    "events": 1496,
+    "articles": 3228,
+    "links": 1533,
+    "reviews": 1695,
+    "extracted": 3321,
+    "catalog": 238106
+  },
+  "levels": {
+    "small": {
+      "days": 7,
+      "rows": {
+        "articles": 449,
+        "reviews": 246,
+        "links": 203,
+        "extracted": 489,
+        "catalog": 42484,
+        "events": 200
+      },
+      "keys_sha256": "658e8d038dd37cfe8667c3295a5af10c78df9b97e938ab1b109acb03fdb04b92"
+    },
+    "medium": {
+      "days": 90,
+      "rows": {
+        "articles": 1693,
+        "reviews": 847,
+        "links": 846,
+        "extracted": 1749,
+        "catalog": 143369,
+        "events": 817
+      },
+      "keys_sha256": "3552df1eaae0b82cc371bacb3399bdacaf4d2abc3061bd27a0cd7d0b4a3589dd"
+    },
+    "large": {
+      "days": null,
+      "rows": {
+        "articles": 3181,
+        "reviews": 1662,
+        "links": 1519,
+        "extracted": 3274,
+        "catalog": 235369,
+        "events": 1483
+      },
+      "keys_sha256": "47eab9854afe35f3fddd797ae3011b9fbb01d008b80e10aa3e0dc901eca9b536"
+    }
+  }
+}
