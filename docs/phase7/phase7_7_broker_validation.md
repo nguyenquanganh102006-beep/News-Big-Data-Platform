@@ -41,4 +41,25 @@ Tin hợp lệ nhận HTTP 204 sau công bố Silver và commit Gold hoặc xác
 
 [Thử lỗi Phase 7.5](phase7_5_recovery.md) dừng RabbitMQ khi còn tin chờ, thu đủ 24/24 tin thường. Từ yêu cầu dừng đến khi quan sát commit trở lại mất 20,33 giây và đến khi hàng đợi rỗng kèm checkpoint mới mất 40,45 giây. [Kết quả gốc](faults.json) thuộc phiên bản trước tối ưu. Lượt baseline mới có `recovery.status = not_run`.
 
-**B6 còn cần xác minh** — Dừng broker khi lô có bài tai nạn đã được xác nhận gửi nhưng chưa ACK. Lưu tập ID, revision, checkpoint trước lỗi và thời điểm gián đoạn. Khi phục hồi, đối chiếu từng ID, fingerprint, membership, thương vong, provenance và ChangeSet với lượt không gây lỗi. Ghi số bản tin được giao lại, số thao tác trùng, số tin đã confirm bị mất, thời gian đến commit đầu tiên và đến checkpoint mới khi hàng đợi trống và DuckDB đã đồng bộ. Chưa dùng kết quả 24 tin thường để kết luận về đường xử lý mới.
+## B6 trên RF2
+
+Lượt đầu làm lộ lỗi phân giải DNS khi RabbitMQ ngừng chạy. Relay đã bổ sung retry. Lượt kế tiếp gặp sai khác processing_version do máy kiểm tra có tệp duyệt thủ công mà container không có. Bộ đối chiếu hiện dùng cùng đầu vào với container và vẫn so sánh chính xác phiên bản.
+
+Lượt thử thứ ba (tham số --attempt 2) dùng khóa bài và ngày riêng. Trước khi dừng RabbitMQ, broker đã xác nhận 33 tin gồm một tin tạo sự kiện và 32 tin tiếp theo. Sau khi khởi động lại, hệ thống nhận thêm một tin để kiểm tra khả năng xử lý dữ liệu mới. Quan sát 66 lần giao, trong đó 32 lượt giao lại, 34 ACK và 34 commit duy nhất. Không mất tin đã xác nhận. Từ yêu cầu dừng đến khi thấy commit đầu tiên sau khởi động lại là 21,17 giây. Hàng đợi rỗng, DuckDB đồng bộ và có checkpoint mới sau 28,19 giây, trước khi gửi tin kiểm tra cuối.
+
+Kết quả phản ánh một lần gián đoạn có kiểm soát với volume bền vững. Không suy rộng sang trường hợp mất ổ đĩa hoặc mất cả máy.
+
+### Sáu phép thử phục hồi ngày 28/12/2026
+
+[JSON từng lần gián đoạn](phase77/b6-rf2.json) ghi commit nền 4995ab9. Bản sửa bộ đối chiếu đang có trong thư mục làm việc lúc chạy được commit sau đó ở 58ad78f. Dữ liệu thử lấy từ S, đổi khóa và ngày để tách tình huống, tắt tải thân bài. Cụm bắt đầu ở revision 67 sau các lần thử trước.
+
+| Dịch vụ tạm dừng | Giao lại | ACK | Commit duy nhất | Giây đến khi xử lý hết hàng đợi và đồng bộ |
+|---|---:|---:|---:|---:|
+| RabbitMQ | 32 | 34 | 34 | 28,19 |
+| Flink TaskManager | 32 | 34 | 34 | 28,95 |
+| Stream | 0 | 34 | 34 | 22,77 |
+| MongoDB | 0 | 34 | 34 | 16,69 |
+| Analytics | 0 | 34 | 34 | 28,77 |
+| DataNode 1 | 32 | 34 | 34 | 25,27 |
+
+Thời gian tính từ yêu cầu dừng, gồm cả khoảng giữ dịch vụ ở trạng thái tắt và thời gian thăm dò. Cột cuối không tính tin kiểm tra gửi sau khi hàng đợi đã rỗng. Cả sáu lượt đều khớp kết quả A2 đối chiếu độc lập, kiểm tra ORC, replay outbox và đối chiếu dữ liệu phục vụ phân tích. Sau lượt cuối, `python -m phase7.check_rf2` xác nhận 140/140 tệp RF2 và trung bình 2,0 bản sao/block.

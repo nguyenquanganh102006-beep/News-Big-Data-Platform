@@ -8,11 +8,11 @@ Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`
 | 7.7.1 Streaming | [Pilot 11/11](phase7_7_stream_optimization.md) | 4 tác vụ, 2 worker, 16 bài, 250 ms |
 | 7.7.2 Matching | [Khớp 32 revision](phase7_7_matching_optimization.md) | Giảm chuẩn bị DuckDB, thời gian đọc cần kiểm tra lại ở B4 |
 | 7.7.3 Storage | [Đạt pilot](phase7_7_storage_optimization.md) | 32 → 11 shard, kiểm tra đọc v1/v2 và compaction |
-| 7.7.4 RabbitMQ | Đã qua thử tắt RabbitMQ ở B6 | Tiếp tục thử lỗi từng dịch vụ |
+| 7.7.4 RabbitMQ | [B6 đạt 6/6](phase7_7_broker_validation.md) | 204/204 tin có commit, sau phục hồi 140/140 tệp RF2 |
 | 7.7.5 Serving và backup | [API revision 33](phase7_7_serving.md) và [khôi phục revision 67](phase7_7_backup.md) đạt | Lịch sao lưu hằng ngày mới kiểm thử bằng fixture |
 | 7.7.6 Tài nguyên | Đang thu số liệu | Giới hạn theo container và theo Docker |
 | 7.7.7 Regression | Đang kiểm tra | B0 phải đạt trước khi công bố hiệu năng |
-| 7.7.8 Benchmark | Chưa chạy bản tối ưu | B1–B7, so sánh cùng trạng thái đầu |
+| 7.7.8 Benchmark | B6 đạt, [đã chọn tập B4](profile_history.md) | Chưa hoàn tất đo hiệu năng B1–B5 và so sánh B7 |
 
 Kiểm tra trực tiếp ngày 28/12/2026 trên cụm thử lỗi `a2phase7-bench-fault77` với 1 NameNode và 3 DataNode. Sau khi chuyển một tệp metadata checkpoint cũ từ RF3 về RF2, `hdfs fsck /a2 -files` ghi nhận 65 tệp, trung bình 2,0 bản sao/block, trạng thái HEALTHY. Số tệp thay đổi theo checkpoint. Không sửa dữ liệu của các phép đo trước.
 
