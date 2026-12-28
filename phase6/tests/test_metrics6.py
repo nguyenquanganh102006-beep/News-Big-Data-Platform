@@ -100,11 +100,12 @@ class RankingTests(TestCase):
 
     def test_profiles_and_missing_metric(self):
         data={}
-        for i in range(5):
-            key="AN"+str(i)
+        for i,key in enumerate(workloads.CONFIG["engines"]):
             data[key]=dict(correct=i!=0,axes={axis:{"group":{m:i if direction=="lower" else 8-i
                            for m,direction in metrics.items()}} for axis,metrics in scoring.CONFIG["metrics"].items()})
         scores=scoring.sensitivity(data,True)
+        with self.assertRaises(ValueError):
+            scoring.sensitivity({**data,"AN99":data["AN1"]},True)
         self.assertEqual(len(scores),4)
         for values in scores.values():
             self.assertNotIn("AN0",values)

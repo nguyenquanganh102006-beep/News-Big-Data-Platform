@@ -12,9 +12,20 @@ from phase6.v2.calendar import compare
 
 
 class Benchmark(unittest.TestCase):
+    def test_scope_change_is_narrow(self):
+        from phase6.benchmark import pilot
+        from phase6.benchmark.launch import approval
+        old=dict(approval=pilot.BEFORE_TRINO_REMOVAL,config=dict.fromkeys(["AN0","AN1","AN2","AN3","AN4"]))
+        self.assertTrue(pilot.reduced_scope(old,approval()))
+        self.assertFalse(pilot.reduced_scope(dict(approval=approval()),approval()))
+        with self.assertRaises(ValueError):
+            pilot.reduced_scope(old,"changed")
+        with self.assertRaises(ValueError):
+            pilot.reduced_scope(dict(old,config={"AN0":None}),approval())
+
     def test_locked_matrix(self):
         rows=[r for r in workloads.matrix() if r["stage"]=="official"]
-        self.assertEqual(len(rows),50)
+        self.assertEqual(len(rows),40)
         self.assertEqual({r["users"] for r in rows},{1,4,8})
         self.assertTrue(all(r["warmups"]==int(r["scenario"] not in ("cold","sync","refresh")) and r["repetitions"]==3 for r in rows))
         for r in rows:
@@ -61,7 +72,7 @@ class Benchmark(unittest.TestCase):
         with self.assertRaises(ValueError):
             scoring.sensitivity({})
         data={f"AN{i}":dict(correct=i!=0,axes={axis:{"one":{k:i for k in metrics}}
-              for axis,metrics in scoring.CONFIG["metrics"].items()}) for i in range(5)}
+              for axis,metrics in scoring.CONFIG["metrics"].items()}) for i in range(4)}
         scores=scoring.sensitivity(data,True)
         self.assertNotIn("AN0",scores["proposed"])
         self.assertEqual(len(scores),4)

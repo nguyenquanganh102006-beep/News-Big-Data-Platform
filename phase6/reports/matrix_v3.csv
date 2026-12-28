@@ -3,7 +3,6 @@ correctness-AN0-00,correctness,AN0,S,catalog,1,all,31,e2e,0,1,B0,1,0,31,measure,
 correctness-AN1-00,correctness,AN1,S,catalog,1,all,31,e2e,0,1,B0,1,0,31,measure,5120,16
 correctness-AN2-00,correctness,AN2,S,catalog,1,all,31,e2e,0,1,B0,1,0,31,measure,5120,16
 correctness-AN3-00,correctness,AN3,S,catalog,1,all,31,e2e,0,1,B0,1,0,31,measure,5120,16
-correctness-AN4-00,correctness,AN4,S,catalog,1,all,31,e2e,0,1,B0,1,0,31,measure,5120,16
 pilot-AN0-00,pilot,AN0,S,warm,1,scaling,100,isolated,1,1,B2+B4,1,1,100,measure,5120,16
 pilot-AN0-01,pilot,AN0,S,mixed,4,dashboard,200,e2e,1,1,B3,1,1,200,measure,5120,16
 pilot-AN0-02,pilot,AN0,S,sync,1,update,1,e2e,0,1,B5,1,0,1,measure,5120,16
@@ -16,9 +15,6 @@ pilot-AN2-02,pilot,AN2,S,sync,1,update,1,e2e,0,1,B5,1,0,1,measure,5120,16
 pilot-AN3-00,pilot,AN3,S,warm,1,scaling,100,isolated,1,1,B2+B4,1,1,100,measure,5120,16
 pilot-AN3-01,pilot,AN3,S,mixed,4,dashboard,200,e2e,1,1,B3,1,1,200,measure,5120,16
 pilot-AN3-02,pilot,AN3,S,sync,1,update,1,e2e,0,1,B5,1,0,1,measure,5120,16
-pilot-AN4-00,pilot,AN4,S,warm,1,scaling,100,isolated,1,1,B2+B4,1,1,100,measure,5120,16
-pilot-AN4-01,pilot,AN4,S,mixed,4,dashboard,200,e2e,1,1,B3,1,1,200,measure,5120,16
-pilot-AN4-02,pilot,AN4,S,sync,1,update,1,e2e,0,1,B5,1,0,1,measure,5120,16
 official-AN0-00,official,AN0,S,cold,1,first,1,isolated,0,3,B1,3,0,3,measure,5120,16
 official-AN0-01,official,AN0,S,warm,1,scaling,400,isolated,1,3,B2+B4,3,3,1200,measure,5120,16
 official-AN0-02,official,AN0,S,mixed,1,dashboard,400,e2e,1,3,B3,3,3,1200,measure,5120,16
@@ -59,18 +55,7 @@ official-AN3-06,official,AN3,L,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,meas
 official-AN3-07,official,AN3,S,sync,1,update,1,e2e,0,3,B5,3,0,3,measure,5120,16
 official-AN3-08,official,AN3,S,read_write,4,concurrent,120,e2e,1,3,B6,3,3,363,measure,5120,16
 official-AN3-09,official,AN3,S,refresh,1,rebuild,1,e2e,0,3,B7,3,0,3,measure,5120,16
-official-AN4-00,official,AN4,S,cold,1,first,1,isolated,0,3,B1,3,0,3,measure,5120,16
-official-AN4-01,official,AN4,S,warm,1,scaling,400,isolated,1,3,B2+B4,3,3,1200,measure,5120,16
-official-AN4-02,official,AN4,S,mixed,1,dashboard,400,e2e,1,3,B3,3,3,1200,measure,5120,16
-official-AN4-03,official,AN4,S,mixed,4,dashboard,400,e2e,1,3,B3,3,3,1200,measure,5120,16
-official-AN4-04,official,AN4,S,mixed,8,dashboard,400,e2e,1,3,B3,3,3,1200,measure,5120,16
-official-AN4-05,official,AN4,M,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
-official-AN4-06,official,AN4,L,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
-official-AN4-07,official,AN4,S,sync,1,update,1,e2e,0,3,B5,3,0,3,measure,5120,16
-official-AN4-08,official,AN4,S,read_write,4,concurrent,120,e2e,1,3,B6,3,3,363,measure,5120,16
-official-AN4-09,official,AN4,S,refresh,1,rebuild,1,e2e,0,3,B7,3,0,0,provision_only,5120,16
 stress-AN0-00,stress,AN0,XL,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
 stress-AN1-00,stress,AN1,XL,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
 stress-AN2-00,stress,AN2,XL,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
 stress-AN3-00,stress,AN3,XL,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16
-stress-AN4-00,stress,AN4,XL,scale,1,scaling,400,isolated,1,3,B4,3,3,1200,measure,5120,16

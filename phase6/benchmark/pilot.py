@@ -4,14 +4,28 @@ import json
 from .resume import atomic, fingerprint, session
 from .workloads import CONFIG, cells
 
+# The only accepted change to a locked pilot is the removal of AN4 from
+# the original v3 matrix. Both digests cover scoring, workloads and budgets.
+BEFORE_TRINO_REMOVAL = "0a1bdea6b3974f1884d157a2903715f81999ac1eb5765ae673665c9f086cb249"
+AFTER_TRINO_REMOVAL = "f1b2803a17e0acb26ab55f5c5af7bce1e330437bb11b8bd45210abd3548f02dd"
+
+
+def reduced_scope(locks, current):
+    if locks["approval"] == current:
+        return False
+    if ((locks["approval"],current) != (BEFORE_TRINO_REMOVAL, AFTER_TRINO_REMOVAL)
+            or set(locks["config"]) != set(CONFIG["engines"]) | {"AN4"}):
+        raise ValueError("Matrix or scoring changed")
+    return True
+
 
 def evidence(folder):
     locks = json.loads((folder/"lock.json").read_bytes())
     from .ranking import validate
     from .launch import approval
     from phase6.datasets import manifest
-    if locks["approval"]!=approval():
-        raise ValueError("Matrix or scoring changed")
+    current=approval()
+    reduced=reduced_scope(locks,current)
     snap=manifest("S")
     rows, hashes, sequences = {}, {}, {}
     for eng in CONFIG["engines"]:
@@ -38,7 +52,7 @@ def evidence(folder):
                     raise ValueError("Meter disagreement "+key)
                 hashes[key] = fingerprint([run,host])
                 rows[eng,cell["scenario"]] = (run,host["wall_s"])
-    return fingerprint([locks,hashes]),rows
+    return fingerprint([locks,hashes,current] if reduced else [locks,hashes]),rows
 
 
 def forecast(folder):

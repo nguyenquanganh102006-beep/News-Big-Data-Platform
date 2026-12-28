@@ -8,8 +8,7 @@ import re
 import time
 
 TZ = timezone(timedelta(hours=7))
-NAMES = {"AN0":"MongoDB", "AN1":"Parquet + Polars", "AN2":"DuckDB",
-         "AN3":"ClickHouse", "AN4":"Trino + MongoDB"}
+NAMES = {"AN0":"MongoDB", "AN1":"Parquet + Polars", "AN2":"DuckDB", "AN3":"ClickHouse"}
 LABELS = {"catalog":"Kiểm tra 31 mục và AQ8", "cold":"Truy vấn đầu tiên",
           "warm":"Truy vấn nóng", "mixed":"Dashboard đồng thời", "scale":"Mở rộng dữ liệu",
           "sync":"Đồng bộ tăng dần", "read_write":"Đọc và ghi", "refresh":"Nạp lại"}
@@ -80,6 +79,8 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
     activity = folder/"progress.json"
     current = _json(activity)
     active_key=current.get("key","")
+    if active_key.partition("-")[2].partition("-")[0] not in NAMES:
+        active_key=""
     stamp=max(p.stat().st_mtime for p in (marker,last,activity) if p and p.exists())
     status=STAGES.get(stage,stage)
     if stage=="WAITING_FOR_EXECUTION" and "Phase 5 ·" in detail:
@@ -90,7 +91,7 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
         status="Chưa có tín hiệu mới trong 5 phút"
     matrix=root/"phase6/reports/matrix_v3.csv"
     with matrix.open(encoding="utf-8-sig",newline="") as f:
-        cells=[r for r in csv.DictReader(f) if r["stage"]!="stress"]
+        cells=[r for r in csv.DictReader(f) if r["engine"] in NAMES and r["stage"]!="stress"]
     total, passed, failures = Counter(), Counter(), Counter()
     for row in cells:
         for rep in range(1,int(row["repetitions"])+1):
@@ -112,9 +113,13 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
     summary=f"B0 {ratio('correctness')} · pilot {ratio('pilot')} · chính thức {ratio('official')}"
     automatic=passed["correctness"]+passed["pilot"]
     planned=total["correctness"]+total["pilot"]
+    complete=automatic==planned and planned>0
+    if complete and stage=="WAITING_FOR_APPROVAL" and not passed["official"] and not active_key.startswith(("official-","stress-")):
+        status="Đã xong B0 và pilot, chờ duyệt vòng chính thức"
+    remaining="" if complete else f", còn {planned-automatic} lượt trước khi lập dự báo"
     update=datetime.fromtimestamp(stamp,TZ)
     out=["## Phase 6 · Analytics","",f"**{status}** · phiên `{name}` · cập nhật {update:%H:%M:%S %d/%m/%Y} (giờ Việt Nam)",
-         "",f"Vòng tự động đạt **{automatic}/{planned}** lượt, còn {planned-automatic} lượt trước khi lập dự báo.",
+         "",f"Vòng tự động đạt **{automatic}/{planned}** lượt{remaining}.",
          "",f"**{summary}**. Lỗi và timeout đã ghi nhận **{sum(failures.values())}**."]
     if active_key:
         out.append(f"\nLượt gần nhất `{active_key}` · {current.get('state','')}.")
@@ -140,20 +145,22 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
     for k,v in NAMES.items():
         counts=" | ".join(ratio((k,s)) for s in ("correctness","pilot","official"))
         out.append(f"| {k} · {v} | {counts} | {failures[k]} |")
-    out.extend(["","### Tiến độ từng kịch bản","","| Kịch bản | Tập | Người dùng | AN0 | AN1 | AN2 | AN3 | AN4 |",
-                "|---|---|---:|---:|---:|---:|---:|---:|"])
+    out.extend(["","### Tiến độ từng kịch bản","","| Kịch bản | Tập | Người dùng | "+" | ".join(NAMES)+" |",
+                "|---|---|---:|"+"---:|"*len(NAMES)])
     scenarios={}
     for r in cells:
         desc=("Pilot · " if r["stage"]=="pilot" else "")+r["group"]+" · "+LABELS[r["scenario"]]
         scenarios.setdefault((desc,r["size"],r["users"]),{})[r["engine"]]=ratio(r["cell"])
     for (desc,size,users),counts in scenarios.items():
         out.append(f"| {desc} | {size} | {users} | "+" | ".join(counts.get(k,"—") for k in NAMES)+" |")
-    out.extend(["","B2 trên S kiêm mốc B4. B7 của AN0 và AN4 chỉ đo khởi tạo. Không cộng stress XL và các bước làm nóng.",
+    out.extend(["","B2 trên S kiêm mốc B4. B7 của AN0 chỉ đo khởi tạo. Không cộng stress XL và các bước làm nóng.",
                 "","### Dự kiến hoàn thành",""])
     eta=_json(folder/"forecast-v3.json").get("official_hours")
-    if eta is not None and passed["pilot"]==total["pilot"]:
+    if eta is not None and complete:
         out.append(f"Pilot dự báo khoảng {eta:.2f} giờ cho toàn bộ vòng chính thức, chưa tính thời gian chờ và thử lại.")
+    elif complete:
+        out.append("Đã đủ lượt B0 và pilot. Chờ kết quả dự báo thời lượng vòng chính thức.")
     else:
-        out.append("Chờ đủ 15 lượt pilot để dự báo thời lượng vòng chính thức.")
+        out.append(f"Chờ đủ {total['correctness']} lượt B0 và {total['pilot']} lượt pilot để dự báo thời lượng vòng chính thức.")
     out.append("Bộ điều phối tự chạy đến hết pilot và lập báo cáo. Vòng chính thức cần chủ dự án duyệt.")
     return status,summary,"\n".join(out)

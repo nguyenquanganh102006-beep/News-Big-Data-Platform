@@ -321,7 +321,7 @@ Cập nhật **{now}** · Giờ Việt Nam
 | [5 · Message Broker](phase5_broker_report.md) | {p5_state} | {percent(p5,552)} · riêng Q1–Q6 đạt {totals['official']}/456 |
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
-| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [Dataset S/M/L](phase6_datasets.md) |
+| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 4 cấu hình benchmark, ChangeSet · [Dataset S/M/L](phase6_datasets.md) |
 | [6.3 · Benchmark phân tích](phase6_progress.md) | {state6} | {counts6} |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |

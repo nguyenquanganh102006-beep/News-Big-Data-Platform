@@ -1,5 +1,6 @@
 """Host guard. Never starts or stops any Phase 5 service."""
 import argparse
+from hashlib import sha256
 from contextlib import contextmanager
 from docker.errors import NotFound
 import json
@@ -24,7 +25,8 @@ DOCKER=ROOT/"docker"
 
 
 def approval():
-    return fingerprint({name:checksum(ROOT/name) for name in (
+    # A Git checkout may convert text to CRLF on Windows.
+    return fingerprint({name:sha256((ROOT/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest() for name in (
         "reports/matrix_v3.csv","config/benchmark.yaml","config/scoring.yaml","config/engines.yaml")})
 
 
@@ -280,7 +282,7 @@ def main():
     args=p.parse_args()
     official=args.stage in ("official","stress")
     if official:
-        from .pilot import evidence
+        from .pilot import evidence,reduced_scope
         if not args.approved or args.approved!=evidence(session(args.session))[0]:
             raise SystemExit("WAITING_FOR_EXECUTION: matrix, scoring and pilot need owner approval")
     guard(args.stage)
@@ -296,7 +298,7 @@ def main():
                 raise SystemExit("Do not rebuild images in an active or locked session")
             cmd=compose("AN0","e2e")
             subprocess.run([*cmd,"build","client"],env=env,check=True)
-            for eng,name in (("AN0","mongo"),("AN3","clickhouse"),("AN4","trino")):
+            for eng,name in (("AN0","mongo"),("AN3","clickhouse")):
                 guard(args.stage)
                 subprocess.run([*compose(eng,"e2e"),"pull",name],env=env,check=True)
             return
@@ -309,9 +311,15 @@ def main():
                 raise ValueError("Dataset lock mismatch "+size)
         config=settings(client,env)
         path=folder/"lock.json"
+        if official:
+            original=json.loads(path.read_bytes())
+            if reduced_scope(original,config["approval"]):
+                if config["hardware"]!=original["hardware"]:
+                    raise ValueError("Hardware changed since pilot")
+                path=folder/"official-lock.json"
         if path.exists():
             config["git"]=json.loads(path.read_bytes())["git"]
-        lock(folder,config)
+        lock(folder,config,filename=path.name)
         if args.stage!="correctness":
             require(folder,[f"correctness-{eng}-00-1" for eng in CONFIG["engines"]])
         if official:

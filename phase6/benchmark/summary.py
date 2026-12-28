@@ -21,12 +21,22 @@ UNITS = {
 }
 
 
+def active_key(key):
+    """Filter per-run files, including aborted runs with only a host log."""
+    stage, _, rest = key.partition("-")
+    engine = rest.partition("-")[0]
+    # Legacy keys need not contain a stage or engine.
+    return stage not in CONFIG["rounds"] or not engine.startswith("AN") or engine in CONFIG["engines"]
+
+
 def attempts(folder):
     seen = set()
     for path in sorted(folder.glob("*/*.json")):
-        if path.name=="passed.json":
+        if path.name=="passed.json" or not active_key(path.parent.name):
             continue
         row = json.loads(path.read_bytes())
+        if row["engine"] not in CONFIG["engines"]:
+            continue
         if (row["run_key"]!=path.parent.name or row["run_id"]!=path.stem or
                 row["status"] not in ("PASS","FAIL")):
             raise ValueError(f"Unexpected evidence in {path}")
@@ -144,10 +154,12 @@ def render(folder):
     out.mkdir(exist_ok=True)
     host=[]
     for log in sorted(folder.glob("*/host-*.log")):
+        if not active_key(log.parent.name):
+            continue
         trial=json.loads(log.read_bytes())
         trial.pop("points",None)
         host.append(dict(file=log.name,**dict(flatten(trial))))
-    if host:
+    if host or (out/"stack.csv").exists():
         table(out/"stack.csv",host,("run_key","file"))
     table(out/"runs.csv",runs,RUN)
     table(out/"queries.csv",queries,(*RUN,"qid"))

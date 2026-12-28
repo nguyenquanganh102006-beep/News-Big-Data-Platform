@@ -2,12 +2,32 @@ import csv
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 from phase6.benchmark import monitor, resume, summary
 
 
 class SummaryTest(unittest.TestCase):
+    def test_scope_excludes_archived_engine_and_interrupted_host_only_run(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(summary.CONFIG, engines=["AN0"]):
+            folder = Path(tmp)
+            for engine in ("AN0","AN4"):
+                key = f"pilot-{engine}-00-1"
+                row = dict(run_id=engine,run_key=key,engine=engine,stage="pilot",scenario="warm",
+                           users=1,size="S",scope="isolated",rep=1,status="PASS",metrics=dict(p95_ms=1))
+                resume.finish(folder,key,row)
+                resume.atomic(folder/key/"host-ok.log",dict(run_key=key))
+            other = "pilot-AN4-01-1"
+            resume.atomic(folder/other/"host-stop.log",dict(run_key=other))
+            output = summary.render(folder)
+            self.assertEqual([r["engine"] for r in summary.attempts(folder)],["AN0"])
+            for name in ("runs.csv","stack.csv","stability.csv","latency.svg"):
+                body=(output/name).read_text(encoding="utf8")
+                self.assertIn("AN0",body)
+                self.assertNotIn("AN4",body)
+            self.assertTrue((folder/other/"host-stop.log").exists())
+
     def test_fixture_only_preserves_failures_and_omits_warmups(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

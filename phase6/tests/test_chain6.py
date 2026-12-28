@@ -24,6 +24,14 @@ class Handoff(unittest.TestCase):
             self.assertNotIn("stress",first)
             (Path(tmp)/"lock.json").touch()
             self.assertNotIn("prepare",dict(chain.steps("test")))
+            from phase6.benchmark.workloads import CONFIG, cells
+            for stage in ("correctness","pilot"):
+                for engine in CONFIG["engines"]:
+                    for cell in cells(stage,engine):
+                        directory=Path(tmp)/(cell["cell"]+"-1")
+                        directory.mkdir()
+                        (directory/"passed.json").touch()
+            self.assertEqual(list(dict(chain.steps("test"))),["forecast","summary"])
 
     def test_wait_cannot_launch(self):
         with TemporaryDirectory() as tmp, patch.object(chain,"STATE",Path(tmp)), \

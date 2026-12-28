@@ -23,6 +23,8 @@ Không chạy benchmark công nghệ trong hai bước này.
 
 [Thiết kế](../docs/phase6_2_technology_design.md) · [Phương pháp](../docs/phase6_3_benchmark_methodology.md) · [Checklist](../docs/phase6_3_benchmark_report.md) · [Scoring](../docs/phase6_resources_scoring.md)
 
+Benchmark gồm MongoDB (AN0), Parquet + Polars (AN1), DuckDB (AN2) và ClickHouse (AN3). Vòng tự động gồm 4 lượt B0 và 12 lượt pilot. Vòng chính thức có 120 lượt sau khi duyệt. Trino (AN4) đã rút khỏi benchmark. Giữ adapter và kết quả cũ để đối chiếu, loại AN4 khỏi dự báo và xếp hạng.
+
 Chạy PowerShell ở gốc repository. Trong lúc Phase 5 hoạt động chỉ kiểm mã, cấu hình và fixture nhỏ khi guard cho phép.
 
 ~~~powershell
@@ -35,10 +37,11 @@ $env:POLARS_MAX_THREADS = "1"
 
 ### Tự động chuyển từ Phase 5 sang pilot
 
-Chạy một lần từ gốc dự án, hoặc dùng lại cùng lệnh để tiếp tục sau khi khởi động lại máy.
+Chọn mã phiên mới cho lần tái lập. Giữ nguyên mã đó để tiếp tục nếu bị gián đoạn. Hai cách chạy tự động và thủ công dưới đây là các lựa chọn riêng.
 
 ~~~powershell
-& $py -u -m phase6.benchmark.chain --session analytics-v3-01
+$id = "analytics-v3-four-example"
+& $py -u -m phase6.benchmark.chain --session $id
 ~~~
 
 Theo dõi [chi tiết Phase 6](../docs/phase6_progress.md) hoặc [tiến độ chung](../docs/benchmark_progress.md). Khi cần mở lại trình theo dõi, chạy `python scripts/benchmark_progress.py --watch` từ thư mục gốc. Hai file cập nhật mỗi 30 giây khi dữ liệu thay đổi. Tệp `data_artifacts/phase6_chain/progress.md` ghi trạng thái điều phối, log từng bước ở cùng thư mục.
@@ -47,12 +50,12 @@ Riêng quá trình tạo L sau khi Phase 5 hoàn tất được phép có RSS t�
 
 Bộ điều phối kiểm tra mỗi 30 giây, chỉ chuyển bước khi đúng phiên Phase 5 ghi Completed, tiến trình Phase 5 đã thoát, Docker trống và đủ tài nguyên. Tạo rồi kiểm tra lần lượt S, M, L trong tiến trình riêng, kiểm tra adapter cục bộ, chuẩn bị image, chạy correctness, pilot, dự báo và báo cáo. Khi đã có lock.json thì bỏ qua chuẩn bị image. Lỗi thực nghiệm giữ nguyên bằng chứng và dừng để kiểm tra. Tạo tệp `data_artifacts/phase6_chain/STOP` để dừng ở ranh giới bước kế tiếp. Bỏ tệp STOP trước khi tiếp tục. Bộ điều phối không chạy official, stress hay ranking.
 
-### Sau Phase 5
+### Chạy thủ công sau Phase 5
 
 Dùng phiên mới. Cần Docker Linux cgroup v2, Compose v2, không có container khác, đủ đĩa và RAM. Kiểm manifest sau khi tạo, trước khi khóa phiên. Tùy chọn tạo thêm bộ Gold riêng bằng --axis gold. XL chỉ dành cho stress nếu tài nguyên phù hợp. Khóa gồm danh tính image, nguồn, cấu hình và manifest.
 
 ~~~powershell
-$id = "analytics-v3-01"
+$id = "analytics-v3-four-example"
 & $py -m phase6.datasets.builder --size all --axis e2e
 & $py -m phase6.benchmark.check_inputs
 & $py -m phase6.engines.check_local
@@ -65,6 +68,8 @@ $id = "analytics-v3-01"
 Dừng nếu lệnh lỗi. Resume bằng cách chạy lại chính lệnh stage bị gián đoạn cùng mã phiên, bỏ qua prepare. Có thể thêm --engine AN1 để xử lý riêng một ứng viên. Kiểm tra progress.json, từng JSON, tệp timeout và host log trong data_artifacts/phase6/bench/$id. Khi mất điện kiểm tra riêng tài nguyên a2phase6bench trước khi tiếp tục. Không dọn toàn Docker. Không ghi đè lượt đạt hoặc sửa khóa để bỏ qua lỗi.
 
 ### Chỉ sau khi chủ dự án duyệt
+
+Phiên `analytics-v3-02` giữ nguyên `lock.json` và các phép đo gốc. Chỉ cặp chữ ký trước và sau khi rút AN4 được phép dùng lại kết quả B0 và pilot. Bộ kiểm tra đối chiếu 16 lượt với bản ghi gốc, dữ liệu, cấu hình và bộ đo tài nguyên, sau đó tạo mã duyệt mới cho bốn cấu hình. Khi chạy chính thức, phiên này dùng `official-lock.json` riêng và yêu cầu cùng phần cứng. Với phiên mới, các vòng vẫn dùng chung một khóa.
 
 Xem forecast-v3.json và kiểm tra bằng chứng pilot. Biến PHASE6_APPROVED chứa mã do chủ dự án xác nhận cho đúng phiên. Mã đối chiếu nội dung, không phải chữ ký số. Không tự cấp mã.
 

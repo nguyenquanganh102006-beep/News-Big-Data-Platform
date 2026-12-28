@@ -25,8 +25,8 @@ def atomic(path,row):
     os.replace(tmp,path)
 
 
-def lock(folder,settings):
-    path=folder/"lock.json"
+def lock(folder,settings,*,filename="lock.json"):
+    path=folder/filename
     if path.exists():
         if json.loads(path.read_bytes())!=settings:
             raise ValueError("Session config changed. Keep previous evidence and use a fresh session.")

@@ -130,8 +130,13 @@ def validate(row, cell, lock):
 
 def rank(folder):
     from .launch import approval
-    from .pilot import evidence
-    lock=json.loads((folder/"lock.json").read_bytes())
+    from .pilot import evidence,reduced_scope
+    pilot_lock=json.loads((folder/"lock.json").read_bytes())
+    lock=pilot_lock
+    if reduced_scope(pilot_lock,approval()):
+        lock=json.loads((folder/"official-lock.json").read_bytes())
+        if lock["hardware"]!=pilot_lock["hardware"]:
+            raise ValueError("Hardware changed since pilot")
     if (approval()!=lock["approval"] or
             json.loads((folder/"approved.json").read_bytes())["pilot"]!=evidence(folder)[0] or
             json.loads((folder/"approved.json").read_bytes())["approval"]!=lock["approval"]):
@@ -149,6 +154,8 @@ def rank(folder):
                 if not sample.get("ok") and sample.get("error"):
                     failures[key][sample["qid"]].append(sample.get("error"))
     for path in folder.glob("*/*.timeout"):
+        if not summary.active_key(path.parent.name):
+            continue
         timeout=json.loads(path.read_bytes())
         failures[timeout["run_key"]][timeout["qid"]].append("TimeoutError")
     profiles={}
@@ -163,7 +170,7 @@ def rank(folder):
                     if key not in runs or runs[key]["rep"]!=rep:
                         raise ValueError("Missing successful run "+key)
                     row=runs[key]
-                    validate(row,cell,lock)
+                    validate(row,cell,lock if stage=="official" else pilot_lock)
                     signature=(row["dataset_id"],row["dataset_checksum"])
                     if not all(signature) or datasets.setdefault(row["size"],signature)!=signature:
                         raise ValueError("Incompatible dataset")

@@ -16,9 +16,9 @@ from phase6.synchronization.source import now
 class Execution(unittest.TestCase):
     def test_schedule_and_budget(self):
         rows=list(matrix())
-        self.assertEqual(sum(r["restarts"] for r in rows if r["stage"]!="stress"),170)
+        self.assertEqual(sum(r["restarts"] for r in rows if r["stage"]!="stress"),136)
         self.assertEqual(len(pilot_keys("AN0")),3)
-        self.assertEqual([r["engine"] for r in rows if r["operation"]=="provision_only"],["AN0","AN4"])
+        self.assertEqual([r["engine"] for r in rows if r["operation"]=="provision_only"],["AN0"])
         self.assertEqual(locations("S")[0],ROOT/"S")
         self.assertNotEqual(locations("M")[0],ROOT/"M")
         self.assertNotEqual(locations("M","gold"),locations("M","e2e"))

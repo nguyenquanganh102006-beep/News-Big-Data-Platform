@@ -2,7 +2,7 @@
 import math
 from statistics import fmean
 import yaml
-from .workloads import ROOT
+from .workloads import CONFIG as WORKLOADS, ROOT
 
 CONFIG=yaml.safe_load((ROOT/"config/scoring.yaml").read_text(encoding="utf8"))
 
@@ -19,7 +19,7 @@ def normalized(values,direction):
 
 def axes_for(profiles, approved=False):
     """profiles[id] = {correct: bool, axes: {axis: {group: {metric: value}}}}."""
-    if not approved or set(profiles)!={f"AN{i}" for i in range(5)}:
+    if not approved or set(profiles)!=set(WORKLOADS["engines"]):
         raise ValueError("Incomplete or unapproved matrix")
     eligible=sorted(k for k,v in profiles.items() if v.get("correct") is True)
     if len(eligible)<2:

@@ -28,9 +28,10 @@ class AnalyticsProgress(TestCase):
         self.marker("WAITING_FOR_EXECUTION","Phase 5 · msg5 · measure")
         status, summary, report = phase6_progress(self.root)
         self.assertEqual(status,"Chờ Phase 5")
-        self.assertIn("B0 0/5 · pilot 0/15 · chính thức 0/150",summary)
+        self.assertIn("B0 0/4 · pilot 0/12 · chính thức 0/120",summary)
         self.assertIn("B7 · Nạp lại",report)
-        self.assertIn("AN4 · Trino",report)
+        self.assertIn("| AN0 | AN1 | AN2 | AN3 |",report)
+        self.assertNotIn("AN4",report)
 
     def test_data_and_failure(self):
         self.marker("FAILED")
@@ -50,20 +51,31 @@ class AnalyticsProgress(TestCase):
     def test_only_valid_checkpoints_and_forecast_after_pilot(self):
         self.marker("WAITING_FOR_APPROVAL")
         (self.folder/"forecast-v3.json").write_text('{"official_hours":3.5}')
-        for eng in range(5):
-            for i in range(3):
-                key=f"pilot-AN{eng}-{i:02}-1"
+        for eng in range(4):
+            for stage,i in [("correctness",0), ("pilot",0), ("pilot",1), ("pilot",2)]:
+                key=f"{stage}-AN{eng}-{i:02}-1"
                 p=self.folder/key
                 p.mkdir()
                 row=dict(status="PASS",run_key=key,correctness=True)
                 (p/"raw.json").write_text(json.dumps(row))
                 (p/"passed.json").write_text(json.dumps(row))
         (p/"error.json").write_text('{"status":"FAIL"}')
-        _,summary,report=phase6_progress(self.root)
-        self.assertIn("pilot 15/15",summary)
+        # Excluded attempts from the original five-engine session stay on disk.
+        old=self.folder/"pilot-AN4-01-1"
+        old.mkdir()
+        (old/"passed.json").write_text(json.dumps(dict(status="PASS",run_key=old.name,correctness=True)))
+        (old/"error.json").write_text('{"status":"FAIL"}')
+        (old/"aborted.timeout").touch()
+        (self.folder/"progress.json").write_text(json.dumps(dict(key=old.name,state="INTERRUPTED")))
+        status,summary,report=phase6_progress(self.root)
+        self.assertIn("Đã xong B0 và pilot",status)
+        self.assertIn("B0 4/4 · pilot 12/12 · chính thức 0/120",summary)
+        self.assertIn("16/16",report)
+        self.assertIn("Lỗi và timeout đã ghi nhận **1**",report)
+        self.assertNotIn("AN4",report)
         self.assertIn("3.50 giờ",report)
-        self.assertIn("| AN4 · Trino + MongoDB | 0/1 | 3/3 | 0/30 | 1 |",report)
+        self.assertIn("| AN3 · ClickHouse | 1/1 | 3/3 | 0/30 | 1 |",report)
         (p/"passed.json").write_text('{"status":"PASS","run_key":"mismatch"}')
         _,summary,report=phase6_progress(self.root)
-        self.assertIn("pilot 14/15",summary)
-        self.assertIn("Chờ đủ 15",report)
+        self.assertIn("pilot 11/12",summary)
+        self.assertIn("Chờ đủ 4 lượt B0 và 12 lượt pilot",report)

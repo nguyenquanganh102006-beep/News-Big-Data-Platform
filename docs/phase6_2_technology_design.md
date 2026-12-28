@@ -1,8 +1,8 @@
 # Phase 6.2 · Analytics v3
 
-**IMPLEMENTED · chờ kiểm chứng trên S.** Câu hỏi là liệu truy vấn nhanh hơn và khả năng phục vụ nhiều người đọc có đáng với chi phí duy trì dữ liệu mới, tài nguyên và vận hành. MongoDB trực tiếp đủ điều kiện thắng như bốn ứng viên còn lại. Không đổi HDFS 3 DataNode RF2 ORC Snappy, Python + Polars cho batch, Flink cho stream, MongoDB Gold hoặc Phase 5.
+**Đã triển khai · [Xem tiến độ kiểm chứng](phase6_progress.md).** Câu hỏi là liệu truy vấn nhanh hơn và khả năng phục vụ nhiều người đọc có đáng với chi phí duy trì dữ liệu mới, tài nguyên và vận hành. MongoDB trực tiếp đủ điều kiện thắng như ba ứng viên còn lại. Không đổi HDFS 3 DataNode RF2 ORC Snappy, Python + Polars cho batch, Flink cho stream, MongoDB Gold hoặc Phase 5.
 
-## Luồng logic và năm đường thực thi
+## Luồng logic và bốn đường thực thi
 
 ~~~mermaid
 flowchart LR
@@ -12,16 +12,15 @@ flowchart LR
   C --> P[AN1 Parquet theo bucket] --> L[Polars LazyFrame]
   C --> D[AN2 DuckDB native MERGE] --> SQL[SQL]
   C --> H[AN3 ReplacingMergeTree] --> F[FINAL lọc tombstone]
-  G --> T[AN4 MongoDB Connector] --> R[Trino một node]
-  A & L & SQL & F & R --> API[AnalyticsService] --> UI[Hợp đồng dashboard thử nghiệm]
+  A & L & SQL & F --> API[AnalyticsService] --> UI[Hợp đồng dashboard thử nghiệm]
 ~~~
 
-Trong mode A, AN1–AN3 được nạp từ snapshot trước khi đo. Trong mode B, client nạp dữ liệu từ MongoDB và Silver cách ly. Trên AN0 và AN4, Gold và các cột dẫn xuất cùng nằm trong collection được truy vấn. Một số trường thời gian và danh sách được biểu diễn bằng microsecond UTC và JSON để tái lập kiểu khi đọc qua connector. Đây là schema phục vụ benchmark tương thích ở mức logic, chưa phải kết nối vào database production.
+Trong mode A, AN1–AN3 được nạp từ snapshot trước khi đo. Trong mode B, client nạp dữ liệu từ MongoDB và Silver cách ly. Trên AN0, Gold và các cột dẫn xuất cùng nằm trong collection được truy vấn. Một số trường thời gian và danh sách được biểu diễn bằng microsecond UTC và JSON để tái lập kiểu khi đọc. Đây là schema phục vụ benchmark tương thích ở mức logic, chưa kết nối vào database production.
 
 | Hạng mục | V2 | V3 |
 |---|---|---|
 | Ghi thay đổi | Chuyển khối có thay đổi rồi dựng lại sáu bảng | So sánh khóa, ghi các bản ghi đổi, xác nhận revision, tách B7 |
-| AN0 và AN4 | Có namespace bản sao | Dùng trực tiếp bản Gold của phiên, tách chỉ mục và schema connector |
+| AN0 | Có namespace bản sao | Dùng trực tiếp bản Gold của phiên và tạo chỉ mục phục vụ truy vấn |
 | Đọc đồng thời | Kiểm số vụ | Kiểm từng câu trả lời theo phiên bản, gồm địa lý, thương vong và bộ lọc |
 | Workload | Một phần tham số không đến engine | Tham số xác định bằng seed, đối chiếu độc lập, thêm H2 |
 | Đo tài nguyên | Thiên về client | Chốt hai biên đo với host, cộng RAM cùng thời điểm, ghi số liệu nền riêng |
@@ -32,7 +31,8 @@ Trong mode A, AN1–AN3 được nạp từ snapshot trước khi đo. Trong mod
 - AN1 dùng Zstd, row group 65.536 dòng, bucket băm khóa ổn định và hard link cho file giữ nguyên. Predicate khóa chính chính xác chọn một bucket. Truy vấn thời gian còn phụ thuộc thống kê Parquet. Không sinh file mới cho từng dòng.
 - AN2 dùng bảng native có thứ tự, MERGE và DELETE trong transaction, đọc theo cursor có snapshot. Tính chi phí checkpoint lần nạp đầu và kích thước thư mục gồm WAL.
 - AN3 dùng khóa thay thế theo định danh bất biến. Địa lý và ngày có thể được sửa nên không dùng chúng làm khóa loại phiên bản. Với quy mô này giữ một partition mỗi bảng. Đọc FINAL trước khi lọc tombstone, tính cả chi phí này và ghi nhận merge quan sát được qua system.part_log.
-- AN4 dùng schema connector tường minh và kết nối theo luồng. Phải kiểm EXPLAIN trước khi xác nhận phần đẩy xuống MongoDB. Chỉ thử một node, không cộng điểm liên hợp Hive hay HDFS.
+
+**Lịch sử phạm vi.** Ngày 28/12/2026, chủ dự án rút Trino + MongoDB (AN4) khỏi benchmark vì thời gian chạy dài. Adapter và dữ liệu đo trước đó được giữ để đối chiếu. Chỉ AN0–AN3 tham gia so sánh và xếp hạng.
 
 [Chi tiết đồng bộ](../phase6/synchronization/README.md) · [Kế hoạch thực thi từng câu](../phase6/config/query_execution_v3.csv) · [Ngân sách và điểm](phase6_resources_scoring.md) · [Dữ liệu](phase6_datasets.md)
 

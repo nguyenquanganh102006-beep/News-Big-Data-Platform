@@ -22,7 +22,10 @@ def main():
     if os.environ.get("PHASE6_BUDGET")!="1":
         raise SystemExit("Use the guarded launcher")
     folder=session(args.session)
-    settings=json.loads((folder/"lock.json").read_bytes())
+    path=folder/"lock.json"
+    if args.stage in ("official","stress") and (folder/"official-lock.json").exists():
+        path=folder/"official-lock.json"
+    settings=json.loads(path.read_bytes())
     cell=next(c for c in cells(args.stage,args.engine) if c["cell"]==args.cell)
     if args.rep not in {str(i) for i in range(1,cell["repetitions"]+1)}:
         raise ValueError("Invalid repetition")

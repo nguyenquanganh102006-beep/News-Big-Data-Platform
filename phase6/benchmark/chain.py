@@ -75,6 +75,17 @@ def blocker(stage):
 
 def steps(name):
     folder = session(name)
+    # A scope reduction can leave a complete pilot behind an interrupted
+    # engine. Forecast revalidates every checkpoint and host log before use.
+    from .workloads import CONFIG, cells
+    if (folder/"lock.json").is_file() and all(
+        (folder/(cell["cell"]+"-1")/"passed.json").is_file()
+        for stage in ("correctness","pilot") for eng in CONFIG["engines"]
+        for cell in cells(stage,eng)
+    ):
+        yield "forecast", ["benchmark.pilot","--session",name]
+        yield "summary", ["benchmark.summary","--session",name]
+        return
     for size in ("S","M","L"):
         yield "dataset-"+size, ["datasets.builder","--size",size,"--axis","e2e"]
         yield "check-"+size, ["benchmark.check_inputs","--size",size]

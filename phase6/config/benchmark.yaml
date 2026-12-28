@@ -1,5 +1,5 @@
 version: 3
-engines: [AN0, AN1, AN2, AN3, AN4]
+engines: [AN0, AN1, AN2, AN3]
 budget: {cpu: 8, ram_mib: 5120}
 seed: 62026
 timeout_s: 60
