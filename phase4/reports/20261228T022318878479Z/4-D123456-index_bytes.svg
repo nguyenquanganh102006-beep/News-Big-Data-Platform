@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Chỉ mục · MiB · PRELIMINARY_NON_ISOLATED</text>
+<text x="16" y="56">D1 · smoke · batch · 1 · mongodb</text>
+<rect x="360" y="42" width="93.95" height="17" fill="#a95308"/>
+<text x="461.95" y="56">0.02734</text>
+<text x="16" y="84">D1 · smoke · batch · 1 · postgres</text>
+<rect x="360" y="70" width="483.16" height="17" fill="#2363a3"/>
+<text x="851.16" y="84">0.1406</text>
+<text x="16" y="112">D1 · smoke · single · 1 · mongodb</text>
+<rect x="360" y="98" width="228.16" height="17" fill="#a95308"/>
+<text x="596.16" y="112">0.06641</text>
+<text x="16" y="140">D1 · smoke · single · 1 · postgres</text>
+<rect x="360" y="126" width="483.16" height="17" fill="#2363a3"/>
+<text x="851.16" y="140">0.1406</text>
+<text x="16" y="168">D2 · smoke · 4 · 1 · mongodb</text>
+<rect x="360" y="154" width="214.74" height="17" fill="#a95308"/>
+<text x="582.74" y="168">0.0625</text>
+<text x="16" y="196">D2 · smoke · 4 · 1 · postgres</text>
+<rect x="360" y="182" width="429.47" height="17" fill="#2363a3"/>
+<text x="797.47" y="196">0.125</text>
+<text x="16" y="224">D2 · smoke · 72 · 1 · mongodb</text>
+<rect x="360" y="210" width="93.95" height="17" fill="#a95308"/>
+<text x="461.95" y="224">0.02734</text>
+<text x="16" y="252">D2 · smoke · 72 · 1 · postgres</text>
+<rect x="360" y="238" width="429.47" height="17" fill="#2363a3"/>
+<text x="797.47" y="252">0.125</text>
+<text x="16" y="280">D3 · smoke · corrections · 1 · mongodb</text>
+<rect x="360" y="266" width="241.58" height="17" fill="#a95308"/>
+<text x="609.58" y="280">0.07031</text>
+<text x="16" y="308">D3 · smoke · corrections · 1 · postgres</text>
+<rect x="360" y="294" width="510.00" height="17" fill="#2363a3"/>
+<text x="878.00" y="308">0.1484</text>
+<text x="16" y="336">D4 · smoke · mixed · 1 · mongodb</text>
+<rect x="360" y="322" width="201.32" height="17" fill="#a95308"/>
+<text x="569.32" y="336">0.05859</text>
+<text x="16" y="364">D4 · smoke · mixed · 1 · postgres</text>
+<rect x="360" y="350" width="429.47" height="17" fill="#2363a3"/>
+<text x="797.47" y="364">0.125</text>
+<text x="16" y="392">D4 · smoke · read · 1 · mongodb</text>
+<rect x="360" y="378" width="214.74" height="17" fill="#a95308"/>
+<text x="582.74" y="392">0.0625</text>
+<text x="16" y="420">D4 · smoke · read · 1 · postgres</text>
+<rect x="360" y="406" width="429.47" height="17" fill="#2363a3"/>
+<text x="797.47" y="420">0.125</text>
+</g></svg>

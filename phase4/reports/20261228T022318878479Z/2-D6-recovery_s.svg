@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="989" height="310">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Phục hồi · giây · OFFICIAL_ISOLATED</text>
+<text x="16" y="56">D6 · M · after · 1 · duckdb</text>
+<rect x="369" y="42" width="5.72" height="17" fill="#00796b"/>
+<text x="382.72" y="56">0.9939</text>
+<text x="16" y="84">D6 · M · after · 1 · mongodb</text>
+<rect x="369" y="70" width="4.42" height="17" fill="#a95308"/>
+<text x="381.42" y="84">0.767</text>
+<text x="16" y="112">D6 · M · after · 1 · postgres</text>
+<rect x="369" y="98" width="6.28" height="17" fill="#2363a3"/>
+<text x="383.28" y="112">1.09</text>
+<text x="16" y="140">D6 · M · before · 1 · duckdb</text>
+<rect x="369" y="126" width="5.59" height="17" fill="#00796b"/>
+<text x="382.59" y="140">0.9717</text>
+<text x="16" y="168">D6 · M · before · 1 · mongodb</text>
+<rect x="369" y="154" width="508.88" height="17" fill="#a95308"/>
+<text x="885.88" y="168">88.39</text>
+<text x="16" y="196">D6 · M · before · 1 · postgres</text>
+<rect x="369" y="182" width="6.26" height="17" fill="#2363a3"/>
+<text x="383.26" y="196">1.087</text>
+<text x="16" y="224">D6 · M · interrupted_batch · 1 · duckdb</text>
+<rect x="369" y="210" width="5.93" height="17" fill="#00796b"/>
+<text x="382.93" y="224">1.029</text>
+<text x="16" y="252">D6 · M · interrupted_batch · 1 · mongodb</text>
+<rect x="369" y="238" width="510.00" height="17" fill="#a95308"/>
+<text x="887.00" y="252">88.59</text>
+<text x="16" y="280">D6 · M · interrupted_batch · 1 · postgres</text>
+<rect x="369" y="266" width="6.33" height="17" fill="#2363a3"/>
+<text x="383.33" y="280">1.099</text>
+</g></svg>

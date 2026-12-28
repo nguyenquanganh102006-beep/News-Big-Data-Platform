@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="730">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Đọc đồng thời · truy vấn/s · OFFICIAL_ISOLATED</text>
+<text x="16" y="56">D4 · S · read · 1 · duckdb</text>
+<rect x="360" y="42" width="123.83" height="17" fill="#00796b"/>
+<text x="491.83" y="56">225.7</text>
+<text x="16" y="84">D4 · S · read · 1 · mongodb</text>
+<rect x="360" y="70" width="173.81" height="17" fill="#a95308"/>
+<text x="541.81" y="84">316.8</text>
+<text x="16" y="112">D4 · S · read · 1 · postgres</text>
+<rect x="360" y="98" width="142.97" height="17" fill="#2363a3"/>
+<text x="510.97" y="112">260.6</text>
+<text x="16" y="140">D4 · M · mixed · 1 · duckdb</text>
+<rect x="360" y="126" width="112.91" height="17" fill="#00796b"/>
+<text x="480.91" y="140">205.8</text>
+<text x="16" y="168">D4 · M · mixed · 1 · mongodb</text>
+<rect x="360" y="154" width="167.38" height="17" fill="#a95308"/>
+<text x="535.38" y="168">305.1</text>
+<text x="16" y="196">D4 · M · mixed · 1 · postgres</text>
+<rect x="360" y="182" width="137.18" height="17" fill="#2363a3"/>
+<text x="505.18" y="196">250.1</text>
+<text x="16" y="224">D4 · M · mixed · 5 · duckdb</text>
+<rect x="360" y="210" width="152.38" height="17" fill="#00796b"/>
+<text x="520.38" y="224">277.8</text>
+<text x="16" y="252">D4 · M · mixed · 5 · mongodb</text>
+<rect x="360" y="238" width="180.66" height="17" fill="#a95308"/>
+<text x="548.66" y="252">329.3</text>
+<text x="16" y="280">D4 · M · mixed · 5 · postgres</text>
+<rect x="360" y="266" width="154.95" height="17" fill="#2363a3"/>
+<text x="522.95" y="280">282.4</text>
+<text x="16" y="308">D4 · M · mixed · 10 · duckdb</text>
+<rect x="360" y="294" width="151.77" height="17" fill="#00796b"/>
+<text x="519.77" y="308">276.6</text>
+<text x="16" y="336">D4 · M · mixed · 10 · mongodb</text>
+<rect x="360" y="322" width="200.99" height="17" fill="#a95308"/>
+<text x="568.99" y="336">366.4</text>
+<text x="16" y="364">D4 · M · mixed · 10 · postgres</text>
+<rect x="360" y="350" width="142.30" height="17" fill="#2363a3"/>
+<text x="510.30" y="364">259.4</text>
+<text x="16" y="392">D4 · M · read · 1 · duckdb</text>
+<rect x="360" y="378" width="128.03" height="17" fill="#00796b"/>
+<text x="496.03" y="392">233.4</text>
+<text x="16" y="420">D4 · M · read · 1 · mongodb</text>
+<rect x="360" y="406" width="169.99" height="17" fill="#a95308"/>
+<text x="537.99" y="420">309.9</text>
+<text x="16" y="448">D4 · M · read · 1 · postgres</text>
+<rect x="360" y="434" width="144.26" height="17" fill="#2363a3"/>
+<text x="512.26" y="448">263</text>
+<text x="16" y="476">D4 · M · read · 5 · duckdb</text>
+<rect x="360" y="462" width="155.71" height="17" fill="#00796b"/>
+<text x="523.71" y="476">283.8</text>
+<text x="16" y="504">D4 · M · read · 5 · mongodb</text>
+<rect x="360" y="490" width="187.85" height="17" fill="#a95308"/>
+<text x="555.85" y="504">342.4</text>
+<text x="16" y="532">D4 · M · read · 5 · postgres</text>
+<rect x="360" y="518" width="153.95" height="17" fill="#2363a3"/>
+<text x="521.95" y="532">280.6</text>
+<text x="16" y="560">D4 · M · read · 10 · duckdb</text>
+<rect x="360" y="546" width="169.85" height="17" fill="#00796b"/>
+<text x="537.85" y="560">309.6</text>
+<text x="16" y="588">D4 · M · read · 10 · mongodb</text>
+<rect x="360" y="574" width="201.04" height="17" fill="#a95308"/>
+<text x="569.04" y="588">366.5</text>
+<text x="16" y="616">D4 · M · read · 10 · postgres</text>
+<rect x="360" y="602" width="161.26" height="17" fill="#2363a3"/>
+<text x="529.26" y="616">293.9</text>
+<text x="16" y="644">D4 · L · read · 1 · duckdb</text>
+<rect x="360" y="630" width="141.72" height="17" fill="#00796b"/>
+<text x="509.72" y="644">258.3</text>
+<text x="16" y="672">D4 · L · read · 1 · mongodb</text>
+<rect x="360" y="658" width="510.00" height="17" fill="#a95308"/>
+<text x="878.00" y="672">929.6</text>
+<text x="16" y="700">D4 · L · read · 1 · postgres</text>
+<rect x="360" y="686" width="474.17" height="17" fill="#2363a3"/>
+<text x="842.17" y="700">864.3</text>
+</g></svg>

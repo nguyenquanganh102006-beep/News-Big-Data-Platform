@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **08:52:50 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **09:27:04 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -8,8 +8,8 @@ Cập nhật **08:52:50 · 28/12/2026** · Giờ Việt Nam
 | 1 · Lưu trữ | Hoàn thành | [HDFS 1 NameNode, 3 DataNode, RF2, ORC Snappy](benchmark/phase_1_final/report.md) · xác nhận 2/2 |
 | 2 · Batch | Hoàn thành | [B0 Python + Polars](benchmark/phase_2/v2/report.md) đạt 8/8 ở 5 GiB. [7 lượt hết RAM](benchmark/phase_2/v2/retries.md) đạt khi chạy lại bỏ trần |
 | [3 · Streaming](../phase3/v2/a2/reports/progress.md) | **Đã xác minh** | **265/265 (100,0%)** · còn 0 lượt |
-| [4 · Gold Database](phase4_database_report.md) | resume-postgres | 107/321 (33,3%) · gồm warm-up |
-| [5 · Message Broker](phase5_broker_report.md) | Tự động chờ Phase 4 | 0/552 (0,0%) · riêng Q1–Q6 đạt 0/456 |
+| [4 · Gold Database](phase4_database_report.md) | Đã xác minh | 321/321 (100,0%) · gồm warm-up |
+| [5 · Message Broker](phase5_broker_report.md) | measure | 1/552 (0,2%) · riêng Q1–Q6 đạt 0/456 |
 | 6 · Analytics & Query | Chưa chốt | Truy vấn thống kê, tìm kiếm và cache |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
@@ -33,25 +33,25 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 4 · Gold Database
 
-**Có tín hiệu** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `resume-postgres`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.
+**Đã kết thúc** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `Completed`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.
 
 | Phiên gold1 | DuckDB | PostgreSQL | MongoDB |
 |---|---:|---:|---:|
-| Lượt chính thức đạt | 107/107 | 0/107 | 0/107 |
+| Lượt chính thức đạt | 107/107 | 107/107 | 107/107 |
 
 ## Phase 5 · Message Broker
 
-Phiên `msg1` · 0 lượt lỗi ở lần thử gần nhất. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md). Đã bật chuyển tiếp tự động sau khi Phase 4 được xác minh.
+Phiên `msg1` · 0 lượt lỗi ở lần thử gần nhất. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).
 
 | Cấu hình | Smoke | Pilot | Q0 | Q1–Q6 |
 |---|---:|---:|---:|---:|
-| kafka-baseline | 0/1 | 0/12 | 0/3 | 0/76 |
+| kafka-baseline | 1/1 | 0/12 | 0/3 | 0/76 |
 | kafka-durable | 0/1 | 0/12 | 0/3 | 0/76 |
 | redpanda-durable | 0/1 | 0/12 | 0/3 | 0/76 |
 | rabbitmq-durable | 0/1 | 0/12 | 0/3 | 0/76 |
 | redis-baseline | 0/1 | 0/12 | 0/3 | 0/76 |
 | redis-durable | 0/1 | 0/12 | 0/3 | 0/76 |
-| **Tổng** | 0/6 | 0/72 | 0/18 | 0/456 |
+| **Tổng** | 1/6 | 0/72 | 0/18 | 0/456 |
 
 ---
 

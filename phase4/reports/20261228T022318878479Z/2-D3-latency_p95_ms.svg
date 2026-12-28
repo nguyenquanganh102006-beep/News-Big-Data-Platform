@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="310">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Cập nhật và đối soát · P95 ms · OFFICIAL_ISOLATED</text>
+<text x="16" y="56">D3 · S · corrections · 1 · duckdb</text>
+<rect x="360" y="42" width="74.72" height="17" fill="#00796b"/>
+<text x="442.72" y="56">10.32</text>
+<text x="16" y="84">D3 · S · corrections · 1 · mongodb</text>
+<rect x="360" y="70" width="47.87" height="17" fill="#a95308"/>
+<text x="415.87" y="84">6.614</text>
+<text x="16" y="112">D3 · S · corrections · 1 · postgres</text>
+<rect x="360" y="98" width="25.83" height="17" fill="#2363a3"/>
+<text x="393.83" y="112">3.569</text>
+<text x="16" y="140">D3 · M · corrections · 1 · duckdb</text>
+<rect x="360" y="126" width="510.00" height="17" fill="#00796b"/>
+<text x="878.00" y="140">70.47</text>
+<text x="16" y="168">D3 · M · corrections · 1 · mongodb</text>
+<rect x="360" y="154" width="63.73" height="17" fill="#a95308"/>
+<text x="431.73" y="168">8.805</text>
+<text x="16" y="196">D3 · M · corrections · 1 · postgres</text>
+<rect x="360" y="182" width="37.49" height="17" fill="#2363a3"/>
+<text x="405.49" y="196">5.18</text>
+<text x="16" y="224">D3 · L · corrections · 1 · duckdb</text>
+<rect x="360" y="210" width="144.42" height="17" fill="#00796b"/>
+<text x="512.42" y="224">19.96</text>
+<text x="16" y="252">D3 · L · corrections · 1 · mongodb</text>
+<rect x="360" y="238" width="69.99" height="17" fill="#a95308"/>
+<text x="437.99" y="252">9.671</text>
+<text x="16" y="280">D3 · L · corrections · 1 · postgres</text>
+<rect x="360" y="266" width="98.61" height="17" fill="#2363a3"/>
+<text x="466.61" y="280">13.63</text>
+</g></svg>

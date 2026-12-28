@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="226">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Ghi bài · bài/s · PRELIMINARY_NON_ISOLATED</text>
+<text x="16" y="56">D1 · pilot · batch · 1 · duckdb</text>
+<rect x="360" y="42" width="129.65" height="17" fill="#00796b"/>
+<text x="497.65" y="56">297.6</text>
+<text x="16" y="84">D1 · pilot · batch · 1 · mongodb</text>
+<rect x="360" y="70" width="510.00" height="17" fill="#a95308"/>
+<text x="878.00" y="84">1,171</text>
+<text x="16" y="112">D1 · pilot · batch · 1 · postgres</text>
+<rect x="360" y="98" width="329.50" height="17" fill="#2363a3"/>
+<text x="697.50" y="112">756.4</text>
+<text x="16" y="140">D1 · pilot · single · 1 · duckdb</text>
+<rect x="360" y="126" width="70.50" height="17" fill="#00796b"/>
+<text x="438.50" y="140">161.8</text>
+<text x="16" y="168">D1 · pilot · single · 1 · mongodb</text>
+<rect x="360" y="154" width="94.27" height="17" fill="#a95308"/>
+<text x="462.27" y="168">216.4</text>
+<text x="16" y="196">D1 · pilot · single · 1 · postgres</text>
+<rect x="360" y="182" width="185.92" height="17" fill="#2363a3"/>
+<text x="553.92" y="196">426.8</text>
+</g></svg>

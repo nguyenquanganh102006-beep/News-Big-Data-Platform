@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1025" height="898">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">CPU trung bình · lõi · PRELIMINARY_NON_ISOLATED</text>
+<text x="16" y="56">D1 · smoke · batch · 1 · duckdb</text>
+<rect x="405" y="42" width="506.21" height="17" fill="#00796b"/>
+<text x="919.21" y="56">1.189</text>
+<text x="16" y="84">D1 · smoke · batch · 1 · mongodb</text>
+<rect x="405" y="70" width="300.67" height="17" fill="#a95308"/>
+<text x="713.67" y="84">0.706</text>
+<text x="16" y="112">D1 · smoke · batch · 1 · postgres</text>
+<rect x="405" y="98" width="392.45" height="17" fill="#2363a3"/>
+<text x="805.45" y="112">0.9215</text>
+<text x="16" y="140">D1 · smoke · single · 1 · duckdb</text>
+<rect x="405" y="126" width="401.06" height="17" fill="#00796b"/>
+<text x="814.06" y="140">0.9417</text>
+<text x="16" y="168">D1 · smoke · single · 1 · mongodb</text>
+<rect x="405" y="154" width="227.20" height="17" fill="#a95308"/>
+<text x="640.20" y="168">0.5335</text>
+<text x="16" y="196">D1 · smoke · single · 1 · postgres</text>
+<rect x="405" y="182" width="262.21" height="17" fill="#2363a3"/>
+<text x="675.21" y="196">0.6157</text>
+<text x="16" y="224">D2 · smoke · 4 · 1 · duckdb</text>
+<rect x="405" y="210" width="501.89" height="17" fill="#00796b"/>
+<text x="914.89" y="224">1.178</text>
+<text x="16" y="252">D2 · smoke · 4 · 1 · mongodb</text>
+<rect x="405" y="238" width="469.12" height="17" fill="#a95308"/>
+<text x="882.12" y="252">1.102</text>
+<text x="16" y="280">D2 · smoke · 4 · 1 · postgres</text>
+<rect x="405" y="266" width="433.90" height="17" fill="#2363a3"/>
+<text x="846.90" y="280">1.019</text>
+<text x="16" y="308">D2 · smoke · 72 · 1 · duckdb</text>
+<rect x="405" y="294" width="510.00" height="17" fill="#00796b"/>
+<text x="923.00" y="308">1.198</text>
+<text x="16" y="336">D2 · smoke · 72 · 1 · mongodb</text>
+<rect x="405" y="322" width="489.20" height="17" fill="#a95308"/>
+<text x="902.20" y="336">1.149</text>
+<text x="16" y="364">D2 · smoke · 72 · 1 · postgres</text>
+<rect x="405" y="350" width="430.84" height="17" fill="#2363a3"/>
+<text x="843.84" y="364">1.012</text>
+<text x="16" y="392">D3 · smoke · corrections · 1 · duckdb</text>
+<rect x="405" y="378" width="492.92" height="17" fill="#00796b"/>
+<text x="905.92" y="392">1.157</text>
+<text x="16" y="420">D3 · smoke · corrections · 1 · mongodb</text>
+<rect x="405" y="406" width="254.13" height="17" fill="#a95308"/>
+<text x="667.13" y="420">0.5967</text>
+<text x="16" y="448">D3 · smoke · corrections · 1 · postgres</text>
+<rect x="405" y="434" width="349.79" height="17" fill="#2363a3"/>
+<text x="762.79" y="448">0.8213</text>
+<text x="16" y="476">D4 · smoke · mixed · 1 · duckdb</text>
+<rect x="405" y="462" width="481.45" height="17" fill="#00796b"/>
+<text x="894.45" y="476">1.131</text>
+<text x="16" y="504">D4 · smoke · mixed · 1 · mongodb</text>
+<rect x="405" y="490" width="439.59" height="17" fill="#a95308"/>
+<text x="852.59" y="504">1.032</text>
+<text x="16" y="532">D4 · smoke · mixed · 1 · postgres</text>
+<rect x="405" y="518" width="429.42" height="17" fill="#2363a3"/>
+<text x="842.42" y="532">1.008</text>
+<text x="16" y="560">D4 · smoke · read · 1 · duckdb</text>
+<rect x="405" y="546" width="477.12" height="17" fill="#00796b"/>
+<text x="890.12" y="560">1.12</text>
+<text x="16" y="588">D4 · smoke · read · 1 · mongodb</text>
+<rect x="405" y="574" width="437.43" height="17" fill="#a95308"/>
+<text x="850.43" y="588">1.027</text>
+<text x="16" y="616">D4 · smoke · read · 1 · postgres</text>
+<rect x="405" y="602" width="422.75" height="17" fill="#2363a3"/>
+<text x="835.75" y="616">0.9927</text>
+<text x="16" y="644">D6 · smoke · after · 1 · duckdb</text>
+<rect x="405" y="630" width="375.70" height="17" fill="#00796b"/>
+<text x="788.70" y="644">0.8822</text>
+<text x="16" y="672">D6 · smoke · after · 1 · mongodb</text>
+<rect x="405" y="658" width="358.38" height="17" fill="#a95308"/>
+<text x="771.38" y="672">0.8415</text>
+<text x="16" y="700">D6 · smoke · after · 1 · postgres</text>
+<rect x="405" y="686" width="328.78" height="17" fill="#2363a3"/>
+<text x="741.78" y="700">0.772</text>
+<text x="16" y="728">D6 · smoke · before · 1 · duckdb</text>
+<rect x="405" y="714" width="325.07" height="17" fill="#00796b"/>
+<text x="738.07" y="728">0.7633</text>
+<text x="16" y="756">D6 · smoke · before · 1 · mongodb</text>
+<rect x="405" y="742" width="18.37" height="17" fill="#a95308"/>
+<text x="431.37" y="756">0.04313</text>
+<text x="16" y="784">D6 · smoke · before · 1 · postgres</text>
+<rect x="405" y="770" width="388.02" height="17" fill="#2363a3"/>
+<text x="801.02" y="784">0.9111</text>
+<text x="16" y="812">D6 · smoke · interrupted_batch · 1 · duckdb</text>
+<rect x="405" y="798" width="376.18" height="17" fill="#00796b"/>
+<text x="789.18" y="812">0.8833</text>
+<text x="16" y="840">D6 · smoke · interrupted_batch · 1 · mongodb</text>
+<rect x="405" y="826" width="19.74" height="17" fill="#a95308"/>
+<text x="432.74" y="840">0.04635</text>
+<text x="16" y="868">D6 · smoke · interrupted_batch · 1 · postgres</text>
+<rect x="405" y="854" width="347.41" height="17" fill="#2363a3"/>
+<text x="760.41" y="868">0.8158</text>
+</g></svg>
