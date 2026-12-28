@@ -1,6 +1,6 @@
 # Phase 7.0 — Architecture Contract
 
-Trạng thái thiết kế — Đã duyệt triển khai. Sáu công nghệ do chủ dự án chốt gồm HDFS với 1 NameNode, 3 DataNode và RF3, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. RF2 là cấu hình xác nhận cuối Phase 1. RF3 là mục tiêu tích hợp theo yêu cầu hiện tại, hiệu năng toàn stack cần đo ở 7.6. Xem [Phase 1](../benchmark/phase_1_final/report.md), [A2 hiện hành](../a2_baseline_final.md) và [kế hoạch tích hợp](phase7_integration_plan.md).
+Trạng thái thiết kế — Đã duyệt triển khai. Sáu công nghệ do chủ dự án chốt gồm HDFS với 1 NameNode, 3 DataNode và RF2, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. RF2 là cấu hình xác nhận cuối Phase 1. Phase 7.7 chuyển từ RF3 sang RF2 sau pilot. Xem [Phase 1](../benchmark/phase_1_final/report.md), [A2 hiện hành](../a2_baseline_final.md) và [kế hoạch tích hợp](phase7_integration_plan.md).
 
 ## 1. Kiến trúc logic
 
@@ -130,7 +130,7 @@ flowchart LR
 
 | ADR | Quyết định | Hệ quả và kiểm chứng |
 |---|---|---|
-| 01 | Dùng đúng sáu công nghệ đã chốt | RF3 tốn ba bản sao block. Kiểm tra đồng thời trên máy đích ở 7.5–7.6 |
+| 01 | Dùng đúng sáu công nghệ đã chốt | RF2 tốn hai bản sao block. Kiểm tra đồng thời trên máy đích ở 7.5–7.6 |
 | 02 | HDFS là nguồn raw và Silver đã publish. MongoDB là nơi commit Gold | Snapshot Gold HDFS và DuckDB dẫn xuất theo revision MongoDB. Khôi phục projection từ snapshot và ChangeSet |
 | 03 | Streaming V2 làm matching nhẹ, batch làm L1 và đối soát sâu | Đo tính tương đương trên golden fixtures. Khóa idempotent theo message hoặc observation |
 | 04 | MongoDB publish bằng transaction và version fence, cùng outbox | Consumer projection chỉ áp dụng revision liên tục. Xác minh điều kiện replica set ở 7.1 |

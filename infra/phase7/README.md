@@ -6,7 +6,7 @@ Run from the repository root with Docker Desktop. The stack uses the isolated Co
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/phase7/smoke.ps1
 ```
 
-The smoke command starts infrastructure, initializes the MongoDB replica set, verifies one HDFS block has three replicas, checks AMQP readiness, writes a MongoDB transaction, and submits a bounded Flink WordCount job. It removes test data and leaves service volumes available to subsequent integration tasks. Stop the project with `docker compose -f infra/phase7/compose.yaml stop`.
+The smoke command starts infrastructure, initializes the MongoDB replica set, verifies one HDFS block has two replicas, checks AMQP readiness, writes a MongoDB transaction, and submits a bounded Flink WordCount job. It removes test data and leaves service volumes available to subsequent integration tasks. Stop the project with `docker compose -f infra/phase7/compose.yaml stop`.
 
 Build the Python application image and start the integration services after infrastructure is healthy. The Flink job is built from `phase7/flink/pom.xml`.
 
@@ -31,7 +31,7 @@ To start the dashboard, run `docker compose -f infra/phase7/compose.yaml --profi
 
 This topology is for local integration. MongoDB uses an unauthenticated loopback port, HDFS uses simple authentication and RabbitMQ defaults to the local fixture account `a2dev`. Keep the endpoints on this isolated network. Set RabbitMQ credentials using `PHASE7_RABBIT_USER` and `PHASE7_RABBIT_PASSWORD` before initializing a durable broker volume. Values used in the AMQP URI must be URL-safe. Production authentication and non-loopback deployment require separate configuration.
 
-The smoke topology runs one 1 GiB TaskManager slot, a 768 MiB JobManager, four 640 MiB HDFS containers, a 768 MiB RabbitMQ broker and 1 GiB MongoDB. The three HDFS replicas use independent Docker volumes on the same host. Recovery from host failure requires an external backup.
+The smoke topology runs one 1 GiB TaskManager slot, a 768 MiB JobManager, four 640 MiB HDFS containers, a 768 MiB RabbitMQ broker and 1 GiB MongoDB. The two HDFS replicas use independent Docker volumes on the same host. Recovery from host failure requires an external backup.
 
 ## Live verification
 

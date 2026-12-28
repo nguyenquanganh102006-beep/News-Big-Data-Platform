@@ -1,6 +1,6 @@
 # Phase 7.7 · Tối ưu tích hợp và kiểm tra tính đúng đắn
 
-Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`. Dùng Docker Desktop 16 CPU logic, 7,61 GiB RAM. Dữ liệu thử nghiệm dùng volume riêng. Không thay đổi WSL hay kho chính.
+Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`. Dùng Docker Desktop 16 CPU logic, 7,61 GiB RAM. Dữ liệu thử nghiệm dùng volume riêng. Không thay đổi WSL hay kho chính. Baseline và pilot đến hết 7.7.3 dùng RF3. Từ thử lỗi 7.7.4, dùng RF2 trên 3 DataNode. Không tính speedup giữa hai mức replication.
 
 | Hạng mục | Trạng thái | Bằng chứng hoặc điều kiện |
 |---|---|---|

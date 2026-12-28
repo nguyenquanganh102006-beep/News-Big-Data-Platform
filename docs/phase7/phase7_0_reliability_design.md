@@ -30,8 +30,8 @@ Mục tiêu at-least-once áp dụng cho broker sau publisher confirm, khi queue
 | Connector ACK trước khi nhiều sink sẵn sàng | Cao | Crash test với redelivery và dấu commit | 7.2 |
 | Batch ghi đè stream mới hoặc merge/split làm mất association | Cao | Revision fence, rebase phạm vi bị sửa, kiểm tra lineage | 7.3 |
 | Thiếu RAM khi batch và stream chạy đồng thời | Cao | Giới hạn worker, đo peak chung, batch admission và lịch bù | 7.1, 7.6 |
-| RF3 cùng máy không bảo vệ lỗi host | Cao | Backup ngoài failure domain, thử khôi phục | 7.5 |
+| RF2 cùng máy không bảo vệ lỗi host | Cao | Backup ngoài failure domain, thử khôi phục | 7.5 |
 | Projection lag hoặc mất ChangeSet | Cao | Checkpoint, cảnh báo gap, rebuild snapshot | 7.4 |
 | Sai khác version schema hoặc event ID | Cao | Golden fixture và schema compatibility test | 7.2–7.5 |
 | Thiếu năng lực phân tích do chất lượng nguồn | Vừa | Giữ nhãn PARTIAL và công bố coverage | 7.4 |
-| Thừa file nhỏ hoặc tăng disk do RF3 | Vừa | Theo dõi compaction, retention và disk watermark | 7.1, 7.6 |
+| Thừa file nhỏ hoặc tăng disk do RF2 | Vừa | Theo dõi compaction, retention và disk watermark | 7.1, 7.6 |

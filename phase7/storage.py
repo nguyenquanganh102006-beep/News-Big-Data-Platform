@@ -28,7 +28,7 @@ class WebHDFS:
         self.endpoint = url.geturl().rstrip("/")
         self.root = (root or os.environ.get("PHASE7_HDFS_ROOT", "/phase7")).rstrip("/")
         self.user = user or os.environ.get("PHASE7_HDFS_USER", "root")
-        self.replication = replication or int(os.environ.get("PHASE7_HDFS_REPLICATION", "3"))
+        self.replication = replication or int(os.environ.get("PHASE7_HDFS_REPLICATION", "2"))
         self.session = requests.Session()
         self.session.trust_env = False
         self.redirect_hosts = set(os.environ.get("PHASE7_DATANODE_HOSTS", "datanode1,datanode2,datanode3").split(","))

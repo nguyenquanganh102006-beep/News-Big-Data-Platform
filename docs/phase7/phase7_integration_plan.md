@@ -4,7 +4,7 @@
 
 | Phase | Mục đích và công việc | Vị trí dự kiến | Điều kiện nghiệm thu và bài kiểm thử | Rủi ro | Ước lượng |
 |---|---|---|---|---|---:|
-| 7.1 | Compose thống nhất, network riêng, config, secret, volume, init và profile A/B/C | Compose hiện tại, cấu hình hạ tầng, tests/integration | HDFS đủ 3 DataNode và block RF3, RabbitMQ durable, MongoDB transaction, Flink job mẫu, DuckDB writer và API health. Smoke trên volume riêng và restart giữ state | RAM, pin version, init race | 2–3 |
+| 7.1 | Compose thống nhất, network riêng, config, secret, volume, init và profile A/B/C | Compose hiện tại, cấu hình hạ tầng, tests/integration | HDFS đủ 3 DataNode và block RF2, RabbitMQ durable, MongoDB transaction, Flink job mẫu, DuckDB writer và API health. Smoke trên volume riêng và restart giữ state | RAM, pin version, init race | 2–3 |
 | 7.2 | Relay Bronze sang RabbitMQ, checkpoint/ACK Flink, ghi Silver, matching nhẹ V2 và sink MongoDB | Adapter trong src, Flink job từ benchmark Phase 3, tests/integration | So output với V2 trên golden fixtures, kiểm tra duplicate, late, DLQ, retry, crash trước và sau commit, checkpoint restore | Connector, skew, cross-sink replay | 4–6 |
 | 7.3 | Batch incremental, L1, L2 chuyên sâu, fence, merge/split và backfill | Entry point batch A2, các module nghiệp vụ và writer chung | Chạy cả hai luồng trên cùng bài, giữ stream mới khi batch rebase, merge/split có lineage, retry partition không publish dở | Transaction lớn, matching scope | 4–6 |
 | 7.4 | Snapshot và ChangeSet MongoDB sang DuckDB, API, freshness, UI mapping | Adapter AN2 và synchronization Phase 6, API và dashboard | AQ8 và 12 loại thay đổi đạt, checksum snapshot, restart và rebuild, 28 chức năng giữ nhãn chất lượng | Lag, writer concurrency, schema | 3–5 |

@@ -1,8 +1,8 @@
-﻿# A2 ban đầu, hiện tại và mục tiêu
+# A2 ban đầu, hiện tại và mục tiêu
 
 Mốc A2 ban đầu có thể kiểm chứng là `62d34e3` qua `git show 62d34e3:src/a2/runtime.py`. Các mốc sau đó gồm `7623ef4` tích hợp matching, `13cbf69` mở rộng song ngữ, `63fc5b4` xử lý gia tăng, `46cbb05` phục hồi và `efbf598` chu kỳ Batch 24 giờ.
 
-Các thay đổi đã kiểm chứng trong môi trường benchmark gồm `041f289` lưu trữ ORC Snappy RF2, `7bc8dd6` Python + Polars Batch, `dd62e3c` Streaming V2 với oracle A2, `62b5502` Gold, `3c93f83` broker và `68ccbf1` analytics. Cấu hình HDFS mục tiêu RF3 theo yêu cầu Phase 7.0. Kết quả xác nhận cuối Phase 1 sử dụng RF2.
+Các thay đổi đã kiểm chứng trong môi trường benchmark gồm `041f289` lưu trữ ORC Snappy RF2, `7bc8dd6` Python + Polars Batch, `dd62e3c` Streaming V2 với oracle A2, `62b5502` Gold, `3c93f83` broker và `68ccbf1` analytics. Cấu hình HDFS mục tiêu RF2 theo quyết định cập nhật Phase 7.7. Kết quả xác nhận cuối Phase 1 sử dụng RF2.
 
 | Nghiệp vụ | A2 ban đầu | Hiện tại và căn cứ | Mục tiêu | Khác biệt và ảnh hưởng | Hành động |
 |---|---|---|---|---|---|

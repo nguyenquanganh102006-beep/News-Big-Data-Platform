@@ -24,10 +24,10 @@ fi
 timeout 120 hdfs dfsadmin -safemode wait
 hdfs dfs -mkdir -p "$probe"
 trap 'hdfs dfs -rm -r "$probe" >/dev/null' EXIT
-printf 'phase7-rf3' | hdfs dfs -put - "$probe/rf3.txt"
-timeout 120 hdfs dfs -setrep -w 3 "$probe/rf3.txt"
-test "$(hdfs dfs -cat "$probe/rf3.txt")" = phase7-rf3
-hdfs fsck "$probe/rf3.txt" -files -blocks -locations
+printf 'phase7-rf2' | hdfs dfs -put - "$probe/rf2.txt"
+test "$(hdfs dfs -stat %r "$probe/rf2.txt")" = 2
+test "$(hdfs dfs -cat "$probe/rf2.txt")" = phase7-rf2
+hdfs fsck "$probe/rf2.txt" -files -blocks -locations
 '@
 $encodedHdfs = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($hdfsCheck -replace "`r`n", "`n")))
 Invoke-Phase7Compose exec -T namenode bash -ec "echo $encodedHdfs | base64 -d | bash -s -- $probe"

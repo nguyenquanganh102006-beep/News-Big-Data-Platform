@@ -1,0 +1,30 @@
+{
+    "BlockLocations":  {
+                           "BlockLocation":  [
+                                                 {
+                                                     "topologyPaths":  [
+                                                                           "/default-rack/172.24.0.8:9866",
+                                                                           "/default-rack/172.24.0.6:9866"
+                                                                       ],
+                                                     "corrupt":  false,
+                                                     "cachedHosts":  [
+
+                                                                     ],
+                                                     "names":  [
+                                                                   "172.24.0.8:9866",
+                                                                   "172.24.0.6:9866"
+                                                               ],
+                                                     "offset":  0,
+                                                     "hosts":  [
+                                                                   "datanode2",
+                                                                   "datanode1"
+                                                               ],
+                                                     "length":  7,
+                                                     "storageTypes":  [
+                                                                          "DISK",
+                                                                          "DISK"
+                                                                      ]
+                                                 }
+                                             ]
+                       }
+}
