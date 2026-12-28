@@ -1,0 +1,183 @@
+"""Revision-fenced batch publication for partition workers."""
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from typing import Callable
+
+from phase7.gold import RevisionConflict
+
+
+def process_window(frame, window, directory, *, enrich=True, annotations=None, cached=None):
+    """Process normalized Bronze rows with the A2 batch ordering and L1 context."""
+    import polars as pl
+    from a2.processing import process_rows, version
+    from preprocessors.history_dedup import history_duplicates
+
+    dated = frame.with_columns(pl.col("pub_date").str.to_datetime(time_zone="UTC").alias("published_at"))
+    context = dated.filter(pl.col("published_at").is_between(window.context, window.end, closed="left"))
+    if context.is_empty():
+        return context
+    reusable = {
+        key: row.copy() for key, row in (cached or {}).items()
+        if row.get("processing_version") == version()
+    }
+    fingerprints = dict(context.select("article_key", "input_fingerprint").iter_rows())
+    reusable = {key: row for key, row in reusable.items()
+                if key in fingerprints and row.get("input_fingerprint") == fingerprints[key]}
+    if reusable:
+        context = context.with_columns(pl.Series("content", [
+            reusable.get(key, {}).get("content") or content
+            for key, content in context.select("article_key", "content").iter_rows()
+        ], dtype=pl.String))
+    tagged = history_duplicates(context).filter(pl.col("published_at") >= window.start)
+    if tagged.is_empty():
+        return tagged
+    for key, duplicate in tagged.select("article_key", "is_duplicate").iter_rows():
+        if key in reusable:
+            reusable[key]["is_duplicate"] = duplicate
+    return process_rows(tagged, directory, annotations or {}, enrich, reusable).with_columns(
+        pl.col("normalized_url").alias("url"), pl.col("location_text").alias("location"),
+        pl.col("evidence_json").alias("extraction_evidence"), pl.lit(version()).alias("processing_version"))
+
+
+@dataclass(frozen=True)
+class BatchWindow:
+    start: datetime
+    end: datetime
+    context: datetime
+
+    @classmethod
+    def incremental(cls, cutoff: datetime):
+        if cutoff.tzinfo is None or cutoff.utcoffset() is None:
+            raise ValueError("Batch cutoff must carry a timezone")
+        end = cutoff.astimezone(timezone.utc)
+        start = end - timedelta(hours=72)
+        return cls(start, end, start - timedelta(hours=24))
+
+
+@dataclass(frozen=True)
+class BatchProposal:
+    upserts: dict
+    deletes: dict
+    publish_silver: Callable[[], None]
+
+
+def publish_partition(store, operation_id, window, build_proposal, *, attempts=4):
+    """Recompute a partition against current Gold on concurrent writes.
+
+    The worker must publish immutable, idempotent Silver manifests before Gold.
+    A rejected proposal cannot change Gold or advance its checkpoint.
+    """
+    if attempts < 1:
+        raise ValueError("At least one attempt is required")
+    for attempt in range(attempts):
+        revision, snapshot = store.snapshot()
+        proposal = build_proposal(window, revision, snapshot)
+        proposal.publish_silver()
+        try:
+            return store.commit(operation_id, revision, proposal.upserts, proposal.deletes, source="batch")
+        except RevisionConflict:
+            if attempt + 1 == attempts:
+                raise
+
+
+def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *, enrich=True):
+    """Run L1, feature processing and A2 L2 for a frozen set of normalized inputs."""
+    import polars as pl
+    from phase7.a2_kernel import portable, propose_gold
+
+    normalized = pl.DataFrame(normalized_rows, infer_schema_length=None)
+    if normalized.is_empty():
+        return None
+    silver = process_window(normalized, window, directory, enrich=enrich)
+    if silver.is_empty():
+        return None
+    rows_by_day = {}
+    for row in silver.iter_rows(named=True):
+        day = row["published_at"].date().isoformat()
+        rows_by_day.setdefault(day, []).append(portable(row))
+
+    def proposal(_, revision, snapshot):
+        upserts, deletes = propose_gold(snapshot, silver, 72, reconcile=True)
+        rows = [row for partition in rows_by_day.values() for row in partition]
+        previous = {row["_id"]: row for row in snapshot.get("catalog", ())}
+        upserts["catalog"] = [
+            dict(previous.get(row["article_key"], {}), **row, _id=row["article_key"])
+            for row in rows
+        ]
+        upserts["extracted"] = [dict(row, _id=row["article_key"]) for row in rows]
+
+        def publish():
+            for day, partition in rows_by_day.items():
+                medallion.publish("silver/batch", day, operation_id, partition)
+
+        return BatchProposal(upserts, deletes, publish)
+
+    return publish_partition(store, operation_id, window, proposal)
+
+
+def run_window(store, medallion, window, *, enrich=True):
+    """Normalize a frozen list of Bronze manifests with the existing A2 journal."""
+    import json
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from types import SimpleNamespace
+    from a2.processing import version
+    from a2.state import State
+    from phase7.relay import envelope
+    from phase7.storage import digest, json_bytes
+
+    manifests = []
+    day = window.context.date()
+    while day <= window.end.date():
+        manifests.extend(medallion.manifests("bronze", day.isoformat()))
+        day += timedelta(days=1)
+    manifests.sort(key=lambda item: item[0])
+    operation = "batch-" + digest(json_bytes([
+        window.start.isoformat(), window.end.isoformat(), version(), enrich,
+        [(path, manifest["sha256"]) for path, manifest in manifests],
+    ]))
+    existing = store.db.revisions.find_one({"operation_id": operation}, {"_id": 1})
+    if existing:
+        return existing["_id"]
+    with TemporaryDirectory() as temp:
+        directory = Path(temp)
+        state = State(directory / "articles.duckdb")
+        try:
+            offset = 0
+            for path, manifest in manifests:
+                records = []
+                for ordinal, article in enumerate(medallion.rows(manifest)):
+                    value = json_bytes(envelope(article, path, manifest, ordinal))
+                    records.append(SimpleNamespace(topic="phase7-bronze", partition=0, offset=offset, value=value))
+                    offset += 1
+                if state.ingest(records)["quarantined"]:
+                    raise ValueError(f"Malformed Bronze observations: {path}")
+            raw = state.db.execute("SELECT payload, fingerprint FROM raw_articles ORDER BY article_key").fetchall()
+            normalized = [dict(json.loads(payload), input_fingerprint=fingerprint) for payload, fingerprint in raw]
+        finally:
+            state.db.close()
+        return reconcile_window(store, medallion, normalized, window, directory, operation, enrich=enrich)
+
+
+def main():
+    import argparse
+    from phase7.gold import GoldStore
+    from phase7.relay import mongo
+    from phase7.storage import Medallion
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cutoff", required=True, type=datetime.fromisoformat)
+    parser.add_argument("--no-enrich", action="store_true")
+    args = parser.parse_args()
+    client, database = mongo()
+    try:
+        store = GoldStore(database)
+        store.initialize()
+        result = run_window(store, Medallion(), BatchWindow.incremental(args.cutoff), enrich=not args.no_enrich)
+        print(result)
+    finally:
+        client.close()
+
+
+if __name__ == "__main__":
+    main()

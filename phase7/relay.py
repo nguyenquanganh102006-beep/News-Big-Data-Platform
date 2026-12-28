@@ -1,0 +1,129 @@
+"""Publish committed Bronze shards to RabbitMQ with publisher confirms."""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import time
+
+from phase7.storage import Medallion, digest, json_bytes
+
+
+QUEUE = "a2.phase7.articles"
+DEAD_LETTER = "a2.phase7.invalid"
+
+
+def mongo():
+    from pymongo import MongoClient
+    from pymongo.write_concern import WriteConcern
+
+    client = MongoClient(os.environ.get("PHASE7_MONGO_URI", "mongodb://mongo:27017/?replicaSet=phase7"))
+    return client, client.get_database(os.environ.get("PHASE7_MONGO_DB", "a2phase7"),
+                                      write_concern=WriteConcern(w="majority", j=True))
+
+
+def connect_broker():
+    import pika
+
+    connection = pika.BlockingConnection(pika.URLParameters(os.environ["PHASE7_RABBIT_URL"]))
+    channel = connection.channel()
+    channel.queue_declare(queue=QUEUE, durable=True)
+    channel.queue_declare(queue=DEAD_LETTER, durable=True)
+    channel.confirm_delivery()
+    return connection, channel
+
+
+def envelope(article, manifest_path, manifest, ordinal):
+    try:
+        article_key = normalized_bronze(article)["article_key"]
+    except (ValueError, TypeError, KeyError):
+        article_key = ""
+    return {
+        "schema_version": 2,
+        "article": article,
+        "article_key": article_key,
+        "message_id": digest(json_bytes([manifest_path, manifest["sha256"], ordinal])),
+        "bronze_reference": f"{manifest_path}#{ordinal}",
+        "bronze_sha256": manifest["sha256"],
+    }
+
+
+def normalized_bronze(article):
+    from streaming.message import normalize_article
+
+    row = dict(article)
+    row["description"] = row.get("description") or ""
+    row["content"] = row.get("content") or ""
+    row["pub_date"] = str(row.get("pub_date") or "")
+    return normalize_article(row)
+
+
+def relay_once(storage, receipts, publish):
+    count = 0
+    for path, manifest in storage.manifests("bronze"):
+        identity = {"_id": path, "sha256": manifest["sha256"]}
+        if receipts.find_one(identity):
+            continue
+        for ordinal, article in enumerate(storage.rows(manifest)):
+            publish(envelope(article, path, manifest, ordinal))
+            count += 1
+        receipts.update_one(identity, {"$setOnInsert": {"published_at": datetime.now(timezone.utc)}}, upsert=True)
+    return count
+
+
+def import_parquet(storage, filename):
+    """Import an immutable crawler shard and preserve the original raw rows."""
+    import polars as pl
+    from preprocessors.rss_generic import parse_rss_date
+
+    data = filename.read_bytes()
+    documents = json.loads(pl.read_parquet(data).write_json())
+    partitions = {}
+    for article in documents:
+        try:
+            stamp = parse_rss_date(normalized_bronze(article)["pub_date"])
+            day = stamp.astimezone(timezone.utc).date().isoformat() if stamp else "unknown-date"
+        except (ValueError, TypeError, KeyError, AttributeError):
+            day = "unknown-date"
+        partitions.setdefault(day, []).append(article)
+    for day, articles in partitions.items():
+        storage.publish("bronze", day, f"{filename.name}-{digest(data)}", articles)
+    return len(documents)
+
+
+def main():
+    import pika
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--import-parquet", type=Path)
+    parser.add_argument("--once", action="store_true")
+    options = parser.parse_args()
+    storage = Medallion()
+    if options.import_parquet:
+        print(f"Imported {import_parquet(storage, options.import_parquet)} Bronze rows", flush=True)
+    client, database = mongo()
+    try:
+        while True:
+            connection, channel = connect_broker()
+            try:
+                def publish(message):
+                    channel.basic_publish(
+                        exchange="", routing_key=QUEUE, body=json_bytes(message), mandatory=True,
+                        properties=pika.BasicProperties(delivery_mode=2, content_type="application/json",
+                                                        message_id=message["message_id"]),
+                    )
+
+                count = relay_once(storage, database["relay_receipts"], publish)
+                if count or options.once:
+                    print(f"Published {count} article messages", flush=True)
+            finally:
+                connection.close()
+            if options.once:
+                return
+            time.sleep(5)
+    finally:
+        client.close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,169 @@
+package org.newsplatform;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.NavigableMap;
+import java.util.TreeMap;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.Connection;
+import com.rabbitmq.client.ConnectionFactory;
+import com.rabbitmq.client.GetResponse;
+import org.apache.flink.api.common.restartstrategy.RestartStrategies;
+import org.apache.flink.api.common.state.CheckpointListener;
+import org.apache.flink.api.common.time.Time;
+import org.apache.flink.configuration.Configuration;
+import org.apache.flink.runtime.state.FunctionInitializationContext;
+import org.apache.flink.runtime.state.FunctionSnapshotContext;
+import org.apache.flink.streaming.api.CheckpointingMode;
+import org.apache.flink.streaming.api.checkpoint.CheckpointedFunction;
+import org.apache.flink.streaming.api.environment.CheckpointConfig;
+import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
+import org.apache.flink.streaming.api.functions.sink.RichSinkFunction;
+import org.apache.flink.streaming.api.functions.source.RichSourceFunction;
+
+public final class Phase7Stream {
+    private static final String QUEUE = "a2.phase7.articles";
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    static final class RabbitSource extends RichSourceFunction<String>
+            implements CheckpointedFunction, CheckpointListener {
+        private final String broker;
+        private final int backlog;
+        private volatile boolean running = true;
+        private transient Object checkpointLock;
+        private transient Channel channel;
+        private transient NavigableMap<Long, Long> pending;
+        private transient long emitted;
+        private transient long acknowledged;
+
+        RabbitSource(String broker, int backlog) {
+            this.broker = broker;
+            this.backlog = backlog;
+        }
+
+        @Override
+        public void initializeState(FunctionInitializationContext context) {
+            // Delivery tags are channel-local. Unacknowledged messages return
+            // through RabbitMQ after any restore, using their stable message IDs.
+            pending = new TreeMap<>();
+        }
+
+        @Override
+        public void run(SourceContext<String> context) throws Exception {
+            checkpointLock = context.getCheckpointLock();
+            ConnectionFactory factory = new ConnectionFactory();
+            factory.setUri(broker);
+            factory.setAutomaticRecoveryEnabled(false);
+            factory.setRequestedHeartbeat(20);
+            factory.setConnectionTimeout(5000);
+            try (Connection connection = factory.newConnection(); Channel opened = connection.createChannel()) {
+                channel = opened;
+                channel.queueDeclare(QUEUE, true, false, false, null);
+                while (running) {
+                    boolean fetched = false;
+                    synchronized (checkpointLock) {
+                        if (emitted - acknowledged < backlog) {
+                            GetResponse item = channel.basicGet(QUEUE, false);
+                            if (item != null) {
+                                context.collect(new String(item.getBody(), StandardCharsets.UTF_8));
+                                emitted = item.getEnvelope().getDeliveryTag();
+                                fetched = true;
+                            }
+                        }
+                    }
+                    if (!fetched) Thread.sleep(100);
+                }
+            }
+        }
+
+        @Override
+        public void snapshotState(FunctionSnapshotContext context) {
+            pending.put(context.getCheckpointId(), emitted);
+        }
+
+        @Override
+        public void notifyCheckpointComplete(long checkpoint) throws Exception {
+            synchronized (checkpointLock) {
+                var completed = pending.floorEntry(checkpoint);
+                if (completed != null && completed.getValue() > acknowledged) {
+                    channel.basicAck(completed.getValue(), true);
+                    acknowledged = completed.getValue();
+                }
+                pending.headMap(checkpoint, true).clear();
+            }
+        }
+
+        @Override
+        public void notifyCheckpointAborted(long checkpoint) {
+            pending.remove(checkpoint);
+        }
+
+        @Override
+        public void cancel() {
+            running = false;
+        }
+    }
+
+    static final class GoldSink extends RichSinkFunction<String> {
+        private final String target;
+        private transient HttpClient client;
+
+        GoldSink(String target) {
+            this.target = target;
+        }
+
+        @Override
+        public void open(Configuration config) {
+            client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+        }
+
+        @Override
+        public void invoke(String value, Context context) throws Exception {
+            HttpRequest request = HttpRequest.newBuilder(URI.create(target))
+                    .timeout(Duration.ofMinutes(3))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(value, StandardCharsets.UTF_8))
+                    .build();
+            int status = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
+            if (status != 204) throw new IllegalStateException("Gold commit did not succeed: HTTP " + status);
+        }
+    }
+
+    private static String key(String value) {
+        try {
+            return JSON.readTree(value).path("article_key").asText("__quarantine__");
+        } catch (Exception malformed) {
+            return "__quarantine__";
+        }
+    }
+
+    private static String required(String key) {
+        String value = System.getenv(key);
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing environment variable " + key);
+        return value;
+    }
+
+    public static void main(String[] args) throws Exception {
+        StreamExecutionEnvironment environment = StreamExecutionEnvironment.getExecutionEnvironment();
+        environment.setParallelism(Integer.parseInt(System.getenv().getOrDefault("PHASE7_STREAM_PARALLELISM", "1")));
+        environment.enableCheckpointing(3000, CheckpointingMode.EXACTLY_ONCE);
+        environment.getCheckpointConfig().setCheckpointStorage(required("PHASE7_CHECKPOINT_URI"));
+        environment.getCheckpointConfig().setCheckpointTimeout(180000);
+        environment.getCheckpointConfig().setMaxConcurrentCheckpoints(1);
+        environment.getCheckpointConfig().setExternalizedCheckpointCleanup(
+                CheckpointConfig.ExternalizedCheckpointCleanup.RETAIN_ON_CANCELLATION);
+        environment.setRestartStrategy(RestartStrategies.fixedDelayRestart(12, Time.seconds(5)));
+        environment.addSource(new RabbitSource(required("PHASE7_RABBIT_URL"), 64))
+                .name("RabbitMQ articles").uid("phase7-rabbit-v1").setParallelism(1)
+                .keyBy(Phase7Stream::key)
+                .addSink(new GoldSink(required("PHASE7_STREAM_SINK_URL")))
+                .name("Silver and Gold commit").uid("phase7-stream-commit-v1");
+        environment.execute("Phase 7 · RabbitMQ to A2 Silver and Gold");
+    }
+}
