@@ -10,6 +10,13 @@ from phase7 import profile_recovery as b6
 
 
 class RecoveryProfileTests(unittest.TestCase):
+    def test_oracle_isolates_workstation_review_and_restores_path(self):
+        from a2 import processing
+        original = processing.REVIEW
+        with patch.object(b6, "_oracle", side_effect=lambda *_: processing.REVIEW.exists()):
+            self.assertFalse(b6.oracle(None, []))
+        self.assertEqual(processing.REVIEW, original)
+
     def test_storage_guard(self):
         own = {"Type": "volume", "Name": b6.PROJECT + "_mongo"}
         anonymous = {"Type": "volume", "Name": "a"*64}

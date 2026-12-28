@@ -258,6 +258,15 @@ print(json.dumps({p:m["sha256"] for p,(m,rows) in cache.items()}))
 
 def oracle(db, rows):
     """Replay the incident offline, independently of the optimized MongoDB path."""
+    from unittest.mock import patch
+    # The isolated benchmark image has no workstation review overrides.
+    # Keep the exact processing_version comparison, including model inputs.
+    with TemporaryDirectory() as empty:
+        with patch("a2.processing.REVIEW", Path(empty) / "reviewed_classified.parquet"):
+            return _oracle(db, rows)
+
+
+def _oracle(db, rows):
     from a2.gold import apply_gold
     from a2.processing import review_annotations
     from batch.repository import CanonicalRepository
