@@ -1,0 +1,66 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from uuid import uuid4
+
+BASE=Path("data_artifacts/phase6/bench")
+
+
+def session(name):
+    if not re.fullmatch("[A-Za-z0-9_-]{1,64}",name):
+        raise ValueError("Invalid session")
+    return BASE/name
+
+
+def fingerprint(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest()
+
+
+def atomic(path,row):
+    path.parent.mkdir(exist_ok=True,parents=True)
+    tmp=path.with_suffix("."+uuid4().hex+".tmp")
+    tmp.write_text(json.dumps(row,sort_keys=True,ensure_ascii=False,allow_nan=False,default=str),encoding="utf8")
+    os.replace(tmp,path)
+
+
+def lock(folder,settings):
+    path=folder/"lock.json"
+    if path.exists():
+        if json.loads(path.read_bytes())!=settings:
+            raise ValueError("Session config changed. Keep previous evidence and use a fresh session.")
+    else:
+        atomic(path,settings)
+
+
+def done(folder,key):
+    path=folder/key/"passed.json"
+    if path.exists():
+        r=json.loads(path.read_bytes())
+        if r["run_key"]!=key or r["status"]!="PASS":
+            raise ValueError("Invalid checkpoint")
+        return True
+    # Recover a completed attempt after power loss between the two atomic renames.
+    prior=[json.loads(p.read_bytes()) for p in (folder/key).glob("*.json")]
+    passed=[r for r in prior if r.get("status")=="PASS" and r.get("run_key")==key]
+    if len(passed)>1:
+        raise ValueError("Ambiguous checkpoint")
+    if passed:
+        atomic(path,passed[0])
+        return True
+    return False
+
+
+def finish(folder,key,row):
+    if done(folder,key):
+        raise ValueError("Successful checkpoint is immutable")
+    atomic(folder/key/(row["run_id"]+".json"),row)
+    if row["status"]=="PASS":
+        atomic(folder/key/"passed.json",row)
+
+
+def require(folder,keys):
+    missing=[k for k in keys if not done(folder,k)]
+    if missing:
+        raise RuntimeError("Required gate missing: "+", ".join(missing))

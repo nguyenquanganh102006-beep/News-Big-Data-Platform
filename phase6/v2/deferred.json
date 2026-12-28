@@ -1,0 +1,14 @@
+{
+  "B3": {
+    "enable": "Có giờ xảy ra, độ chính xác và múi giờ địa phương đã xác minh.",
+    "reason": "Thiếu timestamp xảy ra có bằng chứng.",
+    "required": false,
+    "status": "DEFERRED"
+  },
+  "C7": {
+    "enable": "Có tọa độ, bằng chứng, độ chính xác và kiểm định điểm hiện trường.",
+    "reason": "Chưa có tọa độ hiện trường đã xác minh.",
+    "required": false,
+    "status": "DEFERRED"
+  }
+}

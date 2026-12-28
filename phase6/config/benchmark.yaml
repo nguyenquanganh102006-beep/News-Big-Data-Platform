@@ -1,0 +1,39 @@
+version: 2
+engines: [AN0, AN1, AN2, AN3, AN4]
+budget: {cpu: 8, ram_mib: 5120}
+seed: 62026
+timeout_s: 60
+min_p99_samples: 1000
+# Planning assumptions, not measurements
+estimate: {request_ms: 150, startup_s: 60, refresh_s: 10, disk_gib: 16}
+mixes:
+  pilot: [AQ1.A1, AQ2.B1, AQ3.C1, AQ4.cross, AQ5.F3, AQ6.H1, AQ7.G3]
+  dashboard: [AQ1.A1, AQ2.B1, AQ3.C1, AQ6.H1, AQ5.H3]
+  scaling: [AQ1.A1, AQ2.B1, AQ4.cross, AQ5.F3, AQ6.H1]
+  update: [AQ8]
+  concurrent: [AQ1.A1]
+  first: [AQ2.B1]
+rounds:
+  correctness: {warmups: 0, repetitions: 1}
+  pilot: {warmups: 1, repetitions: 1}
+  official: {warmups: 1, repetitions: 3}
+  stress: {warmups: 1, repetitions: 3}
+# size, scenario, users, mix, requests per repetition, scope
+cells:
+  correctness:
+    - [S, catalog, 1, all, 31, e2e]
+  pilot:
+    - [S, pilot, 1, pilot, 35, isolated]
+  official:
+    - [S, cold, 1, first, 1, isolated]
+    - [S, warm, 1, pilot, 700, isolated]
+    - [S, mixed, 1, dashboard, 500, e2e]
+    - [S, mixed, 4, dashboard, 500, e2e]
+    - [S, mixed, 8, dashboard, 500, e2e]
+    - [S, scale, 1, scaling, 500, isolated]
+    - [M, scale, 1, scaling, 500, isolated]
+    - [L, scale, 1, scaling, 500, isolated]
+    - [S, read_write, 4, concurrent, 120, e2e]
+    - [S, sync, 1, update, 1, e2e]
+  stress:
+    - [XL, scale, 1, scaling, 500, isolated]

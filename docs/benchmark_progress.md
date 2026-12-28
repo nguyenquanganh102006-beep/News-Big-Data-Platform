@@ -12,7 +12,9 @@ Cập nhật **09:54:10 · 28/12/2026** · Giờ Việt Nam
 | [5 · Message Broker](phase5_broker_report.md) | Đang đo | 16/552 (2,9%) · riêng Q1–Q6 đạt 0/456 |
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
-| 6.2 · Analytics & Query | Chưa chạy | Chưa chọn engine |
+| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | S/M/L · 5 adapter · [reference v2](phase6_reference_v2.md) CORRECTNESS_VERIFIED · chưa qua gate 5 engine |
+| [6.3 · Benchmark phân tích](phase6_3_benchmark_report.md) | WAITING_FOR_EXECUTION | [50 ô chính thức](../phase6/reports/matrix.csv) · chờ Phase 5, pilot và duyệt |
+| [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | Hợp đồng API và 8 trang tham chiếu · chưa tích hợp production |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
 

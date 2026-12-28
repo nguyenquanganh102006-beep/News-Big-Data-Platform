@@ -1,0 +1,1404 @@
+{
+  "AQ0": {
+    "columns": "article_key, event_id, status, article_count",
+    "dependencies": "fixed manifest + Silver + Gold",
+    "expected": {
+      "rows": 1,
+      "sha256": "0e21251e539f6baec8fa8fc35ab422fa415feedc189ed224c6050d47cac3be87"
+    },
+    "features": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B2",
+      "B4",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "E2",
+      "E4",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "G1",
+      "G2",
+      "G3",
+      "H1",
+      "H2",
+      "H3",
+      "I1",
+      "I2"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "raw_silver",
+      "gold",
+      "snapshot_manifest"
+    ],
+    "name": "Khóa và toàn vẹn",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Compare checksums, membership and pending partition",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "articles": "int",
+      "checksum": "str",
+      "events": "int",
+      "members": "int",
+      "pending": "int",
+      "schema_hash": "str"
+    },
+    "pagination": "all",
+    "params": "snapshot_id",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ0.json",
+    "semantics": "Mỗi bài thuộc đúng một tập.",
+    "source": "Silver + Gold",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.A1": {
+    "columns": "event_id",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 1,
+      "sha256": "853dc68ffd7dbe1b6e3daa5a1dac913c172ae93398e567a6b4845481b0fbf9ac"
+    },
+    "features": [
+      "A1"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số vụ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "COUNT DISTINCT event_id",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "events": "int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Có bao nhiêu vụ riêng biệt?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.A1.json",
+    "semantics": "Khóa không null và duy nhất trên canonical.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.A2": {
+    "columns": "event_id, total_fatalities",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 1,
+      "sha256": "da1ab2ea9e9ac45a8a65ac79ee97817d908ba2830b37d485042f3c121b07bc61"
+    },
+    "features": [
+      "A2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Tổng số người tử vong",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "SUM(total_fatalities), COUNT(total_fatalities), COUNT IF zero, Q3 + 1.5 IQR",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "above_fence": "int",
+      "coverage": "float",
+      "invalid": "int",
+      "known": "int",
+      "maximum": "int",
+      "metric": "str",
+      "missing": "int",
+      "total": "int",
+      "upper_fence": "float",
+      "zero": "int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Ghi nhận bao nhiêu người tử vong?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.A2.json",
+    "semantics": "Chỉ cộng số nguyên không âm. Không có số hợp lệ thì tổng null. Giữ ngoại lệ để rà soát.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.A3": {
+    "columns": "event_id, total_injuries",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 1,
+      "sha256": "cb5449540d3285c672f5d3b4af15f05c36182d85cd97291ca65ad12a5b797ffe"
+    },
+    "features": [
+      "A3"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Tổng số người bị thương",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "SUM(total_injuries), COUNT(total_injuries), COUNT IF zero, Q3 + 1.5 IQR",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "above_fence": "int",
+      "coverage": "float",
+      "invalid": "int",
+      "known": "int",
+      "maximum": "int",
+      "metric": "str",
+      "missing": "int",
+      "total": "int",
+      "upper_fence": "float",
+      "zero": "int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Ghi nhận bao nhiêu người bị thương?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.A3.json",
+    "semantics": "Chỉ cộng số nguyên không âm. Không có số hợp lệ thì tổng null. Giữ ngoại lệ để rà soát.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.A4": {
+    "columns": "event_id, total_fatalities, total_injuries",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 3,
+      "sha256": "f480e1bdc908458756b6eabc0259b6d5b6413947038a4f7c7deffbe8f7d5f44f"
+    },
+    "features": [
+      "A4"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Phân bố thương vong",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "CASE mutually exclusive groups, COUNT, share",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "events": "int",
+      "group": "str",
+      "share": "float"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Có bao nhiêu vụ thuộc từng nhóm?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.A4.json",
+    "semantics": "Dương ở một trường là có thương vong. Chỉ cặp (0,0) xác nhận không có. E2 ưu tiên tử vong.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.E2": {
+    "columns": "event_id, total_fatalities, total_injuries",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 5,
+      "sha256": "92712e8040654ed1395231f01cea8b248c116e37fb0704b741a7cb8808c425ce"
+    },
+    "features": [
+      "E2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Nhóm mức độ nghiêm trọng",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "CASE mutually exclusive groups, COUNT, share",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "events": "int",
+      "group": "str",
+      "share": "float"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Có bao nhiêu vụ thuộc từng nhóm?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.E2.json",
+    "semantics": "Dương ở một trường là có thương vong. Chỉ cặp (0,0) xác nhận không có. E2 ưu tiên tử vong.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ1.E4": {
+    "columns": "event_id, total_fatalities, total_injuries",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 31,
+      "sha256": "507e5a901f8bf62244089977e8f1978d280e05aa7904eb2caa9b51c5089a97a1"
+    },
+    "features": [
+      "E4"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Thương vong mỗi vụ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "GROUP BY metric, amount + AVG, MEDIAN, P95, IQR per metric",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "above_fence": "int",
+      "amount": "int",
+      "coverage": "float",
+      "events": "int",
+      "invalid": "int",
+      "known": "int",
+      "maximum": "int",
+      "mean": "float",
+      "median": "float",
+      "metric": "str",
+      "missing": "int",
+      "p95": "float",
+      "total": "int",
+      "upper_fence": "float",
+      "zero": "int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Mức trung bình và phần đuôi phân bố ra sao?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ1.E4.json",
+    "semantics": "Loại null riêng mỗi chỉ số. Phân vị nội suy tuyến tính. Thống kê chung lặp trên các bin, không cộng.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ2.A5": {
+    "columns": "event_id, total_fatalities, total_injuries, first_published_at",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 18,
+      "sha256": "0955b711c912994a4fd629a280100a7c8123fe5bf664d868da3bc683494dc0e2"
+    },
+    "features": [
+      "A5"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "So sánh kỳ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Two last closed periods and equal elapsed windows by day, ISO week and month",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "current": "int",
+      "current_coverage_any": "float",
+      "current_end": "str",
+      "current_known_any": "int",
+      "current_observed_days": "int",
+      "current_start": "str",
+      "current_total_fatalities_coverage": "float",
+      "current_total_injuries_coverage": "float",
+      "delta": "NoneType|int",
+      "delta_pct": "NoneType|float",
+      "grain": "str",
+      "is_complete": "bool",
+      "metric": "str",
+      "mode": "str",
+      "previous": "NoneType|int",
+      "previous_coverage_any": "float",
+      "previous_end": "str",
+      "previous_known_any": "int",
+      "previous_observed_days": "int",
+      "previous_start": "str",
+      "previous_total_fatalities_coverage": "float",
+      "previous_total_injuries_coverage": "float",
+      "timezone": "str",
+      "watermark": "str"
+    },
+    "pagination": "all",
+    "params": {
+      "modes": [
+        "complete",
+        "elapsed"
+      ],
+      "timezone": "Asia/Ho_Chi_Minh",
+      "watermark": "2026-12-01T10:17:29.756800+00:00"
+    },
+    "question": "Lượng ghi nhận và thương vong thay đổi ra sao?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "expected_queries/AQ2.A5.json",
+    "semantics": "UTC instants [start,end), calendar in named timezone. Count distinct active days. Unknown sums and zero-base percent are NULL.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ2.B1": {
+    "columns": "event_id, first_published_at, incident_date",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 606,
+      "sha256": "32c1cac4095b6e88539dc5b043a1fa968b7d02f6b114f8be198b092c875586d3"
+    },
+    "features": [
+      "B1"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số vụ theo kỳ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "GROUP BY axis, calendar bucket + COUNT",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "axis": "str",
+      "events": "int",
+      "grain": "str",
+      "start": "str"
+    },
+    "pagination": "all",
+    "params": "reported|occurred × day/week/month/quarter/year",
+    "question": "Mỗi ngày, tuần, tháng, quý và năm ghi nhận bao nhiêu?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ2.B1.json",
+    "semantics": "reported theo đăng đầu UTC, occurred theo ngày trích xuất. Tuần từ thứ Hai. Chỉ kỳ có vụ, tổng rỗng null.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ2.B2": {
+    "columns": "event_id, total_fatalities, total_injuries, first_published_at, incident_date",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 606,
+      "sha256": "fb337a5e82c8a4e7692aaac22de1b482fa22bb314c57cab597d618251084e959"
+    },
+    "features": [
+      "B2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Thương vong theo kỳ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "GROUP BY axis, calendar bucket + SUM, COUNT KNOWN, coverage",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "axis": "str",
+      "coverage_any": "float",
+      "events": "int",
+      "grain": "str",
+      "known_any": "int",
+      "start": "str",
+      "total_fatalities": "NoneType|int",
+      "total_fatalities_coverage": "float",
+      "total_fatalities_known": "int",
+      "total_injuries": "NoneType|int",
+      "total_injuries_coverage": "float",
+      "total_injuries_known": "int"
+    },
+    "pagination": "all",
+    "params": "reported|occurred × day/week/month/quarter/year",
+    "question": "Mỗi ngày, tuần, tháng, quý và năm ghi nhận bao nhiêu?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ2.B2.json",
+    "semantics": "reported theo đăng đầu UTC, occurred theo ngày trích xuất. Tuần từ thứ Hai. Chỉ kỳ có vụ, tổng rỗng null.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ2.B4": {
+    "columns": "event_id, incident_date",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 9,
+      "sha256": "5aadaece8b7703e125029e9d2d1fccfb97c9dc964c45cd12fb8d30a5bf4418fd"
+    },
+    "features": [
+      "B4"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Ngày trong tuần",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "GROUP BY ISO weekday, weekday/weekend. Divide by calendar days",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "active_days": "int",
+      "calendar_days": "int",
+      "day": "str",
+      "events": "int",
+      "events_per_day": "float"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Ngày thường và cuối tuần khác nhau ra sao?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ2.B4.json",
+    "semantics": "Theo ngày xảy ra. Đếm ngày lịch từ min đến max và ngày có vụ riêng. Hai dòng cuối tổng hợp lại bảy dòng đầu.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ2.B6": {
+    "columns": "event_id, total_fatalities, total_injuries, incident_date, country, country_method",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events",
+    "expected": {
+      "rows": 6,
+      "sha256": "87c6bb155437604e9a6cb49fe7cd1ed49374d3c1cff360e61c5ad4cfd6c98b95"
+    },
+    "features": [
+      "B6"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Lễ và Tết tại Việt Nam",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "JOIN VN holiday windows, GROUP BY holiday, relative period",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "active_days": "int",
+      "coverage_any": "NoneType|float",
+      "days": "int",
+      "end": "str",
+      "events": "int",
+      "events_per_day": "float",
+      "holiday": "str",
+      "known_any": "int",
+      "period": "str",
+      "start": "str",
+      "total_fatalities": "NoneType|int",
+      "total_fatalities_coverage": "NoneType|float",
+      "total_fatalities_known": "int",
+      "total_fatalities_per_day": "NoneType|float",
+      "total_injuries": "NoneType|int",
+      "total_injuries_coverage": "NoneType|float",
+      "total_injuries_known": "int",
+      "total_injuries_per_day": "NoneType|float"
+    },
+    "pagination": "all",
+    "params": "VN, Tết và Quốc khánh 2026",
+    "question": "Ghi nhận mỗi ngày trong kỳ nghỉ so với trước và sau thế nào?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ2.B6.json",
+    "semantics": "[Lịch nghỉ công chức 2026](https://xaydungchinhsach.chinhphu.vn/de-xuat-phuong-an-nghi-tet-am-lich-nghi-le-quoc-khanh-nam-2026-119251002130522291.htm) gồm cuối tuần. So hai khoảng liền kề dài bằng kỳ nghỉ, loại publisher_default và phương pháp không rõ. Mẫu số là số ngày lịch, độ phủ đầu mục là tỷ lệ vụ VN trong sáu khoảng.",
+    "source": "Gold canonical_dashboard_events",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ3.C1": {
+    "columns": "event_id, country, country_method",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
+    "expected": {
+      "rows": 11,
+      "sha256": "7b3d0f9b340d8d4cc334c5dec25eb7b9ad582488a5d6782cafafdd819d2e1d6f"
+    },
+    "features": [
+      "C1"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số vụ theo quốc gia",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Group by ISO3 and selected country method, count distinct events, sort descending",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "country": "str",
+      "dateline": "int",
+      "events": "int",
+      "inferred": "int",
+      "iso": "str",
+      "publisher": "int",
+      "text": "int",
+      "unclassified": "int"
+    },
+    "pagination": "all",
+    "params": "top_k=all",
+    "question": "Nước nào xuất hiện nhiều và dựa trên bằng chứng nào?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ3.C1.json",
+    "semantics": "text là ngữ cảnh bài, inferred là tra địa danh, dateline là dòng địa danh, publisher là giả định. Không rõ căn cứ vào unclassified. Unknown dành cho thiếu tên nước.",
+    "source": "Gold canonical_dashboard_events + aggregation_evidence",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ3.C2": {
+    "columns": "event_id, country, country_method, province, region, city, district, ward",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
+    "expected": {
+      "rows": 642,
+      "sha256": "9bb6c9fca802e65f9fd5f408c7186675e6790ffb936926e65548cf520fd167c6"
+    },
+    "features": [
+      "C2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số vụ theo địa phương",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Group by country and administrative hierarchy separately per level, count distinct event_id",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "adm1_code": "NoneType|str",
+      "city": "NoneType|str",
+      "district": "NoneType|str",
+      "events": "int",
+      "iso": "str",
+      "level": "str",
+      "region": "NoneType|str",
+      "ward": "NoneType|str"
+    },
+    "pagination": "all",
+    "params": "admin level",
+    "question": "Có thể chia nhỏ số vụ tới cấp hành chính nào?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ3.C2.json",
+    "semantics": "Khóa gồm nước, cấp, cha và tên chuẩn Unicode. ADM1 ghép bí danh duy nhất, tên chưa khớp giữ dạng chuẩn văn bản. Quận cần tỉnh, phường cần quận. Không cộng chéo các cấp.",
+    "source": "Gold canonical_dashboard_events + aggregation_evidence",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ3.C3": {
+    "columns": "event_id, country, country_method, province, region, city, district, ward, total_fatalities, total_injuries",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
+    "expected": {
+      "rows": 642,
+      "sha256": "bf4fba2108abe79a3952874acebd78ef7f8b789a2be2d37d571f64d3f169ff73"
+    },
+    "features": [
+      "C3"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Thương vong theo địa phương",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Group by locality and level, sum valid measures independently with non-null coverage",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "adm1_code": "NoneType|str",
+      "city": "NoneType|str",
+      "deaths": "NoneType|int",
+      "deaths_coverage": "float",
+      "deaths_known": "int",
+      "district": "NoneType|str",
+      "events": "int",
+      "injuries": "NoneType|int",
+      "injuries_coverage": "float",
+      "injuries_known": "int",
+      "iso": "str",
+      "level": "str",
+      "region": "NoneType|str",
+      "ward": "NoneType|str"
+    },
+    "pagination": "all",
+    "params": "admin level",
+    "question": "Nơi nào có số liệu tử vong hoặc bị thương?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ3.C3.json",
+    "semantics": "Khóa gồm nước, cấp, cha và tên chuẩn Unicode. ADM1 ghép bí danh duy nhất, tên chưa khớp giữ dạng chuẩn văn bản. Quận cần tỉnh, phường cần quận. Không cộng chéo các cấp. Chỉ cộng số không âm, NULL khi toàn bộ thiếu.",
+    "source": "Gold canonical_dashboard_events + aggregation_evidence",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ3.C4": {
+    "columns": "event_id, country, country_method, province, region, city, district, ward",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
+    "expected": {
+      "rows": 98,
+      "sha256": "ed9a601fac7fd6772024b636550de992e9b718e74c3c5bcba3e10d21eb2d2d63"
+    },
+    "features": [
+      "C4"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Bản đồ hành chính",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Join country and unambiguous ADM1 aliases to bundled polygons, count per shape and unmapped",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "code": "NoneType|str",
+      "events": "int",
+      "iso": "str",
+      "level": "str",
+      "mapped": "int",
+      "unmapped": "int"
+    },
+    "pagination": "all",
+    "params": "world, ADM1",
+    "question": "Bao nhiêu vụ gắn được vào biên giới nước và tỉnh/bang?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ3.C4.json",
+    "semantics": "Coverage chính tính theo quốc gia. Mỗi cấp có mẫu số riêng, tỉnh Việt Nam quy đổi 34 đơn vị trên bản đồ.",
+    "source": "Gold canonical_dashboard_events + aggregation_evidence",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ3.C5": {
+    "columns": "event_id, country, city, region, province",
+    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
+    "expected": {
+      "rows": 259,
+      "sha256": "cfa6a5e53a71e8da7e92d454af339cc8e535e57bf5297e0b952643fbdb810875"
+    },
+    "features": [
+      "C5"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Bản đồ thành phố",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Join city aliases within country and supplied ADM1, keep unique matches, group by GeoNames ID",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "center_lat": "float",
+      "center_lon": "float",
+      "city": "str",
+      "city_id": "int",
+      "events": "int",
+      "iso": "str"
+    },
+    "pagination": "all",
+    "params": "GeoNames 15000",
+    "question": "Bao nhiêu vụ ghép được tâm thành phố?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ3.C5.json",
+    "semantics": "GeoNames cities15000 ngoại tuyến, chỉ xét tên thành phố có sẵn. Diện tích điểm tỷ lệ số vụ.",
+    "source": "Gold canonical_dashboard_events + aggregation_evidence",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ4.G1": {
+    "columns": "article_key, source, language(s), event_id, incident_date, location_text/full, province, region, district, ward, city, road, vehicles(_involved), (total_)fatalities/injuries",
+    "dependencies": "fixed manifest + Silver catalog + canonical_dashboard_events + canonical_event_articles",
+    "expected": {
+      "rows": 242,
+      "sha256": "92b84304ee724935c155203c6b8d4a45d2bc16155183fbe3bba2995964765c73"
+    },
+    "features": [
+      "G1"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "raw_silver",
+      "gold"
+    ],
+    "name": "Thiếu trường ở hai cấp",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Count missing fields by layer, language and distinct event-source pairs. Coverage denominator here is confirmed Silver articles",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "dimension": "str",
+      "fatalities": "int",
+      "fatalities_missing_rate": "float",
+      "incident_date": "int",
+      "incident_date_missing_rate": "float",
+      "injuries": "int",
+      "injuries_missing_rate": "float",
+      "language": "NoneType|str",
+      "languages": "NoneType|str",
+      "layer": "str",
+      "location": "int",
+      "location_missing_rate": "float",
+      "records": "int",
+      "source": "NoneType|str",
+      "vehicles": "int",
+      "vehicles_missing_rate": "float"
+    },
+    "pagination": "all",
+    "params": "source|language|all",
+    "question": "Thiếu thông tin gì trong bài và vụ?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ4.G1.json",
+    "semantics": "Đếm thiếu ngày xảy ra, địa điểm dưới cấp quốc gia trống, danh sách xe rỗng, thương vong NULL. Tỷ lệ trên records. Một vụ một lần mỗi nguồn.",
+    "source": "Silver catalog + canonical_dashboard_events + canonical_event_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ4.G2": {
+    "columns": "source, language, pub_date, is_duplicate, accident_label",
+    "dependencies": "fixed manifest + Silver catalog",
+    "expected": {
+      "rows": 579,
+      "sha256": "0937c922d16c5efcb4a500ae5b85bf26fc6304e109a411c8fdea416703677458"
+    },
+    "features": [
+      "G2"
+    ],
+    "input_type": "raw",
+    "inputs": [
+      "raw_silver"
+    ],
+    "name": "Phân bố nhãn",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Exclude duplicates, group separately by source, language, publication month and source × language, count and divide by group size",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "accident": "int",
+      "accident_rate": "float",
+      "articles": "int",
+      "dimension": "str",
+      "language": "NoneType|str",
+      "month": "NoneType|str",
+      "not_accident": "int",
+      "not_accident_rate": "float",
+      "source": "NoneType|str",
+      "uncertain": "int",
+      "uncertain_rate": "float"
+    },
+    "pagination": "all",
+    "params": "source|language|month",
+    "question": "Tỷ lệ từng nhãn lọc thay đổi ra sao?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ4.G2.json",
+    "semantics": "Tỷ lệ tính riêng trong mỗi nhóm sau khử trùng, tháng đăng UTC hoặc unknown.",
+    "source": "Silver catalog",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ4.cross": {
+    "columns": "first_published_at, country, total_fatalities, total_injuries, event_id",
+    "dependencies": "fixed manifest + canonical",
+    "expected": {
+      "rows": 102,
+      "sha256": "889942d77a22e835a070dac7a1a5fc8ed774c82965341f32bf12ec9aef841002"
+    },
+    "features": [
+      "B1",
+      "C1",
+      "E2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số vụ theo tháng đăng đầu, nước và mức thương vong",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "GROUP BY month UTC, country, E2. COUNT DISTINCT event_id",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "country": "str",
+      "events": "int",
+      "month": "str",
+      "severity": "str"
+    },
+    "pagination": "all",
+    "params": "month, all",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ4.cross.json",
+    "semantics": "Tổng mọi ô bằng A1.",
+    "source": "canonical",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ5.F1": {
+    "columns": "source, pub_date, accident_label, is_duplicate, article_key, event_id",
+    "dependencies": "fixed manifest + Silver catalog + canonical_event_articles",
+    "expected": {
+      "rows": 1080,
+      "sha256": "81b69d916ce4a11b4c678be69a75aa9e55d4de05dad16d0b061baa1fa46f82cc"
+    },
+    "features": [
+      "F1"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "raw_silver",
+      "gold"
+    ],
+    "name": "Nguồn đưa tin",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Exclude duplicates, left join article_key, group by source and publication month or source, count labels and distinct event_id",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "accident": "int",
+      "accident_rate": "float",
+      "articles": "int",
+      "events": "int",
+      "month": "str",
+      "source": "str"
+    },
+    "pagination": "all",
+    "params": "source, month",
+    "question": "Nguồn nào đăng nhiều bài tai nạn và bao nhiêu vụ?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ5.F1.json",
+    "semantics": "Mẫu số gồm bài giữ lại của nguồn, kể cả uncertain. Tháng đăng UTC, unknown nếu thiếu, all cho toàn kỳ.",
+    "source": "Silver catalog + canonical_event_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ5.F2": {
+    "columns": "article_key, is_duplicate, language, event_id",
+    "dependencies": "fixed manifest + Silver catalog + Gold canonical_events, canonical_event_articles, canonical_articles",
+    "expected": {
+      "rows": 9,
+      "sha256": "2d2614cad13f2692c694be26d92ff5d3cbbcb20e6fbfa39669ad7e7c9f14d568"
+    },
+    "features": [
+      "F2"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "raw_silver",
+      "gold"
+    ],
+    "name": "Ngôn ngữ bài và vụ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "COUNT articles by language, JOIN links, GROUP BY sorted distinct language sets",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "count": "int",
+      "language": "str",
+      "level": "str",
+      "population": "int",
+      "share": "float"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Các nguồn tin dùng ngôn ngữ nào?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ5.F2.json",
+    "semantics": "Silver bỏ trùng. Mỗi vụ đóng góp đúng một tập ngôn ngữ đã sắp xếp, kể cả unknown.",
+    "source": "Silver catalog + Gold canonical_events, canonical_event_articles, canonical_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ5.F3": {
+    "columns": "article_key, event_id, article_count, source, decision",
+    "dependencies": "fixed manifest + Gold canonical_events, canonical_event_articles, canonical_articles",
+    "expected": {
+      "rows": 6,
+      "sha256": "cccbbb1b88d48e1a876a7325113b49aae5ab0310f86aea7dc0182d39b2048cfd"
+    },
+    "features": [
+      "F3"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Số bài và nguồn trên vụ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "JOIN by article_key, COUNT DISTINCT articles and sources per event, histogram and quantiles",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "actual": "int",
+      "events": "int",
+      "maximum": "int",
+      "mean": "float",
+      "median": "float",
+      "multiple": "int",
+      "p95": "float",
+      "single": "int",
+      "sources": "int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Bao nhiêu vụ được nhiều bài đề cập?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ5.F3.json",
+    "semantics": "Kiểm tra khóa duy nhất, một new_event/vụ và article_count. Phân vị tuyến tính. Thống kê chung lặp trên các ô, actual là số bài từng vụ.",
+    "source": "Gold canonical_events, canonical_event_articles, canonical_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ5.F4": {
+    "columns": "event_id, article_key, published_at, first_published_at, last_published_at, article_count",
+    "dependencies": "fixed manifest + Gold canonical_events, canonical_event_articles, canonical_articles",
+    "expected": {
+      "rows": 11,
+      "sha256": "75374ce6c13c297d91b078f20246b735967b97bb8ae9222f7a159f821903a169"
+    },
+    "features": [
+      "F4"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Khoảng đưa tin",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Validate member times then compute last minus first, quantiles and bins by cohort",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "event_id": "NoneType|str",
+      "events": "NoneType|int",
+      "group": "str",
+      "hours": "NoneType|float",
+      "hours_bin": "NoneType|str",
+      "maximum": "NoneType|float",
+      "mean": "NoneType|float",
+      "median": "NoneType|float",
+      "over_72h": "NoneType|int",
+      "p95": "NoneType|float",
+      "share_4h": "NoneType|float",
+      "share_72h": "NoneType|float",
+      "valid": "NoneType|int"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Các bài cùng vụ cách nhau bao lâu?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ5.F4.json",
+    "semantics": "Đối chiếu min/max thành viên, yêu cầu đủ giờ đăng UTC. Đơn vị giờ. Các tỷ lệ trên số vụ hợp lệ từng nhóm. Phân vị tuyến tính. Độ phủ đầu mục tính trên vụ nhiều bài.",
+    "source": "Gold canonical_events, canonical_event_articles, canonical_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ5.H3": {
+    "columns": "events.*, article_key, source, url, title, published_at, decision, extraction_payload",
+    "dependencies": "fixed manifest + Gold canonical events, articles, event_articles",
+    "expected": {
+      "rows": 1,
+      "sha256": "2ca34b2d5a4bf630271e07576c7d4d981c15b09682bb6aa86099e5bab168d6c4"
+    },
+    "features": [
+      "H3"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "local_schema": {
+      "event": {
+        "aggregation_evidence": "String",
+        "aggregation_version": "String",
+        "anchor_article_key": "String",
+        "anchor_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+        "article_count": "Int64",
+        "city": "String",
+        "country": "String",
+        "country_method": "String",
+        "created_at": "Datetime(time_unit='us', time_zone='UTC')",
+        "district": "String",
+        "event_id": "String",
+        "first_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+        "incident_date": "String",
+        "languages": "String",
+        "last_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+        "location_full": "String",
+        "province": "String",
+        "region": "String",
+        "review_reasons": "String",
+        "road": "String",
+        "time_occurred": "Datetime(time_unit='us', time_zone='UTC')",
+        "total_fatalities": "Int64",
+        "total_injuries": "Int64",
+        "updated_at": "Datetime(time_unit='us', time_zone='UTC')",
+        "vehicles_involved": "String",
+        "ward": "String"
+      },
+      "members": [
+        "article_key, source, title, url, published_at UTC, decision, evidence_json, verified?, review_reasons[]"
+      ]
+    },
+    "name": "Chi tiết sự kiện",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Lookup event_id, join members, validate unique keys and cardinality",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "detail_sha256": "str",
+      "event_id": "str",
+      "members": "int"
+    },
+    "pagination": "all",
+    "params": "28a58372-5605-5f02-acc1-78bb3023d12b",
+    "question": "Có truy vết được tới từng bài không?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ5.H3.json",
+    "semantics": "Đối chiếu mọi số đếm. Chi tiết cục bộ theo article_key, verified NULL là chưa rõ.",
+    "source": "Gold canonical events, articles, event_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ6.H1": {
+    "columns": "article_key, title, description, event_id",
+    "dependencies": "fixed manifest + Gold canonical events, articles, event_articles",
+    "expected": {
+      "rows": 6,
+      "sha256": "eec2fb7d46f50e46984b171fae2ff27d2ac288340857965c6e96cddca20ddfdd"
+    },
+    "features": [
+      "H1"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Tìm từ khóa",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Normalize, substring, semi-join, distinct, page",
+    "order": "ID ASC",
+    "output": {
+      "article_page": "list",
+      "articles": "int",
+      "event_page": "list",
+      "events": "int",
+      "fold": "bool",
+      "limit": "int",
+      "offset": "int",
+      "term": "str"
+    },
+    "pagination": "offset,limit",
+    "params": [
+      {
+        "fold": false,
+        "limit": 10,
+        "offset": 0,
+        "term": "tai nạn"
+      },
+      {
+        "fold": false,
+        "limit": 10,
+        "offset": 0,
+        "term": "TAI NẠN"
+      },
+      {
+        "fold": true,
+        "limit": 10,
+        "offset": 0,
+        "term": "tai nan"
+      },
+      {
+        "fold": false,
+        "limit": 10,
+        "offset": 0,
+        "term": "crash"
+      },
+      {
+        "fold": false,
+        "limit": 10,
+        "offset": 10,
+        "term": "CRASH"
+      },
+      {
+        "fold": false,
+        "limit": 10,
+        "offset": 0,
+        "term": "zzzzzz00000"
+      }
+    ],
+    "question": "Truy vấn song ngữ trả về bao nhiêu bài và vụ?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ6.H1.json",
+    "semantics": "NFC casefold, tùy chọn bỏ dấu và đ → d. Sắp ID tăng rồi lấy offset, limit.",
+    "source": "Gold canonical events, articles, event_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ6.H2": {
+    "columns": "first_published_at, event_id, country, city, vehicles_involved, total_fatalities, total_injuries, article_count, source, language, article_key",
+    "dependencies": "fixed manifest + Gold canonical events, articles, event_articles",
+    "expected": {
+      "rows": 12,
+      "sha256": "622eddd6d3b18d00e3b781adc5e4b101e42e7f2c3e6aa8a50b3c42a3fb5a98f0"
+    },
+    "features": [
+      "H2"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Bộ lọc kết hợp",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "AND, list contains, same-article EXISTS, order, page",
+    "order": "first_published_at DESC, event_id ASC",
+    "output": {
+      "count": "int",
+      "fraction": "float",
+      "ids_sha256": "str",
+      "page": "list",
+      "params": "dict"
+    },
+    "pagination": "offset=0,limit=10",
+    "params": [
+      {},
+      {
+        "country": "United States"
+      },
+      {
+        "city": "Charleroi",
+        "country": "United States"
+      },
+      {
+        "end": "2026-12-01",
+        "start": "2026-11-30"
+      },
+      {
+        "end": "2027-01-01",
+        "start": "2025-01-01"
+      },
+      {
+        "country": "__absent__"
+      },
+      {
+        "total_injuries": null
+      },
+      {
+        "multi": true
+      },
+      {
+        "country": "Vietnam",
+        "language": "vi",
+        "source": "tuoitre"
+      },
+      {
+        "vehicle": "ô tô"
+      },
+      {
+        "fatal_min": 1
+      },
+      {
+        "fatal_min": 1,
+        "language": "en",
+        "start": "2026-01-01"
+      }
+    ],
+    "question": "Điều kiện nào thu hẹp tập sự kiện?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ6.H2.json",
+    "semantics": "[start,end) UTC. NULL tường minh. Ngày đăng đầu giảm, ID tăng, 10 dòng đầu.",
+    "source": "Gold canonical events, articles, event_articles",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ7.G3": {
+    "columns": "is_duplicate, accident_label, review_reasons, article_key, event_id, decision, status",
+    "dependencies": "fixed manifest + Silver catalog, extracted + Gold canonical_events, canonical_event_articles, canonical_articles, canonical_match_reviews",
+    "expected": {
+      "rows": 7,
+      "sha256": "d95e274ad21959848e1f3aae28c7d38e6b0efd222f624fd117abc224a904d229"
+    },
+    "features": [
+      "G3"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "raw_silver",
+      "gold"
+    ],
+    "name": "Tỷ lệ ghép vụ",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Partition eligible keys by decision and pending status, COUNT and divide per stage",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "articles": "int",
+      "group": "str",
+      "population": "int",
+      "share": "float",
+      "stage": "str"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Bao nhiêu bài đã được gắn vào vụ?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ7.G3.json",
+    "semantics": "Mẫu số theo từng bước. Linked = new_event + matched. Pending tách khỏi linked. Extraction đếm bài đủ điều kiện có cờ, không mặc nhiên là pending.",
+    "source": "Silver catalog, extracted + Gold canonical_events, canonical_event_articles, canonical_articles, canonical_match_reviews",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ7.I1": {
+    "columns": "rows, normalized URL, article_key, is_duplicate, accident_label, event_id, pending_reviews",
+    "dependencies": "fixed manifest + Bronze audit 27/12 + Silver và Gold 01/12",
+    "expected": {
+      "rows": 14,
+      "sha256": "9e6875211683a838cbb72522f4e54e63c1ae450886a209fb753ed247321160ef"
+    },
+    "features": [
+      "I1"
+    ],
+    "input_type": "mixed",
+    "inputs": [
+      "bronze_rollup",
+      "raw_silver",
+      "gold"
+    ],
+    "name": "Đối chiếu các lớp",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Union separately labelled counts by snapshot and stage, validate partition of confirmed Silver articles",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "count": "int",
+      "snapshot": "str",
+      "stage": "str"
+    },
+    "pagination": "all",
+    "params": "snapshot, all",
+    "question": "Bao nhiêu bản ghi ở từng bước?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ7.I1.json",
+    "semantics": "Hai phạm vi độc lập. Chỉ đối chiếu từ Silver sang Gold trong cùng bản công bố.",
+    "source": "Bronze audit 27/12 + Silver và Gold 01/12",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ7.I2": {
+    "columns": "domain, normalized URL, captured timestamp, publication timestamp, kind",
+    "dependencies": "fixed manifest + Kiểm kê Bronze Phase 0.1 ngày 27/12/2026",
+    "expected": {
+      "rows": 399,
+      "sha256": "46bcc9c961393d1cce94a14bb86c90e3a7d998d08c7a3b4532dbd3f49de5f889"
+    },
+    "features": [
+      "I2"
+    ],
+    "input_type": "rollup",
+    "inputs": [
+      "bronze_rollup"
+    ],
+    "name": "Tải thu thập",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Roll up capture counts by hour/day/week/month, report distinct URLs by domain and first seen day, valid lag by type",
+    "order": "canonical JSON row multiset",
+    "output": {
+      "count": "int",
+      "key": "str",
+      "median_hours": "NoneType|float",
+      "metric": "str",
+      "p95_hours": "NoneType|float"
+    },
+    "pagination": "all",
+    "params": "hour|day|week|month",
+    "question": "Các đợt thu dồn tải đến mức nào?",
+    "reference_version": "2.0",
+    "required": true,
+    "result": "../results/expected_queries/AQ7.I2.json",
+    "semantics": "Giờ Việt Nam, tuần từ thứ Hai. Đếm lần thu theo kỳ hoạt động, URL duy nhất theo miền, trễ đăng đến thu hợp lệ theo giờ.",
+    "source": "Kiểm kê Bronze Phase 0.1 ngày 27/12/2026",
+    "status": "PARTIAL",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  },
+  "AQ8": {
+    "columns": "events.*, articles.*, links.*",
+    "dependencies": "Locked Gold and A2 aggregate_members",
+    "expected": {
+      "rows": 12,
+      "sha256": "6b54859f4e4b7f3cc8c34e9c0f9ff5a46d2869e96784020b1f0d0afacd357f2c"
+    },
+    "features": [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "C1",
+      "F1",
+      "F3",
+      "H3"
+    ],
+    "input_type": "gold",
+    "inputs": [
+      "gold"
+    ],
+    "name": "Cập nhật hình chiếu Gold",
+    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
+    "operations": "Apply ordered update, compare full state aggregates after each commit",
+    "order": "action sequence",
+    "output": {
+      "action": "str",
+      "articles": "int",
+      "by_date": "str",
+      "by_first_publication": "str",
+      "by_location": "str",
+      "by_source": "str",
+      "coverage_any": "float",
+      "details": "str",
+      "events": "int",
+      "known_any": "int",
+      "members": "int",
+      "membership": "str",
+      "projection": "str",
+      "total_fatalities": "int",
+      "total_fatalities_coverage": "float",
+      "total_fatalities_known": "int",
+      "total_injuries": "int",
+      "total_injuries_coverage": "float",
+      "total_injuries_known": "int"
+    },
+    "pagination": "all",
+    "params": {
+      "actions": [
+        "insert_event",
+        "add_article",
+        "correct_casualties",
+        "correct_location",
+        "correct_occurrence",
+        "merge",
+        "split",
+        "remove_article",
+        "delete_event",
+        "late_arrival",
+        "replay",
+        "promote_canonical"
+      ],
+      "version": "2.0"
+    },
+    "reference_version": "2.0",
+    "required": true,
+    "result": "expected_queries/AQ8.json",
+    "semantics": "Latest known field with A2 conflict rules, one serving projection, replay must be idempotent.",
+    "source": "Isolated Gold serving copy + controlled write fixture",
+    "status": "READY",
+    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
+  }
+}

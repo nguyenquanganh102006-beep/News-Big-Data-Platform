@@ -1,0 +1,6 @@
+services:
+  mongo:
+    cpus: 4
+    mem_limit: 3072m
+    memswap_limit: 3072m
+    command: [mongod, --bind_ip_all, --wiredTigerCacheSizeGB, "1"]

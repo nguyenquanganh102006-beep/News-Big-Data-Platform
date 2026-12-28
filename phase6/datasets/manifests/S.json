@@ -1,0 +1,137 @@
+{
+  "bronze": {
+    "checksum": "09c63642ff7da1ec8175a55b63ab4324c8c8498e2ff782450032293285ad66b4",
+    "id": "phase_0_1_20261227_112455_UTC+7",
+    "mode": "independent_preaggregated",
+    "same_cohort": false
+  },
+  "bytes": 27928369,
+  "checksum": "86329985d1f040317315fbc4b4b514e23071715b108d7c22df1e162e5acecada",
+  "distribution": {
+    "article_count": {
+      "1": 1467,
+      "2": 24,
+      "3": 3,
+      "4": 1,
+      "5": 1
+    },
+    "article_language": {
+      "en": 2501,
+      "vi": 727
+    },
+    "country": {
+      "Australia": 6,
+      "Canada": 5,
+      "Egypt": 1,
+      "India": 36,
+      "Ireland": 1,
+      "Ukraine": 1,
+      "United Kingdom": 19,
+      "United States": 1118,
+      "Vietnam": 308,
+      "Zimbabwe": 1
+    },
+    "event_language": {
+      "en": 1188,
+      "vi": 308
+    },
+    "first_publication_month": {
+      "2022-05": 1,
+      "2025-11": 11,
+      "2025-12": 12,
+      "2026-01": 41,
+      "2026-02": 43,
+      "2026-03": 45,
+      "2026-04": 62,
+      "2026-05": 58,
+      "2026-06": 83,
+      "2026-07": 132,
+      "2026-08": 169,
+      "2026-09": 206,
+      "2026-10": 206,
+      "2026-11": 414,
+      "2026-12": 13
+    },
+    "missing": {
+      "city": 624,
+      "country": 0,
+      "incident_date": 1287,
+      "total_fatalities": 965,
+      "total_injuries": 1143
+    },
+    "multi_article": 29,
+    "silver_labels": {
+      "accident": 3321,
+      "not_accident": 78912,
+      "uncertain": 155873
+    },
+    "source_count": 137,
+    "top_sources": {
+      "6abc.com": 272,
+      "abc13.com": 283,
+      "abc7.com": 223,
+      "baoxaydung": 187,
+      "cbsnews.com": 1038,
+      "dantri": 252,
+      "denverpost.com": 52,
+      "fox13news.com": 52,
+      "tienphong": 74,
+      "vietnamnet_vn": 59
+    }
+  },
+  "files": {
+    "articles": {
+      "bytes": 6106191,
+      "sha256": "1ec99e71db7d0768586aa287d3fc7eb93b801c498f45fead557ed14b82175308"
+    },
+    "catalog": {
+      "bytes": 19233676,
+      "sha256": "6fd9686fc51fa823845402037041a7312b8a15f11fbce316e17c01dca09f69f1"
+    },
+    "events": {
+      "bytes": 564882,
+      "sha256": "97a12b8166f2108e7eecf3e33a887988a32fc4d6cfc8650df366cdcd0dfee544"
+    },
+    "extracted": {
+      "bytes": 1584336,
+      "sha256": "c55c7c533d53b581cf7659d80a10ae2e487d694279da127761282318408a1a45"
+    },
+    "links": {
+      "bytes": 327237,
+      "sha256": "977e55a5803cd31262bac38f44449fb5993413880e72927943396d471544c1b3"
+    },
+    "reviews": {
+      "bytes": 112047,
+      "sha256": "3e79a2fe7254d3e70f72b49c27ef24bb863a6a7f851521c84d5343cac18a4f53"
+    }
+  },
+  "gold_time_span_utc": [
+    "2022-05-31T03:27:50+00:00",
+    "2026-12-01T09:25:27+00:00"
+  ],
+  "id": "analytics-2.0-S-20261201_101702_b5297a0d",
+  "production_allowed": false,
+  "random_seed": null,
+  "reference_version": "2.0",
+  "rows": {
+    "articles": 3228,
+    "catalog": 238106,
+    "events": 1496,
+    "extracted": 3321,
+    "links": 1533,
+    "reviews": 1695
+  },
+  "silver_background": "published",
+  "size": "S",
+  "source": "20261201_101702_b5297a0d",
+  "source_checksum": "ae1395a6cdd15922462c0ddcd54a7702bd982179d19a9270bb75ca37fdb30e01",
+  "storage": "pyarrow 25.0.1, Parquet 2.6 Snappy",
+  "synthetic": false,
+  "synthetic_event_fraction": 0,
+  "updates": {
+    "initial_revision": 0,
+    "reference_version": "2.0",
+    "workload": "AQ8"
+  },
+  "watermark": "2026-12-01T10:17:29.756800+00:00"
+}

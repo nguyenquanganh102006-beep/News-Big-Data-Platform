@@ -1,5 +1,7 @@
 # Phase 6.1 · Thiết kế truy vấn phân tích
 
+> Lưu bản 1 để đối chiếu. Từ Phase 6.2 dùng [chuẩn 2.0](phase6_reference_v2.md) cho so sánh kỳ, cập nhật và phân loại đầu vào.
+
 [Đánh giá 28 chức năng](phase6_0_feasibility_report.md) · [Catalog máy đọc được](../phase6/config/queries.json) · [Kết quả chuẩn](../phase6/results/expected_queries/checksums.json) · [Chạy lại](../phase6/README.md)
 
 ## Hợp đồng truy vấn

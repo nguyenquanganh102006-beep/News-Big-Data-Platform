@@ -1,5 +1,7 @@
 # Phase 6.0 · Phân tích nào dùng được trên dữ liệu hiện tại?
 
+> Lưu bản 1 để đối chiếu. Từ Phase 6.2 dùng [chuẩn 2.0](../docs/phase6_reference_v2.md) cho so sánh kỳ, cập nhật và phân loại đầu vào.
+
 **28 chức năng gồm 11 READY và 17 PARTIAL.** Dùng được ngay số vụ đã ghép, truy vết tin và theo dõi chất lượng. Với thương vong và địa lý, cần hiển thị độ phủ cạnh kết quả. Đã loại B3 vì thiếu giờ xảy ra chuẩn hóa và C7 vì thiếu tọa độ hiện trường đã xác minh. Đây là kiểm chứng dữ liệu bằng Python và Polars. Chưa đo hoặc chọn engine.
 
 ## Phạm vi và kiểm kê

@@ -1,0 +1,8 @@
+services:
+  client:
+    cpus: 6
+    mem_limit: 4096m
+    memswap_limit: 4096m
+    environment:
+      POLARS_MAX_THREADS: "6"
+      PHASE6_DUCK_MEMORY: "1792MiB"
