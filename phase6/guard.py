@@ -18,7 +18,7 @@ def protect():
         os.environ[key] = "1"
 
 
-def check(*, large_dataset=False):
+def check(*, large_dataset=False, benchmark=False):
     marker = Path("data_artifacts/phase5_chain/progress.md")
     stage = marker.read_text(encoding="utf8").splitlines()[2] if marker.exists() else "unknown"
     start, io = time.monotonic(), _disk()
@@ -34,7 +34,7 @@ def check(*, large_dataset=False):
     reasons = []
     if free_cpu<4:
         reasons.append(f"CPU free {free_cpu:.1f} < 4")
-    if mem<4:
+    if not benchmark and mem<4:
         reasons.append(f"RAM free {mem:.2f} GiB < 4 GiB")
     if disk>40:
         reasons.append(f"disk {disk:.1f} MiB/s > 40 MiB/s")

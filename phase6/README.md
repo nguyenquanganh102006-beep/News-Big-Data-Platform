@@ -46,7 +46,9 @@ $id = "analytics-v3-four-example"
 
 Theo dõi [chi tiết Phase 6](../docs/phase6_progress.md) hoặc [tiến độ chung](../docs/benchmark_progress.md). Khi cần mở lại trình theo dõi, chạy `python scripts/benchmark_progress.py --watch` từ thư mục gốc. Hai file cập nhật mỗi 30 giây khi dữ liệu thay đổi. Tệp `data_artifacts/phase6_chain/progress.md` ghi trạng thái điều phối, log từng bước ở cùng thư mục.
 
-Riêng quá trình tạo L sau khi Phase 5 hoàn tất được phép có RSS tới 2 GiB ở điểm kiểm tra. Tác vụ nhẹ vẫn giới hạn 1 GiB. Giữ dự phòng 6 GiB RAM trước khi khởi chạy và 4 GiB khi đang tạo dữ liệu. Hạn mức stack benchmark giữ nguyên 8 CPU và 5 GiB.
+Riêng quá trình tạo L sau khi Phase 5 hoàn tất được phép có RSS tới 2 GiB ở điểm kiểm tra. Tác vụ nhẹ vẫn giới hạn 1 GiB. Chuẩn bị dữ liệu cần 4 GiB RAM trống. Các lượt đo vẫn ghi RAM khả dụng nhưng không chờ theo ngưỡng này. Docker cần tổng dung lượng tối thiểu 6 GiB và hạn mức stack benchmark giữ nguyên 8 CPU và 5 GiB.
+
+Phiên `analytics-v3-02` bỏ ngưỡng RAM trống trước lượt chính thức thứ 11. Tệp `official-lock.json` giữ cấu hình của 10 lượt đầu. `official-no-reserve.json` khóa cấu hình tiếp theo. `host-policy.json` lưu dấu kiểm tra hai khóa và 10 kết quả đã đạt. Việc xếp hạng kiểm tra từng lượt theo đúng khóa, cùng phần cứng và cùng ma trận. Khi so sánh thời gian thực tế cần lưu ý sự khác biệt về thời gian chờ giữa các lượt.
 
 Bộ điều phối kiểm tra mỗi 30 giây, chỉ chuyển bước khi đúng phiên Phase 5 ghi Completed, tiến trình Phase 5 đã thoát, Docker trống và đủ tài nguyên. Tạo rồi kiểm tra lần lượt S, M, L trong tiến trình riêng, kiểm tra adapter cục bộ, chuẩn bị image, chạy correctness, pilot, dự báo và báo cáo. Khi đã có lock.json thì bỏ qua chuẩn bị image. Lỗi thực nghiệm giữ nguyên bằng chứng và dừng để kiểm tra. Tạo tệp `data_artifacts/phase6_chain/STOP` để dừng ở ranh giới bước kế tiếp. Bỏ tệp STOP trước khi tiếp tục. Bộ điều phối không chạy official, stress hay ranking.
 

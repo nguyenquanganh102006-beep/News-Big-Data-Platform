@@ -23,8 +23,9 @@ def main():
         raise SystemExit("Use the guarded launcher")
     folder=session(args.session)
     path=folder/"lock.json"
-    if args.stage in ("official","stress") and (folder/"official-lock.json").exists():
-        path=folder/"official-lock.json"
+    if args.stage in ("official","stress"):
+        from .resume import official_path
+        path=official_path(folder)
     settings=json.loads(path.read_bytes())
     cell=next(c for c in cells(args.stage,args.engine) if c["cell"]==args.cell)
     if args.rep not in {str(i) for i in range(1,cell["repetitions"]+1)}:

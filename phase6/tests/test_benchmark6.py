@@ -12,6 +12,28 @@ from phase6.v2.calendar import compare
 
 
 class Benchmark(unittest.TestCase):
+    def test_preserve_prior_official_measurements(self):
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            original=dict(hardware={"cpu":8},approval="matrix",config={"AN0":"before"})
+            changed=dict(original,config={"AN0":"after"})
+            key="official-AN0-00-1"
+            row={"run_key":key,"status":"PASS"}
+            resume.atomic(folder/"official-lock.json",original)
+            self.assertEqual(resume.official_path(folder).name,"official-lock.json")
+            resume.atomic(folder/key/"passed.json",row)
+            resume.atomic(folder/"official-no-reserve.json",changed)
+            saved={key:resume.fingerprint(row)}
+            resume.atomic(folder/"host-policy.json",dict(before=resume.fingerprint(original),
+                after=resume.fingerprint(changed),checkpoints=saved))
+            self.assertEqual(resume.official_path(folder).name,"official-no-reserve.json")
+            self.assertEqual(resume.official_history(folder,original),(changed,saved))
+            with self.assertRaises(ValueError):
+                resume.official_history(folder,dict(original,approval="different"))
+            resume.atomic(folder/key/"passed.json",dict(row,status="FAIL"))
+            with self.assertRaises(ValueError):
+                resume.official_history(folder,original)
+
     def test_scope_change_is_narrow(self):
         from phase6.benchmark import pilot
         from phase6.benchmark.launch import approval

@@ -38,11 +38,8 @@ def guard(stage,marker=PHASE5):
         args=p.info.get("cmdline") or []
         if any(a in ("phase5.chain","phase5.launch","phase5.run_benchmark") for a in args):
             raise SystemExit("Phase 5 still active")
-    check()
-    available=psutil.virtual_memory().available/2**30
+    check(benchmark=stage in CONFIG["rounds"])
     free=shutil.disk_usage(".").free/2**30
-    if available<6:
-        raise SystemExit(f"WAITING_FOR_EXECUTION: RAM free {available:.2f} GiB < 6 GiB")
     if free<CONFIG["estimate"]["disk_gib"]:
         raise SystemExit(f"WAITING_FOR_EXECUTION: disk free {free:.1f} GiB < {CONFIG['estimate']['disk_gib']} GiB")
 
@@ -317,6 +314,10 @@ def main():
                 if config["hardware"]!=original["hardware"]:
                     raise ValueError("Hardware changed since pilot")
                 path=folder/"official-lock.json"
+            if (folder/"official-no-reserve.json").exists():
+                from .resume import official_history,official_path
+                official_history(folder,json.loads(path.read_bytes()))
+                path=official_path(folder)
         if path.exists():
             config["git"]=json.loads(path.read_bytes())["git"]
         lock(folder,config,filename=path.name)

@@ -137,6 +137,9 @@ def rank(folder):
         lock=json.loads((folder/"official-lock.json").read_bytes())
         if lock["hardware"]!=pilot_lock["hardware"]:
             raise ValueError("Hardware changed since pilot")
+    from .resume import official_history
+    previous=lock
+    lock,prior_keys=official_history(folder,previous)
     if (approval()!=lock["approval"] or
             json.loads((folder/"approved.json").read_bytes())["pilot"]!=evidence(folder)[0] or
             json.loads((folder/"approved.json").read_bytes())["approval"]!=lock["approval"]):
@@ -170,7 +173,8 @@ def rank(folder):
                     if key not in runs or runs[key]["rep"]!=rep:
                         raise ValueError("Missing successful run "+key)
                     row=runs[key]
-                    validate(row,cell,lock if stage=="official" else pilot_lock)
+                    measured=previous if key in prior_keys else lock
+                    validate(row,cell,measured if stage=="official" else pilot_lock)
                     signature=(row["dataset_id"],row["dataset_checksum"])
                     if not all(signature) or datasets.setdefault(row["size"],signature)!=signature:
                         raise ValueError("Incompatible dataset")

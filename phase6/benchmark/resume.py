@@ -34,6 +34,31 @@ def lock(folder,settings,*,filename="lock.json"):
         atomic(path,settings)
 
 
+def official_path(folder):
+    """A host-only policy change keeps the original lock and raw checkpoints."""
+    for name in ("official-no-reserve.json","official-lock.json","lock.json"):
+        if (folder/name).is_file():
+            return folder/name
+    raise FileNotFoundError(folder/"lock.json")
+
+
+def official_history(folder, original):
+    path=folder/"official-no-reserve.json"
+    if not path.is_file():
+        return original, {}
+    current=json.loads(path.read_bytes())
+    history=json.loads((folder/"host-policy.json").read_bytes())
+    if (history["before"]!=fingerprint(original) or history["after"]!=fingerprint(current)
+            or any(original[k]!=current[k] for k in ("hardware","approval"))
+            or set(original["config"])!=set(current["config"])):
+        raise ValueError("Incompatible host policy transition")
+    for key,digest in history["checkpoints"].items():
+        if not re.fullmatch(r"official-AN\d+-\d+-\d+",key) or fingerprint(
+                json.loads((folder/key/"passed.json").read_bytes()))!=digest:
+            raise ValueError("Original official checkpoint changed")
+    return current,history["checkpoints"]
+
+
 def done(folder,key):
     path=folder/key/"passed.json"
     if path.exists():
