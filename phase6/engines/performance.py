@@ -158,9 +158,9 @@ def _pipeline(fetch):
                 linked=count("links"),pending=count("reviews"),events=count("events"))
 
 
-def query(engine,snap,qid,params):
+def query(engine,snap,qid,params,*,runner=run):
     def fetch(plan):
-        return run(engine,snap,plan)
+        return runner(engine,snap,plan)
 
     if qid=="AQ6.H2":
         return _h2(fetch,params if isinstance(params,list) else [params])

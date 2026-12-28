@@ -225,17 +225,17 @@ def consistency(db, analytics, keys):
         for event_id in sorted(affected_events)[:20]:
             detail, _ = http(analytics + "/analytics/Q8", {"event_id": event_id})
             mongo_members = sorted(db.links.distinct("_id", {"event_id": event_id}))
-            duck_members = sorted(row["article_key"] for item in detail["result"] for row in item["members"])
+            api_members = sorted(row["article_key"] for item in detail["result"] for row in item["members"])
             same_revision &= detail["revision"] == before
             memberships[event_id] = {
-                "mongo_members": len(mongo_members), "duckdb_members": len(duck_members),
-                "equal": mongo_members == duck_members,
+                "mongo_members": len(mongo_members), "analytics_members": len(api_members),
+                "equal": mongo_members == api_members,
             }
         after = mongo_head(db)
         if same_revision and before == after:
             observed = {key: overview["result"][0][key] for key in counts}
             return {
-                "revision": after, "mongo": counts, "duckdb": observed,
+                "revision": after, "mongo": counts, "analytics": observed,
                 "expected_catalog_keys": len(keys), "seen_catalog_keys": catalog,
                 "affected_event_count": len(affected_events), "checked_memberships": memberships,
                 "equal": counts == observed and len(keys) == catalog
@@ -243,23 +243,18 @@ def consistency(db, analytics, keys):
                 "verification_query_ms": elapsed,
             }
         time.sleep(0.5)
-    raise RuntimeError("MongoDB and DuckDB did not offer a common stable revision")
+    raise RuntimeError("MongoDB and Analytics did not offer a common stable revision")
 
 
 def storage_usage(url, db, hdfs_root, compose):
     request = urlencode({"op": "GETCONTENTSUMMARY", "user.name": "root"})
     metadata, _ = http(url.rstrip("/") + "/webhdfs/v1" + hdfs_root + "?" + request)
     stats = db.command("dbStats")
-    duckdb_bytes = command([*compose, "exec", "-T", "analytics", "python", "-c",
-        "from pathlib import Path; import os; p = Path(os.environ['PHASE7_ANALYTICS_PATH']); "
-        "print(sum(f.stat().st_size for f in p.parent.glob(p.name+'*') if f.is_file()))",
-    ], timeout=20)
     return {
         "hdfs_content_summary": metadata["ContentSummary"],
         "mongo_data_bytes": stats["dataSize"],
         "mongo_storage_bytes": stats["storageSize"],
         "mongo_index_bytes": stats["indexSize"],
-        "duckdb_file_bytes": int(duckdb_bytes.strip()),
     }
 
 
@@ -302,7 +297,7 @@ def measure(args):
             before = mongo_head(db)
             report["before_revision"] = before
             health, _ = http(args.analytics + "/health")
-            if health["revision"] != before or health["revision_gap"]:
+            if health["revision"] != before:
                 raise RuntimeError("Benchmark requires a synchronized starting snapshot")
             baseline_queue = ready_messages(compose)
             if baseline_queue["ready"] or baseline_queue["unacked"]:
@@ -322,7 +317,7 @@ def measure(args):
             report["consistency"] = consistency(db, args.analytics, set(recorded.values()))
             report["status"] = "passed" if report["consistency"]["equal"] else "failed"
             if report["status"] != "passed":
-                raise RuntimeError("Live analytical projection disagrees with MongoDB")
+                raise RuntimeError("Analytics API disagrees with MongoDB")
     except Exception as error:
         report["status"] = "failed"
         report["error"] = f"{type(error).__name__}: {error}"
@@ -450,7 +445,7 @@ def _measure_fixture(pool, compose, db, cursor, fixture, run_id, args, report):
                               "first_commit_seconds": (min(after_restart) - restarted).total_seconds()
                               if after_restart else None, "missing_messages": len(pending)}
     if last_queue_empty is None:
-        raise TimeoutError("Fixture commits, projection visibility or backlog did not finish")
+        raise TimeoutError("Fixture commits, API visibility or backlog did not finish")
     report["backlog"] = {"empty_observed_at": last_queue_empty.isoformat(),
                          "submission_to_empty_seconds": (last_queue_empty - started).total_seconds()}
     return expected

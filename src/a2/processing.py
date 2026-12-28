@@ -1,4 +1,4 @@
-"""Shared deterministic Bronze normalization -> dedup -> filter -> extraction."""
+"""Shared A2 classification and extraction. Callers choose when to apply L1."""
 import hashlib
 import json
 from pathlib import Path
@@ -91,16 +91,20 @@ def prepare(frame, directory, annotations=None, enrich=True):
     return catalog, paths
 
 
-def process_rows(tagged, directory, annotations, enrich, cached):
-    results, vne_new = [], []
-    for row in tagged.iter_rows(named=True):
+FILTER_OUTPUT = [name for name in OUTPUT if name not in EXTRACT_SCHEMA]
+
+
+def classify_rows(frame, directory, annotations, enrich, cached):
+    """Only classify and enrich. Cached features must come from the current version."""
+    results = []
+    for row in frame.iter_rows(named=True):
         # Establish optional payload fields before both fresh processing and
         # cache restoration, including their insertion order in the schema.
         row.setdefault('body_fetch_status', None)
         row.setdefault('body_fetch_url', None)
         old = cached.get(row["article_key"])
-        if old and old["input_fingerprint"] == row["input_fingerprint"] and old["is_duplicate"] == row["is_duplicate"]:
-            row.update({name: old.get(name) for name in OUTPUT})
+        if old and old["input_fingerprint"] == row["input_fingerprint"] and old.get("accident_label"):
+            row.update({name: old.get(name) for name in FILTER_OUTPUT})
         else:
             decision = measured("filtering", classify_article, row["title"], row.get("description"), row.get("content"),
                                          language=source_language(row['source']), link=row.get('link'))
@@ -127,13 +131,26 @@ def process_rows(tagged, directory, annotations, enrich, cached):
                                filter_evidence=decision.evidence, filter_version=decision.version)
                 if row.get("body_fetch_status") in ("video_without_body", "cached_video_without_body"):
                     row.update(accident_label="skipped_video", filter_reason="video_without_body")
-            if row["accident_label"] == "accident":
-                row = measured("extraction", extract_frame, pl.DataFrame([row], infer_schema_length=None)).row(0, named=True)
-                if row["source"] == "vnexpress":
-                    vne_new.append(len(results))
-            else:
-                for name, dtype in EXTRACT_SCHEMA.items():
-                    row[name] = [] if dtype.base_type() == pl.List else None
+        results.append(row)
+    return pl.DataFrame(results, infer_schema_length=None)
+
+
+def extract_rows(classified, enrich, cached):
+    """Restore valid Silver evidence or extract it after the caller's L1 stage."""
+    results, vne_new = [], []
+    for row in classified.iter_rows(named=True):
+        old = cached.get(row["article_key"])
+        if row["accident_label"] != "accident":
+            for name, dtype in EXTRACT_SCHEMA.items():
+                row[name] = [] if dtype.base_type() == pl.List else None
+        elif (old and old["input_fingerprint"] == row["input_fingerprint"]
+              and old.get("accident_label") == "accident" and old.get("evidence_json")
+              and EXTRACT_SCHEMA.keys() <= old.keys()):
+            row.update({name: old[name] for name in EXTRACT_SCHEMA})
+        else:
+            row = measured("extraction", extract_frame, pl.DataFrame([row], infer_schema_length=None)).row(0, named=True)
+            if row["source"] == "vnexpress":
+                vne_new.append(len(results))
         results.append(row)
     if enrich and vne_new:
         incoming = pl.DataFrame([results[index] for index in vne_new], infer_schema_length=None)
@@ -148,3 +165,13 @@ def process_rows(tagged, directory, annotations, enrich, cached):
         ARTICLE_LANGUAGES
     ).alias('language'))
     return catalog
+
+
+
+def process_rows(tagged, directory, annotations, enrich, cached):
+    """Legacy A2 and Streaming keep the direct filter -> extraction path."""
+    if cached:
+        cached = {key: cached[key] for key, duplicate in tagged.select("article_key", "is_duplicate").iter_rows()
+                  if key in cached and cached[key]["is_duplicate"] == duplicate}
+    classified = classify_rows(tagged, directory, annotations, enrich, cached)
+    return extract_rows(classified, enrich, cached)

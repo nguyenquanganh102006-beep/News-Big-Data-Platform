@@ -1,5 +1,6 @@
 """Read every analytical capability on a stable integration stack with at least one event."""
 import argparse
+import os
 import json
 from pathlib import Path
 from urllib.parse import urlencode
@@ -12,7 +13,7 @@ from phase7.system_benchmark import http, mongo_head
 
 def verify():
     with MongoClient(MONGO, serverSelectionTimeoutMS=5000) as client:
-        db = client.phase7_gold
+        db = client[os.environ.get("PHASE7_MONGO_DB", "phase7_gold")]
         before = mongo_head(db)
         event = db.events.find_one({}, {"_id": 1})
         if not event:
@@ -24,7 +25,7 @@ def verify():
             suffix = "?" + urlencode(params[code]) if code in params else ""
             payload, ms = http(API + CAPABILITY_PATH + code + suffix)
             if payload.get("revision") != (None if code == "I2" else before):
-                raise RuntimeError(f"Unexpected projection revision for {code}")
+                raise RuntimeError(f"Unexpected Gold revision for {code}")
             if payload.get("capability") != code or "result" not in payload:
                 raise RuntimeError(f"Unexpected payload for {code}")
             results[code] = {"ms": round(ms, 3), "status": payload["reference_status"]}

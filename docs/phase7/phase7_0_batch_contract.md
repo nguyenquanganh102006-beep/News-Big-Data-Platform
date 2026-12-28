@@ -2,12 +2,12 @@
 
 ## Nguồn, phạm vi và thứ tự
 
-Python + Polars dùng `src/a2/windows.py::batch_changes` và `silver_rows`, `src/preprocessors/history_dedup.py::history_duplicates`, `src/a2/processing.py::process_rows` và `src/a2/gold.py::apply_gold`. Kết quả Phase 2 tại [báo cáo](../benchmark/phase_2/v2/report.md). Chuyển truy xuất local sang manifest HDFS và repository MongoDB qua adapter. Giữ nguyên filter/extractor, L1 và L2.
+Python + Polars dùng `phase7/batch.py::process_window` để gọi `classify_rows`, `history_duplicates` rồi `extract_rows`. Hợp đồng `phase7-batch-v4` tham gia chữ ký checkpoint của scheduler. Lần đối soát kế tiếp đánh giá lại các chữ ký v3 đã cũ. Giữ nguyên thuật toán phân loại, trích xuất, L1 và L2. Xem [kết quả Phase 2](../benchmark/phase_2/v2/report.md).
 
 - Incremental chạy khi có bài cần xử lý, mỗi 24 giờ. L2 xét 72 giờ theo UTC publication time, phạm vi ghi là partition hoặc window cần đối soát. Late dirty day ngoài 72 giờ được backfill riêng, có thêm ngày context đọc-only cho L1 khi cần. Bài accident sau late input trong 72 giờ có thể được đánh dấu revisit. Kiểm tra `windows.batch_changes`, `BATCH_HOURS` và `BATCH_SECONDS`.
 - Nguồn là journal/manifest Bronze đã commit cùng revision Gold đầu vào. Chỉ tái sử dụng Silver Streaming tương ứng article_key, input_fingerprint và processing_version. Chọn body theo observed_at và xử lý lại khi bằng chứng không còn khớp.
 - Full rebuild xử lý toàn bộ manifest trong namespace riêng, sắp xếp cho phép kết quả quyết định ổn định và so sánh checksum/tổng số với oracle. Chuyển manifest active bằng CAS sau verify. Dữ liệu phát sinh sau snapshot cần catch-up trước cutover. OPEN DECISION ngưỡng downtime và cơ chế cutover thực tế.
-- Dòng đi qua L1 trước filter/extract cần chạy mới. L1 có thể thấy body lấy từ Silver cache hợp lệ, nên thứ tự stage nghiệp vụ và thứ tự thu được bằng chứng body cần phân biệt. Giữ liên kết duplicate đã xác minh nếu canonical cũ nằm ngoài context và cả hai phiên bản còn hợp lệ. Sau extract, lọc accident không duplicate, dùng L2 rộng 72 giờ, reconcile/revisit và cập nhật aggregation.
+- Chuẩn hóa → lọc tai nạn → L1 → trích xuất → Silver Batch → L2 → tổng hợp và commit MongoDB. L1 chỉ so sánh bài accident, gồm cả ngữ cảnh 24 giờ trước cửa sổ. Các nhãn khác vẫn còn trong Silver và không giữ liên kết trùng cũ. Chỉ tái sử dụng bằng chứng Silver khi fingerprint và phiên bản xử lý hợp lệ. Bài trùng giữ lineage, không tạo sự kiện riêng. L2 Batch 72 giờ độc lập với lịch 24 giờ. Streaming không chạy L1 và giữ L2 4 giờ.
 
 ## Publish và hồi phục
 

@@ -3,7 +3,6 @@ from hashlib import sha256
 from datetime import datetime
 from pathlib import Path
 
-import duckdb
 import polars as pl
 
 RUN = "20261201_101702_b5297a0d"
@@ -31,6 +30,7 @@ def checksum(path):
 
 
 def read():
+    import duckdb
     meta = json.loads(STAMP.read_text(encoding="utf8"))
     files = {str(f.as_posix()): checksum(f) for f in
              (GOLD, SILVER/"catalog.parquet", SILVER/"extracted.parquet")}

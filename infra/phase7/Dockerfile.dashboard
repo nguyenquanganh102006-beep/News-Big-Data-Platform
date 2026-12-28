@@ -1,2 +1,3 @@
-FROM a2phase7-apps:latest
+ARG PHASE7_APPS_IMAGE=a2phase7-apps:latest
+FROM ${PHASE7_APPS_IMAGE}
 RUN --mount=type=cache,target=/root/.cache/pip pip install "streamlit>=1.50,<2"

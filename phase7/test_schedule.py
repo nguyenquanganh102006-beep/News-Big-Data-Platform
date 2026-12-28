@@ -84,6 +84,13 @@ class SchedulerTests(TestCase):
         self.assertEqual(tick(self.store, self.storage, self.now)["status"], "unchanged")
         self.run_window.assert_not_called()
 
+    def test_old_batch_contract_makes_unchanged_bronze_dirty(self):
+        with patch("phase7.schedule.BATCH_CONTRACT", "phase7-batch-v3"):
+            tick(self.store, self.storage, self.now)
+        self.run_window.reset_mock()
+        self.assertEqual(tick(self.store, self.storage, self.now + timedelta(days=1))["status"], "committed")
+        self.run_window.assert_called_once()
+
     def test_backfill_uses_daily_partitions_and_never_moves_live_clock(self):
         self.days["2026-12-13"] = [("earlier", {"sha256": "x"})]
         start, end = date(2026, 12, 12), date(2026, 12, 15)

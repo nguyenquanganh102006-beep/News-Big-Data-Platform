@@ -85,12 +85,14 @@ def main():
     client = AnalyticsClient(os.getenv("PHASE7_ANALYTICS_URL", "http://127.0.0.1:18084"))
     try:
         health = client.get("/health")
-    except (HTTPError, URLError, TimeoutError):
-        st.warning("Bản chiếu phân tích chưa sẵn sàng.")
+    except HTTPError as exc:
+        st.error("Không thể đọc MongoDB Gold. Kiểm tra kết nối MongoDB và replica set."
+                 if exc.code == 503 else f"Analytics API trả về HTTP {exc.code}.")
         return
-    st.caption(f"Phiên bản dữ liệu {health['revision']} · cập nhật {health['last_success']}")
-    if health.get("revision_gap", 0):
-        st.warning(f"Bản chiếu chậm {health['revision_gap']} phiên bản so với MongoDB.")
+    except (URLError, TimeoutError):
+        st.error("Không kết nối được Analytics API. Kiểm tra địa chỉ và trạng thái dịch vụ.")
+        return
+    st.caption(f"MongoDB Gold · Revision {health['revision']}")
     params = {}
     if selected == REPORTS:
         code = st.selectbox("Chỉ số", list(CAPABILITIES), format_func=lambda c: f"{c} · {CAPABILITIES[c]}")
@@ -104,7 +106,11 @@ def main():
         try:
             result = client.get(path, **params)
         except HTTPError as exc:
-            st.warning(f"{path} · API trả về HTTP {exc.code}")
+            if exc.code == 503:
+                source = "HDFS Bronze" if path in ("/analytics/crawl", CAPABILITY_PATH + "I2") else "MongoDB Gold"
+                st.error(f"{path} · Không thể truy vấn {source}.")
+            else:
+                st.warning(f"{path} · API trả về HTTP {exc.code}")
             continue
         except (URLError, TimeoutError):
             st.warning(f"{path} · Không kết nối được API.")

@@ -1,4 +1,4 @@
-"""Read-only MongoDB Gold detail API. Analytics remain on DuckDB."""
+"""Read-only MongoDB Gold detail API with revision-pinned pagination."""
 import argparse
 import base64
 from datetime import date, datetime, timezone
@@ -199,7 +199,7 @@ def response(db, target):
         return error.status, json.dumps(error.body).encode()
     except Exception:
         # Driver exceptions can contain connection details. Do not echo them.
-        return 503, b'{"error":"Gold detail service unavailable"}'
+        return 503, b'{"error":"MongoDB Gold unavailable"}'
 
 
 def serve(db, address):

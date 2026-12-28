@@ -247,7 +247,7 @@ def run(args, config, mode, base, fresh, cutoff):
     name = "sweep77_" + uuid4().hex[:16]
     root = "/" + name
     settings = dict(config.overrides(), PHASE7_MONGO_DB=name, PHASE7_HDFS_ROOT=root,
-                    PHASE7_ANALYTICS_PATH=f"/a2/{name}.duckdb", PHASE77_SLOTS="4",
+                    PHASE77_SLOTS="4",
                     PHASE77_STREAM_CPU="2", PHASE77_STREAM_MEMORY="1280m", PHASE7_ENRICH="0",
                     PHASE7_APPS_IMAGE=os.environ.get("PHASE7_APPS_IMAGE", "a2phase7-apps"))
     os.environ.update(settings)

@@ -231,11 +231,7 @@ services:
     depends_on:
       gold-init:
         condition: service_completed_successfully
-    environment:
-      <<: *app-env
-      PHASE7_GOLD_DB: ${PHASE7_MONGO_DB:-phase7_gold}
-      PHASE7_ANALYTICS_PATH: ${PHASE7_ANALYTICS_PATH:-/a2/analytics.duckdb}
-    volumes: ["analytics:/a2"]
+    environment: *app-env
     ports: ["127.0.0.1:18084:8084"]
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8084/health', timeout=3)"]
@@ -260,10 +256,12 @@ services:
       retries: 15
   dashboard:
     profiles: ["dashboard"]
-    image: a2phase7-dashboard:latest
+    image: ${PHASE7_DASHBOARD_IMAGE:-a2phase7-dashboard:latest}
     build:
       context: .
       dockerfile: Dockerfile.dashboard
+      args:
+        PHASE7_APPS_IMAGE: ${PHASE7_APPS_IMAGE:-a2phase7-apps:latest}
     cpus: 0.5
     mem_limit: 384m
     command: ["python", "-m", "streamlit", "run", "phase7/dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
@@ -307,4 +305,3 @@ volumes:
   datanode3:
   broker:
   mongo:
-  analytics:

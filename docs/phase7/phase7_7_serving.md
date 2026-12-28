@@ -1,6 +1,6 @@
 # Phase 7.7.5 · Tra cứu chi tiết từ MongoDB
 
-[Serving API](../../phase7/serving.py) đọc trực tiếp Gold trong MongoDB. [Analytics API](../../phase7/analytics.py) tiếp tục truy vấn thống kê và các chỉ số dashboard bằng DuckDB. Hai API có thể hiển thị revision khác nhau trong thời gian đồng bộ projection.
+[Serving API](../../phase7/serving.py) tra cứu chi tiết và [Analytics API](../../phase7/analytics.py) tổng hợp thống kê từ cùng MongoDB Gold. Mỗi yêu cầu đọc một snapshot. Hai yêu cầu riêng có thể thấy hai revision nếu có commit xen giữa. Xem [kiến trúc vận hành](runtime_simplification.md).
 
 ## Đường đọc
 

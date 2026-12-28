@@ -2,7 +2,7 @@
 
 Start infrastructure including mongo-init, JobManager and a TaskManager with
 PHASE77_SLOTS=4 first. No volumes are deleted. Each trial starts new app containers
-with its own HDFS namespace, MongoDB and DuckDB file. Only the submitted job is
+with its own HDFS namespace, MongoDB database. Only the submitted job is
 canceled, after drain. A failed trial stops the sweep for inspection.
 """
 import argparse
@@ -186,7 +186,7 @@ def trial(args, config, fixture, rows):
     root = "/" + name
     raw = args.output / (name + ".json")
     settings = dict(config.overrides(), PHASE7_MONGO_DB=name, PHASE7_HDFS_ROOT=root,
-                    PHASE7_ANALYTICS_PATH=f"/a2/{name}.duckdb", PHASE77_SLOTS="4",
+                    PHASE77_SLOTS="4",
                     PHASE77_STREAM_CPU="2", PHASE77_STREAM_MEMORY="1280m", PHASE7_ENRICH="0")
     os.environ.update(settings)
     print(name, config, flush=True)

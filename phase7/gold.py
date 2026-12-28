@@ -63,6 +63,8 @@ class GoldStore:
         self.db.revisions.create_index("operation_id", unique=True)
         self.db.links.create_index("event_id")
         self.db.events.create_index([("country", 1), ("first_published_at", 1)])
+        self.db.events.create_index([("first_published_at", -1), ("_id", 1)])
+        self.db.catalog.create_index([("is_duplicate", 1), ("accident_label", 1)])
         self.db.events.create_index([("province", 1), ("anchor_published_at", 1)])
         self.db.articles.create_index([("source", 1), ("published_at", 1)])
         self.db.head.update_one({"_id": "gold"}, {"$setOnInsert": {"revision": 0}}, upsert=True)

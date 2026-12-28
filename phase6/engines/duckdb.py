@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import polars as pl
-import duckdb
 
 from .sql import SQL
 from phase6.synchronization.changes import key
@@ -13,6 +12,7 @@ class DuckDB(SQL):
     concurrent_writes = True
 
     def initialize(self):
+        import duckdb
         self.version=duckdb.__version__
         root=Path(os.environ.get("PHASE6_TMP","data_artifacts/phase6/tmp"))
         root.mkdir(parents=True,exist_ok=True)

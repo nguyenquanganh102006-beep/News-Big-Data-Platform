@@ -6,40 +6,43 @@ from typing import Callable
 
 from phase7.gold import RevisionConflict
 
-BATCH_CONTRACT = "phase7-batch-v3"
+BATCH_CONTRACT = "phase7-batch-v4"
 
 
 def process_window(frame, window, directory, *, enrich=True, annotations=None, cached=None):
     """Process normalized Bronze rows with the A2 batch ordering and L1 context."""
     import polars as pl
-    from a2.processing import process_rows, version
+    from a2.processing import classify_rows, extract_rows, version
+    from preprocessors.content_dedup import RESULT_COLUMNS
     from preprocessors.history_dedup import history_duplicates
 
     dated = frame.with_columns(pl.col("pub_date").str.to_datetime(time_zone="UTC").alias("published_at"))
     context = dated.filter(pl.col("published_at").is_between(window.context, window.end, closed="left"))
     if context.is_empty():
         return context
-    reusable = {
-        key: row.copy() for key, row in (cached or {}).items()
-        if row.get("processing_version") == version()
-    }
+    stamp = version()
     fingerprints = dict(context.select("article_key", "input_fingerprint").iter_rows())
-    reusable = {key: row for key, row in reusable.items()
-                if key in fingerprints and row.get("input_fingerprint") == fingerprints[key]}
-    if reusable:
-        context = context.with_columns(pl.Series("content", [
-            reusable.get(key, {}).get("content") or content
-            for key, content in context.select("article_key", "content").iter_rows()
-        ], dtype=pl.String))
-    tagged = history_duplicates(context).filter(pl.col("published_at") >= window.start)
+    reusable = {
+        key: row for key, row in (cached or {}).items()
+        if key in fingerprints and row.get("processing_version") == stamp
+        and row.get("input_fingerprint") == fingerprints[key]
+    }
+    classified = classify_rows(context, directory, annotations or {}, enrich, reusable)
+    accidents = classified.filter(pl.col("accident_label") == "accident")
+    # Replace every previous decision, including stale duplicate/candidate links.
+    tagged = classified.drop([name for name in RESULT_COLUMNS if name in classified.columns])
+    if accidents.height:
+        labels = history_duplicates(accidents).select("article_key", *RESULT_COLUMNS)
+        tagged = tagged.join(labels, on="article_key", how="left", validate="1:1", maintain_order="left")
+    else:
+        tagged = tagged.with_columns(pl.lit(None, dtype=dtype).alias(name) for name, dtype in RESULT_COLUMNS.items())
+    tagged = tagged.filter(pl.col("published_at") >= window.start).with_columns(
+        pl.col("is_duplicate").fill_null(False), pl.col("duplicate_status").fill_null("not_applicable"))
     if tagged.is_empty():
         return tagged
-    for key, duplicate in tagged.select("article_key", "is_duplicate").iter_rows():
-        if key in reusable:
-            reusable[key]["is_duplicate"] = duplicate
-    return process_rows(tagged, directory, annotations or {}, enrich, reusable).with_columns(
+    return extract_rows(tagged, enrich, reusable).with_columns(
         pl.col("normalized_url").alias("url"), pl.col("location_text").alias("location"),
-        pl.col("evidence_json").alias("extraction_evidence"), pl.lit(version()).alias("processing_version"))
+        pl.col("evidence_json").alias("extraction_evidence"), pl.lit(stamp).alias("processing_version"))
 
 
 @dataclass(frozen=True)
@@ -122,7 +125,7 @@ def cached_features(medallion, catalog, fingerprints):
 
 def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *,
                      enrich=True, watermark=None, revisit=False):
-    """Run L1, feature processing and A2 L2 for a frozen set of normalized inputs."""
+    """Run filtering, accident-only L1, extraction and A2 L2 for a frozen set of normalized inputs."""
     import polars as pl
     from phase7.a2_kernel import portable, propose_gold
 

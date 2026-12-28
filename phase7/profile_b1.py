@@ -103,7 +103,7 @@ def run(args, folder, fixture, expected, context):
     root = "/" + name
     config = sweep.Config(**context["config"])
     settings = dict(config.overrides(), PHASE7_MONGO_DB=name, PHASE7_HDFS_ROOT=root,
-                    PHASE7_ANALYTICS_PATH=f"/a2/{name}.duckdb", PHASE77_SLOTS="4",
+                    PHASE77_SLOTS="4",
                     PHASE77_STREAM_CPU="2", PHASE77_STREAM_MEMORY="1280m",
                     PHASE77_PROFILE="1", PHASE7_ENRICH="0")
     os.environ.update(settings)

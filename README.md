@@ -2,9 +2,15 @@
 
 ## A2 Incremental Medallion
 
-Kiến trúc mục tiêu Phase 7 dùng HDFS với 3 DataNode và RF2, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. Đã chạy tích hợp Phase 7 trên Docker. [Tiến độ tối ưu 7.7](docs/phase7/phase7_7_progress.md). [Kiến trúc và kế hoạch](docs/phase7/phase7_progress.md)
+Phase 7 dùng HDFS với 3 DataNode, RF2, ORC Snappy, Python + Polars, Apache Flink, RabbitMQ và MongoDB. Analytics và Serving đọc trực tiếp MongoDB Gold theo snapshot. [Khởi động Phase 7](infra/phase7/README.md) · [Thay đổi vận hành](docs/phase7/runtime_simplification.md). Đã chạy tích hợp Phase 7 trên Docker. [Tiến độ tối ưu 7.7](docs/phase7/phase7_7_progress.md). [Kiến trúc và kế hoạch](docs/phase7/phase7_progress.md)
 
-### Pipeline đang vận hành
+### Pipeline Phase 7
+
+RSS 5 phút → Bronze HDFS → RabbitMQ → Flink → lọc và trích xuất → Silver Streaming → matching 4 giờ → MongoDB Gold.
+
+Python + Polars chạy mỗi 24 giờ khi có thay đổi. Batch chuẩn hóa và lọc trước khi so trùng bài tai nạn trong 24 giờ, sau đó trích xuất, ghi Silver Batch và đối soát sự kiện trong 72 giờ. Dashboard Phase 7 dùng Analytics API tại cổng 18084 và mở ở cổng 18501.
+
+### Pipeline A2 cũ trên máy cục bộ
 
 [Kiến trúc, vận hành, khôi phục và kết quả kiểm thử](docs/a2_baseline_final.md)
 

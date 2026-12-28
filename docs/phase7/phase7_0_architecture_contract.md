@@ -1,6 +1,6 @@
 # Phase 7.0 — Architecture Contract
 
-Trạng thái thiết kế — Đã duyệt triển khai. Sáu công nghệ do chủ dự án chốt gồm HDFS với 1 NameNode, 3 DataNode và RF2, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. RF2 là cấu hình xác nhận cuối Phase 1. Phase 7.7 chuyển từ RF3 sang RF2 sau pilot. Xem [Phase 1](../benchmark/phase_1_final/report.md), [A2 hiện hành](../a2_baseline_final.md) và [kế hoạch tích hợp](phase7_integration_plan.md).
+Trạng thái thiết kế — Đã duyệt triển khai. Hệ thống dùng HDFS với 1 NameNode, 3 DataNode và RF2, Python + Polars, Apache Flink, MongoDB và RabbitMQ. RF2 là cấu hình xác nhận cuối Phase 1. Phase 7.7 chuyển từ RF3 sang RF2 sau pilot. Xem [Phase 1](../benchmark/phase_1_final/report.md), [A2 hiện hành](../a2_baseline_final.md) và [kế hoạch tích hợp](phase7_integration_plan.md).
 
 ## 1. Kiến trúc logic
 
@@ -17,15 +17,14 @@ flowchart LR
   P --> G
   G --> Pub[HDFS Gold snapshot và manifest]
   G --> C[ChangeSet]
-  C --> D[DuckDB]
   G --> SA[Serving API]
-  D --> AA[Analytics API]
+  G --> AA[Analytics API]
   SA --> UI[Dashboard]
   AA --> UI
   F -. metrics .-> O[Logging và monitoring]
   P -. metrics .-> O
   Q -. backlog .-> O
-  C -. lag .-> O
+  C -. audit .-> O
 ```
 
 ## 2. Triển khai vật lý đề xuất
@@ -41,8 +40,7 @@ flowchart TB
       J[JobManager] -. điều phối .-> T
       T --> H[HDFS checkpoints]
       H --> N
-      M[MongoDB replica set một node và volume] --> K[DuckDB writer và volume]
-      K --> A[API]
+      M[MongoDB replica set một node và volume] --> A[Analytics và Serving API]
       C[Crawler] --> N
       P[Batch worker theo lịch] --> N
       P --> M
@@ -62,7 +60,7 @@ flowchart LR
   B[Manifest Bronze đã commit] --> R[Relay có publisher confirm]
   R --> Q[RabbitMQ]
   Q --> F[Flink và checkpoint]
-  F --> N[Chuẩn hóa và xử lý bài theo V2]
+  F --> N[Chuẩn hóa, lọc và trích xuất]
   N --> S[Silver và dấu vết nguồn]
   N --> L[Matching nhẹ 4h hoặc review]
   L --> M[MongoDB commit idempotent]
@@ -78,8 +76,10 @@ flowchart LR
   B[Bronze đã publish] --> Cut
   S[Silver đã publish] --> Cut
   Cut --> P[Chuẩn bị và đối soát 72h bằng Python và Polars]
-  P --> L1[L1 khử trùng nội dung]
-  L1 --> L2[L2 matching chuyên sâu]
+  P --> N[Chuẩn hóa] --> F[Lọc tai nạn]
+  F --> L1[L1 chỉ xét accident trong 24h]
+  L1 --> E[Trích xuất] --> SB[Silver Batch]
+  SB --> L2[L2 bài đủ điều kiện trong 72h]
   L2 --> C[Kiểm tra revision và commit]
   C --> M[MongoDB Gold và ChangeSet]
   C -. revision đã đổi .-> R[Đọc lại vùng ảnh hưởng rồi tính lại]
@@ -93,24 +93,14 @@ flowchart LR
   B[Bronze raw HDFS] --> S[Silver article HDFS]
   S --> G[Gold canonical MongoDB]
   G --> H[Gold snapshot HDFS theo revision]
-  G --> D[DuckDB projection]
+  G --> D[Analytics API]
   S -. raw identity và trace .-> B
   G -. bài nguồn và revision .-> S
 ```
 
-## 6. MongoDB đến DuckDB
+## 6. Truy vấn trực tiếp MongoDB
 
-```mermaid
-flowchart LR
-  M[MongoDB revision R] --> I[Snapshot nhất quán R]
-  M --> O[Outbox ChangeSet R+1 trở đi]
-  I --> W[DuckDB single writer]
-  O --> X[Kiểm tra revision liền mạch]
-  X --> W
-  W --> T[Transaction dữ liệu và checkpoint]
-  T --> A[Analytics API đọc revision đã commit]
-  X -. gap hoặc hết retention .-> I
-```
+Mỗi yêu cầu đọc revision và các collection Gold trong cùng snapshot của replica set. Analytics trả kết quả tổng hợp cho Dashboard. Serving tra cứu chi tiết. Khi MongoDB không sẵn sàng, API báo lỗi. Kiểm kê Bronze vẫn đọc manifest HDFS. Outbox phục vụ kiểm toán và sao lưu. Xem [quyết định vận hành](runtime_simplification.md).
 
 ## 7. Lỗi và khôi phục
 
@@ -131,9 +121,9 @@ flowchart LR
 | ADR | Quyết định | Hệ quả và kiểm chứng |
 |---|---|---|
 | 01 | Dùng đúng sáu công nghệ đã chốt | RF2 tốn hai bản sao block. Kiểm tra đồng thời trên máy đích ở 7.5–7.6 |
-| 02 | HDFS là nguồn raw và Silver đã publish. MongoDB là nơi commit Gold | Snapshot Gold HDFS và DuckDB dẫn xuất theo revision MongoDB. Khôi phục projection từ snapshot và ChangeSet |
+| 02 | HDFS là nguồn raw và Silver đã publish. MongoDB là nơi commit Gold | Sao lưu Gold lên HDFS theo revision MongoDB |
 | 03 | Streaming V2 làm matching nhẹ, batch làm L1 và đối soát sâu | Đo tính tương đương trên golden fixtures. Khóa idempotent theo message hoặc observation |
-| 04 | MongoDB publish bằng transaction và version fence, cùng outbox | Consumer projection chỉ áp dụng revision liên tục. Xác minh điều kiện replica set ở 7.1 |
+| 04 | MongoDB publish bằng transaction và version fence, cùng outbox | Đọc snapshot trên replica set |
 | 05 | RabbitMQ giao lại và sink idempotent | Crash test giữa HDFS publish, MongoDB commit, checkpoint và ACK ở 7.2 |
 
 ## Quyền sở hữu dữ liệu
@@ -143,9 +133,9 @@ flowchart LR
 | Raw article và provenance | HDFS Bronze | Crawler | Relay, streaming, batch, recovery |
 | Observation và trạng thái xử lý theo bài | HDFS Silver đã publish | Flink và batch theo namespace riêng | Batch, tracing |
 | Canonical article, association, event, alias, tombstone | MongoDB Gold | Writer chung với quyền stream và batch riêng | Serving API, analytics sync |
-| Commit revision và ChangeSet | MongoDB cùng transaction Gold | Writer chung | DuckDB, snapshot export, audit |
+| Commit revision và ChangeSet | MongoDB cùng transaction Gold | Writer chung | Snapshot export, audit |
 | Gold snapshot lịch sử | HDFS, dẫn xuất từ MongoDB | Snapshot exporter | Recovery và audit |
-| Bảng phân tích | DuckDB projection | Single writer | Analytics API |
+| Truy vấn phân tích | MongoDB Gold | Không ghi khi đọc | Analytics API |
 | Trạng thái thực thi | Checkpoint Flink và manifest batch riêng theo run | Flink, batch | Recovery |
 
 ## Schema compatibility
@@ -155,8 +145,8 @@ flowchart LR
 | Bronze → RabbitMQ | ID nguồn, timestamp UTC, provenance | Envelope có version và tham chiếu manifest, kiểm tra thiếu trường hoặc checksum |
 | RabbitMQ → Flink → Silver | Định danh và lineage của observation | Kiểm tra nullable, timestamp UTC và replay theo bài |
 | Silver → MongoDB | Quy tắc canonical, định danh sự kiện, association và confidence | Round trip trường, kiểu BSON, revision và tombstone |
-| MongoDB → DuckDB | Khóa, null, timestamp UTC và revision transaction | Đối chiếu schema AN2, AQ8 và snapshot checksum |
-| DuckDB → Analytics API | Hợp đồng AQ0–AQ8 và trạng thái chất lượng | Kiểm thử response và provenance, hiển thị freshness |
+| MongoDB → Analytics API | Khóa, null, timestamp UTC và revision transaction | Đối chiếu schema AN2, AQ8 và snapshot checksum |
+| Analytics API → Dashboard | Hợp đồng AQ0–AQ8 và trạng thái chất lượng | Kiểm thử response và provenance, hiển thị freshness |
 
 ## Quyết định mở
 

@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import polars as pl
 
@@ -13,6 +13,73 @@ from phase7.stream import normalize
 
 
 class BatchTests(TestCase):
+    def test_accident_only_l1_then_extraction_and_l2_replay(self):
+        from a2 import processing
+        from phase7.a2_kernel import propose_gold
+        from phase7.check_parity import fixtures
+        from phase7.stream import features
+        from phase7.test_stream import article, message
+        from preprocessors.history_dedup import history_duplicates
+
+        _, original, copy = fixtures()
+        for row in (original, copy):
+            row["title"] = "Two people killed in car crash on Interstate 95 in Philadelphia"
+            row["content"] = "At 8:30 am on June 14, a car and a truck collided on Interstate 95 in Philadelphia. " + row["content"]
+        update = dict(original, link="https://6abc.com/phase7-other.html",
+                      pub_date="2026-06-14T12:00:00+00:00",
+                      description="Philadelphia police identified both people killed in the crash.",
+                      content="Two people died when a car and a truck collided on Interstate 95 in Philadelphia, Pennsylvania at 8:30 am on June 14. "
+                              "Officials closed the road and diverted traffic for several hours.")
+        rows = [original, copy, update] + [
+            article(link=f"https://vnexpress.net/sport-{1000000+i}.html") for i in range(9)]
+        inputs = []
+        for i, item in enumerate(rows):
+            raw, fingerprint, _ = normalize(message(item, i), None)
+            inputs.append(dict(raw, input_fingerprint=fingerprint))
+        window = BatchWindow.incremental(datetime(2026, 6, 15, tzinfo=timezone.utc))
+        frame = pl.DataFrame(inputs, infer_schema_length=None)
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            raw, fp, _ = normalize(message(original), None)
+            stream = features(raw, fp, {}, path, False).row(0, named=True)
+            self.assertEqual(stream["duplicate_status"], "unchecked")
+            cached = {stream["article_key"]: stream,
+                      inputs[-1]["article_key"]: dict(stream, input_fingerprint="before correction",
+                                                       duplicate_of_article_key="old", is_duplicate=True)}
+            trace = []
+
+            def dedup(accidents):
+                trace.append("L1")
+                self.assertEqual(accidents.height, 3)
+                self.assertEqual(set(accidents["accident_label"]), {"accident"})
+                return history_duplicates(accidents)
+
+            def stage(name, fn):
+                def capture(*args, **kwargs):
+                    trace.append(name)
+                    return fn(*args, **kwargs)
+                return capture
+
+            with patch("a2.processing.classify_article", stage("filter", processing.classify_article)), \
+                    patch("preprocessors.history_dedup.history_duplicates", dedup), \
+                    patch("a2.processing.extract_frame", stage("extract", processing.extract_frame)):
+                silver = process_window(frame, window, path, enrich=False, cached=cached)
+            self.assertEqual(trace, ["filter"] * 11 + ["L1", "extract", "extract"])
+            self.assertEqual(silver.height, 12)
+            self.assertEqual(silver["is_duplicate"].sum(), 1)
+            self.assertEqual(silver["duplicate_of_article_key"][1], stream["article_key"])
+            self.assertTrue(silver["extraction_evidence"][1])
+            self.assertEqual(silver["duplicate_status"][-1], "not_applicable")
+            self.assertIsNone(silver["duplicate_of_article_key"][-1])
+            self.assertEqual(silver["extraction_evidence"][0], stream["extraction_evidence"])
+            settings = {"semantic_model": None}
+            changes, _ = propose_gold({}, silver, 72, settings=settings, reconcile=True)
+            self.assertEqual(len(changes["articles"]), 2)
+            self.assertEqual(len(changes["links"]), 2)
+            self.assertEqual(len(changes["events"]), 1)
+            upserts, deletes = propose_gold(changes, silver, 72, settings=settings, reconcile=True)
+            self.assertFalse(any(upserts.values()) or any(deletes.values()))
+
     def test_prior_batch_cannot_hide_frozen_stream_evidence(self):
         from a2.processing import version
         from phase7.batch import cached_features
@@ -30,6 +97,24 @@ class BatchTests(TestCase):
         cached_features(storage, {"a": old}, {"a": "raw"})
         self.assertEqual(old["country_method"], "article_dateline")
         self.assertEqual(old["feature_manifest"], path)
+
+    def test_context_can_anchor_duplicates_but_is_not_republished(self):
+        from phase7.check_parity import fixtures
+        from phase7.test_stream import message
+
+        _, original, copy = fixtures()
+        original["pub_date"] = "2026-12-25T07:00:00+00:00"
+        copy["pub_date"] = "2026-12-25T09:00:00+00:00"
+        rows = []
+        for item in (original, copy):
+            raw, fingerprint, _ = normalize(message(item), None)
+            rows.append(dict(raw, input_fingerprint=fingerprint))
+        with TemporaryDirectory() as folder:
+            frame = pl.DataFrame(rows, infer_schema_length=None)
+            silver = process_window(frame, self.window, Path(folder), enrich=False)
+        self.assertEqual(silver.height, 1)
+        self.assertEqual(silver["article_key"].item(), rows[1]["article_key"])
+        self.assertEqual(silver["duplicate_of_article_key"].item(), rows[0]["article_key"])
 
     def test_frozen_window_rejects_new_content_but_allows_replay(self):
         from phase7.batch import validate_inputs

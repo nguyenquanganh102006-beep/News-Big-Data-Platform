@@ -1,10 +1,9 @@
-"""Phase 7 analytical projection and revision-pinned HTTP reads."""
+"""Direct MongoDB Gold analytics with one snapshot per HTTP request."""
 from contextlib import contextmanager
 from collections import Counter
 from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from threading import Event, Lock, Thread
+from threading import local
 import argparse
 import json
 import logging
@@ -13,12 +12,13 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from phase7.telemetry import stage
 
-import duckdb
 import polars as pl
 
 from phase6.engines.base import NAMES, Snapshot
-from phase6.engines.duckdb import DuckDB
-from phase6.engines.queries import projections
+from phase6.engines.native import Plan
+from phase6.engines.performance import query
+from phase6.engines.queries import execute
+from phase7.mongo_queries import run
 from phase6.integration import AnalyticsService
 from phase6.synchronization.changes import key
 
@@ -114,218 +114,82 @@ def frame(name, rows):
     for row in rows:
         identifier = row.get(pk, row.get("_id"))
         if not isinstance(identifier, str) or not identifier or row.get("_id", identifier) != identifier:
-            raise ValueError(f"Invalid projection identity for {name}")
+            raise ValueError(f"Invalid Gold identity for {name}")
         records.append({field: _value(identifier if field == pk else row.get(field), dtype)
                         for field, dtype in spec.items()})
     result = pl.from_dicts(records, schema=spec)
     if result[pk].n_unique() != result.height:
-        raise ValueError(f"Duplicate projection identity for {name}")
+        raise ValueError(f"Duplicate Gold identity for {name}")
     return result
 
 
-class Projection(DuckDB):
-    """One writer process per database. Reader threads pin committed revisions."""
+class MongoAnalytics:
+    """All nested reads on an HTTP thread share the revision fence and snapshot."""
 
-    def _read(self, snap, name):
-        # On reopening a persisted DuckDB, passing Arrow buffers from a
-        # short-lived HTTP thread directly to Polars can segfault. Materialize
-        # owned values in bounded chunks while the pinned cursor is alive.
-        schema = snap.schemas[name]
-        columns = ",".join(f'"{col}"' for col in schema)
-        with self._reader() as cursor:
-            cursor.execute(f"SELECT {columns} FROM {self._table(snap, name)}")
-            return self._owned_rows(cursor, schema)
-
-    @staticmethod
-    def _owned_rows(cursor, schema):
-        frames = []
-        while rows := cursor.fetchmany(4096):
-            frames.append(pl.DataFrame(rows, schema=schema, orient="row"))
-        return pl.concat(frames) if frames else pl.DataFrame(schema=schema)
-
-    def __init__(self, path, memory_limit="384MiB"):
-        super().__init__()
-        self._geo_lock = Lock()
-        self._geo_snapshot = None
-        self._geo_reports = None
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self.db = duckdb.connect(str(path), config={
-            "threads": 2, "memory_limit": memory_limit, "preserve_insertion_order": False,
-        })
-        self.db.execute("SET TimeZone='UTC'")
-        self.db.execute("""
-            CREATE TABLE IF NOT EXISTS projection_head (
-                singleton BOOLEAN PRIMARY KEY CHECK (singleton),
-                revision BIGINT NOT NULL, operation_id VARCHAR NOT NULL,
-                committed_at TIMESTAMPTZ NOT NULL
-            )
-        """)
-        stored = self.db.execute(
-            "SELECT revision, committed_at FROM projection_head"
-        ).fetchone()
-        if stored:
-            self._current = Snapshot("gold", stored[1].isoformat(), SCHEMAS, stored[0])
+    def __init__(self, db):
+        self.db = db
+        self._thread = local()
 
     @property
-    def revision(self):
-        with self._lock:
-            return self._current.revision if self._current else None
+    def session(self):
+        return self._thread.session
 
     @contextmanager
-    def _transaction(self):
-        with self.db.cursor() as cursor:
-            cursor.execute("BEGIN TRANSACTION")
+    def pin(self):
+        if getattr(self._thread, "snapshot", None) is not None:
+            yield self._thread.snapshot
+            return
+        with stage("analytics_snapshot"), self.db.client.start_session(snapshot=True) as session:
+            head = self.db.head.find_one({"_id": "gold"}, {"revision": 1}, session=session)
+            if head is None:
+                raise RuntimeError("MongoDB Gold head is unavailable")
+            revision = head["revision"]
+            stamp = datetime(1970, 1, 1, tzinfo=timezone.utc)
+            if revision:
+                marker = self.db.revisions.find_one({"_id": revision}, {"committed_at": 1}, session=session)
+                if not marker:
+                    raise RuntimeError("Missing Gold commit timestamp")
+                stamp = marker["committed_at"]
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=timezone.utc)
+            self._thread.snapshot = Snapshot("gold", stamp.isoformat(), SCHEMAS, revision)
+            self._thread.session = session
             try:
-                yield cursor
-                cursor.execute("COMMIT")
-            except BaseException:
-                cursor.execute("ROLLBACK")
-                raise
-
-    def _publish(self, cursor, revision, operation_id, timestamp):
-        cursor.execute("""
-            INSERT INTO projection_head VALUES (true, ?, ?, ?)
-            ON CONFLICT (singleton) DO UPDATE SET revision = excluded.revision,
-                operation_id = excluded.operation_id, committed_at = excluded.committed_at
-        """, [revision, operation_id, timestamp])
-
-    def rebuild(self, revision, documents, timestamp):
-        frames = projections({name: frame(name, documents.get(name, ())) for name in NAMES})
-        with self._writer, self._lock:
-            if self._current and revision < self._current.revision:
-                raise ValueError("Cannot rebuild an older revision")
-            self._blocked = True
-            try:
-                self._lock.wait_for(lambda: not self._active)
-                with self._transaction() as cursor:
-                    cursor.execute("CREATE SCHEMA IF NOT EXISTS gold")
-                    for name, rows in frames.items():
-                        cursor.register("incoming", rows.to_arrow())
-                        cursor.execute(f'CREATE OR REPLACE TABLE gold."{name}" AS SELECT * FROM incoming')
-                        cursor.execute(f'ALTER TABLE gold."{name}" ADD PRIMARY KEY ({key(name)})')
-                        cursor.unregister("incoming")
-                    self._publish(cursor, revision, "snapshot", timestamp)
-                self._current = Snapshot("gold", timestamp.isoformat(), SCHEMAS, revision)
+                yield self._thread.snapshot
             finally:
-                self._blocked = False
-                self._lock.notify_all()
+                del self._thread.session, self._thread.snapshot
 
-    def apply_revision(self, change):
-        revision, operation = change["_id"], change["operation_id"]
-        timestamp = change["committed_at"]
-        upserts, deletes = change.get("upserts", {}), change.get("deletes", {})
-        if set(upserts).union(deletes) - set(NAMES):
-            raise ValueError("Unexpected table in Gold outbox")
-        patches = {name: frame(name, rows) for name, rows in upserts.items()}
-        with self._writer, self._lock:
-            current = self._current
-            if current is None:
-                raise RuntimeError("Initialize the projection before replay")
-            if revision <= current.revision:
-                if revision == current.revision:
-                    with self.db.cursor() as cursor:
-                        previous = cursor.execute("SELECT operation_id FROM projection_head").fetchone()[0]
-                    if previous not in {operation, "snapshot"}:
-                        raise ValueError("Conflicting replay")
-                return False
-            if revision != current.revision + 1:
-                raise ValueError("Gold outbox revision gap")
-            article_ids = set()
-            for name in ("articles", "catalog", "links", "extracted"):
-                article_ids.update(deletes.get(name, ()))
-                if name in patches:
-                    article_ids.update(patches[name]["article_key"])
-            with self._transaction() as cursor:
-                subset = {}
-                for name, spec in SCHEMAS.items():
-                    pk = key(name)
-                    affected = set(article_ids if pk == "article_key" else ())
-                    affected.update(deletes.get(name, ()))
-                    if name in patches:
-                        affected.update(patches[name][pk])
-                    columns = ", ".join(f'"{column}"' for column in spec)
-                    original = self._owned_rows(cursor.execute(
-                        f'SELECT {columns} FROM gold."{name}" WHERE {pk} IN (SELECT unnest(?))',
-                        [sorted(affected)],
-                    ), spec)
-                    removed = list(deletes.get(name, ()))
-                    if name in patches:
-                        removed.extend(patches[name][pk])
-                    rows = original.filter(~pl.col(pk).is_in(removed))
-                    subset[name] = rows.vstack(patches[name]) if name in patches else rows
-                    cursor.execute(f'DELETE FROM gold."{name}" WHERE {pk} IN (SELECT unnest(?))',
-                                   [sorted(affected)])
-                for name, rows in projections(subset).items():
-                    if rows.height:
-                        cursor.register("incoming", rows.to_arrow())
-                        cursor.execute(f'INSERT INTO gold."{name}" BY NAME SELECT * FROM incoming')
-                        cursor.unregister("incoming")
-                self._publish(cursor, revision, operation, timestamp)
-            self._current = Snapshot("gold", timestamp.isoformat(), SCHEMAS, revision)
-            return True
+    def get_watermark(self):
+        with self.pin() as snap:
+            return snap.watermark
 
-    def close(self):
-        self.db.close()
+    def read_table(self, name):
+        fields = dict.fromkeys(SCHEMAS[name], 1)
+        with self.pin():
+            return frame(name, self.db[name].find({}, fields, session=self.session))
+
+    def execute_query(self, qid, params=None):
+        with self.pin() as snap:
+            if qid.startswith("Q") or qid == "AQ6.H2":
+                return query(self, snap, qid, params or {}, runner=run)
+
+            def group(table, keys, predicate=None):
+                tests = [(predicate[0], "contains", predicate[1])] if predicate else []
+                plan = Plan(table, tuple(keys), tests, measures={"n": ("count", None)})
+                return [tuple(row[k] for k in keys) + (row["n"],) for row in run(self, snap, plan)]
+
+            return execute(group, qid, params or {})
 
     def geography(self, snapshot, code):
         from phase6 import geo
-
-        # GeoNames is expensive. Retain at most one generation of aggregate rows.
-        with self._geo_lock:
-            if self._geo_snapshot is not snapshot:
-                self._geo_reports = geo.run(self.read_table("events"), None, None)
-                self._geo_snapshot = snapshot
-            return self._geo_reports[code]
-
-
-def _snapshot_time(db, revision):
-    if not revision:
-        return datetime(1970, 1, 1, tzinfo=timezone.utc)
-    marker = db.revisions.find_one({"_id": revision}, {"committed_at": 1})
-    if not marker:
-        raise RuntimeError("Gold snapshot revision lacks a timestamp")
-    return marker["committed_at"]
-
-
-def sync_once(db, projection):
-    """Handle new files and retention gaps by rebuilding a consistent Mongo snapshot."""
-    from phase7.gold import GoldStore, read_outbox
-    from pymongo.read_concern import ReadConcern
-
-    db = db.with_options(read_concern=ReadConcern("majority"))
-    revision = projection.revision
-    if revision is not None:
-        # Read head first so concurrent commits can't look like a retention gap.
-        current_head = db.head.find_one({"_id": "gold"}, {"revision": 1})
-        if current_head is None:
-            raise RuntimeError("Gold head is unavailable")
-        remote_revision = current_head["revision"]
-        if remote_revision < revision:
-            raise RuntimeError("Gold revision moved backward")
-        count = 0
-        changes = db.revisions.find({"_id": {"$gt": revision}}).sort("_id", 1).limit(128)
-        for change in changes:
-            if change["_id"] != revision + 1:
-                break
-            with stage('analytics_apply') as timing:
-                projection.apply_revision(read_outbox(db, change))
-                timing['revision'] = change['_id']
-            revision = change["_id"]
-            count += 1
-        else:
-            if count == 128 or revision >= remote_revision:
-                return count
-    snapshot_revision, documents = GoldStore(db).snapshot()
-    projection.rebuild(snapshot_revision, documents, _snapshot_time(db, snapshot_revision))
-    return 1
+        return geo.run(self.read_table("events"), None, None)[code]
 
 
 class LiveAnalytics(AnalyticsService):
     """Use Phase 6 dashboard response semantics with the actual committed revision."""
 
-    def __init__(self, projection, snapshot):
-        self.engine = projection
+    def __init__(self, engine, snapshot):
+        self.engine = engine
         self.key = snapshot.key
         self.metadata = {"id": f"gold:{snapshot.revision}", "watermark": snapshot.watermark}
 
@@ -492,28 +356,8 @@ def capture_metrics(medallion):
             "limitations": ["Lần thu có thể lặp bài. Bronze độc lập với revision Gold."]}
 
 
-def serve(db, projection, address):
-    stop = Event()
-    status = {"last_success": None, "degraded": True}
-
-    def synchronize():
-        while not stop.is_set():
-            delay = 2
-            try:
-                count = sync_once(db, projection)
-                from pymongo.read_concern import ReadConcern
-                source = db.with_options(read_concern=ReadConcern("majority"))
-                head = source.head.find_one({"_id": "gold"}, {"revision": 1})
-                source_revision = head["revision"]
-                status.update(last_success=datetime.now(timezone.utc).isoformat(), degraded=False,
-                              source_revision=source_revision,
-                              revision_gap=max(0, source_revision-projection.revision))
-                if count >= 128:
-                    delay = 0
-            except Exception:
-                status["degraded"] = True
-                LOG.exception("Gold synchronization failed")
-            stop.wait(delay)
+def serve(db, address):
+    engine = MongoAnalytics(db)
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status_code, data):
@@ -528,8 +372,12 @@ def serve(db, projection, address):
             url = urlsplit(self.path)
             path = unquote(url.path)
             if path == "/health":
-                ready = projection.revision is not None and not status["degraded"]
-                self.reply(200 if ready else 503, {**status, "revision": projection.revision})
+                try:
+                    with engine.pin() as snapshot:
+                        self.reply(200, {"status": "ok", "backend": "mongodb", "revision": snapshot.revision})
+                except Exception:
+                    LOG.exception("MongoDB health check failed")
+                    self.reply(503, {"error": "MongoDB Gold unavailable"})
                 return
             if path in ("/analytics/crawl", CAPABILITY_PATH + "I2"):
                 from phase7.storage import Medallion
@@ -549,9 +397,9 @@ def serve(db, projection, address):
                 return
             try:
                 params = dashboard_params(url.query)
-                with projection.pin() as pinned:
-                    result = LiveAnalytics(projection, pinned).get(path, **params)
-                    response = {**result, "revision": pinned.revision, **status}
+                with engine.pin() as pinned:
+                    result = LiveAnalytics(engine, pinned).get(path, **params)
+                    response = {**result, "revision": pinned.revision}
                 self.reply(200, response)
             except KeyError:
                 self.reply(404, {"error": "unknown endpoint or event"})
@@ -559,7 +407,7 @@ def serve(db, projection, address):
                 self.reply(400, {"error": "invalid query parameters"})
             except Exception:
                 LOG.exception("Analytics query failed")
-                self.reply(503, {"error": "projection unavailable"})
+                self.reply(503, {"error": "MongoDB Gold unavailable"})
 
         def do_POST(self):
             path = urlsplit(self.path).path
@@ -572,25 +420,19 @@ def serve(db, projection, address):
                 if not 0 <= size <= 16384:
                     raise ValueError("Invalid request size")
                 params = json.loads(self.rfile.read(size)) if size else {}
-                with projection.pin() as pinned:
-                    result = projection.execute_query(qid, params)
+                with engine.pin() as pinned:
+                    result = engine.execute_query(qid, params)
                     response = {"query_id": qid, "result": result, "revision": pinned.revision,
-                                "as_of": pinned.watermark, **status}
+                                "as_of": pinned.watermark}
                 self.reply(200, response)
             except (ValueError, TypeError, KeyError):
                 self.reply(400, {"error": "invalid query parameters"})
             except Exception:
                 LOG.exception("Analytics query failed")
-                self.reply(503, {"error": "projection unavailable"})
+                self.reply(503, {"error": "MongoDB Gold unavailable"})
 
-    worker = Thread(target=synchronize, name="gold-sync")
     with ThreadingHTTPServer(address, Handler) as server:
-        worker.start()
-        try:
-            server.serve_forever()
-        finally:
-            stop.set()
-            worker.join()
+        server.serve_forever()
 
 
 def _json_value(value):
@@ -606,18 +448,13 @@ def main():
     parser.add_argument("--db", default=os.environ.get(
         "PHASE7_MONGO_DB", os.environ.get("PHASE7_GOLD_DB", "phase7_gold")
     ))
-    parser.add_argument("--path", default=os.environ.get("PHASE7_ANALYTICS_PATH", "data_artifacts/phase7/analytics.duckdb"))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8084)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     with MongoClient(os.environ.get("PHASE7_MONGO_URI", "mongodb://127.0.0.1:27017"),
                      serverSelectionTimeoutMS=5000, tz_aware=True) as mongo:
-        projection = Projection(args.path, os.environ.get("PHASE7_DUCK_MEMORY", "384MiB"))
-        try:
-            serve(mongo[args.db], projection, (args.host, args.port))
-        finally:
-            projection.close()
+        serve(mongo[args.db], (args.host, args.port))
 
 
 if __name__ == "__main__":

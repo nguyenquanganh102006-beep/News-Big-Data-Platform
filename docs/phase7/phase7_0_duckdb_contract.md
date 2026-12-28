@@ -1,5 +1,7 @@
 # Hợp đồng DuckDB Analytics
 
+> Tài liệu lịch sử. Tầng Analytics hiện đọc MongoDB trực tiếp theo [hợp đồng vận hành mới](runtime_simplification.md).
+
 ## Nguồn, mapping và adapter
 
 MongoDB là nguồn Gold có thẩm quyền. DuckDB là bản chiếu đọc, có thể xóa và dựng lại theo revision. Dùng [DuckDB AN2](../../phase6/engines/duckdb.py) cho DDL, Arrow, transaction delete/merge và transaction đọc. Dùng [ChangeSet](../../phase6/synchronization/changes.py) để xác định upsert, delete và các hàng liên đới. Phép diff toàn snapshot hữu ích khi đối soát. Khi chạy thường xuyên, đọc ChangeSet đã commit theo revision, lấy ảnh hàng đúng revision và chỉ chiếu khóa chịu ảnh hưởng.

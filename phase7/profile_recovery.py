@@ -32,7 +32,7 @@ from phase7.system_benchmark import (
 PROJECT = "a2phase7-bench-fault77"
 STACK = ["docker", "compose", "-f", str(COMPOSE), "-p", PROJECT, "--profile", "*"]
 FAULTS = ("rabbitmq", "taskmanager", "stream", "mongo", "analytics", "datanode1")
-VOLUMES = {"mongo": "mongo", "rabbitmq": "broker", "stream": "models", "analytics": "analytics",
+VOLUMES = {"mongo": "mongo", "rabbitmq": "broker", "stream": "models",
            **{service: service for service in ("namenode", "datanode1", "datanode2", "datanode3")}}
 
 
