@@ -96,6 +96,30 @@ class StreamTests(unittest.TestCase):
             changes, deletes = propose_gold({}, silver, 4)
             self.assertFalse(any(changes.values()) or any(deletes.values()))
 
+    def test_accident_creates_canonical_identity_and_snapshot_replay_is_unchanged(self):
+        raw_article = article(
+            source="6abc.com", link="https://6abc.com/fictional-phase7-crash-test.html",
+            title="Two people killed in car crash in Philadelphia",
+            description="Police said a driver and a passenger were killed in Philadelphia, Pennsylvania.",
+            content="Two people died after a car crashed into a truck in Philadelphia, Pennsylvania. "
+                    "Officers responded to the collision on Sunday morning. "
+                    "Police confirmed the driver and passenger died at the scene.",
+        )
+        raw, fingerprint, _ = normalize(message(raw_article), None)
+        with TemporaryDirectory() as directory:
+            silver = features(raw, fingerprint, {}, Path(directory), False)
+            self.assertEqual(silver["accident_label"].item(), "accident")
+            self.assertEqual(silver["fatalities"].item(), 2)
+            upserts, deletes = propose_gold({}, silver, 4, settings={"semantic_model": None})
+            self.assertFalse(any(deletes.values()))
+            self.assertEqual(len(upserts["events"]), 1)
+            event = upserts["events"][0]
+            self.assertEqual(event["country"], "United States")
+            self.assertEqual(event["total_fatalities"], 2)
+            self.assertEqual(upserts["links"][0]["event_id"], event["_id"])
+            changed, removed = propose_gold(upserts, silver, 4, settings={"semantic_model": None})
+            self.assertFalse(any(changed.values()) or any(removed.values()))
+
 
 if __name__ == "__main__":
     unittest.main()
