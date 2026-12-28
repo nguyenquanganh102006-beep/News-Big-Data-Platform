@@ -5,7 +5,7 @@ Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`
 | Hạng mục | Trạng thái | Bằng chứng hoặc điều kiện |
 |---|---|---|
 | 7.7.0 Profiling | [Đã đo 1.000/1.000](phase7_7_baseline_profiling.md) | [Phương pháp](phase7_7_benchmark_methodology.md) · Flink job `ca23bc3adb91e945354be34fd6347799` |
-| 7.7.1 Streaming | Đang thử nghiệm | Đo riêng parallelism, pool, kích thước đợt và timeout |
+| 7.7.1 Streaming | [Đang thử nghiệm](phase7_7_stream_optimization.md) | Đo riêng parallelism, pool, kích thước đợt và timeout |
 | 7.7.2 Matching | Đã rà soát đường đọc | Cần kiểm tra phạm vi snapshot và CAS |
 | 7.7.3 Storage | Chưa đo | ORC có kiểu, khả năng đọc dữ liệu cũ và compaction |
 | 7.7.4 RabbitMQ | Chưa kiểm chứng lại | Xác nhận ACK, restart và replay |

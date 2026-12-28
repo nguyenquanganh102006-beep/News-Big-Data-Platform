@@ -6,6 +6,10 @@ x-app-build: &app-build
     dockerfile: infra/phase7/Dockerfile.apps
 x-app-env: &app-env
   PHASE77_PROFILE: ${PHASE77_PROFILE:-0}
+  PHASE7_STREAM_PARALLELISM: ${PHASE7_STREAM_PARALLELISM:-1}
+  PHASE77_WORKERS: ${PHASE77_WORKERS:-1}
+  PHASE77_BATCH_SIZE: ${PHASE77_BATCH_SIZE:-0}
+  PHASE77_FLUSH_MS: ${PHASE77_FLUSH_MS:-250}
   PHASE7_MONGO_URI: mongodb://mongo:27017/?replicaSet=a2
   PHASE7_MONGO_DB: ${PHASE7_MONGO_DB:-phase7_gold}
   PHASE7_WEBHDFS: http://namenode:9870
@@ -165,13 +169,13 @@ services:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
         taskmanager.memory.process.size: 1024m
-        taskmanager.numberOfTaskSlots: 1
+        taskmanager.numberOfTaskSlots: ${PHASE77_SLOTS:-1}
   stream:
     <<: *app-build
     volumes: ["models:/app/data/models/fastembed"]
     profiles: ["stream"]
-    cpus: 0.75
-    mem_limit: 768m
+    cpus: ${PHASE77_STREAM_CPU:-0.75}
+    mem_limit: ${PHASE77_STREAM_MEMORY:-768m}
     command: ["python", "-m", "phase7.stream"]
     depends_on:
       gold-init:
@@ -180,7 +184,9 @@ services:
         condition: service_healthy
       namenode:
         condition: service_healthy
-    environment: *app-env
+    environment:
+      <<: *app-env
+      PHASE7_ENRICH: ${PHASE7_ENRICH:-1}
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8091/health', timeout=3)"]
       interval: 10s
@@ -228,7 +234,7 @@ services:
     environment:
       <<: *app-env
       PHASE7_GOLD_DB: ${PHASE7_MONGO_DB:-phase7_gold}
-      PHASE7_ANALYTICS_PATH: /a2/analytics.duckdb
+      PHASE7_ANALYTICS_PATH: ${PHASE7_ANALYTICS_PATH:-/a2/analytics.duckdb}
     volumes: ["analytics:/a2"]
     ports: ["127.0.0.1:18084:8084"]
     healthcheck:

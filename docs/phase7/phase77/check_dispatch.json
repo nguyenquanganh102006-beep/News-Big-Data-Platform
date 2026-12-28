@@ -1,0 +1,96 @@
+{
+  "dispatch": {
+    "conflicts": [
+      2
+    ],
+    "counts": {
+      "articles": 2,
+      "catalog": 3,
+      "events": 1,
+      "extracted": 2,
+      "links": 1,
+      "reviews": 1
+    },
+    "fixture_sha256": "d4d069251e7d2b84457c94dd5983bb76e671e27ddd6969f298f3b0bb7759ad00",
+    "interruptions": [
+      {
+        "point": "before_silver",
+        "revision": 1,
+        "silver_manifests": 0
+      },
+      {
+        "point": "after_silver",
+        "revision": 1,
+        "silver_manifests": 1
+      },
+      {
+        "point": "before_gold",
+        "revision": 1,
+        "silver_manifests": 1
+      },
+      {
+        "point": "after_gold",
+        "revision": 2,
+        "silver_manifests": 1
+      }
+    ],
+    "rejections": [
+      [
+        "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+        "Malformed Bronze envelope"
+      ],
+      [
+        "6086e4726bffc4cfc3405feca4cda3b60c99a7dd46ebb29641ec2a2825a7ef52",
+        "Message identity reused with different payload"
+      ]
+    ],
+    "revision": 7,
+    "sha256": {
+      "articles": "1a85b7d42a4fdad3cb5db42d71ad1c10084c8da8d5ed2504e4a0f64cb25774ca",
+      "catalog": "b5c11148c9b16ba33aacd81b54c7199330c0463375b513eff2e06e258936be59",
+      "changesets": "b2af8d849c216a3cad247c84b14dab8ab64d89eeecae264b798248567e44d7e1",
+      "events": "e3aa2140100281487f8645b813b913e57fa89150b8233c04e89f38936459be90",
+      "extracted": "8c9f67455731da47675791bcfbbc7dc8a4f5245ed6961af7b6dafd221a9bba67",
+      "links": "5b4e007b1478f7e552e7ec361f44eaf330bf5192411c211234c719f4e9a9a6fe",
+      "reviews": "973cb88cd649905e1a8cb364c773f4a091214338e8961cf140793fc6fc5908e8",
+      "silver": "fd95d375e64960d5f8784f694802c80ae895616723805a4170763b05b328211d"
+    }
+  },
+  "fault_mode": "controlled exceptions",
+  "serial": {
+    "conflicts": [],
+    "counts": {
+      "articles": 2,
+      "catalog": 3,
+      "events": 1,
+      "extracted": 2,
+      "links": 1,
+      "reviews": 1
+    },
+    "fixture_sha256": "d4d069251e7d2b84457c94dd5983bb76e671e27ddd6969f298f3b0bb7759ad00",
+    "interruptions": [],
+    "rejections": [
+      [
+        "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+        "Malformed Bronze envelope"
+      ],
+      [
+        "6086e4726bffc4cfc3405feca4cda3b60c99a7dd46ebb29641ec2a2825a7ef52",
+        "Message identity reused with different payload"
+      ]
+    ],
+    "revision": 7,
+    "sha256": {
+      "articles": "1a85b7d42a4fdad3cb5db42d71ad1c10084c8da8d5ed2504e4a0f64cb25774ca",
+      "catalog": "b5c11148c9b16ba33aacd81b54c7199330c0463375b513eff2e06e258936be59",
+      "changesets": "b2af8d849c216a3cad247c84b14dab8ab64d89eeecae264b798248567e44d7e1",
+      "events": "e3aa2140100281487f8645b813b913e57fa89150b8233c04e89f38936459be90",
+      "extracted": "8c9f67455731da47675791bcfbbc7dc8a4f5245ed6961af7b6dafd221a9bba67",
+      "links": "5b4e007b1478f7e552e7ec361f44eaf330bf5192411c211234c719f4e9a9a6fe",
+      "reviews": "973cb88cd649905e1a8cb364c773f4a091214338e8961cf140793fc6fc5908e8",
+      "silver": "fd95d375e64960d5f8784f694802c80ae895616723805a4170763b05b328211d"
+    }
+  },
+  "status": "passed",
+  "workers": 4
+}

@@ -1,4 +1,8 @@
-"""Flink's synchronous commit endpoint using the A2 V2 article kernel."""
+"""Bounded parallel preparation with a single ordered A2 commit lane."""
+from concurrent.futures import ThreadPoolExecutor, wait
+from dataclasses import dataclass
+from threading import Lock, local
+from struct import unpack_from
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
@@ -19,7 +23,7 @@ from preprocessors.content_dedup import RESULT_COLUMNS
 from phase7.a2_kernel import portable, propose_gold
 from phase7.gold import GoldStore, RevisionConflict
 from phase7.relay import DEAD_LETTER, connect_broker, mongo, normalized_bronze
-from phase7.storage import Medallion, digest, json_bytes
+from phase7.storage import Medallion, WebHDFS, digest, json_bytes
 
 
 LOG = logging.getLogger("phase7.stream")
@@ -90,6 +94,33 @@ def features(raw, fingerprint, annotations, workdir, enrich):
     )
 
 
+def frames(body):
+    """Validate the entire frame before any side effects, retaining byte identities."""
+    items, pos = [], 0
+    while pos < len(body):
+        if len(items) == 64 or len(body) - pos < 5:
+            raise ValueError("Invalid frame count or truncated header")
+        size, late = unpack_from(">IB", body, pos)
+        pos += 5
+        if size > MAX_BYTES or late > 1 or pos + size > len(body):
+            raise ValueError("Invalid frame length or flag")
+        items.append((body[pos:pos+size], bool(late)))
+        pos += size
+    if not items:
+        raise ValueError("Empty request")
+    return items
+
+
+@dataclass
+class Prepared:
+    previous: dict | None
+    raw: dict
+    fingerprint: str
+    bronze: str
+    silver: pl.DataFrame | None = None
+    manifest: str | None = None
+
+
 class StreamProcessor:
     def __init__(self, store, storage, workdir, *, enrich=True):
         self.store = store
@@ -98,39 +129,107 @@ class StreamProcessor:
         self.enrich = enrich
         self.annotations = processing.review_annotations()
 
-    def commit(self, payload, *, late=False):
-        message = decode(payload)
+        workers = int(os.environ.get("PHASE77_WORKERS", "1"))
+        if not 1 <= workers <= 4:
+            raise ValueError("Expected 1 to 4 feature workers")
+        self.pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="features")
+        self.local = local()
+        self.cache_locks = [Lock() for _ in range(64)]
+
+    def storage_for_thread(self):
+        backend = self.storage.hdfs
+        if not isinstance(backend, WebHDFS):
+            return self.storage
+        if not hasattr(self.local, "storage"):
+            self.local.storage = Medallion(WebHDFS(backend.endpoint, backend.root,
+                                                   backend.user, backend.replication))
+        return self.local.storage
+
+    def identity(self, message, payload):
         operation = "stream-" + message["message_id"] + "-" + digest(payload)
         prefix = "stream-" + message["message_id"] + "-"
         existing = self.store.db.revisions.find_one({"operation_id": {"$regex": "^" + prefix}})
         if existing:
             if existing["operation_id"] != operation:
                 raise InvalidArticle("Message identity reused with different payload")
-            return existing["_id"]
+        return operation, existing
 
-        key = message["article_key"]
+    def prepare(self, message, previous):
+        with stage("normalize"):
+            raw, fingerprint, bronze = normalize(message, previous)
+        prepared = Prepared(previous, raw, fingerprint, bronze)
+        if previous and previous.get("raw_fingerprint") == fingerprint:
+            return prepared
+        # A2 updates a read-modify-write body cache per publisher.
+        with self.cache_locks[hash(raw["source"]) % len(self.cache_locks)]:
+            with stage("features"), observe_stages(stage if ENABLED else None):
+                prepared.silver = features(raw, fingerprint, self.annotations, self.workdir, self.enrich)
+        row = portable(prepared.silver.row(0, named=True))
+        partition = row["published_at"][:10] + "/" + row["published_at"][11:13]
+        provenance = dict(row, bronze_reference=bronze, message_id=message["message_id"])
+        prepared.manifest = self.storage_for_thread().publish("silver/stream", partition,
+            message["message_id"] + "-" + digest(json_bytes(provenance)), [provenance])
+        return prepared
+
+    def prefetch(self, payload):
+        message = decode(payload)
+        _, existing = self.identity(message, payload)
+        if existing:
+            return None
+        key = message.get("article_key")
+        if not isinstance(key, str):
+            raise InvalidArticle("Missing article key")
+        return self.prepare(message, self.store.db.catalog.find_one({"_id": key}))
+
+    def dispatch(self, items, invalid):
+        # Stop a wave at repeated keys or message IDs. Later versions must
+        # normalize against their immediate committed predecessor.
+        while items:
+            seen, futures = set(), []
+            try:
+                for payload, late in items:
+                    try:
+                        message = decode(payload)
+                        identities = {("article", str(message.get("article_key"))),
+                                      ("message", message["message_id"])}
+                    except InvalidArticle:
+                        identities = set()
+                    if seen & identities:
+                        break
+                    seen.update(identities)
+                    futures.append(self.pool.submit(self.prefetch, payload))
+                for (payload, late), result in zip(items, futures):
+                    try:
+                        self.commit(payload, late=late, prepared=result.result())
+                    except InvalidArticle as error:
+                        invalid(payload, error)
+                items = items[len(futures):]
+            finally:
+                # Do not let a failed request overlap its redelivery.
+                wait(futures)
+
+    def commit(self, payload, *, late=False, prepared=None):
+        message = decode(payload)
+        operation, existing = self.identity(message, payload)
+        if existing:
+            return existing["_id"]
+        key = message.get("article_key")
+        if not isinstance(key, str):
+            raise InvalidArticle("Missing article key")
         for _ in range(4):
             revision, snapshot = self.store.snapshot(article_key=key)
             previous = next((doc for doc in snapshot["catalog"] if doc["_id"] == key), None)
-            with stage('normalize'):
-                raw, fingerprint, bronze = normalize(message, previous)
-            if previous and previous.get("raw_fingerprint") == fingerprint:
-                # Preserve a batch-corrected label and event association when the
-                # observable input has not changed.
-                next_catalog = dict(previous, raw_observation=raw)
+            if prepared is None or prepared.previous != previous:
+                prepared = self.prepare(message, previous)
+            if prepared.silver is None:
+                next_catalog = dict(previous, raw_observation=prepared.raw)
                 upserts, deletes = {"catalog": [next_catalog]}, {}
             else:
-                with stage('features'), observe_stages(stage if ENABLED else None):
-                    silver = features(raw, fingerprint, self.annotations, self.workdir, self.enrich)
-                row = portable(silver.row(0, named=True))
-                day, hour = row["published_at"][:10], row["published_at"][11:13]
-                provenance = dict(row, bronze_reference=bronze, message_id=message["message_id"])
-                manifest = self.storage.publish("silver/stream", f"{day}/{hour}",
-                    message["message_id"] + "-" + digest(json_bytes(provenance)), [provenance])
-                upserts, deletes = propose_gold(snapshot, silver, 4)
-                next_catalog = dict(row, _id=key, bronze_reference=bronze,
-                                    raw_observation=raw, raw_fingerprint=fingerprint,
-                                    silver_manifest=manifest)
+                row = portable(prepared.silver.row(0, named=True))
+                upserts, deletes = propose_gold(snapshot, prepared.silver, 4)
+                next_catalog = dict(row, _id=key, bronze_reference=prepared.bronze,
+                                    raw_observation=prepared.raw, raw_fingerprint=prepared.fingerprint,
+                                    silver_manifest=prepared.manifest)
                 upserts["catalog"] = [next_catalog]
                 if row["accident_label"] == "accident":
                     upserts["extracted"] = [dict(row, _id=key)]
@@ -171,18 +270,32 @@ def serve(processor, database, host, port):
             self.end_headers()
 
         def do_POST(self):
-            if self.path != "/commit":
+            batch = self.path == "/commit-batch"
+            if not batch and self.path != "/commit":
                 self.send_error(404)
                 return
             length = self.headers.get("Content-Length", "")
-            if not length.isdecimal() or not 0 < int(length) <= MAX_BYTES:
+            if not length.isdecimal() or not 0 < int(length) <= (2 * MAX_BYTES if batch else MAX_BYTES):
                 self.send_error(413)
                 return
             payload = self.rfile.read(int(length))
+            if len(payload) != int(length):
+                self.send_error(400)
+                return
+            if batch:
+                try:
+                    items = frames(payload)
+                except ValueError:
+                    self.send_error(400)
+                    return
             try:
                 try:
                     with stage('worker_request'):
-                        processor.commit(payload, late=self.headers.get("X-Phase7-Late") == "true")
+                        if batch:
+                            processor.dispatch(items, lambda data, err:
+                                quarantine(database, processor.storage, data, str(err)))
+                        else:
+                            processor.commit(payload, late=self.headers.get("X-Phase7-Late") == "true")
                 except InvalidArticle as error:
                     quarantine(database, processor.storage, payload, str(error))
             except Exception:
