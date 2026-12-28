@@ -8,6 +8,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/phase7/smoke.ps1
 
 The smoke command starts infrastructure, initializes the MongoDB replica set, verifies one HDFS block has three replicas, checks AMQP readiness, writes a MongoDB transaction, and submits a bounded Flink WordCount job. It removes test data and leaves service volumes available to subsequent integration tasks. Stop the project with `docker compose -f infra/phase7/compose.yaml stop`.
 
+Build the Python application image and start the integration services after infrastructure is healthy. The Flink job is built from `phase7/flink/pom.xml`.
+
+```powershell
+docker compose -f infra/phase7/compose.yaml build stream
+docker compose -f infra/phase7/compose.yaml --profile stream --profile analytics up -d --no-build
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File infra/phase7/submit-stream.ps1
+```
+
+The launcher accepts a retained HDFS checkpoint URI via `-Restore`. Run one batch with `docker compose -f infra/phase7/compose.yaml run --rm batch --cutoff 2026-12-28T10:00:00+00:00` against the configured development database. The cached `a2v2live:latest` base can accelerate stream and batch builds via `--build-arg PHASE7_APPS_BASE=a2v2live:latest`.
+
+To start the dashboard, run `docker compose -f infra/phase7/compose.yaml --profile analytics build dashboard`, then `docker compose -f infra/phase7/compose.yaml --profile analytics --profile dashboard up -d --no-build dashboard`. Open http://127.0.0.1:18501.
+
 | Service | Compose network | Host endpoint |
 |---|---|---|
 | HDFS NameNode | `hdfs://namenode:8020`, `http://namenode:9870` | `http://127.0.0.1:19877` UI and metadata |
@@ -20,3 +32,7 @@ The smoke command starts infrastructure, initializes the MongoDB replica set, ve
 This topology is for local integration. MongoDB uses an unauthenticated loopback port, HDFS uses simple authentication and RabbitMQ defaults to the local fixture account `a2dev`. Keep the endpoints on this isolated network. Set RabbitMQ credentials using `PHASE7_RABBIT_USER` and `PHASE7_RABBIT_PASSWORD` before initializing a durable broker volume. Values used in the AMQP URI must be URL-safe. Production authentication and non-loopback deployment require separate configuration.
 
 The smoke topology runs one 1 GiB TaskManager slot, a 768 MiB JobManager, four 640 MiB HDFS containers, a 768 MiB RabbitMQ broker and 1 GiB MongoDB. The three HDFS replicas use independent Docker volumes on the same host. Recovery from host failure requires an external backup.
+
+## Live verification
+
+On 28 December 2026 the infrastructure smoke exited 0. HDFS reported three live DataNodes and one healthy probe block with `Live_repl=3`, without missing blocks or replicas. MongoDB committed and read back a probe transaction. RabbitMQ reported the AMQP listener and Flink WordCount finished in 3.195 seconds. The Hadoop-enabled Flink image then completed checkpoint 8 for job `0743707236a6f0a46ef780e043bb7a33` at `hdfs://namenode:8020/a2/flink/checkpoints/0743707236a6f0a46ef780e043bb7a33/chk-8`. Resource-profile capacity under concurrent load belongs to the system benchmark.

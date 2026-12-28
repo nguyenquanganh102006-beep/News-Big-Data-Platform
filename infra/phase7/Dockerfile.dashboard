@@ -1,0 +1,2 @@
+FROM a2phase7-apps:latest
+RUN --mount=type=cache,target=/root/.cache/pip pip install "streamlit>=1.50,<2"

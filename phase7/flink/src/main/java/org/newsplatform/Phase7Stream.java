@@ -59,6 +59,9 @@ public final class Phase7Stream {
             checkpointLock = context.getCheckpointLock();
             ConnectionFactory factory = new ConnectionFactory();
             factory.setUri(broker);
+            // Pika treats the Compose URI's trailing slash as the default
+            // virtual host. The Java client interprets it as an empty name.
+            if ("/".equals(URI.create(broker).getPath())) factory.setVirtualHost("/");
             factory.setAutomaticRecoveryEnabled(false);
             factory.setRequestedHeartbeat(20);
             factory.setConnectionTimeout(5000);
