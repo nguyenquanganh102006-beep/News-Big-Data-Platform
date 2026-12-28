@@ -60,6 +60,21 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn(b"private", data)
         self.assertEqual(len(json.loads(data)["queries"]), 1)
 
+    def test_failed_docker_sample_retains_queue_and_redacts_error(self):
+        root = self.make("control")
+        path = root / "control" / "raw.json"
+        raw = json.loads(path.read_bytes())
+        raw["containers_and_queue"] = [dict(sampled_at="1", containers_error="private",
+                                             queue=dict(ready=2, unacked=64))]
+        path.write_text(json.dumps(raw))
+        report = export([root], self.output, partial=True)
+        self.assertEqual(report["runs"]["control"]["missing_container_samples"], 1)
+        data = gzip.decompress((self.output / "control.json.gz").read_bytes())
+        self.assertNotIn(b"private", data)
+        row, = json.loads(data)["stats"]
+        self.assertIsNone(row["containers"])
+        self.assertEqual(row["queue"]["ready"], 2)
+
     def test_no_silent_incomplete_or_duplicate_trials(self):
         root = self.make("control")
         with self.assertRaisesRegex(ValueError, "Missing"):

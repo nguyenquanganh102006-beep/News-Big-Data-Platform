@@ -42,8 +42,10 @@ def trial(path, context):
                                 visible=stream["first_observed_analytics"][mid])
                            for mid, row in stream["commits"].items()],
                "stats": [{"at": item["sampled_at"], "queue": pick(item["queue"], "ready unacked"),
-                          "containers": [pick(c, "Name CPUPerc MemUsage BlockIO NetIO")
-                                         for c in item["containers"]]} for item in raw["containers_and_queue"]]}
+                          "containers": None if "containers_error" in item else
+                          [pick(c, "Name CPUPerc MemUsage BlockIO NetIO")
+                           for c in item["containers"]]} for item in raw["containers_and_queue"]]}
+    result["missing_container_samples"] = sum(row["containers"] is None for row in samples["stats"])
     if len(samples["commits"]) != 130:
         raise ValueError("Missing commit timestamps")
     if paired:
@@ -134,6 +136,10 @@ def markdown(report):
         for d in dashboards:
             lines.append(f"| {d['clients']} | {d['seconds']:.2f} | {d['completed']} | {d['errors']} | "
                          f"{d['qps']:.2f} | {d['latency_ms']['p95']:.2f} | {d['stale_rate']:.1%} |")
+    for mode, run in report["runs"].items():
+        if run["missing_container_samples"]:
+            lines += ["", f"{mode} thiếu {run['missing_container_samples']} mẫu Docker. "
+                      "Mẫu thiếu được lưu là null và không dùng để tính đỉnh CPU/RAM."]
     if report["missing"]:
         lines += ["", "Chưa có kết quả đạt cho " + ", ".join(report["missing"]) + "."]
     lines += ["", "Xem [số liệu và checksum](summary.json). Các tệp nén lưu mốc commit, thời điểm quan sát, "

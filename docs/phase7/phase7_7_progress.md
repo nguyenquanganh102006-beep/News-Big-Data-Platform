@@ -12,7 +12,11 @@ Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`
 | 7.7.5 Serving và backup | [API revision 33](phase7_7_serving.md) và [khôi phục revision 67](phase7_7_backup.md) đạt | Lịch sao lưu hằng ngày mới kiểm thử bằng fixture |
 | 7.7.6 Tài nguyên | Đang thu số liệu | Giới hạn theo container và theo Docker |
 | 7.7.7 Regression | Đang kiểm tra | B0 phải đạt trước khi công bố hiệu năng |
-| 7.7.8 Benchmark | B6 đạt, [đã chọn tập B4](profile_history.md) | Chưa hoàn tất đo hiệu năng B1–B5 và so sánh B7 |
+| 7.7.8 Benchmark | [B3 và B5 đã đo](phase77/loadrf2/README.md), B6 đạt, [đã chọn tập B4](profile_history.md) | B1 đã khởi chạy. Còn B2, nạp và đo B4, so sánh B7 |
+
+Trong lượt B3, 18 commit streaming xảy ra trong 5,92 giây batch xử lý. Batch gặp một xung đột revision và thành công khi thử lại. Mỗi chế độ chỉ có một lượt nên chưa thể kết luận chạy thêm batch làm tăng tốc streaming.
+
+Ở B5, 761/761 truy vấn trong các khoảng chạy chung đều trả kết quả nhưng đều chậm hơn revision Gold tại lúc gửi. DuckDB khớp MongoDB ở cuối cả ba lượt. Đây là độ trễ cập nhật cần theo dõi khi có tải, chưa đủ cơ sở cam kết dữ liệu tức thời.
 
 Kiểm tra trực tiếp ngày 28/12/2026 trên cụm thử lỗi `a2phase7-bench-fault77` với 1 NameNode và 3 DataNode. Sau khi chuyển một tệp metadata checkpoint cũ từ RF3 về RF2, `hdfs fsck /a2 -files` ghi nhận 65 tệp, trung bình 2,0 bản sao/block, trạng thái HEALTHY. Số tệp thay đổi theo checkpoint. Không sửa dữ liệu của các phép đo trước.
 

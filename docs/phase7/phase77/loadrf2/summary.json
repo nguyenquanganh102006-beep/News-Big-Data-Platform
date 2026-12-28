@@ -1,0 +1,648 @@
+{
+  "context": {
+    "image": "sha256:e23b6cd31f5b94faacfc868659e857a5cb946ef74dd7f0258f70453413225e19",
+    "jar_sha256": "2adfac97d362eeed853fcf75afb9905fa9892da2ede13edfed27248094df4a1d",
+    "cutoff": "2026-11-30T00:00:00+00:00",
+    "base_sha256": "4e19955b976972087b8e67d623bcc17052bfcbddca9e51721cd1217b25a274f6",
+    "fresh_sha256": "f23d0289d0dac4fdd4b9ee0cc0180b7dd8600c4d5e1892c066e4ac8f6a8bd283",
+    "seed_real": 32,
+    "fresh_real": 128,
+    "controlled_per_partition": 2,
+    "config": {
+      "PHASE77_BATCH_SIZE": "16",
+      "PHASE77_FLUSH_MS": "250",
+      "PHASE77_WORKERS": "2",
+      "PHASE7_STREAM_PARALLELISM": "4"
+    },
+    "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b"
+  },
+  "runs": {
+    "control": {
+      "run_id": "e8cdb2a06a40465c8a1ae840cbb23660",
+      "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b",
+      "rate": 4.245071227397037,
+      "latency_ms": {
+        "max": 34797.100999999995,
+        "p50": 22601.344,
+        "p95": 34512.721999999994,
+        "p99": null,
+        "samples": 130
+      },
+      "freshness_ms": {
+        "max": 5694.351000000001,
+        "p50": 3411.29,
+        "p95": 5447.912499999999,
+        "p99": null,
+        "samples": 130
+      },
+      "checkpoint": 31,
+      "stream_commit_retry_log_count": 0,
+      "commit": "b841140dc20ec79edfbf8051565bafedb645fd78",
+      "layout": {
+        "replication": 2,
+        "orc_files": {
+          "bronze": 2,
+          "silver/stream": 33
+        }
+      },
+      "counts": {
+        "articles": 9,
+        "catalog": 164,
+        "events": 6,
+        "extracted": 9,
+        "links": 6,
+        "reviews": 3
+      },
+      "revision": 164,
+      "consistency": {
+        "affected_event_count": 6,
+        "equal": true
+      },
+      "outbox_replay": "verified",
+      "resources": {
+        "memory_bytes": {
+          "samples": 8,
+          "p50": 3072216531.5,
+          "p95": 3562226371.15,
+          "p99": null,
+          "max": 3580903817
+        },
+        "cpu_cores": {
+          "samples": 8,
+          "p50": 2.33945,
+          "p95": 3.294189999999999,
+          "p99": null,
+          "max": 3.5302999999999995
+        },
+        "backlog_messages": {
+          "samples": 8,
+          "p50": 17.0,
+          "p95": 130.0,
+          "p99": null,
+          "max": 130
+        }
+      },
+      "started_at": "2026-12-28T13:26:46.448622+00:00",
+      "finished_at": "2026-12-28T13:27:40.892564+00:00",
+      "fixture_rows": 130,
+      "missing_container_samples": 0,
+      "samples_sha256": "1e6dea36cd2eb55981005d532124fa72c5dd4a00c47a0050ad40d5ff2cf0f2d6"
+    },
+    "B3": {
+      "run_id": "640c9de277c542e39224de0e4b06a14c",
+      "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b",
+      "rate": 5.022466652366803,
+      "latency_ms": {
+        "max": 29292.829,
+        "p50": 20663.528,
+        "p95": 28857.5994,
+        "p99": null,
+        "samples": 130
+      },
+      "freshness_ms": {
+        "max": 4026.457,
+        "p50": 2202.0665,
+        "p95": 3660.6837499999997,
+        "p99": null,
+        "samples": 130
+      },
+      "checkpoint": 28,
+      "stream_commit_retry_log_count": 0,
+      "commit": "b841140dc20ec79edfbf8051565bafedb645fd78",
+      "layout": {
+        "replication": 2,
+        "orc_files": {
+          "bronze": 2,
+          "silver/batch": 1,
+          "silver/stream": 37
+        }
+      },
+      "counts": {
+        "articles": 8,
+        "catalog": 164,
+        "events": 5,
+        "extracted": 9,
+        "links": 5,
+        "reviews": 3
+      },
+      "revision": 165,
+      "consistency": {
+        "affected_event_count": 5,
+        "equal": true
+      },
+      "outbox_replay": "verified",
+      "resources": {
+        "memory_bytes": {
+          "samples": 7,
+          "p50": 3476589381.0,
+          "p95": 3780571142.7999997,
+          "p99": null,
+          "max": 3893297677
+        },
+        "cpu_cores": {
+          "samples": 7,
+          "p50": 2.5709,
+          "p95": 3.25001,
+          "p99": null,
+          "max": 3.2807
+        },
+        "backlog_messages": {
+          "samples": 7,
+          "p50": 66.0,
+          "p95": 130.0,
+          "p99": null,
+          "max": 130
+        }
+      },
+      "started_at": "2026-12-28T13:29:19.308878+00:00",
+      "finished_at": "2026-12-28T13:30:05.237400+00:00",
+      "fixture_rows": 130,
+      "missing_container_samples": 0,
+      "overlap": {
+        "started": "2026-12-28T13:29:35.621496+00:00",
+        "finished": "2026-12-28T13:29:41.542862+00:00",
+        "commits": 18,
+        "stream_commits_per_second": 3.0398391182034685,
+        "batch_retries": 1,
+        "batch_delta_sha256": "6bc5f0d98ea7e93ef619ec6ef4f4f6a02f529aacf0bcb1303704edf1b78e851c",
+        "stream_delta_sha256": "d81a2c4224fab8c7509ac1c43861465a6df18cf4f80c6172dd552768284f4372",
+        "gold_to_analytics_ms": {
+          "max": 3254.734,
+          "p50": 2962.526,
+          "p95": 3243.6839999999997,
+          "p99": null,
+          "samples": 18
+        },
+        "batch": {
+          "started": "2026-12-28T13:29:35.621496+00:00",
+          "finished": "2026-12-28T13:29:41.542862+00:00",
+          "attempts": 2,
+          "conflicts": 1,
+          "seconds": 5.921366,
+          "revision": 87
+        },
+        "batch_changes": 1,
+        "stream_changes": 2
+      },
+      "samples_sha256": "88bba83f21a54e035594000bd3491b3874dc9288ba712ca35d187dfec329f3fe"
+    },
+    "B5-1": {
+      "run_id": "f7db9bfe29f2437aaf23478ddf08c3d5",
+      "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b",
+      "rate": 3.9116377873959265,
+      "latency_ms": {
+        "max": 38556.963,
+        "p50": 29075.076,
+        "p95": 37811.936,
+        "p99": null,
+        "samples": 130
+      },
+      "freshness_ms": {
+        "max": 6271.775,
+        "p50": 3662.8914999999997,
+        "p95": 5888.2438999999995,
+        "p99": null,
+        "samples": 130
+      },
+      "checkpoint": 34,
+      "stream_commit_retry_log_count": 1,
+      "commit": "b841140dc20ec79edfbf8051565bafedb645fd78",
+      "layout": {
+        "replication": 2,
+        "orc_files": {
+          "bronze": 2,
+          "silver/batch": 1,
+          "silver/stream": 39
+        }
+      },
+      "counts": {
+        "articles": 8,
+        "catalog": 164,
+        "events": 5,
+        "extracted": 9,
+        "links": 5,
+        "reviews": 3
+      },
+      "revision": 165,
+      "consistency": {
+        "affected_event_count": 5,
+        "equal": true
+      },
+      "outbox_replay": "verified",
+      "resources": {
+        "memory_bytes": {
+          "samples": 7,
+          "p50": 2950168576.0,
+          "p95": 3593784524.5,
+          "p99": null,
+          "max": 3601711759
+        },
+        "cpu_cores": {
+          "samples": 7,
+          "p50": 2.7466999999999997,
+          "p95": 3.1832999999999996,
+          "p99": null,
+          "max": 3.2582999999999998
+        },
+        "backlog_messages": {
+          "samples": 8,
+          "p50": 12.0,
+          "p95": 130.0,
+          "p99": null,
+          "max": 130
+        }
+      },
+      "started_at": "2026-12-28T13:31:57.281258+00:00",
+      "finished_at": "2026-12-28T13:32:53.302227+00:00",
+      "fixture_rows": 130,
+      "missing_container_samples": 1,
+      "overlap": {
+        "started": "2026-12-28T13:32:22.230854+00:00",
+        "finished": "2026-12-28T13:32:27.393809+00:00",
+        "commits": 16,
+        "stream_commits_per_second": 3.0990004755028853,
+        "batch_retries": 0,
+        "batch_delta_sha256": "6bc5f0d98ea7e93ef619ec6ef4f4f6a02f529aacf0bcb1303704edf1b78e851c",
+        "stream_delta_sha256": "d81a2c4224fab8c7509ac1c43861465a6df18cf4f80c6172dd552768284f4372",
+        "gold_to_analytics_ms": {
+          "max": 4082.0879999999997,
+          "p50": 3414.8909999999996,
+          "p95": 4067.088,
+          "p99": null,
+          "samples": 16
+        },
+        "batch": {
+          "started": "2026-12-28T13:32:22.230854+00:00",
+          "finished": "2026-12-28T13:32:27.393809+00:00",
+          "attempts": 1,
+          "conflicts": 0,
+          "seconds": 5.162955,
+          "revision": 86
+        },
+        "batch_changes": 1,
+        "stream_changes": 2
+      },
+      "dashboard": {
+        "clients": 1,
+        "seconds": 5.162955,
+        "completed": 163,
+        "qps": 31.571067344185643,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "max": 196.7214000178501,
+          "p50": 18.894199980422854,
+          "p95": 116.34283004095778,
+          "p99": null,
+          "samples": 163
+        },
+        "gap": {
+          "max": 26,
+          "p50": 17.0,
+          "p95": 17.0,
+          "p99": null,
+          "samples": 163
+        },
+        "stale_reads": 163,
+        "stale_rate": 1.0,
+        "queries": {
+          "Q1": {
+            "max": 129.18029999127612,
+            "p50": 19.462349999230355,
+            "p95": 108.69950000778772,
+            "p99": null,
+            "samples": 40
+          },
+          "Q2": {
+            "max": 145.57370002148673,
+            "p50": 10.365800000727177,
+            "p95": 111.34509998373687,
+            "p99": null,
+            "samples": 41
+          },
+          "Q3": {
+            "max": 196.7214000178501,
+            "p50": 18.707900017034262,
+            "p95": 115.84179999772459,
+            "p99": null,
+            "samples": 41
+          },
+          "Q8": {
+            "max": 191.64200004888698,
+            "p50": 20.48750000540167,
+            "p95": 149.24610004527494,
+            "p99": null,
+            "samples": 41
+          }
+        }
+      },
+      "samples_sha256": "6c3457e888fb432095e264228ac9a08294246a29825569912fe34d10ce6c1f84"
+    },
+    "B5-4": {
+      "run_id": "206e3586355d411393d8326bc47ea5cb",
+      "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b",
+      "rate": 5.023723374314422,
+      "latency_ms": {
+        "max": 31127.147999999997,
+        "p50": 21541.065,
+        "p95": 30592.21015,
+        "p99": null,
+        "samples": 130
+      },
+      "freshness_ms": {
+        "max": 7446.403,
+        "p50": 4229.9095,
+        "p95": 6868.371,
+        "p99": null,
+        "samples": 130
+      },
+      "checkpoint": 29,
+      "stream_commit_retry_log_count": 0,
+      "commit": "b841140dc20ec79edfbf8051565bafedb645fd78",
+      "layout": {
+        "replication": 2,
+        "orc_files": {
+          "bronze": 2,
+          "silver/batch": 1,
+          "silver/stream": 37
+        }
+      },
+      "counts": {
+        "articles": 8,
+        "catalog": 164,
+        "events": 5,
+        "extracted": 9,
+        "links": 5,
+        "reviews": 3
+      },
+      "revision": 165,
+      "consistency": {
+        "affected_event_count": 5,
+        "equal": true
+      },
+      "outbox_replay": "verified",
+      "resources": {
+        "memory_bytes": {
+          "samples": 7,
+          "p50": 3596659719.0,
+          "p95": 3762234065.2999997,
+          "p99": null,
+          "max": 3802883162
+        },
+        "cpu_cores": {
+          "samples": 7,
+          "p50": 2.7617,
+          "p95": 3.967609999999999,
+          "p99": null,
+          "max": 4.085299999999999
+        },
+        "backlog_messages": {
+          "samples": 7,
+          "p50": 40.0,
+          "p95": 130.0,
+          "p99": null,
+          "max": 130
+        }
+      },
+      "started_at": "2026-12-28T13:34:35.621267+00:00",
+      "finished_at": "2026-12-28T13:35:25.846233+00:00",
+      "fixture_rows": 130,
+      "missing_container_samples": 0,
+      "overlap": {
+        "started": "2026-12-28T13:34:56.603948+00:00",
+        "finished": "2026-12-28T13:35:02.023713+00:00",
+        "commits": 27,
+        "stream_commits_per_second": 4.981765814569451,
+        "batch_retries": 0,
+        "batch_delta_sha256": "6bc5f0d98ea7e93ef619ec6ef4f4f6a02f529aacf0bcb1303704edf1b78e851c",
+        "stream_delta_sha256": "d81a2c4224fab8c7509ac1c43861465a6df18cf4f80c6172dd552768284f4372",
+        "gold_to_analytics_ms": {
+          "max": 4817.232,
+          "p50": 4185.504,
+          "p95": 4686.97,
+          "p99": null,
+          "samples": 27
+        },
+        "batch": {
+          "started": "2026-12-28T13:34:56.603948+00:00",
+          "finished": "2026-12-28T13:35:02.023713+00:00",
+          "attempts": 1,
+          "conflicts": 0,
+          "seconds": 5.419765,
+          "revision": 99
+        },
+        "batch_changes": 1,
+        "stream_changes": 2
+      },
+      "dashboard": {
+        "clients": 4,
+        "seconds": 5.419765,
+        "completed": 285,
+        "qps": 52.58530582045532,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "max": 324.75690002320334,
+          "p50": 60.04049995681271,
+          "p95": 196.66892001405358,
+          "p99": null,
+          "samples": 285
+        },
+        "gap": {
+          "max": 24,
+          "p50": 18.0,
+          "p95": 21.0,
+          "p99": null,
+          "samples": 285
+        },
+        "stale_reads": 285,
+        "stale_rate": 1.0,
+        "queries": {
+          "Q1": {
+            "max": 203.12670001294464,
+            "p50": 63.26700001955032,
+            "p95": 193.72864998877048,
+            "p99": null,
+            "samples": 71
+          },
+          "Q2": {
+            "max": 318.3602999779396,
+            "p50": 31.757199991261587,
+            "p95": 199.67773499374744,
+            "p99": null,
+            "samples": 72
+          },
+          "Q3": {
+            "max": 324.75690002320334,
+            "p50": 67.18839998939075,
+            "p95": 198.5973750211997,
+            "p99": null,
+            "samples": 72
+          },
+          "Q8": {
+            "max": 321.7515000142157,
+            "p50": 40.57325000758283,
+            "p95": 190.00516997475643,
+            "p99": null,
+            "samples": 70
+          }
+        }
+      },
+      "samples_sha256": "5ff2700476481b85922606c64d80c0c73fadb37c6031fb9ffd4a8470de057477"
+    },
+    "B5-8": {
+      "run_id": "591d0adbaba648e1bf9fff1fb3965146",
+      "initial_sha256": "d5cbd9363b2f578d74931ca30296b1ef31ab72b8f273e4aeb90be6970928c90b",
+      "rate": 4.742255495508063,
+      "latency_ms": {
+        "max": 36897.719000000005,
+        "p50": 23948.111,
+        "p95": 35705.135,
+        "p99": null,
+        "samples": 130
+      },
+      "freshness_ms": {
+        "max": 10394.835000000001,
+        "p50": 5206.8240000000005,
+        "p95": 9581.181799999998,
+        "p99": null,
+        "samples": 130
+      },
+      "checkpoint": 35,
+      "stream_commit_retry_log_count": 0,
+      "commit": "b841140dc20ec79edfbf8051565bafedb645fd78",
+      "layout": {
+        "replication": 2,
+        "orc_files": {
+          "bronze": 2,
+          "silver/batch": 1,
+          "silver/stream": 37
+        }
+      },
+      "counts": {
+        "articles": 8,
+        "catalog": 164,
+        "events": 5,
+        "extracted": 9,
+        "links": 5,
+        "reviews": 3
+      },
+      "revision": 165,
+      "consistency": {
+        "affected_event_count": 5,
+        "equal": true
+      },
+      "outbox_replay": "verified",
+      "resources": {
+        "memory_bytes": {
+          "samples": 6,
+          "p50": 3358273307.0,
+          "p95": 3749908052.75,
+          "p99": null,
+          "max": 3763232308
+        },
+        "cpu_cores": {
+          "samples": 6,
+          "p50": 3.0314499999999995,
+          "p95": 4.060474999999999,
+          "p99": null,
+          "max": 4.204599999999999
+        },
+        "backlog_messages": {
+          "samples": 7,
+          "p50": 66.0,
+          "p95": 130.0,
+          "p99": null,
+          "max": 130
+        }
+      },
+      "started_at": "2026-12-28T13:37:23.133360+00:00",
+      "finished_at": "2026-12-28T13:38:18.009884+00:00",
+      "fixture_rows": 130,
+      "missing_container_samples": 1,
+      "overlap": {
+        "started": "2026-12-28T13:37:42.781863+00:00",
+        "finished": "2026-12-28T13:37:47.963273+00:00",
+        "commits": 28,
+        "stream_commits_per_second": 5.403934450275119,
+        "batch_retries": 0,
+        "batch_delta_sha256": "6bc5f0d98ea7e93ef619ec6ef4f4f6a02f529aacf0bcb1303704edf1b78e851c",
+        "stream_delta_sha256": "d81a2c4224fab8c7509ac1c43861465a6df18cf4f80c6172dd552768284f4372",
+        "gold_to_analytics_ms": {
+          "max": 6159.1269999999995,
+          "p50": 3647.6949999999997,
+          "p95": 5293.245549999998,
+          "p99": null,
+          "samples": 28
+        },
+        "batch": {
+          "started": "2026-12-28T13:37:42.781863+00:00",
+          "finished": "2026-12-28T13:37:47.963273+00:00",
+          "attempts": 1,
+          "conflicts": 0,
+          "seconds": 5.18141,
+          "revision": 99
+        },
+        "batch_changes": 1,
+        "stream_changes": 2
+      },
+      "dashboard": {
+        "clients": 8,
+        "seconds": 5.18141,
+        "completed": 313,
+        "qps": 60.40826724771829,
+        "errors": 0,
+        "error_rate": 0.0,
+        "latency_ms": {
+          "max": 1178.6086999927647,
+          "p50": 92.91820001089945,
+          "p95": 263.5313599952496,
+          "p99": null,
+          "samples": 313
+        },
+        "gap": {
+          "max": 33,
+          "p50": 18.0,
+          "p95": 33.0,
+          "p99": null,
+          "samples": 313
+        },
+        "stale_reads": 313,
+        "stale_rate": 1.0,
+        "queries": {
+          "Q1": {
+            "max": 277.8649000101723,
+            "p50": 92.91820001089945,
+            "p95": 240.05754003301263,
+            "p99": null,
+            "samples": 79
+          },
+          "Q2": {
+            "max": 287.3032999923453,
+            "p50": 89.97229996020906,
+            "p95": 238.97198998311066,
+            "p99": null,
+            "samples": 78
+          },
+          "Q3": {
+            "max": 298.8992999889888,
+            "p50": 92.74855002877302,
+            "p95": 269.9847199954092,
+            "p99": null,
+            "samples": 78
+          },
+          "Q8": {
+            "max": 1178.6086999927647,
+            "p50": 94.68295000260696,
+            "p95": 279.18559999379795,
+            "p99": null,
+            "samples": 78
+          }
+        }
+      },
+      "samples_sha256": "0c070c1d251c60c356d475ac316413bb9ecb1cf64961a1a33c1f869ac4a4bfa2"
+    }
+  },
+  "missing": [],
+  "throughput_drop_pct": -18.312894727244533
+}
