@@ -1,7 +1,7 @@
 from datetime import datetime
 import unittest
 
-from scripts.benchmark_progress import TZ, phase5_eta
+from scripts.benchmark_progress import TZ, phase5_eta, wall_forecast
 from phase5.plans import suite, tuning
 
 
@@ -35,3 +35,26 @@ class Estimate(unittest.TestCase):
         self.assertIn("00:01 ngày 29/12/2026", self.estimate())
         self.rows.append(("official",dict(job=self.jobs[-1].data(),wall_s=180)))
         self.assertIn("xuất báo cáo",self.estimate())
+
+    def test_forecast_uses_q0_and_matched_repeats(self):
+        job = next(j for j in self.jobs if j.case=="saturation" and j.repeat==0)
+        previous = [("official",dict(job=j.data(),wall_s=40)) for j in self.jobs]
+        previous.append(("correctness",dict(job={"size":"L"},wall_s=30)))
+        current = [("correctness",dict(job={"size":"L"},wall_s=60))]
+        current.extend(("official",dict(job=j.data(),wall_s=5))
+                       for j in self.jobs if j.case!="saturation")
+        samples = {"previous":previous,"current":current}
+        locks = dict.fromkeys(samples,self.locks["kafka-baseline"])
+        self.assertEqual(wall_forecast(samples,locks,self.now),{"current":320})
+        current.append(("official",dict(job=job.data(),wall_s=55)))
+        self.assertEqual(wall_forecast(samples,locks,self.now),{"current":165})
+
+    def test_in_progress_subtracts_only_elapsed_part(self):
+        from datetime import timedelta
+        rows=[("official",dict(job=j.data(),wall_s=30,prepare_s=5,
+                               timestamp=(self.now-timedelta(seconds=35)).isoformat()))
+              for j in self.jobs if j.case!="pressure" or j.repeat<2]
+        samples={"kafka-baseline":rows}
+        self.assertEqual(wall_forecast(samples,self.locks,self.now)["kafka-baseline"],50)
+        later=self.now+timedelta(minutes=5)
+        self.assertEqual(wall_forecast(samples,self.locks,later)["kafka-baseline"],30)

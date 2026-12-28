@@ -48,6 +48,65 @@ def gold():
     return counts, ok
 
 
+def wall_forecast(samples, locks, now):
+    """Sequential official wall time. Normalize data-heavy jobs by measured Q0, not pilot QPS."""
+    timings = defaultdict(list)
+    q0, completed, first, last = {}, defaultdict(set), {}, {}
+    for name, rows in samples.items():
+        for mode, row in rows:
+            if mode=="correctness" and "job" in row:
+                q0[name,row["job"]["size"]] = row["wall_s"]
+            if mode!="official":
+                continue
+            job = Job(**row["job"])
+            completed[name].add(job)
+            timings[name,job.family,job.case,job.readers].append(row["wall_s"])
+            if "timestamp" in row:
+                start = datetime.fromisoformat(row["timestamp"]).timestamp()-row.get("prepare_s",0)
+                first[name] = min(first.get(name,start),start)
+                last[name] = max(last.get(name,0),start+row["wall_s"])
+
+    order = sorted(first,key=first.get)
+    gaps = [first[b]-last[a] for a,b in zip(order,order[1:]) if 0<first[b]-last[a]<180]
+    overhead = median(gaps) if gaps else 0
+    # One median per profile, including repeats with different producer/consumer quotas.
+    peers = defaultdict(list)
+    for (name,family,case,readers),values in timings.items():
+        peers[family,case,readers if case=="scale" else None].append((name,median(values)))
+
+    forecast = {}
+    for name,lock in locks.items():
+        jobs = [j for j in suite("official",lock["config"]) if j not in completed[name]]
+        if not jobs:
+            continue
+        estimates = []
+        for job in jobs:
+            same = timings.get((name,job.family,job.case,job.readers))
+            if same:
+                estimates.append(median(same))
+                continue
+            comparable = peers[job.family,job.case,job.readers if job.case=="scale" else None]
+            if not comparable:
+                return None  # No complete reference profile yet.
+            values = []
+            for peer,seconds in comparable:
+                if job.case in ("parallel","scale","saturation","replay"):
+                    source = q0.get((peer,job.size))
+                    target = q0.get((name,job.size))
+                    if source and target:
+                        seconds *= target/source
+                values.append(seconds)
+            estimates.append(median(values))
+        forecast[name] = sum(estimates)
+        if not completed[name]:
+            forecast[name] += overhead
+        if order and name==order[-1]:
+            elapsed = min(estimates[0],max(0,now.timestamp()-last[name]))
+            forecast[name] -= elapsed
+            forecast[name] = max(1,forecast[name])
+    return forecast
+
+
 def phase5_eta(stage, active, marker, samples, locks, now):
     """Forecast sequential work. Do not advance a clock while the supervisor is down."""
     title = "**Dự kiến hoàn thành Phase 5**"
@@ -60,6 +119,18 @@ def phase5_eta(stage, active, marker, samples, locks, now):
     if not locks:
         return title + " · Chờ cấu hình đầu tiên hoàn thành pilot."
 
+    if len(locks)==len(samples):
+        prediction = wall_forecast(samples,locks,now)
+        if prediction:
+            minutes = ceil(sum(prediction.values())/60)
+            finish = now+timedelta(minutes=minutes)
+            detail = " · ".join(f"{name} ≈ {value/60:.1f} phút".replace(".", ",")
+                                for name,value in prediction.items())
+            return (f"{title} · **{finish:%H:%M ngày %d/%m/%Y}** giờ Việt Nam "
+                    f"· còn khoảng {minutes} phút nếu chạy liên tục.\n\n{detail}.\n\n"
+                    "Dùng trung vị thời gian toàn lượt theo kịch bản và số reader của Q5, "
+                    "hiệu chỉnh theo Q0 cùng cỡ dữ liệu, cộng thời gian chuyển cấu hình và trừ phần lượt đang chạy. "
+                    "Chưa tính chờ tài nguyên, chạy lại, xuất báo cáo và Phase 6.")
     # Estimate each remaining job from matching repetitions, then from the pilot.
     planned = {}
     history = defaultdict(list)
