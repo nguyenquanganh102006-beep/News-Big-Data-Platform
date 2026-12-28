@@ -143,16 +143,21 @@ class Projection(DuckDB):
         with self._writer, self._lock:
             if self._current and revision < self._current.revision:
                 raise ValueError("Cannot rebuild an older revision")
-            self._lock.wait_for(lambda: not self._active)
-            with self._transaction() as cursor:
-                cursor.execute("CREATE SCHEMA IF NOT EXISTS gold")
-                for name, rows in frames.items():
-                    cursor.register("incoming", rows.to_arrow())
-                    cursor.execute(f'CREATE OR REPLACE TABLE gold."{name}" AS SELECT * FROM incoming')
-                    cursor.execute(f'ALTER TABLE gold."{name}" ADD PRIMARY KEY ({key(name)})')
-                    cursor.unregister("incoming")
-                self._publish(cursor, revision, "snapshot", timestamp)
-            self._current = Snapshot("gold", timestamp.isoformat(), SCHEMAS, revision)
+            self._blocked = True
+            try:
+                self._lock.wait_for(lambda: not self._active)
+                with self._transaction() as cursor:
+                    cursor.execute("CREATE SCHEMA IF NOT EXISTS gold")
+                    for name, rows in frames.items():
+                        cursor.register("incoming", rows.to_arrow())
+                        cursor.execute(f'CREATE OR REPLACE TABLE gold."{name}" AS SELECT * FROM incoming')
+                        cursor.execute(f'ALTER TABLE gold."{name}" ADD PRIMARY KEY ({key(name)})')
+                        cursor.unregister("incoming")
+                    self._publish(cursor, revision, "snapshot", timestamp)
+                self._current = Snapshot("gold", timestamp.isoformat(), SCHEMAS, revision)
+            finally:
+                self._blocked = False
+                self._lock.notify_all()
 
     def apply_revision(self, change):
         revision, operation = change["_id"], change["operation_id"]
@@ -229,6 +234,13 @@ def sync_once(db, projection):
     db = db.with_options(read_concern=ReadConcern("majority"))
     revision = projection.revision
     if revision is not None:
+        # Read head first so concurrent commits can't look like a retention gap.
+        current_head = db.head.find_one({"_id": "gold"}, {"revision": 1})
+        if current_head is None:
+            raise RuntimeError("Gold head is unavailable")
+        remote_revision = current_head["revision"]
+        if remote_revision < revision:
+            raise RuntimeError("Gold revision moved backward")
         count = 0
         changes = db.revisions.find({"_id": {"$gt": revision}}).sort("_id", 1).limit(128)
         for change in changes:
@@ -238,7 +250,8 @@ def sync_once(db, projection):
             revision = change["_id"]
             count += 1
         else:
-            return count
+            if count == 128 or revision >= remote_revision:
+                return count
     snapshot_revision, documents = GoldStore(db).snapshot()
     projection.rebuild(snapshot_revision, documents, _snapshot_time(db, snapshot_revision))
     return 1
