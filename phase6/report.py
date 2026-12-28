@@ -7,8 +7,8 @@ from html import escape
 from .inventory import digest, encode, RUN
 
 GROUPS = {
-    "AQ1":"A1 A2 A3 A4 E2 E4", "AQ2":"A5 B1 B2 B3 B4 B6",
-    "AQ3":"C1 C2 C3 C4 C5 C7", "AQ4":"G1 G2", "AQ5":"F1 F2 F3 F4 H3",
+    "AQ1":"A1 A2 A3 A4 E2 E4", "AQ2":"A5 B1 B2 B4 B6",
+    "AQ3":"C1 C2 C3 C4 C5", "AQ4":"G1 G2", "AQ5":"F1 F2 F3 F4 H3",
     "AQ6":"H1 H2", "AQ7":"G3 I1 I2",
 }
 REF = "../phase6/"
@@ -16,9 +16,9 @@ PARAMS = {
     "A5":"as_of=2026-12-01 UTC", "B1":"reported|occurred × day/week/month/quarter/year",
     "B2":"reported|occurred × day/week/month/quarter/year", "B6":"VN, Tết và Quốc khánh 2026",
     "C1":"top_k=all", "C2":"admin level", "C3":"admin level", "C4":"world, ADM1",
-    "C5":"GeoNames 15000", "C7":"verified coordinates, grid resolution (conditional)",
+    "C5":"GeoNames 15000",
     "G1":"source|language|all", "G2":"source|language|month", "F1":"source, month",
-    "I2":"hour|day|week|month", "B3":"UTC hour (conditional)"
+    "I2":"hour|day|week|month"
 }
 
 
@@ -113,10 +113,6 @@ def write(paths,m,audit,features,base,cross,trace):
         if k=="H3":
             catalog[qid]["local_schema"]=dict(event=m["schemas"]["events"],
                 members=["article_key, source, title, url, published_at UTC, decision, evidence_json, verified?, review_reasons[]"])
-        if k=="B3":
-            catalog[qid]["conditional_output"]={"hour":"int","interval":"str","events":"int"}
-        if k=="C7":
-            catalog[qid]["conditional_output"]={"cell_id":"str","events":"int","precision":"str"}
         points=scores(k,r)
         n,t=r["eligible"],r["total"]
         assert 0<=n<=t

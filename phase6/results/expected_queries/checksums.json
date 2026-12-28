@@ -39,10 +39,6 @@
     "rows": 606,
     "sha256": "fb337a5e82c8a4e7692aaac22de1b482fa22bb314c57cab597d618251084e959"
   },
-  "AQ2.B3": {
-    "rows": 24,
-    "sha256": "a080a6e09274fc6c4fd3b83c97ab70663b34223fb2420dcf58d64f3438d52e93"
-  },
   "AQ2.B4": {
     "rows": 9,
     "sha256": "5aadaece8b7703e125029e9d2d1fccfb97c9dc964c45cd12fb8d30a5bf4418fd"
@@ -70,10 +66,6 @@
   "AQ3.C5": {
     "rows": 259,
     "sha256": "cfa6a5e53a71e8da7e92d454af339cc8e535e57bf5297e0b952643fbdb810875"
-  },
-  "AQ3.C7": {
-    "rows": 1,
-    "sha256": "c706d8f51434fba77d854d5546184c8474a322ea0279345f7fa43cc9377aafc1"
   },
   "AQ4.G1": {
     "rows": 242,

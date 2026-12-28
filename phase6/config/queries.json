@@ -14,7 +14,6 @@
       "A5",
       "B1",
       "B2",
-      "B3",
       "B4",
       "B6",
       "C1",
@@ -22,7 +21,6 @@
       "C3",
       "C4",
       "C5",
-      "C7",
       "E2",
       "E4",
       "F1",
@@ -361,40 +359,6 @@
     "status": "PARTIAL",
     "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
   },
-  "AQ2.B3": {
-    "columns": "time_occurred, extraction_payload.incident_time_text, article_key, event_id",
-    "conditional_output": {
-      "events": "int",
-      "hour": "int",
-      "interval": "str"
-    },
-    "dependencies": "fixed manifest + Gold canonical events, articles, event_articles",
-    "expected": {
-      "rows": 24,
-      "sha256": "a080a6e09274fc6c4fd3b83c97ab70663b34223fb2420dcf58d64f3438d52e93"
-    },
-    "features": [
-      "B3"
-    ],
-    "name": "Giờ xảy ra",
-    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
-    "operations": "GROUP BY hour(time_occurred UTC), candidate interval",
-    "order": "canonical JSON row multiset",
-    "output": {
-      "events": "NoneType",
-      "hour": "int",
-      "interval": "str"
-    },
-    "pagination": "all",
-    "params": "UTC hour (conditional)",
-    "question": "Có thể phân tích giờ cao điểm không?",
-    "required": false,
-    "result": "AQ2.B3.json",
-    "semantics": "Chỉ timestamp sự cố. Các khung 07–09 và 16–19 UTC là tham số kiểm tra, không đại diện giờ cao điểm địa phương.",
-    "source": "Gold canonical events, articles, event_articles",
-    "status": "BLOCKED",
-    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
-  },
   "AQ2.B4": {
     "columns": "event_id, incident_date",
     "dependencies": "fixed manifest + Gold canonical_dashboard_events",
@@ -640,43 +604,6 @@
     "semantics": "GeoNames cities15000 ngoại tuyến, chỉ xét tên thành phố có sẵn. Diện tích điểm tỷ lệ số vụ.",
     "source": "Gold canonical_dashboard_events + aggregation_evidence",
     "status": "PARTIAL",
-    "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
-  },
-  "AQ3.C7": {
-    "columns": "event_id, latitude, longitude, location_precision, confidence",
-    "conditional_output": {
-      "cell_id": "str",
-      "events": "int",
-      "precision": "str"
-    },
-    "dependencies": "fixed manifest + Gold canonical_dashboard_events + aggregation_evidence",
-    "expected": {
-      "rows": 1,
-      "sha256": "c706d8f51434fba77d854d5546184c8474a322ea0279345f7fa43cc9377aafc1"
-    },
-    "features": [
-      "C7"
-    ],
-    "name": "Điểm nóng hiện trường",
-    "null_time": "Missing remains NULL, counts use explicit denominators. UTC publication, incident_date local calendar.",
-    "operations": "Conditional only: filter verified scene points, group by spatial grid and count distinct event_id",
-    "order": "canonical JSON row multiset",
-    "output": {
-      "article_coord_columns": "int",
-      "article_payload_candidates": "int",
-      "event_coord_columns": "int",
-      "event_payload_candidates": "int",
-      "events": "int",
-      "verified_scene_points": "int"
-    },
-    "pagination": "all",
-    "params": "verified coordinates, grid resolution (conditional)",
-    "question": "Có đủ vị trí chính xác để tổng hợp ô không gian?",
-    "required": false,
-    "result": "AQ3.C7.json",
-    "semantics": "Chỉ chấp nhận tọa độ hiện trường hợp lệ, có bằng chứng và độ chính xác. Cấm dùng tâm địa danh.",
-    "source": "Gold canonical_dashboard_events + aggregation_evidence",
-    "status": "BLOCKED",
     "validation": "strict types, integer exact, float 1e-9, null distinct, UTC, distinct event_id"
   },
   "AQ4.G1": {

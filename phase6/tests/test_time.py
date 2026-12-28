@@ -34,7 +34,7 @@ class KPIs(unittest.TestCase):
     def test_time(self):
         self.assertIsNone(self.data["A5"]["rows"][0]["delta_pct"])
         self.assertIsNone(self.data["B2"]["rows"][4]["total_injuries"])
-        self.assertEqual(self.data["B3"]["status"], "BLOCKED")
+        self.assertNotIn("B3", self.data)
         self.assertEqual(self.data["B4"]["rows"][-1]["events"], 2)
         self.assertEqual(self.data["B6"]["rows"][1]["events"], 2)
         self.assertEqual(self.data["B6"]["rows"][1]["events_per_day"], 2/9)

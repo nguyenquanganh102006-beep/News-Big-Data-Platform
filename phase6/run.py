@@ -26,7 +26,7 @@ def main():
     features.update(geo.run(e,a,l,figures=paths[0]))
     h,detail = reference.search(e,a,l)
     features.update(h)
-    assert len(features)==30
+    assert set(features)=={k for group in report.GROUPS.values() for k in group.split()}
     trace = reference.updates(e,a,l)
     check()
     local = Path("data_artifacts/phase6")

@@ -1,17 +1,17 @@
 # Phase 6.1 · Thiết kế truy vấn phân tích
 
-[Đánh giá 30 chức năng](phase6_0_feasibility_report.md) · [Catalog máy đọc được](../phase6/config/queries.json) · [Kết quả chuẩn](../phase6/results/expected_queries/checksums.json) · [Chạy lại](../phase6/README.md)
+[Đánh giá 28 chức năng](phase6_0_feasibility_report.md) · [Catalog máy đọc được](../phase6/config/queries.json) · [Kết quả chuẩn](../phase6/results/expected_queries/checksums.json) · [Chạy lại](../phase6/README.md)
 
 ## Hợp đồng truy vấn
 
-Mỗi hàng trong [bảng ánh xạ](../phase6/reports/tables/features.csv) có một mã riêng. Trong catalog, mỗi mã có nguồn, trường, tham số, phép tính, quy tắc, kiểu trả về, điều kiện và tệp kết quả cùng tên. 33 mục gồm 30 ánh xạ, kiểm tra đầu vào, một phép nhóm chéo và kịch bản cập nhật. B3 và C7 chỉ trả chẩn đoán, loại khỏi tải bắt buộc. PARTIAL chỉ chạy trên phạm vi đã xác minh và phải trả độ phủ.
+Mỗi hàng trong [bảng ánh xạ](../phase6/reports/tables/features.csv) có một mã riêng. Trong catalog, mỗi mã có nguồn, trường, tham số, phép tính, quy tắc, kiểu trả về, điều kiện và tệp kết quả cùng tên. 31 mục gồm 28 ánh xạ, kiểm tra đầu vào, một phép nhóm chéo và kịch bản cập nhật. PARTIAL chỉ chạy trên phạm vi đã xác minh và phải trả độ phủ.
 
 | Nhóm | Chức năng | Đầu vào → phép tính → đầu ra chính |
 |---|---|---|
 | AQ0 | Toàn bộ | Kiểm hash tệp, schema và tập khóa → tổng vụ, bài, liên kết, pending |
 | AQ1 | A1–A4, E2, E4 | Canonical → phân lớp loại trừ nhau và thống kê trên số đã biết → tổng, tỷ lệ, trung bình, trung vị, P95 |
-| AQ2 | A5, B1–B4, B6 | Tách ngày đăng đầu UTC và ngày xảy ra → gom kỳ, so kỳ, ghép lịch Việt Nam → vụ, thương vong, mẫu số ngày. B3 chờ timestamp |
-| AQ3 | C1–C5, C7 | Chuẩn hóa quốc gia và cấp hành chính → đếm vụ, xếp theo số vụ, tính độ phủ và số ngoài bản đồ. C7 chờ tọa độ xác minh |
+| AQ2 | A5, B1, B2, B4, B6 | Tách ngày đăng đầu UTC và ngày xảy ra → gom kỳ, so kỳ, ghép lịch Việt Nam → vụ, thương vong, mẫu số ngày |
+| AQ3 | C1–C5 | Chuẩn hóa quốc gia và cấp hành chính → đếm vụ, xếp theo số vụ, tính độ phủ và số ngoài bản đồ |
 | AQ4 | G1, G2 và B1 × C1 × E2 | Nguồn × ngôn ngữ hoặc tháng đăng đầu × quốc gia × mức độ → số và tỷ lệ trong từng nhóm |
 | AQ5 | F1–F4, H3 | Bài, liên kết, vụ → tra cứu thành viên, đếm nguồn khác nhau, thời gian giữa hai mốc đăng → phân phối và chi tiết |
 | AQ6 | H1, H2 | Từ khóa hoặc điều kiện kết hợp → lọc, sắp ổn định, phân trang → ID, tổng khớp, hash |
@@ -45,7 +45,7 @@ H1 tìm chuỗi con trong tiêu đề và mô tả Gold bằng NFC và casefold,
 
 [AQ8](../phase6/results/expected_queries/AQ8.json) là phép thử thay đổi giả định trên khóa thật, không mô tả lịch sử giao dịch. Giữ lại vụ thứ hai theo thứ tự ID để bắt đầu với 1.495 vụ. Chèn lại thành 1.496, sửa nguồn của một bài, nhập hai vụ còn 1.495, chuyển một bài sang vụ tách ra thành 1.496 rồi xóa vụ vừa tách. Sau mỗi bước kiểm tra duy nhất article_key, hash danh sách (event_id, article_key, source) và tập cặp (source, event_id) đã sắp. Phép thử giới hạn ở quan hệ và nguồn. Cần thêm nhật ký phiên bản để đối chiếu tái tổng hợp thương vong sau ghép. Chưa đo thời gian cập nhật.
 
-[Kiểm thử](../phase6/tests) có mẫu tính tay, trùng khóa, NULL, số 0, Unicode, tên địa danh, mẫu số kỳ, thay đổi thành viên và kiểm tra tổng từ nhiều chiều. DuckDB đọc kho hiện có và tính độc lập tổng vụ, liên kết, tử vong và bị thương. [Polars](../phase6/run.py) tính kết quả tham chiếu. Hai lần chạy trên snapshot cho cùng 33 hash.
+[Kiểm thử](../phase6/tests) có mẫu tính tay, trùng khóa, NULL, số 0, Unicode, tên địa danh, mẫu số kỳ, thay đổi thành viên và kiểm tra tổng từ nhiều chiều. DuckDB đọc kho hiện có và tính độc lập tổng vụ, liên kết, tử vong và bị thương. [Polars](../phase6/run.py) tính kết quả tham chiếu. Hai lần chạy trên snapshot cho cùng 31 hash.
 
 Trước khi so sánh, chuyển timestamp về UTC, chuỗi ngày YYYY-MM-DD, giữ nguyên NULL và kiểu. Quy ước JSON dùng int, float, str, bool, list, dict và NoneType. [Comparator](../phase6/validation.py) yêu cầu cùng schema, số hàng và bội số hàng, số nguyên đúng tuyệt đối, số thực sai số tuyệt đối hoặc tương đối tối đa 1e-9. Nhóm không thứ tự so theo tập có lặp sau sắp khóa. Giữ thứ tự trong trang và truyền ordered=True cho AQ8. SHA-256 dùng JSON UTF-8 gọn, tên khóa tăng, thứ tự xuất cố định. Dùng comparator cho sai khác làm tròn được phép.
 

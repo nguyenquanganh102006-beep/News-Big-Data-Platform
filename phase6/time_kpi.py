@@ -1,7 +1,6 @@
 """Reference KPIs for the frozen canonical cohort. Dates of reports are UTC."""
 from collections import Counter
 from datetime import date, datetime, timedelta
-import json
 
 import polars as pl
 
@@ -211,22 +210,6 @@ def run(events, articles, links):
                 pl.any_horizontal([pl.col(c).is_not_null() for c in METRICS])).height, rows,
             comment + " " + note, "Độ phủ đầu mục tính trên trục xảy ra. Năm có thể được suy từ ngày đăng.",
             "Tách cờ năm suy luận và đánh dấu ngày không quan sát.")
-    hours = Counter(df["time_occurred"].dt.convert_time_zone("UTC").dt.hour().drop_nulls())
-    timed = sum(hours.values())
-    text_keys = {k for k, payload in articles.select("article_key", "extraction_payload").iter_rows()
-                 if payload and json.loads(payload).get("incident_time_text")}
-    text_events = links.filter(pl.col("article_key").is_in(sorted(text_keys)))["event_id"].n_unique() if text_keys else 0
-    add("B3", "Giờ xảy ra", "Có thể phân tích giờ cao điểm không?",
-        "time_occurred, extraction_payload.incident_time_text, article_key, event_id",
-        "GROUP BY hour(time_occurred UTC), candidate interval",
-        "Chỉ timestamp sự cố. Các khung 07–09 và 16–19 UTC là tham số kiểm tra, không đại diện giờ cao điểm địa phương.",
-        timed, [dict(hour=h, interval="07–09" if 7 <= h < 9 else "16–19" if 16 <= h < 19 else "khác",
-                     events=hours[h] if timed else None) for h in range(24)],
-        f"{timed}/{n} vụ có timestamp, {text_events} vụ có cụm giờ trong bài liên kết. "
-        "Cụm văn bản chưa đủ xác minh giờ địa phương.",
-        "Không gán giờ đăng hoặc nửa đêm cho ngày thiếu giờ.",
-        "Trích câu bằng chứng, chuẩn hóa ngày, giờ, múi giờ và độ chính xác trước khi gộp.",
-        "PARTIAL" if timed else "BLOCKED", source="Gold canonical events, articles, event_articles")
     week = weekdays(occurred)
     add("B4", "Ngày trong tuần", "Ngày thường và cuối tuần khác nhau ra sao?", "event_id, incident_date",
         "GROUP BY ISO weekday, weekday/weekend. Divide by calendar days",

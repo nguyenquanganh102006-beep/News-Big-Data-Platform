@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 
 import polars as pl
 
-from phase6.geo import area_stats, centers, coordinate_audit, draw, locality, run
+from phase6.geo import area_stats, centers, draw, locality, run
 
 
 class GeoTest(unittest.TestCase):
@@ -36,11 +36,9 @@ class GeoTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(pl.DataFrame({"event_id": ["a", "a"]}), None, None)
 
-    def test_coordinates_require_new_provenance_review(self):
-        e = pl.DataFrame({"aggregation_evidence": ['{"city":"Hà Nội"}']})
-        self.assertEqual(0, coordinate_audit(e, None)["verified_scene_points"])
-        with self.assertRaises(ValueError):
-            coordinate_audit(e, pl.DataFrame({"extraction_payload": ['{"lat":1,"lon":2}']}))
+    def test_geography_scope(self):
+        from phase6.report import GROUPS
+        self.assertEqual(GROUPS["AQ3"].split(), ["C1", "C2", "C3", "C4", "C5"])
 
     @patch("phase6.geo.geonamescache.GeonamesCache")
     def test_ambiguous_names_not_mapped(self, cache):

@@ -167,24 +167,6 @@ def area_stats(levels):
     return df.group_by(keys).agg(pl.len().alias("events"), *metrics).sort(keys).to_dicts()
 
 
-def coordinate_audit(events, articles):
-    """Count raw coordinate candidates. Require a new audit if the schema evolves."""
-    audit = {"events": events.height}
-    for table, frame, field in (("event", events, "aggregation_evidence"),
-                                ("article", articles, "extraction_payload")):
-        if frame is None:
-            continue
-        coord = {"latitude", "longitude", "lat", "lon", "lng", "coordinates"}
-        audit[table + "_coord_columns"] = len(coord.intersection(frame.columns))
-        hits = 0
-        if field in frame.columns:
-            hits = frame[field].str.contains(r'(?i)"(?:latitude|longitude|lat|lon|lng|coordinates)"\s*:').sum()
-        audit[table + "_payload_candidates"] = hits
-        if hits or audit[table + "_coord_columns"]:
-            raise ValueError("New coordinate fields detected. Validate precision and provenance before C7.")
-    return dict(audit, verified_scene_points=0)
-
-
 def run(events, articles, links, figures=None):
     if events["event_id"].n_unique() != events.height or events["event_id"].null_count():
         raise ValueError("Expected one row per canonical event")
@@ -293,14 +275,5 @@ def run(events, articles, links, figures=None):
             f"{city_total} vụ gắn được vào {len(city_rows)} tâm thành phố. {total-city_total} vụ ngoài bản đồ khiến thị trấn nhỏ dễ bị thiếu.",
             "Tâm tổng hợp không chỉ hiện trường. Tên duy nhất trong từ điển có thể trùng ngoài từ điển. "+source_limit,
             "Thêm mã thành phố đã xác thực và từ điển thị trấn nhỏ."),
-        "C7": feature(
-            "Điểm nóng hiện trường", "Có đủ vị trí chính xác để tổng hợp ô không gian?", "event_id, latitude, longitude, location_precision, confidence",
-            "Conditional only: filter verified scene points, group by spatial grid and count distinct event_id",
-            "Chỉ chấp nhận tọa độ hiện trường hợp lệ, có bằng chứng và độ chính xác. Cấm dùng tâm địa danh.",
-            [coordinate_audit(events, articles)], 0,
-            f"Không có điểm hiện trường đã xác thực trong {total} vụ. Dùng {city_total} lượt ánh xạ C5 sẽ tạo cụm giả.",
-            "Gold chưa có cặp tọa độ hiện trường kèm độ chính xác. Địa chỉ thiếu số nhà hoặc giao lộ khó định vị duy nhất.",
-            "Thêm latitude, longitude, location_precision, confidence, provider, evidence, verified_at. "
-            "Chuẩn hóa đường và giao lộ theo nước, kiểm tra ranh giới, duyệt thủ công ứng viên mơ hồ trước khi chia ô.",
-            "BLOCKED"),
+
     }

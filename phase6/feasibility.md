@@ -1,6 +1,6 @@
 # Phase 6.0 · Phân tích nào dùng được trên dữ liệu hiện tại?
 
-**11 READY, 17 PARTIAL, 2 BLOCKED.** Dùng được ngay số vụ đã ghép, truy vết tin và theo dõi chất lượng. Với thương vong và địa lý, cần hiển thị độ phủ cạnh kết quả. Chưa đủ dữ liệu cho giờ cao điểm B3 và điểm nóng hiện trường C7. Đây là kiểm chứng dữ liệu bằng Python và Polars. Chưa đo hoặc chọn engine.
+**28 chức năng gồm 11 READY và 17 PARTIAL.** Dùng được ngay số vụ đã ghép, truy vết tin và theo dõi chất lượng. Với thương vong và địa lý, cần hiển thị độ phủ cạnh kết quả. Đã loại B3 vì thiếu giờ xảy ra chuẩn hóa và C7 vì thiếu tọa độ hiện trường đã xác minh. Đây là kiểm chứng dữ liệu bằng Python và Polars. Chưa đo hoặc chọn engine.
 
 ## Phạm vi và kiểm kê
 
@@ -37,7 +37,7 @@ Ngày xảy ra lấy từ incident_date. Giờ xảy ra cần time_occurred có 
 
 [Xem lệnh chạy và kiểm thử](../phase6/README.md) · [CSV tổng hợp](../phase6/reports/tables/features.csv) · [Thiết kế truy vấn](phase6_1_query_design.md).
 
-Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện từng chức năng, 2 nếu đủ hết, 1 nếu có một phần. Correctness đạt 2 khi kiểm được đầy đủ theo hợp đồng, 1 nếu còn giới hạn, 0 nếu thiếu đầu vào bắt buộc. Value đạt 2 khi trả lời được ít nhất một phần câu hỏi. Replay tính cả khả năng tái lập chẩn đoán thiếu dữ liệu. Incremental đánh giá khả năng cập nhật theo khóa hoặc tính lại nhóm, chưa đo chi phí. Điểm chỉ hỗ trợ đọc. B3 và C7 chỉ cung cấp chẩn đoán.
+Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện từng chức năng, 2 nếu đủ hết, 1 nếu có một phần. Correctness đạt 2 khi kiểm được đầy đủ theo hợp đồng, 1 nếu còn giới hạn, 0 nếu thiếu đầu vào bắt buộc. Value đạt 2 khi trả lời được ít nhất một phần câu hỏi. Replay tính cả khả năng tái lập chẩn đoán thiếu dữ liệu. Incremental đánh giá khả năng cập nhật theo khóa hoặc tính lại nhóm, chưa đo chi phí. Điểm chỉ hỗ trợ đọc.
 
 | Chức năng | Trạng thái | Đủ điều kiện | /10 | Kết quả |
 |---|---|---:|---:|---|

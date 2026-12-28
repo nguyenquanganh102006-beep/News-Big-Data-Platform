@@ -1,6 +1,6 @@
 # Phase 6.0 · Phân tích nào dùng được trên dữ liệu hiện tại?
 
-**11 READY, 17 PARTIAL, 2 BLOCKED.** Dùng được ngay số vụ đã ghép, truy vết tin và theo dõi chất lượng. Với thương vong và địa lý, cần hiển thị độ phủ cạnh kết quả. Chưa đủ dữ liệu cho giờ cao điểm B3 và điểm nóng hiện trường C7. Đây là kiểm chứng dữ liệu bằng Python và Polars. Chưa đo hoặc chọn engine.
+**28 chức năng gồm 11 READY và 17 PARTIAL.** Dùng được ngay số vụ đã ghép, truy vết tin và theo dõi chất lượng. Với thương vong và địa lý, cần hiển thị độ phủ cạnh kết quả. Đã loại B3 vì thiếu giờ xảy ra chuẩn hóa và C7 vì thiếu tọa độ hiện trường đã xác minh. Đây là kiểm chứng dữ liệu bằng Python và Polars. Chưa đo hoặc chọn engine.
 
 ## Phạm vi và kiểm kê
 
@@ -37,7 +37,7 @@ Ngày xảy ra lấy từ incident_date. Giờ xảy ra cần time_occurred có 
 
 [Xem lệnh chạy và kiểm thử](../phase6/README.md) · [CSV tổng hợp](../phase6/reports/tables/features.csv) · [Thiết kế truy vấn](phase6_1_query_design.md).
 
-Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện từng chức năng, 2 nếu đủ hết, 1 nếu có một phần. Correctness đạt 2 khi kiểm được đầy đủ theo hợp đồng, 1 nếu còn giới hạn, 0 nếu thiếu đầu vào bắt buộc. Value đạt 2 khi trả lời được ít nhất một phần câu hỏi. Replay tính cả khả năng tái lập chẩn đoán thiếu dữ liệu. Incremental đánh giá khả năng cập nhật theo khóa hoặc tính lại nhóm, chưa đo chi phí. Điểm chỉ hỗ trợ đọc. B3 và C7 chỉ cung cấp chẩn đoán.
+Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện từng chức năng, 2 nếu đủ hết, 1 nếu có một phần. Correctness đạt 2 khi kiểm được đầy đủ theo hợp đồng, 1 nếu còn giới hạn, 0 nếu thiếu đầu vào bắt buộc. Value đạt 2 khi trả lời được ít nhất một phần câu hỏi. Replay tính cả khả năng tái lập chẩn đoán thiếu dữ liệu. Incremental đánh giá khả năng cập nhật theo khóa hoặc tính lại nhóm, chưa đo chi phí. Điểm chỉ hỗ trợ đọc.
 
 | Chức năng | Trạng thái | Đủ điều kiện | /10 | Kết quả |
 |---|---|---:|---:|---|
@@ -49,7 +49,6 @@ Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện
 | A5 · So sánh kỳ | PARTIAL | 1496/1496 | 8 | [AQ2.A5](../phase6/results/expected_queries/AQ2.A5.json) |
 | B1 · Số vụ theo kỳ | PARTIAL | 209/1496 | 8 | [AQ2.B1](../phase6/results/expected_queries/AQ2.B1.json) |
 | B2 · Thương vong theo kỳ | PARTIAL | 152/1496 | 8 | [AQ2.B2](../phase6/results/expected_queries/AQ2.B2.json) |
-| B3 · Giờ xảy ra | BLOCKED | 0/1496 | 2 | [AQ2.B3](../phase6/results/expected_queries/AQ2.B3.json) |
 | B4 · Ngày trong tuần | PARTIAL | 209/1496 | 7 | [AQ2.B4](../phase6/results/expected_queries/AQ2.B4.json) |
 | B6 · Lễ và Tết tại Việt Nam | PARTIAL | 10/303 | 7 | [AQ2.B6](../phase6/results/expected_queries/AQ2.B6.json) |
 | C1 · Số vụ theo quốc gia | PARTIAL | 1496/1496 | 9 | [AQ3.C1](../phase6/results/expected_queries/AQ3.C1.json) |
@@ -57,7 +56,6 @@ Mỗi chiều 0–2 điểm. Coverage tính theo tiêu chí đủ điều kiện
 | C3 · Thương vong theo địa phương | PARTIAL | 744/1496 | 7 | [AQ3.C3](../phase6/results/expected_queries/AQ3.C3.json) |
 | C4 · Bản đồ hành chính | PARTIAL | 1496/1496 | 8 | [AQ3.C4](../phase6/results/expected_queries/AQ3.C4.json) |
 | C5 · Bản đồ thành phố | PARTIAL | 485/1496 | 7 | [AQ3.C5](../phase6/results/expected_queries/AQ3.C5.json) |
-| C7 · Điểm nóng hiện trường | BLOCKED | 0/1496 | 2 | [AQ3.C7](../phase6/results/expected_queries/AQ3.C7.json) |
 | E2 · Nhóm mức độ nghiêm trọng | PARTIAL | 530/1496 | 8 | [AQ1.E2](../phase6/results/expected_queries/AQ1.E2.json) |
 | E4 · Thương vong mỗi vụ | PARTIAL | 747/1496 | 7 | [AQ1.E4](../phase6/results/expected_queries/AQ1.E4.json) |
 | F1 · Nguồn đưa tin | READY | 236419/236419 | 10 | [AQ5.F1](../phase6/results/expected_queries/AQ5.F1.json) |
@@ -185,22 +183,6 @@ Giới hạn · Độ phủ đầu mục tính trên trục xảy ra. Năm có t
 - replay 2/2 · Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256.
 - incremental 2/2 · Trừ bản cũ và thêm bản mới theo khóa.
 
-### B3 · Giờ xảy ra · BLOCKED
-
-Có thể phân tích giờ cao điểm không? **0/1496 vụ có timestamp, 361 vụ có cụm giờ trong bài liên kết. Cụm văn bản chưa đủ xác minh giờ địa phương.**
-
-Nguồn Gold canonical events, articles, event_articles · 20261201_101702_b5297a0d. Trường cần đối chiếu trong [schema](../phase6/data/manifest.json) và [kiểm kê](../phase6/reports/tables/quality.csv) gồm time_occurred, extraction_payload.incident_time_text, article_key, event_id. Chỉ timestamp sự cố. Các khung 07–09 và 16–19 UTC là tham số kiểm tra, không đại diện giờ cao điểm địa phương.
-
-**0/1496 (0.0%)** đủ điều kiện, 1496 ngoài phạm vi hoặc thiếu. [Bảng kết quả](../phase6/results/expected_queries/AQ2.B3.json) · [Độ phủ](../phase6/reports/figures/coverage.svg).
-
-Giới hạn · Không gán giờ đăng hoặc nửa đêm cho ngày thiếu giờ. Cải thiện · Trích câu bằng chứng, chuẩn hóa ngày, giờ, múi giờ và độ chính xác trước khi gộp.
-
-- coverage 0/2 · 0/1496
-- correctness 0/2 · Không gán giờ đăng hoặc nửa đêm cho ngày thiếu giờ.
-- value 0/2 · 0/1496 vụ có timestamp, 361 vụ có cụm giờ trong bài liên kết. Cụm văn bản chưa đủ xác minh giờ địa phương.
-- replay 2/2 · Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256.
-- incremental 0/2 · Thiếu dữ liệu để cập nhật.
-
 ### B4 · Ngày trong tuần · PARTIAL
 
 Ngày thường và cuối tuần khác nhau ra sao? **63 vụ cuối tuần trên 202 ngày lịch, 146 vụ trong tuần trên 504 ngày. Cần chuẩn hóa theo ngày.**
@@ -312,22 +294,6 @@ Giới hạn · Tâm tổng hợp không chỉ hiện trường. Tên duy nhất
 - value 2/2 · 485 vụ gắn được vào 259 tâm thành phố. 1011 vụ ngoài bản đồ khiến thị trấn nhỏ dễ bị thiếu.
 - replay 2/2 · Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256.
 - incremental 1/2 · Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi.
-
-### C7 · Điểm nóng hiện trường · BLOCKED
-
-Có đủ vị trí chính xác để tổng hợp ô không gian? **Không có điểm hiện trường đã xác thực trong 1496 vụ. Dùng 485 lượt ánh xạ C5 sẽ tạo cụm giả.**
-
-Nguồn Gold canonical_dashboard_events + aggregation_evidence · 20261201_101702_b5297a0d. Trường cần đối chiếu trong [schema](../phase6/data/manifest.json) và [kiểm kê](../phase6/reports/tables/quality.csv) gồm event_id, latitude, longitude, location_precision, confidence. Chỉ chấp nhận tọa độ hiện trường hợp lệ, có bằng chứng và độ chính xác. Cấm dùng tâm địa danh.
-
-**0/1496 (0.0%)** đủ điều kiện, 1496 ngoài phạm vi hoặc thiếu. [Bảng kết quả](../phase6/results/expected_queries/AQ3.C7.json) · [Độ phủ](../phase6/reports/figures/coverage.svg).
-
-Giới hạn · Gold chưa có cặp tọa độ hiện trường kèm độ chính xác. Địa chỉ thiếu số nhà hoặc giao lộ khó định vị duy nhất. Cải thiện · Thêm latitude, longitude, location_precision, confidence, provider, evidence, verified_at. Chuẩn hóa đường và giao lộ theo nước, kiểm tra ranh giới, duyệt thủ công ứng viên mơ hồ trước khi chia ô.
-
-- coverage 0/2 · 0/1496
-- correctness 0/2 · Gold chưa có cặp tọa độ hiện trường kèm độ chính xác. Địa chỉ thiếu số nhà hoặc giao lộ khó định vị duy nhất.
-- value 0/2 · Không có điểm hiện trường đã xác thực trong 1496 vụ. Dùng 485 lượt ánh xạ C5 sẽ tạo cụm giả.
-- replay 2/2 · Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256.
-- incremental 0/2 · Thiếu dữ liệu để cập nhật.
 
 ### E2 · Nhóm mức độ nghiêm trọng · PARTIAL
 
