@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1025" height="310">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Phục hồi · giây · PRELIMINARY_NON_ISOLATED</text>
+<text x="16" y="56">D6 · smoke · after · 1 · duckdb</text>
+<rect x="405" y="42" width="0.51" height="17" fill="#00796b"/>
+<text x="413.51" y="56">0.0902</text>
+<text x="16" y="84">D6 · smoke · after · 1 · mongodb</text>
+<rect x="405" y="70" width="0.37" height="17" fill="#a95308"/>
+<text x="413.37" y="84">0.06428</text>
+<text x="16" y="112">D6 · smoke · after · 1 · postgres</text>
+<rect x="405" y="98" width="0.52" height="17" fill="#2363a3"/>
+<text x="413.52" y="112">0.09169</text>
+<text x="16" y="140">D6 · smoke · before · 1 · duckdb</text>
+<rect x="405" y="126" width="0.51" height="17" fill="#00796b"/>
+<text x="413.51" y="140">0.08894</text>
+<text x="16" y="168">D6 · smoke · before · 1 · mongodb</text>
+<rect x="405" y="154" width="507.68" height="17" fill="#a95308"/>
+<text x="920.68" y="168">89.41</text>
+<text x="16" y="196">D6 · smoke · before · 1 · postgres</text>
+<rect x="405" y="182" width="0.47" height="17" fill="#2363a3"/>
+<text x="413.47" y="196">0.08263</text>
+<text x="16" y="224">D6 · smoke · interrupted_batch · 1 · duckdb</text>
+<rect x="405" y="210" width="0.77" height="17" fill="#00796b"/>
+<text x="413.77" y="224">0.1358</text>
+<text x="16" y="252">D6 · smoke · interrupted_batch · 1 · mongodb</text>
+<rect x="405" y="238" width="510.00" height="17" fill="#a95308"/>
+<text x="923.00" y="252">89.82</text>
+<text x="16" y="280">D6 · smoke · interrupted_batch · 1 · postgres</text>
+<rect x="405" y="266" width="0.57" height="17" fill="#2363a3"/>
+<text x="413.57" y="280">0.1012</text>
+</g></svg>

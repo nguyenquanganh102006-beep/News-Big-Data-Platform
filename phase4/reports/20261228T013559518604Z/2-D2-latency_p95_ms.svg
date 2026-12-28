@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="226">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="#142d44" font-family="Arial, sans-serif" font-size="14">
+<text x="16" y="26" font-size="17" font-weight="bold">Truy xuất ứng viên · P95 ms · PRELIMINARY_NON_ISOLATED</text>
+<text x="16" y="56">D2 · pilot · 4 · 1 · duckdb</text>
+<rect x="360" y="42" width="330.98" height="17" fill="#00796b"/>
+<text x="698.98" y="56">2.756</text>
+<text x="16" y="84">D2 · pilot · 4 · 1 · mongodb</text>
+<rect x="360" y="70" width="212.58" height="17" fill="#a95308"/>
+<text x="580.58" y="84">1.77</text>
+<text x="16" y="112">D2 · pilot · 4 · 1 · postgres</text>
+<rect x="360" y="98" width="176.57" height="17" fill="#2363a3"/>
+<text x="544.57" y="112">1.47</text>
+<text x="16" y="140">D2 · pilot · 72 · 1 · duckdb</text>
+<rect x="360" y="126" width="510.00" height="17" fill="#00796b"/>
+<text x="878.00" y="140">4.246</text>
+<text x="16" y="168">D2 · pilot · 72 · 1 · mongodb</text>
+<rect x="360" y="154" width="301.41" height="17" fill="#a95308"/>
+<text x="669.41" y="168">2.509</text>
+<text x="16" y="196">D2 · pilot · 72 · 1 · postgres</text>
+<rect x="360" y="182" width="347.59" height="17" fill="#2363a3"/>
+<text x="715.59" y="196">2.894</text>
+</g></svg>
