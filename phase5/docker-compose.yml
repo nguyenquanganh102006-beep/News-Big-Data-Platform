@@ -109,7 +109,8 @@ services:
       - /bin/sh
       - -ec
       - |
-        rabbitmq-plugins enable --offline rabbitmq_stream
+        # Avoid launching an Erlang CLI as root before the server owns its cookie.
+        printf '[rabbitmq_stream].\n' > /etc/rabbitmq/enabled_plugins
         printf 'stream.advertised_host = rabbitmq\nstream.frame_max = 8388608\n' > /etc/rabbitmq/conf.d/90-phase5.conf
         exec docker-entrypoint.sh rabbitmq-server
     environment:
@@ -118,7 +119,7 @@ services:
       RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S ${PHASE5_BROKER_CPU:-1}:${PHASE5_BROKER_CPU:-1}
     healthcheck:
       <<: *health
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_listener", "5552"]
+      test: ["CMD", "gosu", "rabbitmq", "rabbitmq-diagnostics", "-q", "check_port_listener", "5552"]
   redis:
     <<: *broker
     image: redis:7.4
