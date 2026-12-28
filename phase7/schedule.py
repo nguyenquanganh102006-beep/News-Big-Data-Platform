@@ -140,6 +140,23 @@ def tick(store, storage, now, *, enrich=True):
     return result
 
 
+def maintain(storage, result):
+    """A storage failure must never roll back an accepted Gold revision."""
+    from phase7.compact import maintain_day
+    days = {row["day"] for row in result.get("backfilled", ())}
+    if "day" in result:
+        days.add(result["day"])
+    if result.get("status") == "committed" and result.get("revision") is not None:
+        cutoff = datetime.fromisoformat(result["cutoff"]).date()
+        days.update((cutoff - i * DAY).isoformat() for i in (1, 2, 3))
+    for day in sorted(days):
+        try:
+            reports = maintain_day(storage, day)
+            logging.info("Compacted %d shards for %s", sum(x["newly_covered"] for x in reports), day)
+        except Exception:
+            logging.exception("Silver compaction failed for %s, originals retained", day)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
@@ -154,11 +171,13 @@ def main():
         storage = Medallion()
         if args.backfill:
             for result in backfill(store, storage, *args.backfill, enrich=not args.no_enrich):
+                maintain(storage, result)
                 print(json.dumps(result), flush=True)
             return
         while True:
             try:
                 result = tick(store, storage, datetime.now(UTC), enrich=not args.no_enrich)
+                maintain(storage, result)
                 print(json.dumps(result), flush=True)
                 if args.once:
                     return

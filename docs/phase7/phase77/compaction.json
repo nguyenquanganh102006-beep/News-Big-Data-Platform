@@ -1,0 +1,264 @@
+[
+  {
+    "source": "/sweep77_37bc46474aec40d3",
+    "min_shards": 3,
+    "partitions": [
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/05",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.014804414999161963,
+        "sha256": "a5d457907102920a3ff3081bfca56bd5f66a97c5a78985d2f12129c8e828a790",
+        "orc_opens": 1,
+        "rows": 1
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/06",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.026653258999431273,
+        "sha256": "4513d1f6486e5719f5881f8b4ed7f8f8e74516cb37f5d0286305a3b376f6cb31",
+        "orc_opens": 1,
+        "rows": 6
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/07",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.011489885999253602,
+        "sha256": "0c92bab9ce537eefebf917798d3beb1fb75a6d440be9d8dd182f1f83dbec652e",
+        "orc_opens": 1,
+        "rows": 4
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/08",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.01256594600090466,
+        "sha256": "6f7d386fe35d25ee53abcbe672bf63554733aad5a886da62cf25a7fbba23154f",
+        "orc_opens": 1,
+        "rows": 4
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/09",
+        "original_shards": 2,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.018298421000508824,
+        "sha256": "7717a23555b47cf661b95a9d2a7b4bff4976bde6e6354aee3a02248ccbd22747",
+        "orc_opens": 2,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/10",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.009673650998593075,
+        "sha256": "2c7ca383a0bc0e31a4780a90f9df94a2bdb8136b0da754232151de8de51ae7d6",
+        "orc_opens": 1,
+        "rows": 7
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/11",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.00956835100078024,
+        "sha256": "799c5448b022f20d5edc0c1099ad1d5a7d66fe75a5348795e029a1a460260bdc",
+        "orc_opens": 1,
+        "rows": 3
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/12",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.00992858400059049,
+        "sha256": "f90ad1259fe057e1592f1a8b02d89917f646e42fb86f8f3b66a2fbbdece3b0a5",
+        "orc_opens": 1,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/13",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.010459671000717208,
+        "sha256": "466c5eac7875ff18e1d3f9a7afb070bd9265aab764ff25ea8ea0365713b894b6",
+        "orc_opens": 1,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/14",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.011327014999551466,
+        "sha256": "2f83c43150a1ec51e435a30b805e922f46f4cadd1ec8739f4c84a21da6b46600",
+        "orc_opens": 1,
+        "rows": 1
+      }
+    ]
+  },
+  {
+    "source": "/sweep77_3dedb6dc10af48bb",
+    "min_shards": 3,
+    "partitions": [
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/05",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.011166230000526411,
+        "sha256": "7657e8597529ba7d6643e572d405102daaf54d6b641dfdc8874c0e281435b388",
+        "orc_opens": 1,
+        "rows": 1
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/06",
+        "original_shards": 6,
+        "already_covered": 0,
+        "newly_covered": 6,
+        "views": [
+          "compact/silver/stream/2026-11-29/06/a8209d0af64dbfcefb80b36fc38623c0fb0f9139d4d2cc35f6c960b22ebb26c2.manifest.json"
+        ],
+        "seconds": 0.646603248998872,
+        "sha256": "d1fda2e5cd0dfa7806f00172796f9932767e7e81ab33fb04434f7b85655f6b00",
+        "orc_opens": 1,
+        "rows": 6
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/07",
+        "original_shards": 4,
+        "already_covered": 0,
+        "newly_covered": 4,
+        "views": [
+          "compact/silver/stream/2026-11-29/07/707f06ab83a1e51277b13196bfa0fb42416459e4239538c35231e5ddd498f125.manifest.json"
+        ],
+        "seconds": 0.7521255739993649,
+        "sha256": "c8e95903849517f5056400e20f5ffeffed05b561195fd5c4ad1424dd8b96f1b0",
+        "orc_opens": 1,
+        "rows": 4
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/08",
+        "original_shards": 4,
+        "already_covered": 0,
+        "newly_covered": 4,
+        "views": [
+          "compact/silver/stream/2026-11-29/08/60a5248b8d46e892ead1334d29b1c41ef7a508f9c7053353d1c3f9b8113f9f53.manifest.json"
+        ],
+        "seconds": 0.16873282400047174,
+        "sha256": "2a78dcaefb67d4fe7b4909c04857fe3e1f255ea344792a30eaf27ba72adf634d",
+        "orc_opens": 1,
+        "rows": 4
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/09",
+        "original_shards": 2,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.018927330998849357,
+        "sha256": "cb7a69ad99e4d4582d17e82dd5782ec24b2710dc2e6c6dc40b60819dd62b7444",
+        "orc_opens": 2,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/10",
+        "original_shards": 7,
+        "already_covered": 0,
+        "newly_covered": 7,
+        "views": [
+          "compact/silver/stream/2026-11-29/10/09d8454fcb7b7bcf8e194dd299d2b6c56df9340c3819ee16a6a1af07f4d9025e.manifest.json"
+        ],
+        "seconds": 0.21487539900044794,
+        "sha256": "879a2f5c6b16bc8613cce7aa8f552b05ece4bf26612d073e4042b9f11defbd35",
+        "orc_opens": 1,
+        "rows": 7
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/11",
+        "original_shards": 3,
+        "already_covered": 0,
+        "newly_covered": 3,
+        "views": [
+          "compact/silver/stream/2026-11-29/11/3230e77bef5b667bae86bff78fc78cdbae27656729579ac2cc451580b17211c8.manifest.json"
+        ],
+        "seconds": 0.16790605900132505,
+        "sha256": "25d06640ab90b149414441c312f66e5ba4bb53210337fd73155d067ef6755e69",
+        "orc_opens": 1,
+        "rows": 3
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/12",
+        "original_shards": 2,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.024128975999701652,
+        "sha256": "4c32417ede9a168c3f319e9d06bf866280664d33ae33ccbbf557303ed5e49fc5",
+        "orc_opens": 2,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/13",
+        "original_shards": 2,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.01647767299982661,
+        "sha256": "62923711138dc82dafe4fc5cde2df4debb8b55bf7859082232644c5d7b6c1b15",
+        "orc_opens": 2,
+        "rows": 2
+      },
+      {
+        "layer": "silver/stream",
+        "partition": "2026-11-29/14",
+        "original_shards": 1,
+        "already_covered": 0,
+        "newly_covered": 0,
+        "views": [],
+        "seconds": 0.07756295000035607,
+        "sha256": "08867f8861f03bdebbb6333f14ee3dc93690a34da4b29d166519afb1d903b006",
+        "orc_opens": 1,
+        "rows": 1
+      }
+    ]
+  }
+]

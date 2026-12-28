@@ -191,7 +191,7 @@ for message, (key, path, index, silver) in links.items():
         bronze[path] = manifest, store.rows(manifest)
     manifest, articles = bronze[path]
     item = envelope(articles[index], path, manifest, index)
-    rows = store.rows(json.loads(store.hdfs.read(silver)))
+    rows = [r for r in store.rows(json.loads(store.hdfs.read(silver))) if r["article_key"] == key]
     if (item['message_id'] != message or item['article_key'] != key or len(rows) != 1
             or rows[0]['article_key'] != key or rows[0]['message_id'] != message
             or rows[0]['bronze_reference'] != item['bronze_reference']):

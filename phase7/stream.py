@@ -120,6 +120,7 @@ class Prepared:
     bronze: str
     silver: pl.DataFrame | None = None
     manifest: str | None = None
+    provenance: dict | None = None
 
 
 class StreamProcessor:
@@ -166,11 +167,27 @@ class StreamProcessor:
             with stage("features"), observe_stages(stage if ENABLED else None):
                 prepared.silver = features(raw, fingerprint, self.annotations, self.workdir, self.enrich)
         row = portable(prepared.silver.row(0, named=True))
-        partition = row["published_at"][:10] + "/" + row["published_at"][11:13]
-        provenance = dict(row, bronze_reference=bronze, message_id=message["message_id"])
-        prepared.manifest = self.storage_for_thread().publish("silver/stream", partition,
-            message["message_id"] + "-" + digest(json_bytes(provenance)), [provenance])
+        prepared.provenance = dict(row, bronze_reference=bronze, message_id=message["message_id"])
         return prepared
+
+    def publish_group(self, partition, group):
+        rows = [item.provenance for item in group]
+        observation = digest(json_bytes(rows))
+        path = self.storage_for_thread().publish("silver/stream", partition, observation, rows)
+        for item in group:
+            item.manifest = path
+
+    def publish_wave(self, ready):
+        groups = {}
+        for item in ready:
+            if item is None or item.silver is None or item.manifest is not None:
+                continue
+            stamp = item.provenance["published_at"]
+            groups.setdefault(stamp[:10] + "/" + stamp[11:13], []).append(item)
+        jobs = [self.pool.submit(self.publish_group, part, group) for part, group in groups.items()]
+        wait(jobs)
+        for job in jobs:
+            job.result()
 
     def prefetch(self, payload):
         message = decode(payload)
@@ -199,6 +216,13 @@ class StreamProcessor:
                         break
                     seen.update(identities)
                     futures.append(self.pool.submit(self.prefetch, payload))
+                ready = []
+                for future in futures:
+                    try:
+                        ready.append(future.result())
+                    except InvalidArticle:
+                        ready.append(None)
+                self.publish_wave(ready)
                 for (payload, late), result in zip(items, futures):
                     try:
                         self.commit(payload, late=late, prepared=result.result())
@@ -220,6 +244,7 @@ class StreamProcessor:
         for _ in range(4):
             if prepared is None:
                 prepared = self.prepare(message, self.store.db.catalog.find_one({"_id": key}))
+                self.publish_wave([prepared])
             try:
                 revision, snapshot = stream_snapshot(self.store, key, prepared)
             except RevisionConflict:

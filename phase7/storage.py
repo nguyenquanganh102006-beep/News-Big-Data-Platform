@@ -131,8 +131,7 @@ class Medallion:
 
     def publish(self, layer, partition, observation, rows):
         """Publish a list of JSON-compatible rows as an ORC shard."""
-        import pyarrow as pa
-        from pyarrow import orc
+        from phase7.orc_v2 import encode
 
         if layer not in ("bronze", "silver/stream", "silver/batch", "gold"):
             raise ValueError("Unknown Medallion layer")
@@ -140,15 +139,12 @@ class Medallion:
             raise ValueError("An ORC shard cannot be empty")
         prefix = layer.replace("/", "_")
         with stage(prefix + "_orc_encode") as metrics:
-            table = pa.table({"row_json": [json_bytes(row).decode() for row in rows]})
-            buffer = BytesIO()
-            orc.write_table(table, buffer, compression="snappy")
-            data = buffer.getvalue()
+            data = encode(layer, rows)
             metrics.update(rows=len(rows), bytes=len(data))
-        stem = f"{layer}/{partition}/{digest(observation.encode())}"
+        stem = f"{layer}/{partition}/{digest(('v2:' + observation).encode())}"
         shard = stem + ".orc"
         manifest = {
-            "schema_version": 1, "rows": len(rows), "observation": observation,
+            "schema_version": 2, "layer": layer, "rows": len(rows), "observation": observation,
             "path": shard, "sha256": digest(data), "format": "orc+snappy",
         }
         with stage(prefix + "_orc_publish"):
@@ -162,7 +158,9 @@ class Medallion:
         for key in self.hdfs.files(folder):
             if key.endswith(".manifest.json"):
                 manifest = json.loads(self.hdfs.read(key))
-                if (manifest["schema_version"] != 1 or manifest["format"] != "orc+snappy"
+                if (manifest["schema_version"] not in (1, 2)
+                        or (manifest["schema_version"] == 2 and manifest["layer"] != layer)
+                        or manifest["format"] != "orc+snappy"
                         or manifest["path"] != key.removesuffix(".manifest.json") + ".orc"):
                     raise ValueError(f"Invalid Medallion manifest: {key}")
                 yield key, manifest
@@ -173,7 +171,21 @@ class Medallion:
         data = self.hdfs.read(manifest["path"])
         if digest(data) != manifest["sha256"]:
             raise ValueError("Shard checksum does not match its manifest")
-        values = orc.ORCFile(BytesIO(data)).read(columns=["row_json"]).column(0).to_pylist()
-        if len(values) != manifest["rows"]:
+        if manifest["schema_version"] == 2:
+            from phase7.orc_v2 import decode
+            rows = decode(manifest["layer"], data)
+        elif manifest["schema_version"] == 1:
+            values = orc.ORCFile(BytesIO(data)).read(columns=["row_json"]).column(0).to_pylist()
+            rows = [json.loads(value) for value in values]
+        else:
+            raise ValueError("Unsupported ORC schema")
+        if len(rows) != manifest["rows"]:
             raise ValueError("Shard row count does not match its manifest")
-        return [json.loads(value) for value in values]
+        return rows
+
+
+def silver_member(rows, key):
+    found = [row for row in rows if row["article_key"] == key]
+    if len(found) != 1:
+        raise ValueError("Expected exactly one version of the key per Silver shard")
+    return found[0]

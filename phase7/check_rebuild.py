@@ -53,7 +53,8 @@ def seed_features(origin, store):
         manifest = json.loads(storage.hdfs.read(path))
         if manifest["path"] != path.removesuffix(".manifest.json") + ".orc":
             raise ValueError("Unexpected Silver ORC path")
-        row, = storage.rows(manifest)
+        from phase7.storage import silver_member
+        row = silver_member(storage.rows(manifest), ref["_id"])
         if row["article_key"] != ref["_id"]:
             raise ValueError("Silver key does not match index")
         return dict(row, _id=ref["_id"])

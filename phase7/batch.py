@@ -110,7 +110,8 @@ def cached_features(medallion, catalog, fingerprints):
         manifest = json.loads(medallion.hdfs.read(path))
         if manifest["path"] != path.removesuffix(".manifest.json") + ".orc":
             raise ValueError("Invalid Silver shard path")
-        feature, = medallion.rows(manifest)
+        from phase7.storage import silver_member
+        feature = silver_member(medallion.rows(manifest), row["_id"])
         if feature["article_key"] != row["_id"]:
             raise ValueError("Silver key mismatch")
         if feature["processing_version"] == current and feature["input_fingerprint"] == fingerprints[row["_id"]]:
