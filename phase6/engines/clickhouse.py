@@ -69,9 +69,11 @@ class ClickHouse(SQL):
             size=self.client.query("SELECT sum(bytes_on_disk),sum(primary_key_bytes_in_memory) "
                                    "FROM system.parts WHERE active AND database={db:String}",
                                    parameters={"db":snap.key}).result_rows[0]
+            # The system log table is created lazily after its first flush.
+            exists=self.client.query("EXISTS TABLE system.part_log").result_rows[0][0]
             cost=self.client.query("SELECT count(), sum(duration_ms), sum(read_bytes), sum(size_in_bytes) "
                                    "FROM system.part_log WHERE database={db:String} AND event_type='MergeParts'",
-                                   parameters={"db":snap.key}).result_rows[0]
+                                   parameters={"db":snap.key}).result_rows[0] if exists else (None,)*4
             return dict(snapshot_bytes=size[0], storage_bytes=size[0],index_memory_bytes=size[1],
                         logged_merges=cost[0],merge_ms=cost[1],merge_read_bytes=cost[2],merge_bytes=cost[3])
 

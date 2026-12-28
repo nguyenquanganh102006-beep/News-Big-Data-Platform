@@ -140,6 +140,9 @@ def rank(folder):
     from .resume import official_history
     previous=lock
     lock,prior_keys=official_history(folder,previous)
+    intermediate=lock
+    lock,intermediate_keys=official_history(folder,intermediate,
+        filename="official-part-log.json",ledger="part-log-policy.json")
     if (approval()!=lock["approval"] or
             json.loads((folder/"approved.json").read_bytes())["pilot"]!=evidence(folder)[0] or
             json.loads((folder/"approved.json").read_bytes())["approval"]!=lock["approval"]):
@@ -174,6 +177,8 @@ def rank(folder):
                         raise ValueError("Missing successful run "+key)
                     row=runs[key]
                     measured=previous if key in prior_keys else lock
+                    if key in intermediate_keys:
+                        measured=intermediate
                     validate(row,cell,measured if stage=="official" else pilot_lock)
                     signature=(row["dataset_id"],row["dataset_checksum"])
                     if not all(signature) or datasets.setdefault(row["size"],signature)!=signature:

@@ -316,7 +316,8 @@ def main():
                 path=folder/"official-lock.json"
             if (folder/"official-no-reserve.json").exists():
                 from .resume import official_history,official_path
-                official_history(folder,json.loads(path.read_bytes()))
+                prior,_=official_history(folder,json.loads(path.read_bytes()))
+                official_history(folder,prior,filename="official-part-log.json",ledger="part-log-policy.json")
                 path=official_path(folder)
         if path.exists():
             prior=json.loads(path.read_bytes())

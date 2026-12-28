@@ -36,7 +36,7 @@ def lock(folder,settings,*,filename="lock.json"):
 
 def official_path(folder):
     """A host-only policy change keeps the original lock and raw checkpoints."""
-    for name in ("official-no-reserve.json","official-lock.json","lock.json"):
+    for name in ("official-part-log.json","official-no-reserve.json","official-lock.json","lock.json"):
         if (folder/name).is_file():
             return folder/name
     raise FileNotFoundError(folder/"lock.json")
@@ -52,12 +52,12 @@ def same_hardware(a,b):
             and dict(a,docker_ram=b["docker_ram"])==b)
 
 
-def official_history(folder, original):
-    path=folder/"official-no-reserve.json"
+def official_history(folder, original, *, filename="official-no-reserve.json", ledger="host-policy.json"):
+    path=folder/filename
     if not path.is_file():
         return original, {}
     current=json.loads(path.read_bytes())
-    history=json.loads((folder/"host-policy.json").read_bytes())
+    history=json.loads((folder/ledger).read_bytes())
     if (history["before"]!=fingerprint(original) or history["after"]!=fingerprint(current)
             or not same_hardware(original["hardware"],current["hardware"])
             or original["approval"]!=current["approval"]
