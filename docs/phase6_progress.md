@@ -1,16 +1,14 @@
 # Tiến độ Phase 6 · Analytics
 
-Cập nhật **14:12:32 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **15:46:42 · 28/12/2026** · Giờ Việt Nam
 
-**Đang đo** · phiên `analytics-v3-02` · cập nhật 14:12:31 28/12/2026 (giờ Việt Nam)
+**Đã đo đủ lượt chính thức** · phiên `analytics-v3-02` · cập nhật 15:46:41 28/12/2026 (giờ Việt Nam)
 
 Vòng tự động đạt **16/16** lượt.
 
-**B0 4/4 · pilot 12/12 · chính thức 11/120**. Lỗi và timeout đã ghi nhận **0**.
+**B0 4/4 · pilot 12/12 · chính thức 120/120**. Lỗi và timeout đã ghi nhận **3**.
 
-Lượt gần nhất `official-AN0-03-3` · BENCHMARK_RUNNING.
-
-Log gần nhất · `analytics-v3-02-1798441901652000000-official.log`
+Log gần nhất · `analytics-v3-02-1798446490871000000-official.log`
 
 ### Dữ liệu v3
 
@@ -24,10 +22,10 @@ Log gần nhất · `analytics-v3-02-1798441901652000000-official.log`
 
 | Công nghệ | B0 | Pilot | Chính thức | Lỗi / timeout |
 |---|---:|---:|---:|---:|
-| AN0 · MongoDB | 1/1 | 3/3 | 11/30 | 0 |
-| AN1 · Parquet + Polars | 1/1 | 3/3 | 0/30 | 0 |
-| AN2 · DuckDB | 1/1 | 3/3 | 0/30 | 0 |
-| AN3 · ClickHouse | 1/1 | 3/3 | 0/30 | 0 |
+| AN0 · MongoDB | 1/1 | 3/3 | 30/30 | 0 |
+| AN1 · Parquet + Polars | 1/1 | 3/3 | 30/30 | 1 |
+| AN2 · DuckDB | 1/1 | 3/3 | 30/30 | 0 |
+| AN3 · ClickHouse | 1/1 | 3/3 | 30/30 | 2 |
 
 ### Tiến độ từng kịch bản
 
@@ -37,16 +35,16 @@ Log gần nhất · `analytics-v3-02-1798441901652000000-official.log`
 | Pilot · B2+B4 · Truy vấn nóng | S | 1 | 1/1 | 1/1 | 1/1 | 1/1 |
 | Pilot · B3 · Dashboard đồng thời | S | 4 | 1/1 | 1/1 | 1/1 | 1/1 |
 | Pilot · B5 · Đồng bộ tăng dần | S | 1 | 1/1 | 1/1 | 1/1 | 1/1 |
-| B1 · Truy vấn đầu tiên | S | 1 | 3/3 | 0/3 | 0/3 | 0/3 |
-| B2+B4 · Truy vấn nóng | S | 1 | 3/3 | 0/3 | 0/3 | 0/3 |
-| B3 · Dashboard đồng thời | S | 1 | 3/3 | 0/3 | 0/3 | 0/3 |
-| B3 · Dashboard đồng thời | S | 4 | 2/3 | 0/3 | 0/3 | 0/3 |
-| B3 · Dashboard đồng thời | S | 8 | 0/3 | 0/3 | 0/3 | 0/3 |
-| B4 · Mở rộng dữ liệu | M | 1 | 0/3 | 0/3 | 0/3 | 0/3 |
-| B4 · Mở rộng dữ liệu | L | 1 | 0/3 | 0/3 | 0/3 | 0/3 |
-| B5 · Đồng bộ tăng dần | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 |
-| B6 · Đọc và ghi | S | 4 | 0/3 | 0/3 | 0/3 | 0/3 |
-| B7 · Nạp lại | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B1 · Truy vấn đầu tiên | S | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B2+B4 · Truy vấn nóng | S | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B3 · Dashboard đồng thời | S | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B3 · Dashboard đồng thời | S | 4 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B3 · Dashboard đồng thời | S | 8 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B4 · Mở rộng dữ liệu | M | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B4 · Mở rộng dữ liệu | L | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B5 · Đồng bộ tăng dần | S | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B6 · Đọc và ghi | S | 4 | 3/3 | 3/3 | 3/3 | 3/3 |
+| B7 · Nạp lại | S | 1 | 3/3 | 3/3 | 3/3 | 3/3 |
 
 B2 trên S kiêm mốc B4. B7 của AN0 chỉ đo khởi tạo. Không cộng stress XL và các bước làm nóng.
 
