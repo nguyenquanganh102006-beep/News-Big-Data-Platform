@@ -16,4 +16,6 @@ Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`
 
 Kiểm tra trực tiếp ngày 28/12/2026 trên cụm thử lỗi `a2phase7-bench-fault77` với 1 NameNode và 3 DataNode. Sau khi chuyển một tệp metadata checkpoint cũ từ RF3 về RF2, `hdfs fsck /a2 -files` ghi nhận 65 tệp, trung bình 2,0 bản sao/block, trạng thái HEALTHY. Số tệp thay đổi theo checkpoint. Không sửa dữ liệu của các phép đo trước.
 
+Chạy `python -m phase7.check_rf2` khi cụm ổn định. Lệnh chỉ đọc báo cáo fsck từ NameNode cổng 19877, kiểm tra từng tệp dưới `/a2` kể cả checkpoint Flink, hệ số mặc định, trung bình thực tế và block thiếu, thừa hoặc lỗi. Khi đang thử tắt DataNode, đợi cụm phục hồi trước khi kiểm tra.
+
 Chưa chuyển Phase 8.
