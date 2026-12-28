@@ -15,3 +15,15 @@ Chạy hai lệnh đo song song từ thư mục gốc với PYTHONPATH gồm src
 ```
 
 Bộ đo dùng Docker SDK cho Python. Giữ log Docker đến khi xuất xong. Thời gian từng bước là wall-clock. CPU đo trên thread gọi, có thể thiếu thread native. CPU container đo bằng chênh lệch bộ đếm giữa hai mẫu. Thời gian ngoài CPU gồm cả đợi I/O, lập lịch và throttling. Dùng bộ đếm đĩa và mạng để đối chiếu. BSON là kích thước tài liệu logic, không gồm header mạng. Pika gộp gửi và chờ confirm. Các bước con như filter nằm trong features, không cộng hai lần. Thời gian chờ queue của nhiều bài chồng lấn nhau. Chỉ tính tỷ trọng trên các bước không lồng nhau của cùng worker. Freshness từ timestamp ghi vào giao dịch MongoDB đến lần đầu API quan sát revision, có sai số polling và thời gian giao dịch. P99 chỉ hiện từ 1.000 mẫu.
+
+## Dữ liệu S, M và L
+
+Chạy `python -m phase7.profile_fixtures` với PYTHONPATH chứa src. Script kiểm tra checksum và từ chối ghi đè khi nội dung khác. Dữ liệu gốc ở máy đo. [Manifest](phase77/datasets.json) tổng hợp 316 tệp Bronze từ 29/11 và 01/12/2026.
+
+| Tập | Khóa khác nhau | Quan sát | Phiên bản văn bản bổ sung | Bài tai nạn tham chiếu |
+|---|---:|---:|---:|---:|
+| S | 1.000 | 1.000 | 0 | Xem manifest |
+| M | 5.000 | 5.022 | 15 | 112 |
+| L | 10.000 | 10.996 | 81 | 199 |
+
+M và L giữ nguyên các quan sát lặp cho từng khóa được chọn, mỗi tập có ba sự kiện nhiều bài theo kho lịch sử. L có 439 khóa chưa có nhãn tham chiếu. Ước lượng độ trễ dựa vào thứ tự thời gian xuất bản chỉ dùng mô tả dữ liệu. Cờ late thực do Flink quyết định. Tốc độ tính riêng trên số khóa, số lần quan sát và số message commit.

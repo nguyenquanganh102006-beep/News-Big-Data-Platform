@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "inputs_M_L": {
+    "capture_dates": [
+      "20261129",
+      "20261201"
+    ],
+    "files": 316,
+    "paths_and_sha256_digest": "eeaaed91307a7d2a7d980c99b8d257af6844ef63582a40a79a549717f785033c",
+    "accepted": 18773,
+    "rejected": {}
+  },
+  "reference_bilingual_export": "20261201_101702_b5297a0d",
+  "selection": "S unchanged. M/L latest distinct keys by max UTC publication then key, all observations.",
+  "order_M_L": "Ascending observed UTC, relative Bronze path, zero-based ordinal. Naive timestamps in Vietnam time.",
+  "late_proxy": "B1 single burst sorted by UTC day, stable within day. Over 5 min behind running max. Not measured Flink watermark.",
+  "scope": "Reference labels and event membership by distinct key from historical exports, not predictions or a correctness oracle.",
+  "text_equality": "Exact (title, description, content) tuples. No classifier or L1 dedup is applied.",
+  "datasets": {
+    "S": {
+      "sha256": "f2c6e3c663039262089519664d07c445608321f142b9ba20be70a41526d6da07",
+      "bytes": 1830172,
+      "unique_keys": 1000,
+      "observations": 1000,
+      "repeat_observations": 0,
+      "distinct_additional_text_versions": 0,
+      "same_text_across_keys_excess": 0,
+      "source_count": 13,
+      "languages_observations": {
+        "vi": 1000
+      },
+      "published_utc_min": "2025-06-09T13:40:58+00:00",
+      "published_utc_max": "2026-12-01T09:41:00+00:00",
+      "out_of_order_over_5min_after_partition": 887,
+      "key_labels": {
+        "accident": 21,
+        "not_accident": 978,
+        "uncertain": 1
+      },
+      "reference_event_count": 9,
+      "reference_multi_article_events": 2,
+      "reference_keys_in_multi_article_events": 4
+    },
+    "M": {
+      "sha256": "83629bbfefa27e204ca25e2039ff3015ad23cf1bfe0d8deeeb755ed99be7bfcd",
+      "bytes": 14135908,
+      "unique_keys": 5000,
+      "observations": 5022,
+      "repeat_observations": 22,
+      "distinct_additional_text_versions": 15,
+      "same_text_across_keys_excess": 182,
+      "source_count": 143,
+      "languages_observations": {
+        "en": 3503,
+        "vi": 1519
+      },
+      "published_utc_min": "2026-11-13T10:56:24+00:00",
+      "published_utc_max": "2026-12-01T11:45:00+00:00",
+      "out_of_order_over_5min_after_partition": 4975,
+      "key_labels": {
+        "accident": 112,
+        "not_accident": 3359,
+        "uncertain": 1529
+      },
+      "reference_event_count": 45,
+      "reference_multi_article_events": 3,
+      "reference_keys_in_multi_article_events": 6
+    },
+    "L": {
+      "sha256": "8eb5f54af50bc368197b72a77f3e644ec464cc60fcd12bc1922cb7fbc2003b33",
+      "bytes": 29273587,
+      "unique_keys": 10000,
+      "observations": 10996,
+      "repeat_observations": 996,
+      "distinct_additional_text_versions": 81,
+      "same_text_across_keys_excess": 301,
+      "source_count": 147,
+      "languages_observations": {
+        "en": 7191,
+        "vi": 3805
+      },
+      "published_utc_min": "2026-11-13T10:56:24+00:00",
+      "published_utc_max": "2026-12-01T11:45:00+00:00",
+      "out_of_order_over_5min_after_partition": 10889,
+      "key_labels": {
+        "accident": 199,
+        "not_accident": 6399,
+        "uncertain": 2963,
+        "unknown": 439
+      },
+      "reference_event_count": 90,
+      "reference_multi_article_events": 3,
+      "reference_keys_in_multi_article_events": 6
+    }
+  }
+}
