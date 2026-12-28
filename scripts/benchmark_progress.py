@@ -1,6 +1,8 @@
 """Read-only observer for benchmark outputs. Writes only docs/benchmark_progress.md."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+from statistics import median
+from math import ceil
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -11,7 +13,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from phase5.plans import PROFILES
+from phase5.plans import PROFILES, Job, suite
 
 TARGET = ROOT / "docs/benchmark_progress.md"
 P3 = ROOT / "phase3/v2/a2/reports"
@@ -46,15 +48,96 @@ def gold():
     return counts, ok
 
 
+def phase5_eta(stage, active, marker, samples, locks, now):
+    """Forecast sequential work. Do not advance a clock while the supervisor is down."""
+    title = "**Dự kiến hoàn thành Phase 5**"
+    if stage=="Completed":
+        return "**Đã hoàn thành Phase 5** " + marker.strftime("lúc %H:%M ngày %d/%m/%Y.")
+    if stage=="Stopped":
+        return f"{title} · Chưa thể tính. Bộ điều phối đã dừng lúc {marker:%H:%M ngày %d/%m/%Y}."
+    if not active or stage!="measure":
+        return title + " · Chờ bộ điều phối chạy đo và có dữ liệu mới."
+    if not locks:
+        return title + " · Chờ cấu hình đầu tiên hoàn thành pilot."
+
+    # Estimate each remaining job from matching repetitions, then from the pilot.
+    planned = {}
+    history = defaultdict(list)
+    startup = []
+    launches_seen = defaultdict(list)
+    for name, rows in samples.items():
+        for mode, row in rows:
+            if "timestamp" in row:
+                start = datetime.fromisoformat(row["timestamp"]).timestamp()
+                key = (name,mode,row["config"]["broker_cpu"])
+                launches_seen[key].append((start,start+row["wall_s"]))
+            if row.get("startup_s"):
+                startup.append(row["startup_s"])
+            if mode=="official":
+                job = Job(**row["job"])
+                history[name,job.family,job.case,job.readers].append(row["wall_s"])
+    for name, lock in locks.items():
+        rows = samples[name]
+        completed = {Job(**r["job"]) for mode,r in rows if mode=="official"}
+        jobs = list(suite("official", lock["config"]))
+        capacity = next((r["metrics"]["acked_s"] for mode,r in rows
+                         if mode=="pilot" and r["job"]["case"]=="capacity"
+                         and r["config"]==lock["config"]), None)
+        if not capacity:
+            continue
+        remaining = 0
+        for job in jobs:
+            if job in completed:
+                continue
+            same = history[name,job.family,job.case,job.readers]
+            floor = {"high":10,"burst":10,"stress":10,"pressure":30}.get(job.case,0)
+            remaining += median(same) if same else max(floor,job.count/capacity)
+        planned[name] = remaining
+    if not planned:
+        return title + " · Chưa đủ mẫu pilot."
+    total = len(samples)
+    # Early estimates extrapolate completed pilots to profiles still awaiting tuning.
+    baseline = median(locks[k]["rough_transport_seconds"] for k in planned)
+    seconds = sum(planned.values()) + (total-len(planned))*baseline
+    intervals = sorted((min(s for s,_ in group),max(e for _,e in group))
+                       for group in launches_seen.values())
+    # Include service transitions and verification of input files outside the job timer.
+    gaps = [b[0]-a[1] for a,b in zip(intervals,intervals[1:]) if 0<b[0]-a[1]<180]
+    overhead = median(gaps) if gaps else (median(startup) if startup else 0)
+    for rows in samples.values():
+        for mode, count, launches in (("smoke",1,1),("pilot",12,3),("correctness",3,1)):
+            measured = [r["wall_s"] for m,r in rows if m==mode]
+            pool = [r["wall_s"] for group in samples.values() for m,r in group if m==mode]
+            remaining = max(0,count-len(measured))
+            seconds += remaining*(sum(pool)/len(pool) if pool else 0)
+            seconds += (launches-ceil(len(measured)*launches/count))*overhead
+        if not any(m=="official" for m,_ in rows):
+            seconds += overhead
+    if seconds<=0:
+        return title + " · Chờ kiểm tra kết quả và xuất báo cáo."
+    minutes = ceil(seconds/60)
+    finish = now+timedelta(minutes=minutes)
+    label = "Ước tính sơ bộ" if len(planned)<total else "Ước tính"
+    return (f"{title} · **{finish:%H:%M ngày %d/%m/%Y}** giờ Việt Nam "
+            f"· còn khoảng {minutes//60} giờ {minutes%60:02} phút nếu chạy liên tục.\n\n"
+            f"{label} từ {len(planned)}/{total} cấu hình đã khóa và các lượt cùng kịch bản. "
+            "Cấu hình chưa khóa tạm dùng trung vị pilot hiện có. Tính trọn lượt đang chạy, "
+            "chưa tính thời gian chờ, thử lại và một phần chi phí phục hồi.")
+
+
 def brokers(session):
     totals = Counter()
     failed = 0
     table = []
+    samples, locks = {}, {}
     for broker, profiles in PROFILES.items():
         for profile in profiles:
             name = broker+"-"+profile
             base = ROOT/"phase5/results"/session/name
             values = Counter()
+            samples[name] = []
+            if (base/"lock.json").exists():
+                locks[name] = json.loads((base/"lock.json").read_bytes())
             for mode in ("smoke","pilot","correctness","official"):
                 for cpu in ((2,4,6) if mode=="pilot" else (None,)):
                     folder = base/mode if cpu is None else base/mode/str(cpu)
@@ -62,12 +145,18 @@ def brokers(session):
                     for row in sorted(records(folder),key=lambda r:r["timestamp"]):
                         latest[json.dumps(row["job"],sort_keys=True)] = row
                     failed += sum(not r["passed"] for r in latest.values())
-                    values[mode] += sum(r["passed"] and (mode!="official" or
-                        r["isolation"]=="OFFICIAL_ISOLATED") for r in latest.values())
+                    good = [r for r in latest.values() if r["passed"] and
+                            (mode!="official" or r["isolation"]=="OFFICIAL_ISOLATED")]
+                    values[mode] += len(good)
+                    samples[name].extend((mode,r) for r in good)
             totals.update(values)
             table.append(f"| {name} | {values['smoke']}/1 | {values['pilot']}/12 | "
                          f"{values['correctness']}/3 | {values['official']}/76 |")
-    return totals, failed, table
+    return totals, failed, table, samples, locks
+
+
+def active_session():
+    return read(ROOT/"data_artifacts/phase5_chain/session.txt").strip() or "msg1"
 
 
 def render(session):
@@ -95,16 +184,27 @@ def render(session):
         gold_state = stage
     else:
         gold_state = "Chờ cập nhật"
-    totals, failed, table = brokers(session)
+    totals, failed, table, samples, locks = brokers(session)
     p5 = sum(totals.values())
     p5_state = ("Có lượt lỗi" if failed else "Chờ tổng hợp" if p5==552 else "Đang thực hiện"
                 if p5 else "Sẵn sàng kiểm tra tài nguyên" if verified else "Chờ Phase 3 và 4")
     if state == "Đang chạy" and time.time()-(P3/"progress.md").stat().st_mtime>180:
         state = "Chưa có cập nhật mới"
     handoff = ROOT/"data_artifacts/phase5_chain/progress.md"
-    marker5 = read(handoff).splitlines() if session=="msg1" else []
+    marker5 = read(handoff).splitlines() if session==active_session() else []
     stage5 = marker5[2] if len(marker5)>2 else ""
     active5 = bool(stage5) and time.time()-handoff.stat().st_mtime<180
+    waiting = ""
+    if stage5=="measure" and active5 and len(marker5)>4:
+        log_name = marker5[4].split(" ",1)[0]
+        if re.fullmatch(r"[0-9-]+measure[.]log",log_name):
+            log = handoff.parent/log_name
+            if log.exists():
+                with log.open("rb") as f:
+                    f.seek(max(0,log.stat().st_size-2048))
+                    last = f.read().decode("utf8","replace").strip().splitlines()
+                if last and last[-1].startswith("Waiting "):
+                    waiting = last[-1][8:]
     if stage5=="Completed" and p5==552 and not failed:
         p5_state = "Đã xác minh"
     elif stage5=="Stopped":
@@ -112,7 +212,7 @@ def render(session):
     elif active5 and stage5=="Waiting":
         p5_state = "Chờ tài nguyên" if verified else "Tự động chờ Phase 4"
     elif active5:
-        p5_state = stage5
+        p5_state = "Chờ tài nguyên" if waiting else "Đang đo" if stage5=="measure" else stage5
     elif stage5:
         p5_state = "Tín hiệu cũ"
     detail5 = "Đã bật chuyển tiếp tự động sau khi Phase 4 được xác minh." if active5 and stage5=="Waiting" else ""
@@ -126,7 +226,14 @@ def render(session):
     heartbeat = "Có tín hiệu" if fresh else "Tín hiệu cũ hoặc chưa có"
     if stage in ("Completed","Stopped"):
         heartbeat = "Đã kết thúc"
-    now = datetime.now(TZ).strftime("%H:%M:%S · %d/%m/%Y")
+    clock = datetime.now(TZ)
+    now = clock.strftime("%H:%M:%S · %d/%m/%Y")
+    updated = datetime.fromtimestamp(handoff.stat().st_mtime,TZ) if marker5 else clock
+    eta = phase5_eta(stage5,active5,updated,samples,locks,clock)
+    if waiting:
+        eta += f"\n\n**Đang chờ tài nguyên.** {waiting}. Dự báo giả định có thể tiếp tục ngay."
+    if stage5=="Stopped" and len(marker5)>4:
+        eta += " " + marker5[4]
     return f"""# Tiến độ benchmark kiến trúc A2
 
 Cập nhật **{now}** · Giờ Việt Nam
@@ -163,7 +270,9 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 5 · Message Broker
 
-Phiên `{session}` · {failed} lượt lỗi ở lần thử gần nhất. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).{(" " + detail5) if detail5 else ""}
+{eta}
+
+Phiên `{session}` · còn {max(0,552-p5)} lượt · {failed} lượt lỗi đã ghi. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).{(" " + detail5) if detail5 else ""}
 
 | Cấu hình | Smoke | Pilot | Q0 | Q1–Q6 |
 |---|---:|---:|---:|---:|
@@ -178,18 +287,19 @@ Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--session",default="msg1")
+    parser.add_argument("--session")
     parser.add_argument("--watch",action="store_true")
     args = parser.parse_args()
-    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}",args.session):
-        parser.error("Invalid session")
     stop = ROOT/"data_artifacts/benchmark_progress.stop"
     temp = TARGET.with_suffix(f".{os.getpid()}.tmp")
     while True:
         if args.watch and stop.exists():
             break
         try:
-            content = render(args.session)
+            session = args.session or active_session()
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}",session):
+                parser.error("Invalid session")
+            content = render(session)
             if read(TARGET).splitlines()[3:] != content.splitlines()[3:]:
                 temp.write_text(content,encoding="utf8")
                 temp.replace(TARGET)
