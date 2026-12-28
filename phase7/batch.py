@@ -1,6 +1,7 @@
 """Revision-fenced batch publication for partition workers."""
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from time import sleep
 from typing import Callable
 
 from phase7.gold import RevisionConflict
@@ -61,7 +62,7 @@ class BatchProposal:
     publish_silver: Callable[[], None]
 
 
-def publish_partition(store, operation_id, window, build_proposal, *, attempts=4):
+def publish_partition(store, operation_id, window, build_proposal, *, attempts=12):
     """Recompute a partition against current Gold on concurrent writes.
 
     The worker must publish immutable, idempotent Silver manifests before Gold.
@@ -78,6 +79,7 @@ def publish_partition(store, operation_id, window, build_proposal, *, attempts=4
         except RevisionConflict:
             if attempt + 1 == attempts:
                 raise
+            sleep(min(0.25 * 2**attempt, 4))
 
 
 def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *, enrich=True):
