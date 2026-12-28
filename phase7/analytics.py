@@ -8,6 +8,7 @@ import argparse
 import json
 import logging
 import os
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import duckdb
 import polars as pl
@@ -15,6 +16,7 @@ import polars as pl
 from phase6.engines.base import NAMES, Snapshot
 from phase6.engines.duckdb import DuckDB
 from phase6.engines.queries import projections
+from phase6.integration import AnalyticsService
 from phase6.synchronization.changes import key
 
 LOG = logging.getLogger(__name__)
@@ -242,6 +244,30 @@ def sync_once(db, projection):
     return 1
 
 
+class LiveAnalytics(AnalyticsService):
+    """Use Phase 6 dashboard response semantics with the actual committed revision."""
+
+    def __init__(self, projection, snapshot):
+        self.engine = projection
+        self.key = snapshot.key
+        self.metadata = {"id": f"gold:{snapshot.revision}", "watermark": snapshot.watermark}
+
+
+def dashboard_params(query):
+    parsed = parse_qs(query, keep_blank_values=True, max_num_fields=24)
+    if any(len(values) != 1 for values in parsed.values()):
+        raise ValueError("Repeat query parameters are unsupported")
+    params = {key: val[0] for key, val in parsed.items()}
+    for name in ("offset", "limit", "fatal_min", "injury_min"):
+        if name in params:
+            params[name] = int(params[name])
+    if "fold" in params:
+        if params["fold"] not in ("true", "false"):
+            raise ValueError("Expected a boolean for fold")
+        params["fold"] = params["fold"] == "true"
+    return params
+
+
 def serve(db, projection, address):
     stop = Event()
     status = {"last_success": None, "degraded": True}
@@ -275,15 +301,33 @@ def serve(db, projection, address):
             self.wfile.write(body)
 
         def do_GET(self):
-            if self.path != "/health":
+            url = urlsplit(self.path)
+            path = unquote(url.path)
+            if path == "/health":
+                ready = projection.revision is not None and not status["degraded"]
+                self.reply(200 if ready else 503, {**status, "revision": projection.revision})
+                return
+            if path == "/analytics/crawl":
+                self.reply(503, {"error": "live crawl inventory is unavailable"})
+                return
+            if not path.startswith(("/analytics/", "/events/")):
                 self.reply(404, {"error": "unknown endpoint"})
                 return
-            ready = projection.revision is not None and not status["degraded"]
-            self.reply(200 if ready else 503, {**status, "revision": projection.revision})
+            try:
+                params = dashboard_params(url.query)
+                with projection.pin() as pinned:
+                    result = LiveAnalytics(projection, pinned).get(path, **params)
+                    response = {**result, "revision": pinned.revision, **status}
+                self.reply(200, response)
+            except KeyError:
+                self.reply(404, {"error": "unknown endpoint or event"})
+            except (ValueError, TypeError):
+                self.reply(400, {"error": "invalid query parameters"})
+            except Exception:
+                LOG.exception("Analytics query failed")
+                self.reply(503, {"error": "projection unavailable"})
 
         def do_POST(self):
-            from urllib.parse import unquote, urlsplit
-
             path = urlsplit(self.path).path
             qid = unquote(path.removeprefix("/analytics/"))
             if not path.startswith("/analytics/") or qid not in QUERY_IDS:

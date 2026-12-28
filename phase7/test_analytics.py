@@ -1,17 +1,18 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest import TestCase, skipUnless
 
-from phase7.analytics import Projection
+from phase7.analytics import LiveAnalytics, Projection, dashboard_params
 
 
 TIME = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 
 def event(identifier, fatalities=0):
+    published = TIME - timedelta(seconds=1)
     return {"_id": identifier, "country": "VN", "total_fatalities": fatalities,
-            "first_published_at": TIME, "last_published_at": TIME, "article_count": 1}
+            "first_published_at": published, "last_published_at": published, "article_count": 1}
 
 
 def change(revision, operation, upserts=None, deletes=None):
@@ -40,6 +41,10 @@ class ProjectionTests(TestCase):
             self.addCleanup(view.close)
             self.assertEqual(view.revision, 1)
             self.assertEqual(view.read_table("events")["total_fatalities"].to_list(), [2])
+            with view.pin() as snapshot:
+                payload = LiveAnalytics(view, snapshot).get("/analytics/overview", **dashboard_params("limit=10"))
+                self.assertEqual(payload["dataset_version"], "gold:1")
+                self.assertEqual(payload["result"]["events"], 1)
             view.apply_revision(change(2, "merge", {
                 "events": [event("e2", 3)], "links": [{"_id": "a1", "event_id": "e2"}],
             }, {"events": ["e1"]}))
