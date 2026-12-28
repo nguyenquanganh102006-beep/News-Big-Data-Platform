@@ -1,5 +1,6 @@
 """Phase 7 analytical projection and revision-pinned HTTP reads."""
 from contextlib import contextmanager
+from collections import Counter
 from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -281,6 +282,23 @@ def dashboard_params(query):
     return params
 
 
+def crawl_inventory(medallion):
+    """Report committed Bronze captures by partition, with independent provenance."""
+    counts = Counter()
+    for path, manifest in medallion.manifests("bronze"):
+        partition = path.split("/")[1]
+        counts[partition] += manifest["rows"]
+    return {
+        "result": [{"partition": partition, "captures": count}
+                   for partition, count in sorted(counts.items())],
+        "dataset_version": "hdfs-bronze",
+        "revision": None,
+        "unit": "capture",
+        "data_semantics": "Counts by Bronze partition from committed HDFS manifests",
+        "limitations": ["A capture can repeat an article. There is no shared Gold revision."],
+    }
+
+
 def serve(db, projection, address):
     stop = Event()
     status = {"last_success": None, "degraded": True}
@@ -321,7 +339,17 @@ def serve(db, projection, address):
                 self.reply(200 if ready else 503, {**status, "revision": projection.revision})
                 return
             if path == "/analytics/crawl":
-                self.reply(503, {"error": "live crawl inventory is unavailable"})
+                from phase7.storage import Medallion
+                try:
+                    if url.query:
+                        raise ValueError("Crawl inventory covers all committed partitions")
+                    inventory = crawl_inventory(Medallion())
+                    self.reply(200, inventory)
+                except ValueError:
+                    self.reply(400, {"error": "invalid crawl inventory request"})
+                except Exception:
+                    LOG.exception("Bronze inventory failed")
+                    self.reply(503, {"error": "Bronze inventory unavailable"})
                 return
             if not path.startswith(("/analytics/", "/events/")):
                 self.reply(404, {"error": "unknown endpoint"})
@@ -382,7 +410,9 @@ def main():
     from pymongo import MongoClient
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--db", default=os.environ.get("PHASE7_GOLD_DB", "news_gold"))
+    parser.add_argument("--db", default=os.environ.get(
+        "PHASE7_MONGO_DB", os.environ.get("PHASE7_GOLD_DB", "phase7_gold")
+    ))
     parser.add_argument("--path", default=os.environ.get("PHASE7_ANALYTICS_PATH", "data_artifacts/phase7/analytics.duckdb"))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8084)

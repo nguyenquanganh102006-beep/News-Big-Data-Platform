@@ -1,9 +1,10 @@
 from datetime import datetime, timedelta, timezone
 from tempfile import TemporaryDirectory
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import TestCase, skipUnless
 
-from phase7.analytics import LiveAnalytics, Projection, dashboard_params
+from phase7.analytics import LiveAnalytics, Projection, crawl_inventory, dashboard_params
 
 
 TIME = datetime(2026, 1, 1, tzinfo=timezone.utc)
@@ -21,6 +22,19 @@ def change(revision, operation, upserts=None, deletes=None):
 
 
 class ProjectionTests(TestCase):
+    def test_live_crawl_inventory_uses_bronze_partitions(self):
+        medallion = SimpleNamespace(manifests=lambda layer: [
+            ("bronze/2026-01-01/a.manifest.json", {"rows": 3}),
+            ("bronze/2026-01-01/b.manifest.json", {"rows": 2}),
+            ("bronze/2026-01-02/c.manifest.json", {"rows": 1}),
+        ])
+        result = crawl_inventory(medallion)
+        self.assertEqual(result["result"], [
+            {"partition": "2026-01-01", "captures": 5},
+            {"partition": "2026-01-02", "captures": 1},
+        ])
+        self.assertIsNone(result["revision"])
+
     def test_revision_replay_snapshot_and_rebuild(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "view.duckdb"
