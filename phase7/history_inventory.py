@@ -145,6 +145,7 @@ def main():
                      excluded=dict(reasons), roots=[str(r) for r in ROOTS], files=len(files))
     assert valid + sum(reasons.values()) == physical
     print({k: v for k, v in inventory.items() if k != "daily"}, flush=True)
+    atomic(OUT / "inventory.ready.json", inventory)
     for day, n in daily.items():
         target = OUT / "input" / f"{day}.parquet"
         tmp = target.with_suffix(".tmp")

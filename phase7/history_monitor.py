@@ -25,6 +25,7 @@ REPORT = Path("docs/phase7/historical_backfill_progress.md")
 LEGACY = {"namespace": "/a2", "manifests": 103, "physical_rows": 1410,
           "excluded": {"rss1000": 1000, "pilot_C03": 120, "smoke_fault": 290}}
 STATES = {
+    "waiting_input": "Chờ xuất Parquet theo ngày",
     "importing": "Đang nhập Bronze vào HDFS", "batch": "Đang xử lý Batch v4",
     "replay": "Đang kiểm tra chạy lại", "await_dashboard": "Chờ xác nhận Dashboard",
     "committed": "Đã xác nhận ngày xử lý", "complete": "Đã hoàn tất", "error": "Lỗi",
@@ -204,7 +205,7 @@ def markdown(data):
 
 
 def sample(args, db, previous):
-    inv, job = read(ROOT / "inventory.json"), read(ROOT / "status.json")
+    inv, job = (read(ROOT / "inventory.json") or read(ROOT / "inventory.ready.json")), read(ROOT / "status.json")
     warnings = []
 
     def probe(name, func):

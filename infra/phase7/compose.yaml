@@ -112,8 +112,8 @@ services:
   mongo:
     image: mongo:8.0
     cpus: 1.25
-    mem_limit: 1024m
-    command: ["mongod", "--bind_ip_all", "--replSet", "a2", "--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: ${PHASE7_MONGO_MEMORY:-1024m}
+    command: ["mongod", "--bind_ip_all", "--replSet", "a2", "--wiredTigerCacheSizeGB", "${PHASE7_MONGO_CACHE_GB:-0.25}"]
     volumes: ["mongo:/data/db"]
     ports: ["127.0.0.1:27027:27017"]
     healthcheck:

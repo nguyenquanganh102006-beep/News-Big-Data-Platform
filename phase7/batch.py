@@ -205,6 +205,10 @@ def run_window(store, medallion, window, *, enrich=True):
         directory = Path(temp)
         state = State(directory / "articles.duckdb")
         try:
+            # Bound the private staging journal. Gold is still committed once
+            # per complete window, after every shard passes validation.
+            state.db.execute("SET threads=1")
+            state.db.execute("SET memory_limit='768MB'")
             offset = 0
             for path, manifest in manifests:
                 records = []
@@ -212,7 +216,11 @@ def run_window(store, medallion, window, *, enrich=True):
                     value = json_bytes(envelope(article, path, manifest, ordinal))
                     records.append(SimpleNamespace(topic="phase7-bronze", partition=0, offset=offset, value=value))
                     offset += 1
-                if state.ingest(records)["quarantined"]:
+                    if len(records) == 256:
+                        if state.ingest(records)["quarantined"]:
+                            raise ValueError(f"Malformed Bronze observations: {path}")
+                        records.clear()
+                if records and state.ingest(records)["quarantined"]:
                     raise ValueError(f"Malformed Bronze observations: {path}")
             raw = state.db.execute("SELECT payload, fingerprint FROM raw_articles ORDER BY article_key").fetchall()
             normalized = [dict(json.loads(payload), input_fingerprint=fingerprint) for payload, fingerprint in raw]

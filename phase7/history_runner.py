@@ -142,7 +142,15 @@ def execute(folder, state, db, storage, inventory, save):
         if shutil.disk_usage(folder).free < 2 * 1024**3 or shutil.disk_usage("/tmp").free < 2 * 1024**3:
             raise RuntimeError("Less than 2 GiB disk space remaining")
         save(stage=stage, day=key, revisit=revisit, state="importing")
-        keys, sha, name = publish(storage, folder/"input"/f"{key}.parquet", key, counts[key])
+        source = folder/"input"/f"{key}.parquet"
+        if not source.exists():
+            save(state="waiting_input")
+            while not source.exists():
+                if (folder/"inventory.json").exists():
+                    raise FileNotFoundError(source)
+                time.sleep(5)
+            save(state="importing")
+        keys, sha, name = publish(storage, source, key, counts[key])
         save(state="batch")
         receipt, = backfill(store, storage, day, day + DAY, enrich=False)
         revision = receipt["revision"]
@@ -176,12 +184,16 @@ def main():
     parser.add_argument("--folder", type=Path, default=Path("/history"))
     args = parser.parse_args()
     folder = args.folder
-    inventory_data = (folder/"inventory.json").read_bytes()
+    # Allow the newest completed partition to start while older files are exported.
+    source = folder/"inventory.json"
+    if not source.exists():
+        source = folder/"inventory.ready.json"
+    inventory_data = source.read_bytes()
     inventory = json.loads(inventory_data)
     if BATCH_CONTRACT != "phase7-batch-v4" or not inventory["unique_articles"]:
         raise RuntimeError("Expected V4 and nonempty real inventory")
     identity = dict(database=args.database, root=args.root, contract=BATCH_CONTRACT, processing=version(),
-                    inventory_sha256=digest(inventory_data), enrich=False)
+                    inventory_sha256=digest(json.dumps(inventory, sort_keys=True).encode()), enrich=False)
     path = folder/"status.json"
     state = json.loads(path.read_bytes()) if path.exists() else dict(
         **identity, started_at=now(), completed={}, verified=[], retries=0, errors=[], revision=0)
@@ -205,6 +217,8 @@ def main():
         if not path.exists() and (db.catalog.find_one() or db.revisions.find_one()
                                   or next(storage.manifests("bronze"), None)):
             raise RuntimeError("Refusing to mix a new historical run with unrelated existing data")
+        if state.get("state") == "error":
+            save(state="retrying", retries=state["retries"] + 1)
         for attempt in range(3):
             try:
                 execute(folder, state, db, storage, inventory, save)
