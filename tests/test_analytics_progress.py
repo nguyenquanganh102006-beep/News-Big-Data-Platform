@@ -33,6 +33,17 @@ class AnalyticsProgress(TestCase):
         self.assertIn("| AN0 | AN1 | AN2 | AN3 |",report)
         self.assertNotIn("AN4",report)
 
+    def test_stop_after_official_checkpoint(self):
+        key="official-AN0-00-1"
+        (self.folder/key).mkdir()
+        (self.folder/key/"passed.json").write_text(json.dumps(dict(status="PASS",correctness=True,run_key=key)))
+        (self.folder/"progress.json").write_text(json.dumps(dict(key=key,state="BENCHMARK_RUNNING")))
+        self.marker("STOPPED","checkpoint")
+        status,summary,report=phase6_progress(self.root)
+        self.assertEqual(status,"Đã dừng")
+        self.assertIn("1/120",summary)
+        self.assertIn("Đã đạt",report)
+
     def test_data_and_failure(self):
         self.marker("FAILED")
         (self.chain/"demo-123-check-M.log").write_text(

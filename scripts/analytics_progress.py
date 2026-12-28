@@ -85,7 +85,9 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
     status=STAGES.get(stage,stage)
     if stage=="WAITING_FOR_EXECUTION" and "Phase 5 ·" in detail:
         status="Chờ Phase 5"
-    if active_key.startswith(("official-","stress-")):
+    if active_key.startswith(("official-","stress-")) and not (
+        stage in ("FAILED","STOPPED","WAITING_FOR_EXECUTION") and marker.stat().st_mtime >= activity.stat().st_mtime
+    ):
         status="Đang đo" if current.get("state")=="BENCHMARK_RUNNING" else "Gián đoạn"
     if stage not in ("FAILED","STOPPED","WAITING_FOR_APPROVAL") and time.time()-stamp>300:
         status="Chưa có tín hiệu mới trong 5 phút"
@@ -93,12 +95,15 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
     with matrix.open(encoding="utf-8-sig",newline="") as f:
         cells=[r for r in csv.DictReader(f) if r["engine"] in NAMES and r["stage"]!="stress"]
     total, passed, failures = Counter(), Counter(), Counter()
+    last_state=current.get("state","")
     for row in cells:
         for rep in range(1,int(row["repetitions"])+1):
             key=row["cell"]+"-"+str(rep)
             path=folder/key
             record=_json(path/"passed.json")
             ok=record.get("status")=="PASS" and record.get("run_key")==key and record.get("correctness") is True
+            if key==active_key and ok:
+                last_state="Đã đạt"
             for group in (row["stage"], (row["engine"],row["stage"]),row["cell"]):
                 total[group]+=1
                 passed[group]+=int(ok)
@@ -122,7 +127,7 @@ def phase6_progress(root: Path) -> tuple[str,str,str]:
          "",f"Vòng tự động đạt **{automatic}/{planned}** lượt{remaining}.",
          "",f"**{summary}**. Lỗi và timeout đã ghi nhận **{sum(failures.values())}**."]
     if active_key:
-        out.append(f"\nLượt gần nhất `{active_key}` · {current.get('state','')}.")
+        out.append(f"\nLượt gần nhất `{active_key}` · {last_state}.")
     if stage in ("FAILED","STOPPED","WAITING_FOR_EXECUTION"):
         out.append("\nThông báo điều phối · "+detail.replace("|","/")[:280])
     if last:
