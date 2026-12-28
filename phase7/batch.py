@@ -64,7 +64,7 @@ class BatchProposal:
     publish_silver: Callable[[], None]
 
 
-def publish_partition(store, operation_id, window, build_proposal, *, attempts=12):
+def publish_partition(store, operation_id, window, build_proposal, *, attempts=12, input_keys=None):
     """Recompute a partition against current Gold on concurrent writes.
 
     The worker must publish immutable, idempotent Silver manifests before Gold.
@@ -73,7 +73,10 @@ def publish_partition(store, operation_id, window, build_proposal, *, attempts=1
     if attempts < 1:
         raise ValueError("At least one attempt is required")
     for attempt in range(attempts):
-        revision, snapshot = store.snapshot()
+        # Keep complete L2 history for anchor promotion, but the input fence
+        # and extracted tombstones only refer to this window plus L1 context.
+        revision, snapshot = (store.snapshot(input_keys=input_keys) if input_keys is not None
+                              else store.snapshot())
         proposal = build_proposal(window, revision, snapshot)
         proposal.publish_silver()
         try:
@@ -162,7 +165,7 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
 
         return BatchProposal(upserts, deletes, publish)
 
-    return publish_partition(store, operation_id, window, proposal)
+    return publish_partition(store, operation_id, window, proposal, input_keys=tuple(fingerprints))
 
 
 def run_window(store, medallion, window, *, enrich=True):

@@ -1,0 +1,869 @@
+{
+  "counts": {
+    "articles": 2,
+    "catalog": 32,
+    "events": 1,
+    "extracted": 2,
+    "links": 1,
+    "reviews": 1
+  },
+  "database": "sweep77_3dedb6dc10af48bb",
+  "gold_and_outbox_verified": true,
+  "read_scope": "BSON payload excluding revision fence and transport headers",
+  "revision": 32,
+  "rows": [
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 62049718,
+        "proposal_ns": 137412834,
+        "read_ns": 6184346,
+        "skipped": 0
+      },
+      "head": 0,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 30573,
+        "read_ns": 7921618,
+        "skipped": 1
+      },
+      "silver_sha256": "bdf1034d320039a27f704d896266525361f740d4643ccdcd8742470758e3db4e"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 66948338,
+        "proposal_ns": 146398861,
+        "read_ns": 5738673,
+        "skipped": 0
+      },
+      "head": 1,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 28559,
+        "read_ns": 5773231,
+        "skipped": 1
+      },
+      "silver_sha256": "7541b2b1b4cd5689c62b26215993a82f0a1c4ec300d365795f414893fb36f634"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 87166399,
+        "proposal_ns": 229415567,
+        "read_ns": 9296316,
+        "skipped": 0
+      },
+      "head": 2,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 26317,
+        "read_ns": 8705886,
+        "skipped": 1
+      },
+      "silver_sha256": "544cbfb4470f88ff9f83fd8c577e55e4e4b1ca9c7f9c933724ff4c6943f0c3a8"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 86495830,
+        "proposal_ns": 154843887,
+        "read_ns": 9425296,
+        "skipped": 0
+      },
+      "head": 3,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 47564,
+        "read_ns": 9411505,
+        "skipped": 1
+      },
+      "silver_sha256": "bb7d27d40014f33b56e90a8f2cae44060646abac1528d095c89b31e30f82a5d9"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 60868108,
+        "proposal_ns": 128004068,
+        "read_ns": 5856374,
+        "skipped": 0
+      },
+      "head": 4,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 24342,
+        "read_ns": 5296621,
+        "skipped": 1
+      },
+      "silver_sha256": "14226f66cdc6ee3e7ba7ac906aaf14598fa7a1fa4d6f9d6dfa109ba7715739bc"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 113438368,
+        "proposal_ns": 186991122,
+        "read_ns": 5348351,
+        "skipped": 0
+      },
+      "head": 5,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 21179,
+        "read_ns": 5994644,
+        "skipped": 1
+      },
+      "silver_sha256": "09749994294ff9388b5d20e3e1eac66fc43040e2e42702f5695f46fdb77131b0"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 84450172,
+        "proposal_ns": 166291110,
+        "read_ns": 7118228,
+        "skipped": 0
+      },
+      "head": 6,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 23475,
+        "read_ns": 5764863,
+        "skipped": 1
+      },
+      "silver_sha256": "a6a3a7ca3ad72a0278c6e40f4a4e87930891646535a0e6ea6969bf1ed678cdc1"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 76613169,
+        "proposal_ns": 173138596,
+        "read_ns": 4331415,
+        "skipped": 0
+      },
+      "head": 7,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 19935,
+        "read_ns": 5363845,
+        "skipped": 1
+      },
+      "silver_sha256": "af838ba9de6917917174cd6c88abe073252491444052688e1e87e8be7cc8b316"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 89224693,
+        "proposal_ns": 179919799,
+        "read_ns": 8544101,
+        "skipped": 0
+      },
+      "head": 8,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 33190,
+        "read_ns": 6807366,
+        "skipped": 1
+      },
+      "silver_sha256": "710f59021a8c1436437a1e6294cd6ac0dcae963e81e876633a979657c7d2782c"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 65856341,
+        "proposal_ns": 154059333,
+        "read_ns": 5898594,
+        "skipped": 0
+      },
+      "head": 9,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 40613,
+        "read_ns": 10712885,
+        "skipped": 1
+      },
+      "silver_sha256": "9c9ac4ac5c57a3d20e9783f3b824558aa141847d87cd4070f3c9ea9e0b52ab24"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 83165151,
+        "proposal_ns": 168189787,
+        "read_ns": 10895787,
+        "skipped": 0
+      },
+      "head": 10,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 32498,
+        "read_ns": 7963071,
+        "skipped": 1
+      },
+      "silver_sha256": "9191d51c5e64a8abc365f55abca467e22f5375ffca04b3fad0863c26d5323ae0"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 140653822,
+        "proposal_ns": 247944657,
+        "read_ns": 8463901,
+        "skipped": 0
+      },
+      "head": 11,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 32594,
+        "read_ns": 9084106,
+        "skipped": 1
+      },
+      "silver_sha256": "e8b9fcdc35a680d16fc8e3c6d32da562c93ef7bcdf376145388648881f71ebd8"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 62229523,
+        "proposal_ns": 132229937,
+        "read_ns": 7931202,
+        "skipped": 0
+      },
+      "head": 12,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 32775,
+        "read_ns": 9584102,
+        "skipped": 1
+      },
+      "silver_sha256": "dd12cd347431dcf4863155c187c35d2363865d2840ab5b39c024439792a442a6"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 61131295,
+        "proposal_ns": 152830195,
+        "read_ns": 7157969,
+        "skipped": 0
+      },
+      "head": 13,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 31991,
+        "read_ns": 7114712,
+        "skipped": 1
+      },
+      "silver_sha256": "c9a9097674630120f408d762584b17bf4ad9957bb240f6feb5150deb2582238e"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 64519498,
+        "proposal_ns": 146738647,
+        "read_ns": 9779053,
+        "skipped": 0
+      },
+      "head": 14,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 39030,
+        "read_ns": 7071676,
+        "skipped": 1
+      },
+      "silver_sha256": "89dacee00a5bdfd2127673d7f25ddc31a4eae2f1c1054c87ba840845f4af0b84"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 82259061,
+        "proposal_ns": 154294814,
+        "read_ns": 6690370,
+        "skipped": 0
+      },
+      "head": 15,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 28865,
+        "read_ns": 26658599,
+        "skipped": 1
+      },
+      "silver_sha256": "3e2366c57ff215d285190de152a7ca2a4b73f4cb656ec5a59e3e74f62f1e9905"
+    },
+    {
+      "accident": true,
+      "full": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 64293303,
+        "proposal_ns": 190268478,
+        "read_ns": 6740454,
+        "skipped": 0
+      },
+      "head": 16,
+      "mutation_sha256": "cbabe24038526bbd6c8256691ab730667e4452f29c8879a23508366fee72d2f3",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 58415211,
+        "proposal_ns": 156436647,
+        "read_ns": 6139735,
+        "skipped": 0
+      },
+      "silver_sha256": "d47b435b483187309f167de80c57c81e41782bc6d14a61f8e125cf232695b75f"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 92977405,
+        "proposal_ns": 166770509,
+        "read_ns": 5933807,
+        "skipped": 0
+      },
+      "head": 17,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 24428,
+        "read_ns": 5389574,
+        "skipped": 1
+      },
+      "silver_sha256": "2870912e00253a07cfc8111d8a71622835db4c6a125d282315c5d5d15b472b14"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 84174155,
+        "proposal_ns": 153310793,
+        "read_ns": 7159282,
+        "skipped": 0
+      },
+      "head": 18,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 22640,
+        "read_ns": 6545980,
+        "skipped": 1
+      },
+      "silver_sha256": "f01d1973574298b6f40f62fb922ae918d68af49dc5855ceb05691296d8279125"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 86742024,
+        "proposal_ns": 165337193,
+        "read_ns": 4937014,
+        "skipped": 0
+      },
+      "head": 19,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 25334,
+        "read_ns": 8642190,
+        "skipped": 1
+      },
+      "silver_sha256": "00a94f138ca8f67700ba0d2f320b337968f4282170c66fe21c2a55dd89cabdfb"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 108571265,
+        "proposal_ns": 228419616,
+        "read_ns": 6089030,
+        "skipped": 0
+      },
+      "head": 20,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 21629,
+        "read_ns": 5274928,
+        "skipped": 1
+      },
+      "silver_sha256": "0b0733547237c4d6a1b1484f4fd551a48cac837987dca4297d578b44eab5690a"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 92019891,
+        "proposal_ns": 180051508,
+        "read_ns": 4583033,
+        "skipped": 0
+      },
+      "head": 21,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 27703,
+        "read_ns": 6048981,
+        "skipped": 1
+      },
+      "silver_sha256": "d2e409a0db7f7e32ad634d2d46ccd044fa03ed94794a76151971cab81033f62f"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 98364867,
+        "proposal_ns": 192640969,
+        "read_ns": 8200852,
+        "skipped": 0
+      },
+      "head": 22,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 26694,
+        "read_ns": 6196507,
+        "skipped": 1
+      },
+      "silver_sha256": "88f04b32dccf13c3a6eec3a578d1d86765a66d07c195401a36ac807daba26261"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 92840275,
+        "proposal_ns": 170385190,
+        "read_ns": 17880375,
+        "skipped": 0
+      },
+      "head": 23,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 78024,
+        "read_ns": 15667857,
+        "skipped": 1
+      },
+      "silver_sha256": "4a7c6948704a191cb54eabc255322232eb8e5d38fb1978cc86bb07a59c48003c"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 98706512,
+        "proposal_ns": 184704156,
+        "read_ns": 9730335,
+        "skipped": 0
+      },
+      "head": 24,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 24406,
+        "read_ns": 5870592,
+        "skipped": 1
+      },
+      "silver_sha256": "ed76c43cb278d72cc38883af1d7ab4f931d86cf58bfa9aad6b5c5d72b13b6b2c"
+    },
+    {
+      "accident": true,
+      "full": {
+        "bson_bytes": 9880,
+        "documents": 2,
+        "preparation_ns": 151047995,
+        "proposal_ns": 288926080,
+        "read_ns": 17842916,
+        "skipped": 0
+      },
+      "head": 25,
+      "mutation_sha256": "7721988b282e4b80e70d9856a94d39989fe5ad141905657eb9bb0d4db6b9d0bd",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 89804161,
+        "proposal_ns": 226207510,
+        "read_ns": 8336495,
+        "skipped": 0
+      },
+      "silver_sha256": "3fd51393b0026cec109ab16aadbc818bf406f7e691c9e922cf0e61ad296d9289"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 149369735,
+        "proposal_ns": 287525512,
+        "read_ns": 8375516,
+        "skipped": 0
+      },
+      "head": 26,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 32623,
+        "read_ns": 10656597,
+        "skipped": 1
+      },
+      "silver_sha256": "36c45883be98547232350108b992c0ccd4d09e715a593c5e08115fed743f4646"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 144500170,
+        "proposal_ns": 235602631,
+        "read_ns": 5244925,
+        "skipped": 0
+      },
+      "head": 27,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 24360,
+        "read_ns": 5541817,
+        "skipped": 1
+      },
+      "silver_sha256": "6bc488280b1bb73f94a069e9ddbc575576332828a3f5d5205601347820e072a8"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 144008406,
+        "proposal_ns": 234015341,
+        "read_ns": 8605390,
+        "skipped": 0
+      },
+      "head": 28,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 30811,
+        "read_ns": 7702834,
+        "skipped": 1
+      },
+      "silver_sha256": "47f6ead73379aa37787f264cb34b354cd634dd4f8e111038174523bea5548e4a"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 145033262,
+        "proposal_ns": 238202014,
+        "read_ns": 10411863,
+        "skipped": 0
+      },
+      "head": 29,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 41901,
+        "read_ns": 9429027,
+        "skipped": 1
+      },
+      "silver_sha256": "904680bb37ae743854b6f75df0c80f7842103607a28fe8c0b0099b0b50574807"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 132755624,
+        "proposal_ns": 222102186,
+        "read_ns": 7507811,
+        "skipped": 0
+      },
+      "head": 30,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "full",
+        "scoped"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 22095,
+        "read_ns": 5546869,
+        "skipped": 1
+      },
+      "silver_sha256": "e1d7de361c24949ba2ec55c8895ea7b06edb5e64406136117d473eafc07c3947"
+    },
+    {
+      "accident": false,
+      "full": {
+        "bson_bytes": 17969,
+        "documents": 5,
+        "preparation_ns": 103223926,
+        "proposal_ns": 191010586,
+        "read_ns": 5433375,
+        "skipped": 0
+      },
+      "head": 31,
+      "mutation_sha256": "fbfa07a8d35443a784b3a64f54767bb8568d3ffbda0a8f01b50e2766fba04b5c",
+      "order": [
+        "scoped",
+        "full"
+      ],
+      "scoped": {
+        "bson_bytes": 0,
+        "documents": 0,
+        "preparation_ns": 0,
+        "proposal_ns": 31382,
+        "read_ns": 5665102,
+        "skipped": 1
+      },
+      "silver_sha256": "a434be92e9bcac1ef2eee8a840e05ab63d38510a91d4944e313e67f4c6b77e6c"
+    }
+  ],
+  "status": "passed",
+  "timing": "alternating first reader, shared caches, preparation included in proposal",
+  "totals": {
+    "full": {
+      "bson_bytes": 196734,
+      "documents": 48,
+      "preparation_ns": 3075698301,
+      "proposal_ns": 5987975976,
+      "read_ns": 253335954,
+      "skipped": 0
+    },
+    "scoped": {
+      "bson_bytes": 0,
+      "documents": 0,
+      "preparation_ns": 148219372,
+      "proposal_ns": 383571687,
+      "read_ns": 257883815,
+      "skipped": 30
+    }
+  },
+  "window_hours": 4
+}

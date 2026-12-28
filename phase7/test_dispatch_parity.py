@@ -48,7 +48,9 @@ class DispatchParityTests(TestCase):
 
     def test_dispatch_with_revisions_and_replay(self):
         # Offline unit test only. The MongoDB CLI runs the original semantic model.
-        with patch.dict(os.environ, {"PHASE77_WORKERS": "4"}), patch(
+        with patch("phase7.stream.stream_snapshot",
+                   side_effect=lambda store, key, _: store.snapshot(article_key=key)), \
+                patch.dict(os.environ, {"PHASE77_WORKERS": "4"}), patch(
                 "phase7.stream.propose_gold",
                 side_effect=lambda *a: propose_gold(*a, settings={"semantic_model": None})):
             with TemporaryDirectory() as directory:

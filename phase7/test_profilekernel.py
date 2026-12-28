@@ -47,6 +47,19 @@ class ProfilingTests(TestCase):
         self.assertEqual(self.spans["candidate_retrieval"], [{"candidates": 0}, {"candidates": 1}])
         self.assertEqual(self.spans["matching"], [{"rows": 2}])
 
+    def test_batch_reads_all_l2_but_limits_catalog_and_extracted(self):
+        db = MagicMock()
+        db.__getitem__.side_effect = {name: MagicMock() for name in gold.TABLES}.__getitem__
+        store = gold.GoldStore(db)
+        store._transaction = lambda f: f(None)
+        store.snapshot(input_keys=["a", "b"])
+        for table in gold.TABLES:
+            query = db[table].find.call_args.args[0]
+            self.assertEqual(query, {"_id": {"$in": ["a", "b"]}}
+                             if table in ("catalog", "extracted") else {})
+        with self.assertRaises(ValueError):
+            store.snapshot(article_key="a", input_keys=["a"])
+
     def test_bson_payload_and_conflict_accounting(self):
         store = gold.GoldStore(MagicMock())
         docs = {"catalog": [{"_id": "a", "raw": {"value": None}}], "links": []}

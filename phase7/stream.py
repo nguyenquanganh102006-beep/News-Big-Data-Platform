@@ -20,7 +20,8 @@ from a2.metrics import observe_stages
 from phase7.telemetry import ENABLED, stage
 from a2.state import State
 from preprocessors.content_dedup import RESULT_COLUMNS
-from phase7.a2_kernel import portable, propose_gold
+from phase7.a2_kernel import TABLES, portable, propose_gold
+from phase7.scoped import no_match_needed, stream_snapshot
 from phase7.gold import GoldStore, RevisionConflict
 from phase7.relay import DEAD_LETTER, connect_broker, mongo, normalized_bronze
 from phase7.storage import Medallion, WebHDFS, digest, json_bytes
@@ -217,16 +218,27 @@ class StreamProcessor:
         if not isinstance(key, str):
             raise InvalidArticle("Missing article key")
         for _ in range(4):
-            revision, snapshot = self.store.snapshot(article_key=key)
+            if prepared is None:
+                prepared = self.prepare(message, self.store.db.catalog.find_one({"_id": key}))
+            try:
+                revision, snapshot = stream_snapshot(self.store, key, prepared)
+            except RevisionConflict:
+                prepared = None
+                continue
             previous = next((doc for doc in snapshot["catalog"] if doc["_id"] == key), None)
-            if prepared is None or prepared.previous != previous:
-                prepared = self.prepare(message, previous)
+            if prepared.previous != previous:
+                prepared = None
+                continue
             if prepared.silver is None:
                 next_catalog = dict(previous, raw_observation=prepared.raw)
                 upserts, deletes = {"catalog": [next_catalog]}, {}
             else:
                 row = portable(prepared.silver.row(0, named=True))
-                upserts, deletes = propose_gold(snapshot, prepared.silver, 4)
+                if no_match_needed(snapshot, prepared):
+                    upserts = {table: [] for table in TABLES}
+                    deletes = {table: [] for table in TABLES}
+                else:
+                    upserts, deletes = propose_gold(snapshot, prepared.silver, 4)
                 next_catalog = dict(row, _id=key, bronze_reference=prepared.bronze,
                                     raw_observation=prepared.raw, raw_fingerprint=prepared.fingerprint,
                                     silver_manifest=prepared.manifest)

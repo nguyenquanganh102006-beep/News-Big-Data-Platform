@@ -6,7 +6,7 @@ Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`
 |---|---|---|
 | 7.7.0 Profiling | [Đã đo 1.000/1.000](phase7_7_baseline_profiling.md) | [Phương pháp](phase7_7_benchmark_methodology.md) · Flink job `ca23bc3adb91e945354be34fd6347799` |
 | 7.7.1 Streaming | [Pilot 11/11](phase7_7_stream_optimization.md) | 4 tác vụ, 2 worker, 16 bài, 250 ms |
-| 7.7.2 Matching | Đang đo | Kiểm tra phạm vi snapshot và CAS |
+| 7.7.2 Matching | [Khớp 32 revision](phase7_7_matching_optimization.md) | Giảm chuẩn bị DuckDB, thời gian đọc cần kiểm tra lại ở B4 |
 | 7.7.3 Storage | Chưa đo | ORC có kiểu, khả năng đọc dữ liệu cũ và compaction |
 | 7.7.4 RabbitMQ | Chưa kiểm chứng lại | Xác nhận ACK, restart và replay |
 | 7.7.5 Serving và backup | Chưa nghiệm thu | Phục hồi độc lập và tra cứu MongoDB |

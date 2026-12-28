@@ -63,6 +63,7 @@ class GoldStore:
         self.db.revisions.create_index("operation_id", unique=True)
         self.db.links.create_index("event_id")
         self.db.events.create_index([("country", 1), ("first_published_at", 1)])
+        self.db.events.create_index([("province", 1), ("anchor_published_at", 1)])
         self.db.articles.create_index([("source", 1), ("published_at", 1)])
         self.db.head.update_one({"_id": "gold"}, {"$setOnInsert": {"revision": 0}}, upsert=True)
 
@@ -71,14 +72,19 @@ class GoldStore:
             return session.with_transaction(action, read_concern=ReadConcern("snapshot"),
                 write_concern=WriteConcern(w="majority", j=True))
 
-    def snapshot(self, *, article_key=None):
+    def snapshot(self, *, article_key=None, input_keys=None):
+        if article_key is not None and input_keys is not None:
+            raise ValueError('Specify a single article or a batch input set')
+        predicate = ({'_id': {'$in': list(input_keys)}} if input_keys is not None else
+                     {'_id': article_key} if article_key is not None else {})
+
         def read(session):
             head = self.db.head.find_one({"_id": "gold"}, session=session)
             if head is None:
                 raise RuntimeError("GoldStore has not been initialized")
             return head["revision"], {
                 name: list(self.db[name].find(
-                    {"_id": article_key} if article_key is not None and name in {"catalog", "extracted"}
+                    predicate if name in {"catalog", "extracted"}
                     else {}, session=session)) for name in TABLES
             }
         with stage("gold_snapshot") as metrics:
