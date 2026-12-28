@@ -29,6 +29,7 @@ import psutil
 
 from phase4 import chain, launch as previous
 from .plans import BROKERS, PROFILES
+from .scope import scope
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT/"phase5"
@@ -92,7 +93,7 @@ def environment(args,hw,control):
     compact = args.mode in SMALL
     env = dict(os.environ, GIT_COMMIT=previous._read("git","rev-parse","HEAD"),
                P5_RUN=uuid.uuid4().hex,P5_CONTROL=control.as_posix(),
-               PHASE5_PROFILE=args.profile,PHASE5_BROKER=args.broker,
+               PHASE5_SCOPE=scope(args.broker), PHASE5_PROFILE=args.profile,PHASE5_BROKER=args.broker,
                PHASE5_CPU=str(r["cpu"]),PHASE5_BROKER_CPU=str(r["broker_cpu"]),
                PHASE5_CLIENT_CPU=str(r["client_cpu"]),
                P5_BROKER_MIB=str(r["broker_mib"]),P5_CLIENT_MIB=str(r["client_mib"]),

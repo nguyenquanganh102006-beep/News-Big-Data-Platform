@@ -115,6 +115,7 @@ def main():
     parser.add_argument("--wait-for", choices=("smoke", "pilot", "correctness", "resume"))
     parser.add_argument("--session",default=SESSION)
     parser.add_argument("--reuse-images",action="store_true")
+    parser.add_argument("--carry-from",help="Copy compatible profiles from a stopped v2 session into a new one")
     args = parser.parse_args()
     if not re.fullmatch("[a-zA-Z0-9_-]{1,64}",args.session):
         parser.error("Invalid session")
@@ -129,6 +130,11 @@ def main():
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         try:
+            if args.carry_from:
+                from .reuse import carry, session
+                boundary()
+                carry(session(args.carry_from), RESULTS)
+                args.reuse_images = True
             (STATE/"session.txt").write_text(SESSION,encoding="ascii")
             coordinate(args.reuse_images)
         except (Exception, SystemExit) as exc:

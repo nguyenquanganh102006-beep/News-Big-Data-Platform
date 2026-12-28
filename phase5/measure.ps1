@@ -31,7 +31,13 @@ try {
             }
         }
         $chosen = Get-Content -LiteralPath $lock -Raw | ConvertFrom-Json
-        Invoke-PhaseFiveStep correctness @opts --broker-cpu $chosen.config.broker_cpu
+        # The official runner still verifies Q0, pilot lock and live environment before any measurement.
+        & $Python -m phase5.reuse --ready $Session $name
+        if ($LASTEXITCODE -eq 3) {
+            Invoke-PhaseFiveStep correctness @opts --broker-cpu $chosen.config.broker_cpu
+        } elseif ($LASTEXITCODE -ne 0) {
+            throw "Invalid Phase 5 checkpoint for $name"
+        }
     }
     foreach ($name in $profiles) {
         $broker,$profile = $name.Split("-")

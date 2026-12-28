@@ -2,7 +2,7 @@
 import argparse
 import asyncio
 from datetime import datetime, timezone
-from hashlib import sha256
+from .scope import signature as make_signature
 from importlib.metadata import version
 import json
 import os
@@ -12,7 +12,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from .delivery import adapter, fixture, Ledger
-from .plans import BROKERS, digest, suite, tuning
+from .plans import BROKERS, suite, tuning
 from .prepare import verify
 from .workloads import execute
 
@@ -107,12 +107,10 @@ def metadata(broker, sizes):
     if dep["cpu"]>8 or dep["broker_mib"]+dep["client_mib"]>5120:
         raise RuntimeError("quota violation")
     versions = {lib:version(lib) for lib in ("rstream","redis","confluent-kafka","kafka-python")}
-    paths = [*HERE.glob("*.py"),*HERE.glob("adapters/*.py"),HERE/"docker-compose.yml",HERE/"Dockerfile"]
-    code = {p.name:sha256(p.read_bytes()).hexdigest() for p in paths}
+    code = env["PHASE5_SCOPE"]
     hashes = {size:verify(size,Path("/fixtures"))["sha256"] for size in sizes}
-    machine = {k:hardware[k] for k in ("host","host_cpu","host_ram","engine_cpu","engine_ram","cgroup")}
-    signature = digest([machine,code,versions,hashes,dep["image_id"],dep["client_image_id"],env["PHASE5_PROFILE"]])
-    return dict(hardware=hardware,deployment=dep,client_versions=versions,git=env["GIT_COMMIT"],
+    signature = make_signature(hardware,code,versions,hashes,dep,env["PHASE5_PROFILE"])
+    return dict(scope=code,hardware=hardware,deployment=dep,client_versions=versions,git=env["GIT_COMMIT"],
                 broker_version=env["PHASE5_BROKER_VERSION"],isolation=env["PHASE5_ISOLATION"],
                 startup_s=float(env["PHASE5_STARTUP_SECONDS"]),signature=signature,datasets=hashes)
 

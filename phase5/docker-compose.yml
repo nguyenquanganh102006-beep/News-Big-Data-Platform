@@ -140,6 +140,7 @@ services:
       phase5.run: ${P5_RUN:-unmanaged}
     environment:
       PHASE5_BROKER:
+      PHASE5_SCOPE:
       PHASE5_PROFILE:
       PHASE5_BROKER_VERSION:
       PHASE5_BROKER_CPU:
