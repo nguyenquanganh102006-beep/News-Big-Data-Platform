@@ -5,6 +5,7 @@ import argparse
 from contextlib import closing
 from datetime import datetime
 import os
+import re
 import subprocess
 import sys
 import time
@@ -82,11 +83,11 @@ def run(stage, command):
         raise RuntimeError(f"{stage} failed · exit {child.returncode} · {log.name}")
 
 
-def coordinate():
+def coordinate(reuse_images=False):
     wait_for("prepare", status)
     run("prepare", [PY, "-m", "phase5.launch", "prepare", "--size", "all"])
     # Rebuilding after a pilot has started can change image IDs and invalidate its lock.
-    if not any(RESULTS.glob("*/*/*.json")) and not any(RESULTS.glob("*/pilot/*/*.json")):
+    if not reuse_images and not any(RESULTS.glob("*/*/*.json")) and not any(RESULTS.glob("*/pilot/*/*.json")):
         for attempt in range(3):
             wait_for("build", status)
             try:
@@ -104,14 +105,21 @@ def coordinate():
                 for profile in profiles}
     if set(gates) != expected or not all(g["complete"] for g in gates.values()):
         raise RuntimeError("Incomplete or invalid Phase 5 evidence")
-    status("Completed", "Q0 18/18 · Q1–Q6 456/456 · phase5/reports/msg1")
+    status("Completed", f"Q0 18/18 · Q1–Q6 456/456 · phase5/reports/{SESSION}")
 
 
 def main():
+    global SESSION, RESULTS
     sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--wait-for", choices=("smoke", "pilot", "correctness", "resume"))
+    parser.add_argument("--session",default=SESSION)
+    parser.add_argument("--reuse-images",action="store_true")
     args = parser.parse_args()
+    if not re.fullmatch("[a-zA-Z0-9_-]{1,64}",args.session):
+        parser.error("Invalid session")
+    SESSION = args.session
+    RESULTS = launch.HERE / "results" / SESSION
     if args.wait_for:
         wait_for(args.wait_for, lambda *parts: print(*parts, flush=True))
         return
@@ -121,7 +129,8 @@ def main():
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         try:
-            coordinate()
+            (STATE/"session.txt").write_text(SESSION,encoding="ascii")
+            coordinate(args.reuse_images)
         except (Exception, SystemExit) as exc:
             status("Stopped", str(exc))
             raise

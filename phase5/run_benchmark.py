@@ -164,7 +164,7 @@ async def run(args):
             actual["partitions"]=8
         started = perf_counter()
         book = Ledger(fixture(job,actual))
-        row = dict(meta,config=config,active_config=actual,job=job.data(),passed=False,
+        row = dict(meta,spilled_bytes=book.data.spilled_bytes,config=config,active_config=actual,job=job.data(),passed=False,
                    timestamp=datetime.now(timezone.utc).isoformat(),prepare_s=perf_counter()-started,
                    dataset_sha256=meta["datasets"][job.size],mode=mode)
         try:
@@ -178,6 +178,7 @@ async def run(args):
             if mode!="pilot":
                 raise
         finally:
+            book.data.close()
             row.update(resources=getattr(book,"resources",{}),wall_s=perf_counter()-started)
             save(output/f"{job.family}-{job.case}-{job.size}-{job.repeat}-{actual['name']}.json",row)
             print(job,row["passed"],row["wall_s"],flush=True)

@@ -24,6 +24,8 @@ Chạy `.venv/Scripts/python.exe -m phase5.chain` một lần trên Windows. B�
 
 Xem `data_artifacts/phase5_chain/progress.md` và log theo từng bước. Tạo `data_artifacts/phase5_chain/STOP` để dừng trước bước kế tiếp. Sau khi khởi động lại Windows, cần chạy lại bộ điều phối nếu còn việc.
 
+Phiên msg1 dừng ở Q0 L do vượt giới hạn nạp. Phiên msg2 chạy lại pilot từ đầu với bộ đệm mới. Dùng `.venv/Scripts/python.exe -m phase5.chain --session msg2 --reuse-images` khi máy đã có đủ image cùng phiên bản. Tên phiên đang theo dõi được ghi vào `data_artifacts/phase5_chain/session.txt`. Không chạy hai bộ điều phối cùng lúc.
+
 ## Chạy thủ công sau khi đủ điều kiện
 
 ```powershell

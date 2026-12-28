@@ -3,6 +3,7 @@ from hashlib import sha256
 from importlib import import_module
 import json
 import math
+import tempfile
 from pathlib import Path
 from struct import pack, unpack_from
 from typing import Protocol
@@ -33,26 +34,80 @@ def fixture(job, config):
     return Dataset(records(job.size, Path("/fixtures")), job.count, config["partitions"])
 
 
+class WireItems:
+    """Keep routing metadata resident and fetch overflow only for publish batches."""
+    def __init__(self, memory_limit):
+        self.free = memory_limit
+        self.routing = []
+        self.slots = []
+        self.file = None
+        self.spilled = 0
+
+    def append(self, shard, key, wire):
+        if len(wire)<=self.free:
+            self.slots.append(wire)
+            self.free -= len(wire)
+        else:
+            if self.file is None:
+                self.file = tempfile.TemporaryFile()
+            self.file.write(wire)
+            self.slots.append((self.spilled, len(wire)))
+            self.spilled += len(wire)
+        self.routing.append((shard,key))
+
+    def __len__(self):
+        return len(self.slots)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return [self[i] for i in range(*index.indices(len(self)))]
+        wire = self.slots[index]
+        if isinstance(wire, tuple):
+            offset, length = wire
+            self.file.seek(offset)
+            wire = self.file.read(length)
+            if len(wire)!=length:
+                raise OSError("truncated temporary message")
+        return (*self.routing[index],wire)
+
+    def close(self):
+        if self.file is not None:
+            self.file.close()
+        self.slots.clear()
+        self.routing.clear()
+
+
 class Dataset:
-    def __init__(self, rows, n, partitions):
-        self.items, self.trace, self.checks = [], [], []
+    def __init__(self, rows, n, partitions, *, memory_limit=384*1024**2):
+        self.items, self.trace, self.checks = WireItems(memory_limit), [], []
+        self.routing = self.items.routing
         self.volume = 0
-        for i, (key, payload, delay) in enumerate(rows):
-            self.volume += len(payload)
-            if self.volume > 384*1024**2 or len(payload) > 7500000:
-                raise ValueError("payload safety limit exceeded")
-            self.items.append((zlib.crc32(key)%partitions, key, pack(">Q",i)+payload))
-            self.checks.append(sha256(payload).digest())
-            self.trace.append(delay)
-            if i+1 == n:
-                break
-        if len(self.items)!=n or self.trace != sorted(self.trace):
-            raise ValueError("bad input count or trace")
+        try:
+            for i, (key, payload, delay) in enumerate(rows):
+                self.volume += len(payload)
+                if len(payload)>7500000:
+                    raise ValueError("payload safety limit exceeded")
+                self.items.append(zlib.crc32(key)%partitions,key,pack(">Q",i)+payload)
+                self.checks.append(sha256(payload).digest())
+                self.trace.append(delay)
+                if i+1 == n:
+                    break
+            if len(self.items)!=n or self.trace != sorted(self.trace):
+                raise ValueError("bad input count or trace")
+            if self.items.file is not None:
+                self.items.file.flush()
+            self.spilled_bytes = self.items.spilled
+        except BaseException:
+            self.close()
+            raise
+
+    def close(self):
+        self.items.close()
 
     def validate(self, row):
         shard, key, wire, _ = row
         i = unpack_from(">Q",wire)[0] if wire and len(wire)>=8 else -1
-        if not (0 <= i < len(self.items) and self.items[i][:2]==(shard,key)
+        if not (0 <= i < len(self.items) and self.routing[i]==(shard,key)
                 and sha256(wire[8:]).digest()==self.checks[i]):
             raise ValueError("corrupt message, key, shard or ID")
         json.loads(wire[8:])

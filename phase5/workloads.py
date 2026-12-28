@@ -23,7 +23,7 @@ async def send(clients, ledger, times, batch, begin=0):
     buckets = [[] for _ in clients]
     for i,t in enumerate(times,begin):
         ledger.due[i] = t
-        buckets[ledger.data.items[i][0]%len(clients)].append(i)
+        buckets[ledger.data.routing[i][0]%len(clients)].append(i)
 
     async def worker(client, ids):
         j = 0
@@ -92,9 +92,9 @@ async def subscriber(config, group, stack, shards=None):
 
 def verify_prefix(ledger):
     # No global order is required across shards. Each shard must start at zero.
-    for shard in {item[0] for item in ledger.data.items}:
-        actual = [i for i in ledger.committed if ledger.data.items[i][0]==shard]
-        expected = [i for i,item in enumerate(ledger.data.items) if item[0]==shard]
+    for shard in {item[0] for item in ledger.data.routing}:
+        actual = [i for i in ledger.committed if ledger.data.routing[i][0]==shard]
+        expected = [i for i,item in enumerate(ledger.data.routing) if item[0]==shard]
         if actual != expected[:len(actual)]:
             raise ValueError("replay skipped or reordered a shard prefix")
 
@@ -216,7 +216,7 @@ async def execute(config, job, book):
             await send(writers,book,[t]*book.n,config["batch"])
             details["prefill_s"] = clock()-t
         groups = [list(range(i,config["partitions"],job.readers)) for i in range(job.readers)]
-        counts = [sum(p in group for p,_,_ in book.data.items) for group in groups]
+        counts = [sum(p in group for p,_ in book.data.routing) for group in groups]
         clients = []
         setup = clock()
         if consume:
