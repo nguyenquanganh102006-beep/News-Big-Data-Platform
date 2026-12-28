@@ -131,7 +131,7 @@ services:
     volumes: ["./init-mongo.js:/bootstrap/init-mongo.js:ro"]
   gold-init:
     <<: *app-build
-    profiles: ["stream", "analytics", "batch", "schedule"]
+    profiles: ["stream", "analytics", "batch", "schedule", "serving"]
     mem_limit: 256m
     command: ["python", "-c", "from phase7.gold import GoldStore; from phase7.relay import mongo; client, db = mongo(); GoldStore(db).initialize(); client.close()"]
     depends_on:
@@ -239,6 +239,22 @@ services:
     ports: ["127.0.0.1:18084:8084"]
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8084/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  serving:
+    <<: *app-build
+    profiles: ["serving"]
+    cpus: 0.5
+    mem_limit: 256m
+    command: ["python", "-m", "phase7.serving"]
+    environment: *app-env
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:18092:8092"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8092/health', timeout=3)"]
       interval: 10s
       timeout: 5s
       retries: 15

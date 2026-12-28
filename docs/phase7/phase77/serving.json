@@ -1,0 +1,63 @@
+{
+  "health": [
+    200,
+    33,
+    [
+      "revision",
+      "status"
+    ]
+  ],
+  "revision": [
+    200,
+    33,
+    [
+      "revision"
+    ]
+  ],
+  "event": [
+    200,
+    33,
+    [
+      "revision",
+      "event"
+    ]
+  ],
+  "article": [
+    200,
+    33,
+    [
+      "revision",
+      "article",
+      "catalog",
+      "membership",
+      "review"
+    ]
+  ],
+  "provenance": [
+    200,
+    33,
+    [
+      "revision",
+      "provenance"
+    ]
+  ],
+  "reviews": [
+    200,
+    33,
+    [
+      "revision",
+      "items",
+      "next_cursor"
+    ]
+  ],
+  "members": [
+    200,
+    33,
+    [
+      "revision",
+      "items",
+      "next_cursor"
+    ]
+  ],
+  "next_page": 200
+}
