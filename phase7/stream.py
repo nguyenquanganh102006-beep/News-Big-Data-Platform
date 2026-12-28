@@ -12,6 +12,8 @@ from types import SimpleNamespace
 import polars as pl
 
 from a2 import processing
+from a2.metrics import observe_stages
+from phase7.telemetry import ENABLED, stage
 from a2.state import State
 from preprocessors.content_dedup import RESULT_COLUMNS
 from phase7.a2_kernel import portable, propose_gold
@@ -110,14 +112,16 @@ class StreamProcessor:
         for _ in range(4):
             revision, snapshot = self.store.snapshot(article_key=key)
             previous = next((doc for doc in snapshot["catalog"] if doc["_id"] == key), None)
-            raw, fingerprint, bronze = normalize(message, previous)
+            with stage('normalize'):
+                raw, fingerprint, bronze = normalize(message, previous)
             if previous and previous.get("raw_fingerprint") == fingerprint:
                 # Preserve a batch-corrected label and event association when the
                 # observable input has not changed.
                 next_catalog = dict(previous, raw_observation=raw)
                 upserts, deletes = {"catalog": [next_catalog]}, {}
             else:
-                silver = features(raw, fingerprint, self.annotations, self.workdir, self.enrich)
+                with stage('features'), observe_stages(stage if ENABLED else None):
+                    silver = features(raw, fingerprint, self.annotations, self.workdir, self.enrich)
                 row = portable(silver.row(0, named=True))
                 day, hour = row["published_at"][:10], row["published_at"][11:13]
                 provenance = dict(row, bronze_reference=bronze, message_id=message["message_id"])
@@ -177,7 +181,8 @@ def serve(processor, database, host, port):
             payload = self.rfile.read(int(length))
             try:
                 try:
-                    processor.commit(payload, late=self.headers.get("X-Phase7-Late") == "true")
+                    with stage('worker_request'):
+                        processor.commit(payload, late=self.headers.get("X-Phase7-Late") == "true")
                 except InvalidArticle as error:
                     quarantine(database, processor.storage, payload, str(error))
             except Exception:

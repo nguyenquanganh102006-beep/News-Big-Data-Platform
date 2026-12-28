@@ -103,6 +103,11 @@ def mongo_head(db):
 
 def publish(run_id, rows):
     """Execute inside the relay container to reach HDFS DataNode endpoints."""
+    from phase7.telemetry import ENABLED
+    if ENABLED:
+        # docker exec stderr isn't included in service logs.
+        with open('/proc/1/fd/2', 'ab') as sink:
+            os.dup2(sink.fileno(), 2)
     from phase7.relay import envelope, normalized_bronze
     from phase7.storage import Medallion
     from preprocessors.rss_generic import parse_rss_date

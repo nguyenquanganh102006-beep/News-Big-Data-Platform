@@ -6,6 +6,7 @@ from bson import BSON
 from pymongo import ReplaceOne
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
+from phase7.telemetry import ENABLED, stage
 
 TABLES = ("events", "articles", "links", "reviews", "catalog", "extracted")
 CHUNK_BYTES = 8 * 1024**2
@@ -80,7 +81,17 @@ class GoldStore:
                     {"_id": article_key} if article_key is not None and name in {"catalog", "extracted"}
                     else {}, session=session)) for name in TABLES
             }
-        return self._transaction(read)
+        with stage("gold_snapshot") as metrics:
+            revision, rows = self._transaction(read)
+            metrics["documents"] = sum(map(len, rows.values()))
+        if ENABLED:
+            # Logical BSON payload only, excluding the revision fence, command
+            # headers and transport compression. Keep instrumentation CPU and
+            # latency out of the MongoDB read timing.
+            with stage("snapshot_accounting") as accounting:
+                accounting["bson_bytes"] = sum(len(BSON.encode(row))
+                    for records in rows.values() for row in records)
+        return revision, rows
 
     def commit(self, operation_id, expected_revision, upserts, deletes, *, source):
         if not operation_id or source not in {"stream", "batch"} or expected_revision < 0:
@@ -133,4 +144,9 @@ class GoldStore:
             write_outbox(self.db, change, session)
             return revision
 
-        return self._transaction(apply)
+        with stage("gold_transaction") as metrics:
+            try:
+                return self._transaction(apply)
+            except RevisionConflict:
+                metrics["revision_conflicts"] = 1
+                raise

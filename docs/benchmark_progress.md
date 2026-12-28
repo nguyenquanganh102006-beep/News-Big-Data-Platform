@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **19:08:28 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **19:26:12 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -16,6 +16,7 @@ Cập nhật **19:08:28 · 28/12/2026** · Giờ Việt Nam
 | [6.3 · Benchmark phân tích](phase6_progress.md) | Đã đo đủ lượt chính thức | B0 4/4 · pilot 12/12 · chính thức 120/120 |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | [7.0 · Kiến trúc và kế hoạch tích hợp](phase7/phase7_progress.md) | Đã chốt thiết kế | HDFS 3 DataNode RF3 · Python + Polars · Flink · MongoDB · RabbitMQ · DuckDB |
+| [7.7 · Tối ưu tích hợp](phase7/phase7_7_progress.md) | Đang thực hiện | Profiling, kiểm tra tính đúng đắn và đo lại toàn hệ thống |
 | 7.1–7.6 · Tích hợp và đo toàn hệ thống | Hoàn thành trên Docker | [1.000/1.000 bài](phase7/phase7_6_system_benchmark.md) · [dựng lại 67 ngày](phase7/phase7_3_batch_verification.md) · [7 dịch vụ](phase7/phase7_5_recovery.md) · 28 chức năng |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
 

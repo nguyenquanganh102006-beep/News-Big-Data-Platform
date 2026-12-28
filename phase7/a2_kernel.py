@@ -1,13 +1,17 @@
 """Run the unchanged A2 matching kernel on an isolated revision snapshot."""
 from datetime import date, datetime, timezone
+from functools import lru_cache
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from a2.gold import apply_gold
+from a2 import gold
+from a2.metrics import observe_stages
 from batch.repository import CanonicalRepository
 from events.repository import DDL
+from phase7.telemetry import ENABLED, stage
 
 
 TABLES = {
@@ -19,6 +23,33 @@ TABLES = {
 TIMESTAMPS = {"created_at", "updated_at", "assigned_at", "ingested_at"}
 METADATA = {"_id", "revision"} | TIMESTAMPS
 LOCATION = ("country", "region", "city", "road", "incident_date", "country_method")
+
+
+@lru_cache(maxsize=1)
+def _profiled_kernel():
+    """Keep A2's source checksum and its independent oracle untouched.
+
+    A2 instantiates the repository and service inside its kernel. Load a private
+    copy for profiling so neither global class is patched across worker threads.
+    """
+    class TimedRepository(CanonicalRepository):
+        def find_candidates(self, article, config, articles):
+            with stage("candidate_retrieval") as metrics:
+                candidates = super().find_candidates(article, config, articles)
+                metrics["candidates"] = len(candidates)
+                return candidates
+
+    class TimedService(gold.MatchingService):
+        def decide(self, *args, **kwargs):
+            with stage("candidate_scoring"):
+                return super().decide(*args, **kwargs)
+
+    spec = spec_from_file_location("a2._phase7_gold", gold.__file__)
+    kernel = module_from_spec(spec)
+    spec.loader.exec_module(kernel)
+    kernel.CanonicalRepository = TimedRepository
+    kernel.MatchingService = TimedService
+    return kernel
 
 
 def portable(value):
@@ -107,8 +138,17 @@ def propose_gold(snapshot, silver, hours, *, settings=None, reconcile=False, rev
         return {}, {}
     with TemporaryDirectory() as directory:
         path = Path(directory) / "match.duckdb"
-        _seed(path, snapshot)
-        apply_gold(path, silver, hours, settings or {}, reconcile=reconcile, revisit=revisit)
+        with stage("matching_preparation") as metrics:
+            metrics["rows"] = sum(len(snapshot.get(name, ())) for name in TABLES)
+            _seed(path, snapshot)
+        with stage("matching_apply"), observe_stages(stage):
+            kernel = _profiled_kernel() if ENABLED else gold
+            kernel.apply_gold(path, silver, hours, settings or {}, reconcile=reconcile, revisit=revisit)
+        return _diff(path, snapshot)
+
+
+def _diff(path, snapshot):
+    with stage("matching_diff"):
         repository = CanonicalRepository(path)
         try:
             rows = {}

@@ -2,7 +2,7 @@
 
 ## A2 Incremental Medallion
 
-Kiến trúc mục tiêu Phase 7 dùng HDFS với 3 DataNode và RF3, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. Hồ sơ Phase 7.0 đang chờ review. [Kiến trúc và kế hoạch](docs/phase7/phase7_progress.md)
+Kiến trúc mục tiêu Phase 7 dùng HDFS với 3 DataNode và RF3, Python + Polars, Apache Flink, MongoDB, RabbitMQ và DuckDB. Đã chạy tích hợp Phase 7 trên Docker. [Tiến độ tối ưu 7.7](docs/phase7/phase7_7_progress.md). [Kiến trúc và kế hoạch](docs/phase7/phase7_progress.md)
 
 ### Pipeline đang vận hành
 

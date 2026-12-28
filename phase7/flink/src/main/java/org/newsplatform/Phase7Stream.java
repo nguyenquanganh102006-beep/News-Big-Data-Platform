@@ -1,5 +1,7 @@
 package org.newsplatform;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -35,6 +37,28 @@ import org.apache.flink.streaming.api.functions.source.RichSourceFunction;
 public final class Phase7Stream {
     private static final String QUEUE = "a2.phase7.articles";
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final boolean PROFILE = "1".equals(System.getenv("PHASE77_PROFILE"));
+    private static final ThreadMXBean THREADS = PROFILE ? ManagementFactory.getThreadMXBean() : null;
+
+    private static long cpu() {
+        return PROFILE && THREADS.isCurrentThreadCpuTimeSupported() && THREADS.isThreadCpuTimeEnabled()
+                ? THREADS.getCurrentThreadCpuTime() : -1;
+    }
+
+    private static void elapsed(String stage, long started, long cpuStarted) {
+        long nanos = System.nanoTime() - started;
+        long endCpu = cpu();
+        String threadTime = cpuStarted < 0 || endCpu < 0 ? "" :
+                ",\"cpu_ms\":" + ((endCpu - cpuStarted) / 1e6);
+        System.err.println("P77 {\"stage\":\"" + stage + "\",\"wall_ms\":" + (nanos / 1e6) + threadTime
+                + ",\"end_ms\":" + System.currentTimeMillis() + "}");
+    }
+
+    // Queue and checkpoint spans cross threads or hosts and have no local CPU time.
+    private static void waitMetric(String stage, long millis, String fields) {
+        System.err.println("P77 {\"stage\":\"" + stage + "\",\"wall_ms\":" + millis + fields
+                + ",\"end_ms\":" + System.currentTimeMillis() + "}");
+    }
 
     static final class RabbitSource extends RichSourceFunction<String>
             implements CheckpointedFunction, CheckpointListener {
@@ -44,6 +68,7 @@ public final class Phase7Stream {
         private transient Object checkpointLock;
         private transient Channel channel;
         private transient NavigableMap<Long, Long> pending;
+        private transient NavigableMap<Long, Long> checkpointStarts;
         private transient long emitted;
         private transient long acknowledged;
 
@@ -57,6 +82,7 @@ public final class Phase7Stream {
             // Delivery tags are channel-local. Unacknowledged messages return
             // through RabbitMQ after any restore, using their stable message IDs.
             pending = new TreeMap<>();
+            if (PROFILE) checkpointStarts = new TreeMap<>();
         }
 
         @Override
@@ -77,9 +103,25 @@ public final class Phase7Stream {
                     boolean fetched = false;
                     synchronized (checkpointLock) {
                         if (emitted - acknowledged < backlog) {
+                            long started = PROFILE ? System.nanoTime() : 0;
+                            long cpuStarted = cpu();
                             GetResponse item = channel.basicGet(QUEUE, false);
                             if (item != null) {
-                                context.collect(new String(item.getBody(), StandardCharsets.UTF_8));
+                                String body = new String(item.getBody(), StandardCharsets.UTF_8);
+                                if (PROFILE) {
+                                    long received = System.currentTimeMillis();
+                                    elapsed("rabbit_basic_get", started, cpuStarted);
+                                    var headers = item.getProps().getHeaders();
+                                    if (headers != null && headers.get("x-phase77-published-ms") instanceof Number sent) {
+                                        waitMetric("rabbit_queue_wait", received - sent.longValue(),
+                                                ",\"ready\":" + item.getMessageCount() + ",\"redelivered\":"
+                                                        + (item.getEnvelope().isRedeliver() ? 1 : 0));
+                                    }
+                                    // Only the in-flight record carries this transport timestamp.
+                                    // Preserve even malformed bodies byte-for-byte for quarantine.
+                                    body = received + ":" + body;
+                                }
+                                context.collect(body);
                                 emitted = item.getEnvelope().getDeliveryTag();
                                 fetched = true;
                             }
@@ -93,23 +135,32 @@ public final class Phase7Stream {
         @Override
         public void snapshotState(FunctionSnapshotContext context) {
             pending.put(context.getCheckpointId(), emitted);
+            if (PROFILE) checkpointStarts.put(context.getCheckpointId(), context.getCheckpointTimestamp());
         }
 
         @Override
         public void notifyCheckpointComplete(long checkpoint) throws Exception {
             synchronized (checkpointLock) {
                 var completed = pending.floorEntry(checkpoint);
+                long before = acknowledged;
                 if (completed != null && completed.getValue() > acknowledged) {
                     channel.basicAck(completed.getValue(), true);
                     acknowledged = completed.getValue();
                 }
                 pending.headMap(checkpoint, true).clear();
+                if (PROFILE) {
+                    Long started = checkpointStarts.get(checkpoint);
+                    if (started != null) waitMetric("flink_checkpoint_ack", System.currentTimeMillis() - started,
+                            ",\"checkpoint\":" + checkpoint + ",\"acked\":" + (acknowledged - before));
+                    checkpointStarts.headMap(checkpoint, true).clear();
+                }
             }
         }
 
         @Override
         public void notifyCheckpointAborted(long checkpoint) {
             pending.remove(checkpoint);
+            if (PROFILE) checkpointStarts.remove(checkpoint);
         }
 
         @Override
@@ -137,6 +188,13 @@ public final class Phase7Stream {
 
         @Override
         public void invoke(String value, Context context) throws Exception {
+            if (PROFILE) {
+                long received = Long.parseLong(value.substring(0, value.indexOf(':')));
+                waitMetric("flink_queue_wait", System.currentTimeMillis() - received, "");
+                value = payload(value);
+            }
+            long started = PROFILE ? System.nanoTime() : 0;
+            long cpuStarted = cpu();
             Long published = context.timestamp();
             Long previous = lastPublished.value();
             boolean late = published != null && published != Long.MIN_VALUE &&
@@ -147,7 +205,11 @@ public final class Phase7Stream {
                     .header("X-Phase7-Late", Boolean.toString(late))
                     .POST(HttpRequest.BodyPublishers.ofString(value, StandardCharsets.UTF_8))
                     .build();
+            if (PROFILE) elapsed("flink_prepare", started, cpuStarted);
+            started = PROFILE ? System.nanoTime() : 0;
+            cpuStarted = cpu();
             int status = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
+            if (PROFILE) elapsed("flink_http_roundtrip", started, cpuStarted);
             if (status != 204) throw new IllegalStateException("Gold commit did not succeed: HTTP " + status);
             if (published != null && published != Long.MIN_VALUE && (previous == null || published > previous)) {
                 lastPublished.update(published);
@@ -155,9 +217,13 @@ public final class Phase7Stream {
         }
     }
 
+    private static String payload(String value) {
+        return PROFILE ? value.substring(value.indexOf(':') + 1) : value;
+    }
+
     private static String key(String value) {
         try {
-            return JSON.readTree(value).path("article_key").asText("__quarantine__");
+            return JSON.readTree(payload(value)).path("article_key").asText("__quarantine__");
         } catch (Exception malformed) {
             return "__quarantine__";
         }
@@ -165,7 +231,7 @@ public final class Phase7Stream {
 
     private static long publishedAt(String value) {
         try {
-            return OffsetDateTime.parse(JSON.readTree(value).path("article").path("pub_date").asText())
+            return OffsetDateTime.parse(JSON.readTree(payload(value)).path("article").path("pub_date").asText())
                     .toInstant().toEpochMilli();
         } catch (Exception malformed) {
             // Validation and quarantine remain at the durable sink.

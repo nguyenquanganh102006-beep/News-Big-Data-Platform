@@ -9,13 +9,36 @@ from time import perf_counter, process_time, time
 from .config import atomic_json
 
 _active = ContextVar("a2_metrics", default=None)
+_observer = ContextVar("a2_stage_observer", default=None)
 STAGES = ("bronze_read", "kafka_producer", "kafka_consumer", "normalization",
           "content_dedup", "filtering", "extraction", "matching", "aggregation",
           "silver_write", "gold_write", "serving", "publication", "text_model")
 
 
 @contextmanager
+def observe_stages(observer):
+    """Opt in to external timings within the current execution context only."""
+    token = _observer.set(observer)
+    try:
+        yield
+    finally:
+        _observer.reset(token)
+
+
+@contextmanager
 def stage(name, rows=0):
+    observer = _observer.get()
+    if observer is None:
+        with _record(name, rows):
+            yield
+        return
+    with observer(name) as metrics, _record(name, rows):
+        metrics["rows"] = rows
+        yield
+
+
+@contextmanager
+def _record(name, rows):
     m = _active.get()
     if m is None:
         yield

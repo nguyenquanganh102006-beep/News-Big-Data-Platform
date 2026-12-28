@@ -8,6 +8,7 @@ from pathlib import Path
 import time
 
 from phase7.storage import Medallion, digest, json_bytes
+from phase7.telemetry import stage
 
 
 QUEUE = "a2.phase7.articles"
@@ -61,14 +62,29 @@ def normalized_bronze(article):
 
 def relay_once(storage, receipts, publish):
     count = 0
-    for path, manifest in storage.manifests("bronze"):
+    manifests = iter(storage.manifests("bronze"))
+    while True:
+        # Time the lazy WebHDFS listing separately from decoding and sending.
+        with stage("relay_manifest_scan") as metrics:
+            item = next(manifests, None)
+            metrics["manifests"] = int(item is not None)
+        if item is None:
+            break
+        path, manifest = item
         identity = {"_id": path, "sha256": manifest["sha256"]}
-        if receipts.find_one(identity):
+        with stage("relay_receipt_lookup"):
+            seen = receipts.find_one(identity)
+        if seen:
             continue
-        for ordinal, article in enumerate(storage.rows(manifest)):
-            publish(envelope(article, path, manifest, ordinal))
+        with stage("relay_read_shard"):
+            rows = storage.rows(manifest)
+        for ordinal, article in enumerate(rows):
+            with stage("relay_envelope"):
+                message = envelope(article, path, manifest, ordinal)
+            publish(message)
             count += 1
-        receipts.update_one(identity, {"$setOnInsert": {"published_at": datetime.now(timezone.utc)}}, upsert=True)
+        with stage("relay_receipt_write"):
+            receipts.update_one(identity, {"$setOnInsert": {"published_at": datetime.now(timezone.utc)}}, upsert=True)
     return count
 
 
@@ -111,11 +127,19 @@ def main():
             try:
                 connection, channel = connect_broker()
                 def publish(message):
-                    channel.basic_publish(
-                        exchange="", routing_key=QUEUE, body=json_bytes(message), mandatory=True,
-                        properties=pika.BasicProperties(delivery_mode=2, content_type="application/json",
-                                                        message_id=message["message_id"]),
-                    )
+                    with stage("relay_encode"):
+                        body = json_bytes(message)
+                    # BlockingChannel returns only after a publisher confirm.
+                    with stage("relay_publish_confirm") as metrics:
+                        metrics["bytes"] = len(body)
+                        headers = None
+                        if os.getenv("PHASE77_PROFILE") == "1":
+                            headers = {"x-phase77-published-ms": time.time_ns() // 1_000_000}
+                        channel.basic_publish(
+                            exchange="", routing_key=QUEUE, body=body, mandatory=True,
+                            properties=pika.BasicProperties(delivery_mode=2, content_type="application/json",
+                                                            message_id=message["message_id"], headers=headers),
+                        )
 
                 count = relay_once(storage, database["relay_receipts"], publish)
                 if count or options.once:

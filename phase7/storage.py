@@ -9,6 +9,7 @@ from urllib.parse import quote, urlsplit
 from uuid import uuid4
 
 import requests
+from phase7.telemetry import stage
 
 
 def digest(data):
@@ -137,18 +138,23 @@ class Medallion:
             raise ValueError("Unknown Medallion layer")
         if not rows:
             raise ValueError("An ORC shard cannot be empty")
-        table = pa.table({"row_json": [json_bytes(row).decode() for row in rows]})
-        buffer = BytesIO()
-        orc.write_table(table, buffer, compression="snappy")
-        data = buffer.getvalue()
+        prefix = layer.replace("/", "_")
+        with stage(prefix + "_orc_encode") as metrics:
+            table = pa.table({"row_json": [json_bytes(row).decode() for row in rows]})
+            buffer = BytesIO()
+            orc.write_table(table, buffer, compression="snappy")
+            data = buffer.getvalue()
+            metrics.update(rows=len(rows), bytes=len(data))
         stem = f"{layer}/{partition}/{digest(observation.encode())}"
         shard = stem + ".orc"
         manifest = {
             "schema_version": 1, "rows": len(rows), "observation": observation,
             "path": shard, "sha256": digest(data), "format": "orc+snappy",
         }
-        self.hdfs.publish(shard, data)
-        self.hdfs.publish(stem + ".manifest.json", json_bytes(manifest))
+        with stage(prefix + "_orc_publish"):
+            self.hdfs.publish(shard, data)
+        with stage(prefix + "_manifest_publish"):
+            self.hdfs.publish(stem + ".manifest.json", json_bytes(manifest))
         return stem + ".manifest.json"
 
     def manifests(self, layer, partition=None):

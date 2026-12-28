@@ -11,6 +11,8 @@ import logging
 import os
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from phase7.telemetry import stage
+
 import duckdb
 import polars as pl
 
@@ -306,7 +308,9 @@ def sync_once(db, projection):
         for change in changes:
             if change["_id"] != revision + 1:
                 break
-            projection.apply_revision(read_outbox(db, change))
+            with stage('analytics_apply') as timing:
+                projection.apply_revision(read_outbox(db, change))
+                timing['revision'] = change['_id']
             revision = change["_id"]
             count += 1
         else:

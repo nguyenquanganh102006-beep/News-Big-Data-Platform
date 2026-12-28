@@ -1,0 +1,17 @@
+# Phase 7.7 · Tối ưu tích hợp và kiểm tra tính đúng đắn
+
+Mốc nghiệp vụ giữ nguyên ở `d2d0e4619fbd68e17ca34068b4ef5a31c20ec518`. Dùng Docker Desktop 16 CPU logic, 7,61 GiB RAM. Dữ liệu thử nghiệm dùng volume riêng. Không thay đổi WSL hay kho chính.
+
+| Hạng mục | Trạng thái | Bằng chứng hoặc điều kiện |
+|---|---|---|
+| 7.7.0 Profiling | Đang đo lại S | [Phương pháp](phase7_7_benchmark_methodology.md) · Flink job `ca23bc3adb91e945354be34fd6347799` |
+| 7.7.1 Streaming | Đang thiết kế | Đo riêng parallelism, pool, kích thước đợt và timeout |
+| 7.7.2 Matching | Đã rà soát đường đọc | Cần kiểm tra phạm vi snapshot và CAS |
+| 7.7.3 Storage | Chưa đo | ORC có kiểu, khả năng đọc dữ liệu cũ và compaction |
+| 7.7.4 RabbitMQ | Chưa kiểm chứng lại | Xác nhận ACK, restart và replay |
+| 7.7.5 Serving và backup | Chưa nghiệm thu | Phục hồi độc lập và tra cứu MongoDB |
+| 7.7.6 Tài nguyên | Đang thu số liệu | Giới hạn theo container và theo Docker |
+| 7.7.7 Regression | Đang kiểm tra | B0 phải đạt trước khi công bố hiệu năng |
+| 7.7.8 Benchmark | Chưa chạy bản tối ưu | B1–B7, so sánh cùng trạng thái đầu |
+
+Chưa chuyển Phase 8.
