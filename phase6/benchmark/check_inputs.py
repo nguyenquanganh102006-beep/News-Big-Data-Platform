@@ -3,6 +3,10 @@ from phase6.guard import protect, check
 
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--size",choices=("S","M","L"))
+    size_arg=parser.parse_args().size
     protect()
     from .launch import guard
     guard("inputs")
@@ -17,7 +21,7 @@ def main():
         def read_table(self,name):
             return frames[name]
 
-    for size in ("S","M","L"):
+    for size in ([size_arg] if size_arg else ("S","M","L")):
         check()
         frames=datasets.load(size)
         if size=="S":

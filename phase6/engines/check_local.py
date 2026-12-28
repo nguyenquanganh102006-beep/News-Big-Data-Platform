@@ -11,6 +11,7 @@ def small_trace(engine,frames):
     key=anchor["anchor_article_key"]
     reduced={k:(f.filter(event_id=anchor["event_id"]) if k=="events" else f.filter(article_key=key))
              for k,f in frames.items()}
+    engine.refresh(reduced,"fixture")
     last=None
     for i,(action,new) in enumerate(v2.transitions(reduced),1):
         engine.apply_updates(new,str(i))

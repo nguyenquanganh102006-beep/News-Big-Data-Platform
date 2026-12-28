@@ -111,7 +111,7 @@ def build(sizes, check, axis="e2e"):
                     measured=frames[name][column].str.len_bytes().mean()
                     if mean and (not measured or not .8 <= measured/mean <= 1.2):
                         raise ValueError(f"Payload drift at {name}.{column}")
-            meta = materialize(size,frames,source,staged)
+            meta = materialize(size,frames,source,staged,axis=axis)
             del frames
             gc.collect()
             if lock.exists() and json.loads(lock.read_bytes())!=meta:

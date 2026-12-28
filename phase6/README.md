@@ -33,6 +33,16 @@ $env:POLARS_MAX_THREADS = "1"
 & $py -c "from phase6.guard import check,protect; protect(); check(); import unittest; unittest.main(module=None,argv=['test','discover','-s','phase6/tests'])"
 ~~~
 
+### Tự động chuyển từ Phase 5 sang pilot
+
+Chạy một lần từ gốc dự án, hoặc dùng lại cùng lệnh để tiếp tục sau khi khởi động lại máy.
+
+~~~powershell
+& $py -u -m phase6.benchmark.chain --session analytics-v3-01
+~~~
+
+Xem `data_artifacts/phase6_chain/progress.md` và log riêng từng bước trong cùng thư mục. Bộ điều phối kiểm tra mỗi 30 giây, chỉ chuyển bước khi đúng phiên Phase 5 ghi Completed, tiến trình Phase 5 đã thoát, Docker trống và đủ tài nguyên. Tạo rồi kiểm tra lần lượt S, M, L trong tiến trình riêng, kiểm tra adapter cục bộ, chuẩn bị image, chạy correctness, pilot, dự báo và báo cáo. Khi đã có lock.json thì bỏ qua chuẩn bị image. Lỗi thực nghiệm giữ nguyên bằng chứng và dừng để kiểm tra. Tạo tệp `data_artifacts/phase6_chain/STOP` để dừng ở ranh giới bước kế tiếp. Bỏ tệp STOP trước khi tiếp tục. Bộ điều phối không chạy official, stress hay ranking.
+
 ### Sau Phase 5
 
 Dùng phiên mới. Cần Docker Linux cgroup v2, Compose v2, không có container khác, đủ đĩa và RAM. Kiểm manifest sau khi tạo, trước khi khóa phiên. Tùy chọn tạo thêm bộ Gold riêng bằng --axis gold. XL chỉ dành cho stress nếu tài nguyên phù hợp. Khóa gồm danh tính image, nguồn, cấu hình và manifest.
