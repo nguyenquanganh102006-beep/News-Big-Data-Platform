@@ -1,0 +1,14 @@
+**
+!src/
+!src/**
+!phase7/
+!phase7/**/*.py
+!phase7/**/*.yaml
+!phase7/**/*.json
+!phase6/
+!phase6/**/*.py
+!phase6/v2/queries.json
+!pyproject.toml
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/

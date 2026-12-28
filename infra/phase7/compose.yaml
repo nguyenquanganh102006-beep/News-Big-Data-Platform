@@ -1,0 +1,236 @@
+name: a2phase7
+x-app-build: &app-build
+  image: a2phase7-apps
+  build:
+    context: ../..
+    dockerfile: infra/phase7/Dockerfile.apps
+x-app-env: &app-env
+  PHASE7_MONGO_URI: mongodb://mongo:27017/?replicaSet=a2
+  PHASE7_MONGO_DB: ${PHASE7_MONGO_DB:-phase7_gold}
+  PHASE7_WEBHDFS: http://namenode:9870
+  PHASE7_DATANODE_HOSTS: datanode1,datanode2,datanode3
+  PHASE7_RABBIT_URL: amqp://${PHASE7_RABBIT_USER:-a2dev}:${PHASE7_RABBIT_PASSWORD:-a2dev}@rabbitmq:5672/
+  PHASE7_HDFS_ROOT: ${PHASE7_HDFS_ROOT:-/a2}
+x-flink: &flink
+  image: a2phase7-flink:1.20.3
+  build:
+    context: .
+    dockerfile: Dockerfile.flink
+  volumes:
+    - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+    - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+services:
+  namenode:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: namenode
+    command: ["if [ ! -f /a2/name/current/VERSION ]; then hdfs namenode -format -nonInteractive; fi; exec hdfs namenode"]
+    healthcheck:
+      test: ["CMD", "hdfs", "dfsadmin", "-safemode", "get"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+    ports: ["127.0.0.1:19877:9870"]
+    volumes:
+      - namenode:/a2/name
+      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode1:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode1
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode1:/a2/data
+      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode2:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode2
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode2:/a2/data
+      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode3:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode3
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode3:/a2/data
+      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  rabbitmq:
+    image: rabbitmq:4.1
+    cpus: 0.75
+    mem_limit: 768m
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${PHASE7_RABBIT_USER:-a2dev}
+      RABBITMQ_DEFAULT_PASS: ${PHASE7_RABBIT_PASSWORD:-a2dev}
+    volumes: ["broker:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+    ports: ["127.0.0.1:5677:5672"]
+  mongo:
+    image: mongo:8.0
+    cpus: 1.25
+    mem_limit: 1024m
+    command: ["mongod", "--bind_ip_all", "--replSet", "a2", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["mongo:/data/db"]
+    ports: ["127.0.0.1:27027:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mongo-init:
+    image: mongo:8.0
+    mem_limit: 256m
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint: ["mongosh", "--host", "mongo", "--quiet", "--file", "/bootstrap/init-mongo.js"]
+    volumes: ["./init-mongo.js:/bootstrap/init-mongo.js:ro"]
+  jobmanager:
+    <<: *flink
+    cpus: 0.75
+    mem_limit: 768m
+    command: jobmanager
+    environment:
+      <<: *app-env
+      PHASE7_STREAM_SINK_URL: http://stream:8091/commit
+      PHASE7_CHECKPOINT_URI: hdfs://namenode:8020/a2/flink/checkpoints
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: 768m
+    ports: ["127.0.0.1:18081:8081"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/overview"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  taskmanager:
+    <<: *flink
+    cpus: 1.5
+    mem_limit: 1024m
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+    command: taskmanager
+    environment:
+      <<: *app-env
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.memory.process.size: 1024m
+        taskmanager.numberOfTaskSlots: 1
+  stream:
+    <<: *app-build
+    profiles: ["stream"]
+    cpus: 0.75
+    mem_limit: 768m
+    command: ["python", "-m", "phase7.stream"]
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      namenode:
+        condition: service_healthy
+    environment: *app-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8091/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  relay:
+    <<: *app-build
+    profiles: ["stream"]
+    cpus: 0.25
+    mem_limit: 256m
+    command: ["python", "-m", "phase7.relay"]
+    depends_on:
+      stream:
+        condition: service_healthy
+    environment: *app-env
+  analytics:
+    <<: *app-build
+    profiles: ["analytics"]
+    cpus: 0.75
+    mem_limit: 768m
+    command: ["python", "-m", "phase7.analytics", "--host", "0.0.0.0", "--port", "8084"]
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    environment:
+      <<: *app-env
+      PHASE7_GOLD_DB: ${PHASE7_MONGO_DB:-phase7_gold}
+      PHASE7_ANALYTICS_PATH: /a2/analytics.duckdb
+    volumes: ["analytics:/a2"]
+    ports: ["127.0.0.1:18084:8084"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8084/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  dashboard:
+    <<: *app-build
+    profiles: ["dashboard"]
+    cpus: 0.5
+    mem_limit: 384m
+    command: ["python", "-m", "streamlit", "run", "phase7/dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    environment:
+      PHASE7_ANALYTICS_URL: http://analytics:8084
+    ports: ["127.0.0.1:18501:8501"]
+  batch:
+    <<: *app-build
+    profiles: ["batch"]
+    cpus: 1.5
+    mem_limit: 2048m
+    entrypoint: ["python", "-m", "phase7.batch"]
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+      namenode:
+        condition: service_healthy
+    environment: *app-env
+volumes:
+  namenode:
+  datanode1:
+  datanode2:
+  datanode3:
+  broker:
+  mongo:
+  analytics:
