@@ -44,6 +44,23 @@ def validate(status):
     print(result, flush=True)
 
 
+def prepare_history_cache():
+    """Keep a single atomic Gold commit per UTC day on the dedicated live server."""
+    docker("exec", PROJECT + "-mongo-1", "mongosh", "--quiet", "--eval", """
+        const config = 'eviction_dirty_trigger=40,eviction_dirty_target=10,' +
+                       'eviction_updates_trigger=35,eviction_updates_target=8';
+        const cache = db.serverStatus().wiredTiger.cache['maximum bytes configured'];
+        if (Number(cache) < 2 * 1024 ** 3) throw Error('Expected live cache >= 2 GiB');
+        const current = db.adminCommand({getParameter:1, wiredTigerEngineRuntimeConfig:1});
+        if (!current.ok) throw Error(current.errmsg);
+        if (current.wiredTigerEngineRuntimeConfig !== config) {
+            if (current.wiredTigerEngineRuntimeConfig) throw Error('Inspect custom WiredTiger settings');
+            const result = db.adminCommand({setParameter:1, wiredTigerEngineRuntimeConfig:config});
+            if (!result.ok) throw Error(result.errmsg);
+        }
+    """)
+
+
 def start():
     active = docker("ps", "--filter", "label=com.docker.compose.project=" + PROJECT,
                     "--format", "{{.Names}}").splitlines()
@@ -62,8 +79,9 @@ def start():
         if docker("inspect", "-f", "{{.State.Running}}", WORKER) != "true":
             raise RuntimeError("Inspect and rename stopped worker before resuming")
     else:
+        prepare_history_cache()
         print(docker("run", "-d", "--name", WORKER, "--network", "a2phase7_default",
-                     "--cpus=8", "--memory=3200m", "--memory-swap=3200m",
+                     "--cpus=8", "--memory=4352m", "--memory-swap=4352m",
                      "-v", str(ROOT.resolve()) + ":/history",
                      "-v", "a2phase7_models:/app/data/models/fastembed",
                      "-e", "PHASE7_MONGO_DB=" + DB, "-e", "PHASE7_HDFS_ROOT=" + PREFIX,
