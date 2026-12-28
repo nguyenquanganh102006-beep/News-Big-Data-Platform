@@ -1,0 +1,227 @@
+[
+  {
+    "count": 1496,
+    "fraction": 1.0,
+    "ids_sha256": "a6ba64c61b66b3fe6844277659f0fb8f78f49db3170211b4ee0146fd893dae2d",
+    "page": [
+      "0c101658-ebef-5bcf-b764-7c151c123f93",
+      "a4f04e9a-4c7e-5cd5-bce3-8289fd4a7b13",
+      "9b1ddea6-a617-5429-988d-d7fd366a2c12",
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "457b2962-4295-5095-b179-48bfd81efc12",
+      "0bf5a4a4-7cf7-5a0a-b71e-b3f42d6ab86d",
+      "3b0699ed-6201-5b00-98f5-16e66e66843c",
+      "e7003f65-ce49-58e3-bfe5-3f940c9002ce",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "28e9f2d5-0cc2-5234-bd62-eb2a8d223ae3"
+    ],
+    "params": {}
+  },
+  {
+    "count": 1118,
+    "fraction": 0.7473262032085561,
+    "ids_sha256": "2bf21bc9c5d225b48ab9a4ae02767ca3599e9e63266bc9707a4b1292740bb443",
+    "page": [
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "0bf5a4a4-7cf7-5a0a-b71e-b3f42d6ab86d",
+      "e7003f65-ce49-58e3-bfe5-3f940c9002ce",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "28e9f2d5-0cc2-5234-bd62-eb2a8d223ae3",
+      "5513acd6-4d1e-52c2-808a-c90a7377b02e",
+      "c8b1e420-b612-5142-a6da-fc4be362e70e",
+      "ec2f5b06-7dbe-5bf5-b623-1503d41cde37",
+      "547a4eae-5d93-591d-9839-7cf91be7e3b2",
+      "2dc5d2f1-cde6-538b-b39e-09d5068aa83c"
+    ],
+    "params": {
+      "country": "United States"
+    }
+  },
+  {
+    "count": 1,
+    "fraction": 0.0006684491978609625,
+    "ids_sha256": "59594e76d82397f4e8b2c047db9e727441161c271b27738f58859d42fe3b7111",
+    "page": [
+      "00390528-2dac-50a3-a8e8-5949b0998f8d"
+    ],
+    "params": {
+      "city": "Charleroi",
+      "country": "United States"
+    }
+  },
+  {
+    "count": 25,
+    "fraction": 0.016711229946524065,
+    "ids_sha256": "d9ad11d85b9f938da85ca8a1ed9626333d84a142c620ba3e9d20effd3b194ea6",
+    "page": [
+      "ec2f5b06-7dbe-5bf5-b623-1503d41cde37",
+      "547a4eae-5d93-591d-9839-7cf91be7e3b2",
+      "3710ee64-ea45-5f60-a05f-9c94b6500cce",
+      "2dc5d2f1-cde6-538b-b39e-09d5068aa83c",
+      "40254cf1-5968-5840-a5ef-066833e0eb3f",
+      "a8c30676-a25e-5731-9a81-864b963403b2",
+      "1ab0c34c-4567-5acc-929b-61ecfc122bc6",
+      "8fd603f4-67a1-5441-84df-0a4c2f83463c",
+      "aae9409c-bea9-55ab-bedc-ae91d5743ac0",
+      "8aefb49f-f554-5912-b2ce-a5c4cd007e34"
+    ],
+    "params": {
+      "end": "2026-12-01",
+      "start": "2026-11-30"
+    }
+  },
+  {
+    "count": 1495,
+    "fraction": 0.9993315508021391,
+    "ids_sha256": "5a1bef7384331eec620b62027351d8f57fa3ff9a5233dc52366a483888c1f5e9",
+    "page": [
+      "0c101658-ebef-5bcf-b764-7c151c123f93",
+      "a4f04e9a-4c7e-5cd5-bce3-8289fd4a7b13",
+      "9b1ddea6-a617-5429-988d-d7fd366a2c12",
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "457b2962-4295-5095-b179-48bfd81efc12",
+      "0bf5a4a4-7cf7-5a0a-b71e-b3f42d6ab86d",
+      "3b0699ed-6201-5b00-98f5-16e66e66843c",
+      "e7003f65-ce49-58e3-bfe5-3f940c9002ce",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "28e9f2d5-0cc2-5234-bd62-eb2a8d223ae3"
+    ],
+    "params": {
+      "end": "2027-01-01",
+      "start": "2025-01-01"
+    }
+  },
+  {
+    "count": 0,
+    "fraction": 0.0,
+    "ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "page": [],
+    "params": {
+      "country": "__absent__"
+    }
+  },
+  {
+    "count": 1143,
+    "fraction": 0.7640374331550802,
+    "ids_sha256": "c6f1a22517fc8d251b830ac011975c3617d8e433dfaddd2fad5f5ab64efac079",
+    "page": [
+      "0c101658-ebef-5bcf-b764-7c151c123f93",
+      "a4f04e9a-4c7e-5cd5-bce3-8289fd4a7b13",
+      "9b1ddea6-a617-5429-988d-d7fd366a2c12",
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "0bf5a4a4-7cf7-5a0a-b71e-b3f42d6ab86d",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "28e9f2d5-0cc2-5234-bd62-eb2a8d223ae3",
+      "652ce8ab-7761-5ed7-b6b7-674356c341f2",
+      "c8b1e420-b612-5142-a6da-fc4be362e70e",
+      "ec2f5b06-7dbe-5bf5-b623-1503d41cde37"
+    ],
+    "params": {
+      "total_injuries": null
+    }
+  },
+  {
+    "count": 29,
+    "fraction": 0.019385026737967916,
+    "ids_sha256": "0856b5e75a2402135366bb32821be442240025043ccfb4b89774b42fbd42eeaa",
+    "page": [
+      "3b0699ed-6201-5b00-98f5-16e66e66843c",
+      "9bee2719-1003-5ab2-a97d-73804e845820",
+      "aa6fb678-5fd6-53c6-b795-251b863b0fc0",
+      "19d4b050-a21e-58f6-baf1-b67017f60811",
+      "a5d46415-8c75-5b4a-95dc-43dbf26f4ac7",
+      "44450414-ee17-5aff-9134-2d992f3a24a8",
+      "cc810dab-4aa0-5dff-89ce-30f81a04dd23",
+      "ef27f058-ff19-5c6f-b69c-f389cca82397",
+      "744f4b1c-c404-5115-a0e0-560c0d7fe22f",
+      "20489cb8-f5c0-5af4-89de-25acfff40fc6"
+    ],
+    "params": {
+      "multi": true
+    }
+  },
+  {
+    "count": 20,
+    "fraction": 0.013368983957219251,
+    "ids_sha256": "2871d4fa5e31b85edc611b2d3db35f6e9bcc87b8578a132407cd0597264c3ea9",
+    "page": [
+      "1cca5b4b-bc43-52d2-ac10-7ab80036c482",
+      "28a58372-5605-5f02-acc1-78bb3023d12b",
+      "8b540e54-97f0-5f4c-877a-967746d9666b",
+      "05b2f0c4-db50-58fc-b299-78dca6acfec5",
+      "e8d9a200-740e-566f-b133-125150b6506a",
+      "229d5673-7c05-5b24-bdc8-9bc6e659508d",
+      "da70be56-c13c-5b58-b861-d13332e2485e",
+      "b1ab815e-265e-518c-8f37-0a2a61d2edba",
+      "c5f18ad8-ea91-52dd-888f-da3fb928a256",
+      "057ad5c0-a23e-5a2a-b8ea-1cd9eb5ecbce"
+    ],
+    "params": {
+      "country": "Vietnam",
+      "language": "vi",
+      "source": "tuoitre"
+    }
+  },
+  {
+    "count": 665,
+    "fraction": 0.4445187165775401,
+    "ids_sha256": "afd1870170257c65bdab040b0a94b929dbeffc80665329a8db98382357b8795a",
+    "page": [
+      "0c101658-ebef-5bcf-b764-7c151c123f93",
+      "a4f04e9a-4c7e-5cd5-bce3-8289fd4a7b13",
+      "457b2962-4295-5095-b179-48bfd81efc12",
+      "0bf5a4a4-7cf7-5a0a-b71e-b3f42d6ab86d",
+      "652ce8ab-7761-5ed7-b6b7-674356c341f2",
+      "ec2f5b06-7dbe-5bf5-b623-1503d41cde37",
+      "2dc5d2f1-cde6-538b-b39e-09d5068aa83c",
+      "1ab0c34c-4567-5acc-929b-61ecfc122bc6",
+      "225bdefb-b91b-5b32-b10a-0c31253d2ff9",
+      "e66616fe-f2a5-5b66-b26d-fe8844fd3f64"
+    ],
+    "params": {
+      "vehicle": "ô tô"
+    }
+  },
+  {
+    "count": 516,
+    "fraction": 0.3449197860962567,
+    "ids_sha256": "4a9e9f8ce8aaa0f5051626803fe9dcaec523119de147a13964671b1ed22456f9",
+    "page": [
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "457b2962-4295-5095-b179-48bfd81efc12",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "652ce8ab-7761-5ed7-b6b7-674356c341f2",
+      "c8b1e420-b612-5142-a6da-fc4be362e70e",
+      "547a4eae-5d93-591d-9839-7cf91be7e3b2",
+      "3710ee64-ea45-5f60-a05f-9c94b6500cce",
+      "2dc5d2f1-cde6-538b-b39e-09d5068aa83c",
+      "40254cf1-5968-5840-a5ef-066833e0eb3f",
+      "a8c30676-a25e-5731-9a81-864b963403b2"
+    ],
+    "params": {
+      "fatal_min": 1
+    }
+  },
+  {
+    "count": 383,
+    "fraction": 0.2560160427807487,
+    "ids_sha256": "eff1b11593585a6b7095630b25432cae9811a1337b1e93a2f0cc2352c68a13a8",
+    "page": [
+      "9e1788c3-4b7d-5659-a05c-1e2c3fc83c45",
+      "457b2962-4295-5095-b179-48bfd81efc12",
+      "0538bff8-b5e3-5f09-840f-d126d8899fe4",
+      "652ce8ab-7761-5ed7-b6b7-674356c341f2",
+      "c8b1e420-b612-5142-a6da-fc4be362e70e",
+      "547a4eae-5d93-591d-9839-7cf91be7e3b2",
+      "2dc5d2f1-cde6-538b-b39e-09d5068aa83c",
+      "40254cf1-5968-5840-a5ef-066833e0eb3f",
+      "a8c30676-a25e-5731-9a81-864b963403b2",
+      "8fd603f4-67a1-5441-84df-0a4c2f83463c"
+    ],
+    "params": {
+      "fatal_min": 1,
+      "language": "en",
+      "start": "2026-01-01"
+    }
+  }
+]

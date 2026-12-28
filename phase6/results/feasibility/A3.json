@@ -1,0 +1,40 @@
+{
+  "coverage": 0.23596256684491979,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 353,
+  "fields": "event_id, total_injuries",
+  "improve": "Đối chiếu cực trị với bản tin gốc.",
+  "insight": "850 người trên 353/1496 vụ biết số bị thương, gồm 54 vụ ghi 0. Có 26 vụ trên ngưỡng IQR cần đối chiếu bằng chứng.",
+  "limits": "Tổng đã biết có thể thiếu do tin chưa cập nhật.",
+  "missing": 1143,
+  "name": "Tổng số người bị thương",
+  "operations": "SUM(total_injuries), COUNT(total_injuries), COUNT IF zero, Q3 + 1.5 IQR",
+  "question": "Ghi nhận bao nhiêu người bị thương?",
+  "result": "../expected_queries/AQ1.A3.json",
+  "rules": "Chỉ cộng số nguyên không âm. Không có số hợp lệ thì tổng null. Giữ ngoại lệ để rà soát.",
+  "score": {
+    "correctness": [
+      1,
+      "Tổng đã biết có thể thiếu do tin chưa cập nhật."
+    ],
+    "coverage": [
+      1,
+      "353/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "850 người trên 353/1496 vụ biết số bị thương, gồm 54 vụ ghi 0. Có 26 vụ trên ngưỡng IQR cần đối chiếu bằng chứng."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

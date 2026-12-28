@@ -1,0 +1,40 @@
+{
+  "coverage": 0.49732620320855614,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 744,
+  "fields": "event_id, country, country_method, province, region, city, district, ward, total_fatalities, total_injuries",
+  "improve": "Ưu tiên đối soát nơi coverage thấp.",
+  "insight": "747/1491 vụ có địa phương nhưng thiếu cả hai chỉ số. Tổng địa phương chỉ phản ánh phần đã biết.",
+  "limits": "Chưa có mẫu số lưu lượng để xếp hạng an toàn. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước.",
+  "missing": 752,
+  "name": "Thương vong theo địa phương",
+  "operations": "Group by locality and level, sum valid measures independently with non-null coverage",
+  "question": "Nơi nào có số liệu tử vong hoặc bị thương?",
+  "result": "../expected_queries/AQ3.C3.json",
+  "rules": "Khóa gồm nước, cấp, cha và tên chuẩn Unicode. ADM1 ghép bí danh duy nhất, tên chưa khớp giữ dạng chuẩn văn bản. Quận cần tỉnh, phường cần quận. Không cộng chéo các cấp. Chỉ cộng số không âm, NULL khi toàn bộ thiếu.",
+  "score": {
+    "correctness": [
+      1,
+      "Chưa có mẫu số lưu lượng để xếp hạng an toàn. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước."
+    ],
+    "coverage": [
+      1,
+      "744/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "747/1491 vụ có địa phương nhưng thiếu cả hai chỉ số. Tổng địa phương chỉ phản ánh phần đã biết."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events + aggregation_evidence",
+  "status": "PARTIAL",
+  "total": 1496
+}

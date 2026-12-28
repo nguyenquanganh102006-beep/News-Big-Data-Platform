@@ -1,0 +1,112 @@
+[
+  {
+    "country": "United States",
+    "dateline": 0,
+    "events": 1118,
+    "inferred": 502,
+    "iso": "USA",
+    "publisher": 412,
+    "text": 204,
+    "unclassified": 0
+  },
+  {
+    "country": "Vietnam",
+    "dateline": 3,
+    "events": 308,
+    "inferred": 0,
+    "iso": "VNM",
+    "publisher": 5,
+    "text": 300,
+    "unclassified": 0
+  },
+  {
+    "country": "India",
+    "dateline": 0,
+    "events": 36,
+    "inferred": 22,
+    "iso": "IND",
+    "publisher": 7,
+    "text": 7,
+    "unclassified": 0
+  },
+  {
+    "country": "United Kingdom",
+    "dateline": 0,
+    "events": 19,
+    "inferred": 6,
+    "iso": "GBR",
+    "publisher": 13,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Australia",
+    "dateline": 0,
+    "events": 6,
+    "inferred": 3,
+    "iso": "AUS",
+    "publisher": 2,
+    "text": 1,
+    "unclassified": 0
+  },
+  {
+    "country": "Canada",
+    "dateline": 0,
+    "events": 5,
+    "inferred": 3,
+    "iso": "CAN",
+    "publisher": 2,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Egypt",
+    "dateline": 0,
+    "events": 1,
+    "inferred": 1,
+    "iso": "EGY",
+    "publisher": 0,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Ireland",
+    "dateline": 0,
+    "events": 1,
+    "inferred": 0,
+    "iso": "IRL",
+    "publisher": 1,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Ukraine",
+    "dateline": 0,
+    "events": 1,
+    "inferred": 1,
+    "iso": "UKR",
+    "publisher": 0,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Zimbabwe",
+    "dateline": 0,
+    "events": 1,
+    "inferred": 1,
+    "iso": "ZWE",
+    "publisher": 0,
+    "text": 0,
+    "unclassified": 0
+  },
+  {
+    "country": "Unknown",
+    "dateline": 0,
+    "events": 0,
+    "inferred": 0,
+    "iso": "Unknown",
+    "publisher": 0,
+    "text": 0,
+    "unclassified": 0
+  }
+]

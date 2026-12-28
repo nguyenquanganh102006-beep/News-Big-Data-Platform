@@ -1,0 +1,3638 @@
+[
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2022-05-31"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-16"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-19"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-20"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-21"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-25"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-26"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2025-11-28"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2025-11-30"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-02"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2025-12-03"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-06"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-08"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-09"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2025-12-11"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-13"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-21"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-28"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-02"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-03"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-01-04"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-06"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-01-07"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-08"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-01-10"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-01-11"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-12"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-15"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-16"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-17"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-21"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-01-22"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-23"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-24"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-26"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-28"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-29"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-01-30"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-01"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-02"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-03"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-02-04"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-02-05"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-02-06"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-07"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-08"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-10"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-11"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-12"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-13"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-14"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-18"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-20"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-02-21"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-22"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-24"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-25"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-02-26"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-27"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-02-28"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-02"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-03"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-04"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-03-05"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-06"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-07"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-08"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-09"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-10"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-11"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-12"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-03-13"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-16"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-17"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-03-18"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-19"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-03-20"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-21"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-23"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-25"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-03-26"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-29"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-30"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-03-31"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-04-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-02"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-03"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-04-05"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-04-06"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-04-07"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-04-08"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-04-10"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-04-11"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-12"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-15"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-16"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-17"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-18"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-19"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-20"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-22"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-23"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-24"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-04-25"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-26"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-27"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-04-28"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-04-29"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-30"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-02"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-03"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-04"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-06"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-07"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-05-08"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-05-09"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-10"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-11"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-05-12"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-13"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-05-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-15"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-16"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-05-17"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-18"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-05-19"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-05-21"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-22"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-24"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-05-27"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-05-29"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-05-30"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-05-31"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-01"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-02"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-06-03"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-06-04"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-06-05"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-06"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-06-07"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-06-08"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-06-09"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-06-10"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-06-11"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-06-12"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-06-13"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-14"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-06-15"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-17"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-06-18"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-19"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-20"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-21"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-22"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-23"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-24"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-06-25"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-06-26"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-27"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-29"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-30"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-07-01"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-02"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-07-03"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-07-04"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-07-06"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-07-07"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-07-08"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-09"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-07-10"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-11"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-12"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-13"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-07-14"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-07-15"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-16"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-07-17"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-18"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-19"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-20"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-07-21"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-07-22"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-07-23"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-24"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-25"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-07-26"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-07-27"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-07-28"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-07-29"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-07-30"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-07-31"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-08-01"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-08-02"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-03"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-08-04"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-05"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-08-06"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-08-07"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-08"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-08-09"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-08-10"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-08-11"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-08-12"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-08-13"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-08-14"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-08-15"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-16"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-08-17"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-08-18"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-19"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-08-20"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-08-21"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-08-22"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-08-23"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-08-24"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-08-25"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-26"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-08-27"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-08-28"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-29"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-08-30"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-08-31"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-09-01"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-09-02"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-03"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-09-04"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-09-05"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-09-06"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-09-07"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-09-08"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-09-09"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-09-10"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "day",
+    "start": "2026-09-11"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-09-12"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-13"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-14"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-09-15"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-09-16"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-09-17"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-09-18"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-09-19"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-09-20"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-21"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-22"
+  },
+  {
+    "axis": "reported",
+    "events": 15,
+    "grain": "day",
+    "start": "2026-09-23"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-09-24"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-09-25"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-26"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-09-27"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-09-28"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "day",
+    "start": "2026-09-29"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-09-30"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "day",
+    "start": "2026-10-01"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-10-02"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-10-03"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-10-04"
+  },
+  {
+    "axis": "reported",
+    "events": 14,
+    "grain": "day",
+    "start": "2026-10-05"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-10-06"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-10-07"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-10-08"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-10-09"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-10-10"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-10-11"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-10-12"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-10-13"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-10-14"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-15"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-10-16"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-10-17"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-10-18"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-10-19"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-10-20"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-10-21"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-10-22"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-10-23"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-10-24"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-10-25"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-10-26"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-10-27"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-10-28"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "day",
+    "start": "2026-10-29"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-10-30"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-10-31"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-01"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-11-02"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-03"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-04"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-11-05"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-11-06"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-11-07"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-08"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-11-09"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-11-10"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "day",
+    "start": "2026-11-11"
+  },
+  {
+    "axis": "reported",
+    "events": 12,
+    "grain": "day",
+    "start": "2026-11-12"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "day",
+    "start": "2026-11-13"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-14"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "day",
+    "start": "2026-11-15"
+  },
+  {
+    "axis": "reported",
+    "events": 15,
+    "grain": "day",
+    "start": "2026-11-16"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-11-17"
+  },
+  {
+    "axis": "reported",
+    "events": 14,
+    "grain": "day",
+    "start": "2026-11-18"
+  },
+  {
+    "axis": "reported",
+    "events": 15,
+    "grain": "day",
+    "start": "2026-11-19"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "day",
+    "start": "2026-11-20"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-21"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-11-22"
+  },
+  {
+    "axis": "reported",
+    "events": 18,
+    "grain": "day",
+    "start": "2026-11-23"
+  },
+  {
+    "axis": "reported",
+    "events": 14,
+    "grain": "day",
+    "start": "2026-11-24"
+  },
+  {
+    "axis": "reported",
+    "events": 21,
+    "grain": "day",
+    "start": "2026-11-25"
+  },
+  {
+    "axis": "reported",
+    "events": 12,
+    "grain": "day",
+    "start": "2026-11-26"
+  },
+  {
+    "axis": "reported",
+    "events": 38,
+    "grain": "day",
+    "start": "2026-11-27"
+  },
+  {
+    "axis": "reported",
+    "events": 43,
+    "grain": "day",
+    "start": "2026-11-28"
+  },
+  {
+    "axis": "reported",
+    "events": 47,
+    "grain": "day",
+    "start": "2026-11-29"
+  },
+  {
+    "axis": "reported",
+    "events": 25,
+    "grain": "day",
+    "start": "2026-11-30"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "day",
+    "start": "2026-12-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "week",
+    "start": "2022-05-30"
+  },
+  {
+    "axis": "reported",
+    "events": 2,
+    "grain": "week",
+    "start": "2025-11-10"
+  },
+  {
+    "axis": "reported",
+    "events": 3,
+    "grain": "week",
+    "start": "2025-11-17"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "week",
+    "start": "2025-11-24"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "week",
+    "start": "2025-12-01"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "week",
+    "start": "2025-12-08"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-12-15"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-12-22"
+  },
+  {
+    "axis": "reported",
+    "events": 4,
+    "grain": "week",
+    "start": "2025-12-29"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "week",
+    "start": "2026-01-05"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "week",
+    "start": "2026-01-12"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "week",
+    "start": "2026-01-19"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "week",
+    "start": "2026-01-26"
+  },
+  {
+    "axis": "reported",
+    "events": 19,
+    "grain": "week",
+    "start": "2026-02-02"
+  },
+  {
+    "axis": "reported",
+    "events": 5,
+    "grain": "week",
+    "start": "2026-02-09"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "week",
+    "start": "2026-02-16"
+  },
+  {
+    "axis": "reported",
+    "events": 12,
+    "grain": "week",
+    "start": "2026-02-23"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "week",
+    "start": "2026-03-02"
+  },
+  {
+    "axis": "reported",
+    "events": 10,
+    "grain": "week",
+    "start": "2026-03-09"
+  },
+  {
+    "axis": "reported",
+    "events": 9,
+    "grain": "week",
+    "start": "2026-03-16"
+  },
+  {
+    "axis": "reported",
+    "events": 6,
+    "grain": "week",
+    "start": "2026-03-23"
+  },
+  {
+    "axis": "reported",
+    "events": 15,
+    "grain": "week",
+    "start": "2026-03-30"
+  },
+  {
+    "axis": "reported",
+    "events": 22,
+    "grain": "week",
+    "start": "2026-04-06"
+  },
+  {
+    "axis": "reported",
+    "events": 7,
+    "grain": "week",
+    "start": "2026-04-13"
+  },
+  {
+    "axis": "reported",
+    "events": 14,
+    "grain": "week",
+    "start": "2026-04-20"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "week",
+    "start": "2026-04-27"
+  },
+  {
+    "axis": "reported",
+    "events": 14,
+    "grain": "week",
+    "start": "2026-05-04"
+  },
+  {
+    "axis": "reported",
+    "events": 16,
+    "grain": "week",
+    "start": "2026-05-11"
+  },
+  {
+    "axis": "reported",
+    "events": 8,
+    "grain": "week",
+    "start": "2026-05-18"
+  },
+  {
+    "axis": "reported",
+    "events": 16,
+    "grain": "week",
+    "start": "2026-05-25"
+  },
+  {
+    "axis": "reported",
+    "events": 27,
+    "grain": "week",
+    "start": "2026-06-01"
+  },
+  {
+    "axis": "reported",
+    "events": 27,
+    "grain": "week",
+    "start": "2026-06-08"
+  },
+  {
+    "axis": "reported",
+    "events": 15,
+    "grain": "week",
+    "start": "2026-06-15"
+  },
+  {
+    "axis": "reported",
+    "events": 12,
+    "grain": "week",
+    "start": "2026-06-22"
+  },
+  {
+    "axis": "reported",
+    "events": 23,
+    "grain": "week",
+    "start": "2026-06-29"
+  },
+  {
+    "axis": "reported",
+    "events": 34,
+    "grain": "week",
+    "start": "2026-07-06"
+  },
+  {
+    "axis": "reported",
+    "events": 28,
+    "grain": "week",
+    "start": "2026-07-13"
+  },
+  {
+    "axis": "reported",
+    "events": 29,
+    "grain": "week",
+    "start": "2026-07-20"
+  },
+  {
+    "axis": "reported",
+    "events": 26,
+    "grain": "week",
+    "start": "2026-07-27"
+  },
+  {
+    "axis": "reported",
+    "events": 46,
+    "grain": "week",
+    "start": "2026-08-03"
+  },
+  {
+    "axis": "reported",
+    "events": 39,
+    "grain": "week",
+    "start": "2026-08-10"
+  },
+  {
+    "axis": "reported",
+    "events": 30,
+    "grain": "week",
+    "start": "2026-08-17"
+  },
+  {
+    "axis": "reported",
+    "events": 42,
+    "grain": "week",
+    "start": "2026-08-24"
+  },
+  {
+    "axis": "reported",
+    "events": 45,
+    "grain": "week",
+    "start": "2026-08-31"
+  },
+  {
+    "axis": "reported",
+    "events": 43,
+    "grain": "week",
+    "start": "2026-09-07"
+  },
+  {
+    "axis": "reported",
+    "events": 48,
+    "grain": "week",
+    "start": "2026-09-14"
+  },
+  {
+    "axis": "reported",
+    "events": 55,
+    "grain": "week",
+    "start": "2026-09-21"
+  },
+  {
+    "axis": "reported",
+    "events": 45,
+    "grain": "week",
+    "start": "2026-09-28"
+  },
+  {
+    "axis": "reported",
+    "events": 60,
+    "grain": "week",
+    "start": "2026-10-05"
+  },
+  {
+    "axis": "reported",
+    "events": 30,
+    "grain": "week",
+    "start": "2026-10-12"
+  },
+  {
+    "axis": "reported",
+    "events": 39,
+    "grain": "week",
+    "start": "2026-10-19"
+  },
+  {
+    "axis": "reported",
+    "events": 60,
+    "grain": "week",
+    "start": "2026-10-26"
+  },
+  {
+    "axis": "reported",
+    "events": 45,
+    "grain": "week",
+    "start": "2026-11-02"
+  },
+  {
+    "axis": "reported",
+    "events": 67,
+    "grain": "week",
+    "start": "2026-11-09"
+  },
+  {
+    "axis": "reported",
+    "events": 77,
+    "grain": "week",
+    "start": "2026-11-16"
+  },
+  {
+    "axis": "reported",
+    "events": 193,
+    "grain": "week",
+    "start": "2026-11-23"
+  },
+  {
+    "axis": "reported",
+    "events": 38,
+    "grain": "week",
+    "start": "2026-11-30"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "month",
+    "start": "2022-05-01"
+  },
+  {
+    "axis": "reported",
+    "events": 11,
+    "grain": "month",
+    "start": "2025-11-01"
+  },
+  {
+    "axis": "reported",
+    "events": 12,
+    "grain": "month",
+    "start": "2025-12-01"
+  },
+  {
+    "axis": "reported",
+    "events": 41,
+    "grain": "month",
+    "start": "2026-01-01"
+  },
+  {
+    "axis": "reported",
+    "events": 43,
+    "grain": "month",
+    "start": "2026-02-01"
+  },
+  {
+    "axis": "reported",
+    "events": 45,
+    "grain": "month",
+    "start": "2026-03-01"
+  },
+  {
+    "axis": "reported",
+    "events": 62,
+    "grain": "month",
+    "start": "2026-04-01"
+  },
+  {
+    "axis": "reported",
+    "events": 58,
+    "grain": "month",
+    "start": "2026-05-01"
+  },
+  {
+    "axis": "reported",
+    "events": 83,
+    "grain": "month",
+    "start": "2026-06-01"
+  },
+  {
+    "axis": "reported",
+    "events": 132,
+    "grain": "month",
+    "start": "2026-07-01"
+  },
+  {
+    "axis": "reported",
+    "events": 169,
+    "grain": "month",
+    "start": "2026-08-01"
+  },
+  {
+    "axis": "reported",
+    "events": 206,
+    "grain": "month",
+    "start": "2026-09-01"
+  },
+  {
+    "axis": "reported",
+    "events": 206,
+    "grain": "month",
+    "start": "2026-10-01"
+  },
+  {
+    "axis": "reported",
+    "events": 414,
+    "grain": "month",
+    "start": "2026-11-01"
+  },
+  {
+    "axis": "reported",
+    "events": 13,
+    "grain": "month",
+    "start": "2026-12-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "quarter",
+    "start": "2022-04-01"
+  },
+  {
+    "axis": "reported",
+    "events": 23,
+    "grain": "quarter",
+    "start": "2025-10-01"
+  },
+  {
+    "axis": "reported",
+    "events": 129,
+    "grain": "quarter",
+    "start": "2026-01-01"
+  },
+  {
+    "axis": "reported",
+    "events": 203,
+    "grain": "quarter",
+    "start": "2026-04-01"
+  },
+  {
+    "axis": "reported",
+    "events": 507,
+    "grain": "quarter",
+    "start": "2026-07-01"
+  },
+  {
+    "axis": "reported",
+    "events": 633,
+    "grain": "quarter",
+    "start": "2026-10-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1,
+    "grain": "year",
+    "start": "2022-01-01"
+  },
+  {
+    "axis": "reported",
+    "events": 23,
+    "grain": "year",
+    "start": "2025-01-01"
+  },
+  {
+    "axis": "reported",
+    "events": 1472,
+    "grain": "year",
+    "start": "2026-01-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2024-12-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-07-24"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-10-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-19"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-26"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2025-11-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-11-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-05"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-13"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2025-12-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-04"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-10"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-01-14"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-01-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-02-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-02-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-03-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-07"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-10"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-16"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-04-18"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-04-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-04-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-07"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-10"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-12"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-17"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-05-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-06-07"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-06-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-04"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-07-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-07-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-07-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-07-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-17"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-08-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-04"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-05"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-07"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-16"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-18"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-22"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-09-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-09-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-05"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-10"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-18"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-19"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-22"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-10-24"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-10-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-10-26"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-10-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-10-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-10-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-10-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-11-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-10"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-12"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-13"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-11-14"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-11-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-16"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-17"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-18"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-19"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-11-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "day",
+    "start": "2026-11-22"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "day",
+    "start": "2026-11-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-24"
+  },
+  {
+    "axis": "occurred",
+    "events": 6,
+    "grain": "day",
+    "start": "2026-11-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "day",
+    "start": "2026-11-26"
+  },
+  {
+    "axis": "occurred",
+    "events": 8,
+    "grain": "day",
+    "start": "2026-11-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "day",
+    "start": "2026-11-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "day",
+    "start": "2026-11-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "day",
+    "start": "2026-11-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2024-12-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-07-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-10-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2025-11-17"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "week",
+    "start": "2025-11-24"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2025-12-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2025-12-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-12-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2025-12-22"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2025-12-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-01-05"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-01-12"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-01-19"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-01-26"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-02-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-02-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-03-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-03-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-03-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-03-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-04-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-04-13"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "week",
+    "start": "2026-04-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-04-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-05-04"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-05-11"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-05-25"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-06-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-06-08"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-06-15"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-06-22"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-06-29"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-07-06"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-07-20"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-07-27"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-08-03"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "week",
+    "start": "2026-08-17"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "week",
+    "start": "2026-08-31"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "week",
+    "start": "2026-09-07"
+  },
+  {
+    "axis": "occurred",
+    "events": 4,
+    "grain": "week",
+    "start": "2026-09-14"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "week",
+    "start": "2026-09-21"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-09-28"
+  },
+  {
+    "axis": "occurred",
+    "events": 3,
+    "grain": "week",
+    "start": "2026-10-05"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-10-12"
+  },
+  {
+    "axis": "occurred",
+    "events": 11,
+    "grain": "week",
+    "start": "2026-10-19"
+  },
+  {
+    "axis": "occurred",
+    "events": 15,
+    "grain": "week",
+    "start": "2026-10-26"
+  },
+  {
+    "axis": "occurred",
+    "events": 6,
+    "grain": "week",
+    "start": "2026-11-02"
+  },
+  {
+    "axis": "occurred",
+    "events": 16,
+    "grain": "week",
+    "start": "2026-11-09"
+  },
+  {
+    "axis": "occurred",
+    "events": 15,
+    "grain": "week",
+    "start": "2026-11-16"
+  },
+  {
+    "axis": "occurred",
+    "events": 40,
+    "grain": "week",
+    "start": "2026-11-23"
+  },
+  {
+    "axis": "occurred",
+    "events": 2,
+    "grain": "week",
+    "start": "2026-11-30"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "month",
+    "start": "2024-12-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "month",
+    "start": "2025-07-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "month",
+    "start": "2025-10-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 8,
+    "grain": "month",
+    "start": "2025-11-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 8,
+    "grain": "month",
+    "start": "2025-12-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 9,
+    "grain": "month",
+    "start": "2026-01-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "month",
+    "start": "2026-02-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "month",
+    "start": "2026-03-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 13,
+    "grain": "month",
+    "start": "2026-04-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "month",
+    "start": "2026-05-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "month",
+    "start": "2026-06-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 7,
+    "grain": "month",
+    "start": "2026-07-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 5,
+    "grain": "month",
+    "start": "2026-08-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 20,
+    "grain": "month",
+    "start": "2026-09-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 28,
+    "grain": "month",
+    "start": "2026-10-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 82,
+    "grain": "month",
+    "start": "2026-11-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "quarter",
+    "start": "2024-10-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "quarter",
+    "start": "2025-07-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 17,
+    "grain": "quarter",
+    "start": "2025-10-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 21,
+    "grain": "quarter",
+    "start": "2026-01-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 27,
+    "grain": "quarter",
+    "start": "2026-04-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 32,
+    "grain": "quarter",
+    "start": "2026-07-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 110,
+    "grain": "quarter",
+    "start": "2026-10-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 1,
+    "grain": "year",
+    "start": "2024-01-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 18,
+    "grain": "year",
+    "start": "2025-01-01"
+  },
+  {
+    "axis": "occurred",
+    "events": 190,
+    "grain": "year",
+    "start": "2026-01-01"
+  }
+]

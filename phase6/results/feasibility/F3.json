@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "article_key, event_id, article_count, source, decision",
+  "improve": "Rà soát các vụ nhiều bài cùng nguồn.",
+  "insight": "29/1496 vụ có nhiều bài, trong đó 24 vụ có nhiều nguồn. Nhiều bài không đảm bảo nguồn độc lập.",
+  "limits": "Bản đăng lại còn sót có thể tăng số bài.",
+  "missing": 0,
+  "name": "Số bài và nguồn trên vụ",
+  "operations": "JOIN by article_key, COUNT DISTINCT articles and sources per event, histogram and quantiles",
+  "question": "Bao nhiêu vụ được nhiều bài đề cập?",
+  "result": "../expected_queries/AQ5.F3.json",
+  "rules": "Kiểm tra khóa duy nhất, một new_event/vụ và article_count. Phân vị tuyến tính. Thống kê chung lặp trên các ô, actual là số bài từng vụ.",
+  "score": {
+    "correctness": [
+      2,
+      "Kiểm tra khóa duy nhất, một new_event/vụ và article_count. Phân vị tuyến tính. Thống kê chung lặp trên các ô, actual là số bài từng vụ."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "29/1496 vụ có nhiều bài, trong đó 24 vụ có nhiều nguồn. Nhiều bài không đảm bảo nguồn độc lập."
+    ]
+  },
+  "source": "Gold canonical_events, canonical_event_articles, canonical_articles",
+  "status": "READY",
+  "total": 1496
+}

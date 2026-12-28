@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "event_id, country, country_method",
+  "improve": "Kiểm tra mẫu bài có country_method=publisher_default.",
+  "insight": "United States đứng đầu với 1118 vụ, gồm 412 vụ suy theo nguồn. Cần giữ bộ lọc căn cứ khi đối chiếu các nước.",
+  "limits": "Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước.",
+  "missing": 0,
+  "name": "Số vụ theo quốc gia",
+  "operations": "Group by ISO3 and selected country method, count distinct events, sort descending",
+  "question": "Nước nào xuất hiện nhiều và dựa trên bằng chứng nào?",
+  "result": "../expected_queries/AQ3.C1.json",
+  "rules": "text là ngữ cảnh bài, inferred là tra địa danh, dateline là dòng địa danh, publisher là giả định. Không rõ căn cứ vào unclassified. Unknown dành cho thiếu tên nước.",
+  "score": {
+    "correctness": [
+      1,
+      "Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "United States đứng đầu với 1118 vụ, gồm 412 vụ suy theo nguồn. Cần giữ bộ lọc căn cứ khi đối chiếu các nước."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events + aggregation_evidence",
+  "status": "PARTIAL",
+  "total": 1496
+}

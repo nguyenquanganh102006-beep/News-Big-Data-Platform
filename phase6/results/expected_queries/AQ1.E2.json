@@ -1,0 +1,27 @@
+[
+  {
+    "events": 516,
+    "group": "Có tử vong",
+    "share": 0.3449197860962567
+  },
+  {
+    "events": 0,
+    "group": "Bị thương, không tử vong",
+    "share": 0.0
+  },
+  {
+    "events": 179,
+    "group": "Bị thương, tử vong chưa rõ",
+    "share": 0.1196524064171123
+  },
+  {
+    "events": 14,
+    "group": "Xác nhận cả hai bằng 0",
+    "share": 0.009358288770053475
+  },
+  {
+    "events": 787,
+    "group": "Chưa đủ thông tin",
+    "share": 0.5260695187165776
+  }
+]

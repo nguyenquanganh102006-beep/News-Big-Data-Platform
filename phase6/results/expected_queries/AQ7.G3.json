@@ -1,0 +1,51 @@
+[
+  {
+    "articles": 155234,
+    "group": "uncertain",
+    "population": 236419,
+    "share": 0.6566054335734438,
+    "stage": "classification"
+  },
+  {
+    "articles": 3226,
+    "group": "review_reasons",
+    "population": 3228,
+    "share": 0.9993804213135068,
+    "stage": "extraction"
+  },
+  {
+    "articles": 3228,
+    "group": "eligible",
+    "population": 3228,
+    "share": 1.0,
+    "stage": "matching"
+  },
+  {
+    "articles": 1533,
+    "group": "linked",
+    "population": 3228,
+    "share": 0.474907063197026,
+    "stage": "matching"
+  },
+  {
+    "articles": 1496,
+    "group": "new_event",
+    "population": 3228,
+    "share": 0.4634448574969021,
+    "stage": "matching"
+  },
+  {
+    "articles": 37,
+    "group": "matched",
+    "population": 3228,
+    "share": 0.011462205700123915,
+    "stage": "matching"
+  },
+  {
+    "articles": 1695,
+    "group": "pending",
+    "population": 3228,
+    "share": 0.525092936802974,
+    "stage": "matching"
+  }
+]

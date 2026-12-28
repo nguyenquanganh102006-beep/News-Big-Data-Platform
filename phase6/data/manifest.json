@@ -1,0 +1,611 @@
+{
+  "aggregation": [
+    "latest-field-v3-country-evidence-priority"
+  ],
+  "assets": {
+    "src/config/geonames_admin1.json": "c390adde68fb1f252771ee81b6f1cfa605c7377cdd9cd5aea848884601b57629",
+    "src/config/map_boundaries/manifest.json": "f445b076d59183f7a4f50552671479100f8c94bbb85d343301b37460b0aab7fc"
+  },
+  "bronze": {
+    "active_5min": 367,
+    "capture_fields": [
+      "system_created_at",
+      "crawled_at",
+      "collected_at"
+    ],
+    "captures": 1472345,
+    "csv_sha256_lf": {
+      "docs/benchmark/phase_0_1/all_capture5.csv": "b2a95ce0cf0d3f7325780370a1f075611eec896275e242ffc5e7be391273e301",
+      "docs/benchmark/phase_0_1/bronze_conflicts.csv": "09cd8e4cbcc5e89570c90c31c37b0f9329bcaecf449fa6318d72e50151cabd79",
+      "docs/benchmark/phase_0_1/bronze_kind.csv": "67a03f5d03ab584f31db874505ede9a31f9dec775b45f5c7954210932901230f",
+      "docs/benchmark/phase_0_1/bronze_profile.csv": "5dbb8632dc8aae5da03225b9582f495553895d8950b6517aa43a493cd59412eb",
+      "docs/benchmark/phase_0_1/by_domain.csv": "c41f506450623904e92d462d45b0bc11f076dc2fa6363328cee8b0ca3135e737",
+      "docs/benchmark/phase_0_1/by_lang.csv": "2c63f8dc4ba89fcf02b8b070b19e768bc9a6a759bff1b2376a96cbbcf4cf9576",
+      "docs/benchmark/phase_0_1/capture_lag.csv": "02272713c8cd8fb0c3c30e7a75ce229153bda39692067cc93dc18fbd41822a41",
+      "docs/benchmark/phase_0_1/clock_load.csv": "a4d29070415cf5322abedea90cd6346d1cff993d4380c0dd540bf1047cf96a09",
+      "docs/benchmark/phase_0_1/crawl_turns.csv": "31bdfa24946817ff66c4a815f7d6deb5d81ce3f8dc87a397fbd0c911c9c309f4",
+      "docs/benchmark/phase_0_1/first_seen.csv": "3a6ae347efedf94de191b63501720354e9f6110512b04887b366fa2e734a0411",
+      "docs/benchmark/phase_0_1/layer_overlap.csv": "e8fd54a30798525c160fadd4606b3ee29ab7acaf86fa8aa0fe953ab62a3da268",
+      "docs/benchmark/phase_0_1/schemas.csv": "ca750a35d4c5be35faefa915e4bd4c331f9cfb8d4e8f869b644360417f9a69a6",
+      "docs/benchmark/phase_0_1/volume.csv": "3fd58990f21be881300b87f25505f6d7cdb17fff00a302a582def2f63fae64c7"
+    },
+    "discovery_rows": 931869,
+    "english_runs": 4,
+    "kinds": [
+      {
+        "body300": 74200,
+        "captured": 530976,
+        "dated": 530976,
+        "domains": 275,
+        "first_capture": "2026-11-29 23:49:23.001708",
+        "kind": "archive",
+        "last_capture": "2026-11-30 07:48:59.955154",
+        "n": 530976,
+        "urls": 516081,
+        "usable": 530972
+      },
+      {
+        "body300": 605647,
+        "captured": 868193,
+        "dated": 868193,
+        "domains": 284,
+        "first_capture": "2026-12-26 15:28:42.761036",
+        "kind": "backfill",
+        "last_capture": "2026-12-27 11:23:14.726426",
+        "n": 868193,
+        "urls": 868193,
+        "usable": 868193
+      },
+      {
+        "body300": 1467,
+        "captured": 2565,
+        "dated": 2564,
+        "domains": 113,
+        "first_capture": "2026-11-30 08:48:17.917814",
+        "kind": "body",
+        "last_capture": "2026-11-30 09:25:46.988642",
+        "n": 2565,
+        "urls": 2565,
+        "usable": 2565
+      },
+      {
+        "body300": 5944,
+        "captured": 9926,
+        "dated": 7551,
+        "domains": 273,
+        "first_capture": "2026-11-28 10:20:33.344476",
+        "kind": "english_expanded",
+        "last_capture": "2026-11-28 11:00:38.157345",
+        "n": 9926,
+        "urls": 9926,
+        "usable": 8802
+      },
+      {
+        "body300": 5508,
+        "captured": 20648,
+        "dated": 20648,
+        "domains": 122,
+        "first_capture": "2026-11-28 09:54:54.383331",
+        "kind": "english_rss",
+        "last_capture": "2026-12-01 16:43:05.892013",
+        "n": 20648,
+        "urls": 11244,
+        "usable": 20648
+      },
+      {
+        "body300": 279,
+        "captured": 393,
+        "dated": 0,
+        "domains": 275,
+        "first_capture": "2026-11-28 09:49:30.767118",
+        "kind": "english_seeds",
+        "last_capture": "2026-11-28 09:50:47.704076",
+        "n": 393,
+        "urls": 393,
+        "usable": 347
+      },
+      {
+        "body300": 18703,
+        "captured": 20020,
+        "dated": 20020,
+        "domains": 6,
+        "first_capture": "2026-11-16 21:54:01.918932",
+        "kind": "history_old",
+        "last_capture": "2026-11-16 23:16:04.934092",
+        "n": 20020,
+        "urls": 20020,
+        "usable": 20020
+      },
+      {
+        "body300": 0,
+        "captured": 19624,
+        "dated": 19624,
+        "domains": 36,
+        "first_capture": "2026-11-02 22:31:33.381994",
+        "kind": "rss",
+        "last_capture": "2026-12-01 16:42:36.737075",
+        "n": 19624,
+        "urls": 7946,
+        "usable": 19624
+      }
+    ],
+    "languages": [
+      {
+        "body300": 425055,
+        "dated": 962774,
+        "en": 964167,
+        "lang": "en",
+        "n": 964167,
+        "sources": 262,
+        "vi": 0
+      },
+      {
+        "body300": 279248,
+        "dated": 454215,
+        "en": 0,
+        "lang": "vi",
+        "n": 454215,
+        "sources": 50,
+        "vi": 454215
+      }
+    ],
+    "median_5min": 3267.0,
+    "overlap": [
+      {
+        "matched_bronze": 237985,
+        "silver_urls": 238106
+      }
+    ],
+    "peak_5min": 98807,
+    "physical": 2404214,
+    "profile": [
+      {
+        "cardinality": 1418382,
+        "field": "u",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 1418382,
+        "field": "orig",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 1176543,
+        "field": "title",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 770132,
+        "field": "descr",
+        "missing": 588129,
+        "missing_pct": 41.4648,
+        "nulls": 588129,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 686486,
+        "field": "body",
+        "missing": 691185,
+        "missing_pct": 48.7305,
+        "nulls": 691185,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 999033,
+        "field": "pub",
+        "missing": 1393,
+        "missing_pct": 0.0982,
+        "nulls": 1393,
+        "rows": 1418382,
+        "type": "TIMESTAMP"
+      },
+      {
+        "cardinality": 312,
+        "field": "domain",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 312,
+        "field": "src",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 2,
+        "field": "lang",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 20,
+        "field": "country",
+        "missing": 37442,
+        "missing_pct": 2.6398,
+        "nulls": 37442,
+        "rows": 1418382,
+        "type": "VARCHAR"
+      },
+      {
+        "cardinality": 1014804,
+        "field": "cap",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "nulls": 0,
+        "rows": 1418382,
+        "type": "TIMESTAMP"
+      }
+    ],
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "unique_urls": 1418382,
+    "url_conflicts": [
+      {
+        "day_conflicts": 386,
+        "language_conflicts": 0,
+        "repeated_urls": 33465,
+        "title_changes": 4040
+      }
+    ],
+    "usable": 1471171,
+    "volume": {
+      "body300": 704303,
+      "countries": 20,
+      "dated": 1416989,
+      "domains": 312,
+      "earliest": "1997-09-01 01:30:00",
+      "future": 0,
+      "future_at_capture": 151,
+      "has_body": 727197,
+      "has_description": 830253,
+      "languages": 2,
+      "latest": "2026-12-27 11:21:06",
+      "mapped": 1380940,
+      "n": 1418382,
+      "naive": 23248,
+      "no_date": 1393,
+      "published_2026": 1413533,
+      "sources": 312
+    }
+  },
+  "checksum": "ae1395a6cdd15922462c0ddcd54a7702bd982179d19a9270bb75ca37fdb30e01",
+  "country_provenance": {
+    "article_dateline": 3,
+    "gazetteer_context": 539,
+    "publisher_default": 442,
+    "text_context": 512
+  },
+  "counts": {
+    "content_dedup": {
+      "candidates_retained": 203,
+      "duplicates": 1687,
+      "input": 238106,
+      "retained": 236419,
+      "saved_body_holds": 121
+    },
+    "extraction": {
+      "confirmed": 3228,
+      "input_matching": 3228,
+      "records": 3228,
+      "stored_reference_rows": 93
+    },
+    "filter": {
+      "accident": 3228,
+      "not_accident": 77957,
+      "records": 236419,
+      "uncertain": 155234
+    },
+    "gold": {
+      "articles": 3228,
+      "event_articles": 1533,
+      "events": 1496,
+      "input": 3228,
+      "pending_reviews": 1695
+    },
+    "silver": {
+      "english": 181867,
+      "records": 238106,
+      "sources": 260,
+      "vietnamese": 56239
+    },
+    "streaming": {
+      "articles": 3228,
+      "event_articles": 1555,
+      "events": 1518,
+      "pending_reviews": 1673,
+      "receipts": 238106
+    }
+  },
+  "extractors": [
+    "english-evidence-v5-publisher-country-provenance",
+    "english-evidence-v5.1-casualty-year-guard",
+    "rules-v3.7-country-provenance",
+    "rules-v3.7-country-provenance+vnexpress-dateline"
+  ],
+  "gold_first_publication_utc": [
+    "2022-05-31 03:27:50+00:00",
+    "2026-12-01 09:25:27+00:00"
+  ],
+  "gold_review_flags": {
+    "[\"conflicting_fatalities\", \"conflicting_injuries\"]": 2,
+    "[\"conflicting_fatalities\", \"country_assumed_from_publisher\"]": 5,
+    "[\"conflicting_fatalities\"]": 13,
+    "[\"conflicting_incident_date\"]": 8,
+    "[\"conflicting_injuries\", \"country_assumed_from_publisher\"]": 15,
+    "[\"conflicting_injuries\"]": 43,
+    "[\"conflicting_ward\", \"conflicting_incident_date\", \"country_assumed_from_publisher\"]": 1,
+    "[\"conflicting_ward\", \"conflicting_injuries\"]": 1,
+    "[\"conflicting_ward\"]": 15,
+    "[\"country_assumed_from_publisher\"]": 421,
+    "[]": 972
+  },
+  "inputs": {
+    "data/gold/bilingual/20261201_101702_b5297a0d/canonical.duckdb": "91b046cd6df6acf2e3e5d3c4debd9f687063e91eb1a1f682d3b1bcb26b88a79b",
+    "data/silver/bilingual/20261201_101702_b5297a0d/catalog.parquet": "89d168141c2b48075942f9c0d8f170d1373cd5f6152f3bdf1e3c78e18e78db88",
+    "data/silver/bilingual/20261201_101702_b5297a0d/extracted.parquet": "c06ab5bb24bcce3b21b73732912a30be3210732ffba617d218a327ea9b68399a"
+  },
+  "limits": [
+    "canonical only",
+    "provisional metadata only",
+    "independent Bronze census",
+    "publication commit unknown unless in manifest",
+    "no verified scene coordinates"
+  ],
+  "merged": null,
+  "models": {
+    "followup_radius_hours": 168,
+    "match_version": "hybrid-evidence-v5-independent-identity-evidence",
+    "min_coverage": 0.7,
+    "min_evidence_text_score": 0.25,
+    "min_margin": 0.1,
+    "min_text_score": 0.6,
+    "radius_hours": 48,
+    "review_threshold": 0.6,
+    "semantic_cache_dir": null,
+    "semantic_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "threshold": 0.75,
+    "weights": {
+      "identity": 0.25,
+      "location": 0.2,
+      "text": 0.35,
+      "time": 0.1,
+      "vehicles": 0.1
+    }
+  },
+  "pointer": "data_artifacts/dashboard_snapshots/bilingual_20261201_101702_b5297a0d/manifest.json",
+  "provisional_declared_sha256": "9c8529f5a15e0406228879baeeb553013a16a93070133db0a74ebf93e847c3e3",
+  "publication": "2026-12-01T10:17:29.756800+00:00",
+  "reference_base_commit": "90518a473f10c36624a019ae87c5b8843f2973dc",
+  "rows": {
+    "articles": 3228,
+    "catalog": 238106,
+    "events": 1496,
+    "extracted": 3321,
+    "links": 1533,
+    "reviews": 1695
+  },
+  "run_id": "7d6cd208-ce86-4d42-86bd-739a99b053bf",
+  "schemas": {
+    "articles": {
+      "article_key": "String",
+      "city": "String",
+      "country": "String",
+      "country_method": "String",
+      "description": "String",
+      "district": "String",
+      "extraction_payload": "String",
+      "fatalities": "Int64",
+      "flags": "String",
+      "incident_date": "String",
+      "ingested_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "injuries": "Int64",
+      "input_fingerprint": "String",
+      "language": "String",
+      "province": "String",
+      "published_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "publisher_country": "String",
+      "region": "String",
+      "road": "String",
+      "source": "String",
+      "title": "String",
+      "url": "String",
+      "vehicles": "String",
+      "ward": "String"
+    },
+    "catalog": {
+      "accident_label": "String",
+      "article_key": "String",
+      "collected_at": "String",
+      "duplicate_algorithm": "String",
+      "duplicate_status": "String",
+      "filter_version": "String",
+      "is_duplicate": "Boolean",
+      "language": "String",
+      "pub_date": "Datetime(time_unit='us', time_zone='UTC')",
+      "published_at": "String",
+      "source": "String"
+    },
+    "events": {
+      "aggregation_evidence": "String",
+      "aggregation_version": "String",
+      "anchor_article_key": "String",
+      "anchor_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "article_count": "Int64",
+      "city": "String",
+      "country": "String",
+      "country_method": "String",
+      "created_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "district": "String",
+      "event_id": "String",
+      "first_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "incident_date": "String",
+      "languages": "String",
+      "last_published_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "location_full": "String",
+      "province": "String",
+      "region": "String",
+      "review_reasons": "String",
+      "road": "String",
+      "time_occurred": "Datetime(time_unit='us', time_zone='UTC')",
+      "total_fatalities": "Int64",
+      "total_injuries": "Int64",
+      "updated_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "vehicles_involved": "String",
+      "ward": "String"
+    },
+    "extracted": {
+      "article_key": "String",
+      "city": "String",
+      "country": "String",
+      "country_method": "String",
+      "district": "String",
+      "evidence_json": "String",
+      "extraction_version": "String",
+      "fatalities": "Int64",
+      "incident_date": "String",
+      "incident_time_text": "String",
+      "injuries": "Int64",
+      "language": "String",
+      "location_text": "String",
+      "province": "String",
+      "published_at": "String",
+      "region": "String",
+      "review_reasons": "List(String)",
+      "road": "String",
+      "source": "String",
+      "vehicles": "List(String)",
+      "ward": "String"
+    },
+    "links": {
+      "article_key": "String",
+      "assigned_at": "Datetime(time_unit='us', time_zone='UTC')",
+      "config_fingerprint": "String",
+      "decision": "String",
+      "event_id": "String",
+      "match_score": "Float64",
+      "match_version": "String",
+      "model_fingerprint": "String",
+      "score_details": "String"
+    },
+    "reviews": {
+      "article_key": "String",
+      "reasons": "String",
+      "status": "String"
+    }
+  },
+  "silver": {
+    "duplicate_status": [
+      {
+        "duplicate_status": "candidate",
+        "len": 203
+      },
+      {
+        "duplicate_status": "duplicate",
+        "len": 1687
+      },
+      {
+        "duplicate_status": "unique",
+        "len": 236216
+      }
+    ],
+    "duplicates": 1687,
+    "extraction_review": 3226,
+    "extractor_versions": [
+      "english-evidence-v5-publisher-country-provenance",
+      "english-evidence-v5.1-casualty-year-guard",
+      "rules-v3.7-country-provenance",
+      "rules-v3.7-country-provenance+vnexpress-dateline"
+    ],
+    "first_publication": "1997-08-31 18:30:00+00:00",
+    "labels": {
+      "accident": 3228,
+      "not_accident": 77957,
+      "uncertain": 155234
+    },
+    "languages": [
+      "en",
+      "vi"
+    ],
+    "last_publication": "2026-12-01 11:45:00+00:00",
+    "records": 238106,
+    "retained": 236419,
+    "run": "20261201_101702_b5297a0d",
+    "sources": 260
+  },
+  "silver_after_snapshot": 5,
+  "silver_gold_differences": {
+    "country": 0,
+    "fatalities": 0,
+    "injuries": 0,
+    "language": 0,
+    "source": 0
+  },
+  "silver_review_flags": {
+    "ambiguous_bike_type": 97,
+    "ambiguous_country": 1,
+    "ambiguous_province": 12,
+    "ambiguous_region": 4,
+    "approximate_fatalities": 37,
+    "approximate_injuries": 29,
+    "conflicting_district": 1,
+    "conflicting_fatalities": 48,
+    "conflicting_incident_date": 20,
+    "conflicting_incident_time": 47,
+    "conflicting_injuries": 25,
+    "conflicting_province": 26,
+    "conflicting_ward": 40,
+    "country_assumed_from_publisher": 1739,
+    "gazetteer_ambiguous_country": 10,
+    "gazetteer_conflicting_location": 16,
+    "incident_date_after_publication": 1,
+    "incident_date_year_inferred": 331,
+    "injury_status_updated": 33,
+    "missing_body": 1108,
+    "missing_country": 46,
+    "missing_district": 720,
+    "missing_fatalities": 2362,
+    "missing_incident_date": 2969,
+    "missing_incident_details": 323,
+    "missing_injuries": 2688,
+    "missing_location": 433,
+    "missing_province": 329,
+    "missing_vehicles": 834,
+    "multiple_events_in_article": 94,
+    "negated_incident_mention": 12,
+    "publisher_country_conflicts_with_text": 3,
+    "publisher_country_needs_geo_review": 1,
+    "reporting_date_not_used_as_incident_date": 152,
+    "unquantified_fatalities": 2,
+    "unquantified_injuries": 27
+  },
+  "snapshot_id": "20261201_101702_b5297a0d",
+  "source_commit": null,
+  "sql_check": [
+    1496,
+    767,
+    850,
+    1533
+  ]
+}

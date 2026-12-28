@@ -1,0 +1,65 @@
+[
+  {
+    "count": 180363,
+    "language": "en",
+    "level": "silver",
+    "population": 236419,
+    "share": 0.7628955371607189
+  },
+  {
+    "count": 0,
+    "language": "unknown",
+    "level": "silver",
+    "population": 236419,
+    "share": 0.0
+  },
+  {
+    "count": 56056,
+    "language": "vi",
+    "level": "silver",
+    "population": 236419,
+    "share": 0.2371044628392811
+  },
+  {
+    "count": 2501,
+    "language": "en",
+    "level": "gold_article",
+    "population": 3228,
+    "share": 0.7747831474597274
+  },
+  {
+    "count": 0,
+    "language": "unknown",
+    "level": "gold_article",
+    "population": 3228,
+    "share": 0.0
+  },
+  {
+    "count": 727,
+    "language": "vi",
+    "level": "gold_article",
+    "population": 3228,
+    "share": 0.22521685254027263
+  },
+  {
+    "count": 1188,
+    "language": "en",
+    "level": "event",
+    "population": 1496,
+    "share": 0.7941176470588235
+  },
+  {
+    "count": 0,
+    "language": "unknown",
+    "level": "event",
+    "population": 1496,
+    "share": 0.0
+  },
+  {
+    "count": 308,
+    "language": "vi",
+    "level": "event",
+    "population": 1496,
+    "share": 0.20588235294117646
+  }
+]

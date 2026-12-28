@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "event_id, country, country_method, province, region, city, district, ward",
+  "improve": "Bổ sung địa giới có phiên bản cho các nước còn thiếu.",
+  "insight": "Có 0 vụ ngoài bản đồ quốc gia. Cấp tỉnh/bang chỉ ghép 658/1496 vụ, thiếu 838 vụ nên màu trống chưa chứng minh an toàn.",
+  "limits": "Natural Earth và geoBoundaries trong src/config/map_boundaries/manifest.json chỉ có ADM1 cho 10 nước. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước.",
+  "missing": 0,
+  "name": "Bản đồ hành chính",
+  "operations": "Join country and unambiguous ADM1 aliases to bundled polygons, count per shape and unmapped",
+  "question": "Bao nhiêu vụ gắn được vào biên giới nước và tỉnh/bang?",
+  "result": "../expected_queries/AQ3.C4.json",
+  "rules": "Coverage chính tính theo quốc gia. Mỗi cấp có mẫu số riêng, tỉnh Việt Nam quy đổi 34 đơn vị trên bản đồ.",
+  "score": {
+    "correctness": [
+      1,
+      "Natural Earth và geoBoundaries trong src/config/map_boundaries/manifest.json chỉ có ADM1 cho 10 nước. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Có 0 vụ ngoài bản đồ quốc gia. Cấp tỉnh/bang chỉ ghép 658/1496 vụ, thiếu 838 vụ nên màu trống chưa chứng minh an toàn."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events + aggregation_evidence",
+  "status": "PARTIAL",
+  "total": 1496
+}

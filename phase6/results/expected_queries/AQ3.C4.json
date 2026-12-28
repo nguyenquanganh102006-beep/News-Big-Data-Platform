@@ -1,0 +1,786 @@
+[
+  {
+    "code": "AUS",
+    "events": 6,
+    "iso": "AUS",
+    "level": "country",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "CAN",
+    "events": 5,
+    "iso": "CAN",
+    "level": "country",
+    "mapped": 5,
+    "unmapped": 0
+  },
+  {
+    "code": "EGY",
+    "events": 1,
+    "iso": "EGY",
+    "level": "country",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "GBR",
+    "events": 19,
+    "iso": "GBR",
+    "level": "country",
+    "mapped": 19,
+    "unmapped": 0
+  },
+  {
+    "code": "IND",
+    "events": 36,
+    "iso": "IND",
+    "level": "country",
+    "mapped": 36,
+    "unmapped": 0
+  },
+  {
+    "code": "IRL",
+    "events": 1,
+    "iso": "IRL",
+    "level": "country",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "UKR",
+    "events": 1,
+    "iso": "UKR",
+    "level": "country",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "USA",
+    "events": 1118,
+    "iso": "USA",
+    "level": "country",
+    "mapped": 1118,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM",
+    "events": 308,
+    "iso": "VNM",
+    "level": "country",
+    "mapped": 308,
+    "unmapped": 0
+  },
+  {
+    "code": "ZWE",
+    "events": 1,
+    "iso": "ZWE",
+    "level": "country",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "AU-QLD",
+    "events": 1,
+    "iso": "AUS",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "CA-BC",
+    "events": 1,
+    "iso": "CAN",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "GB-ENG",
+    "events": 3,
+    "iso": "GBR",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-AP",
+    "events": 2,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-AS",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-HR",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-JH",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-MH",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-TG",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-TN",
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "IN-UP",
+    "events": 3,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": "SU-SD",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-AL",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-AR",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-AZ",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-CA",
+    "events": 26,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 26,
+    "unmapped": 0
+  },
+  {
+    "code": "US-CO",
+    "events": 19,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 19,
+    "unmapped": 0
+  },
+  {
+    "code": "US-CT",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-DE",
+    "events": 21,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 21,
+    "unmapped": 0
+  },
+  {
+    "code": "US-FL",
+    "events": 36,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 36,
+    "unmapped": 0
+  },
+  {
+    "code": "US-GA",
+    "events": 3,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": "US-IA",
+    "events": 4,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 4,
+    "unmapped": 0
+  },
+  {
+    "code": "US-ID",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-IL",
+    "events": 12,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 12,
+    "unmapped": 0
+  },
+  {
+    "code": "US-IN",
+    "events": 10,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 10,
+    "unmapped": 0
+  },
+  {
+    "code": "US-KY",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-LA",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-MA",
+    "events": 20,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 20,
+    "unmapped": 0
+  },
+  {
+    "code": "US-MD",
+    "events": 18,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 18,
+    "unmapped": 0
+  },
+  {
+    "code": "US-MI",
+    "events": 12,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 12,
+    "unmapped": 0
+  },
+  {
+    "code": "US-MN",
+    "events": 5,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 5,
+    "unmapped": 0
+  },
+  {
+    "code": "US-MO",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-NH",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-NJ",
+    "events": 55,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 55,
+    "unmapped": 0
+  },
+  {
+    "code": "US-NY",
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "US-OH",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-OK",
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "US-PA",
+    "events": 31,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 31,
+    "unmapped": 0
+  },
+  {
+    "code": "US-RI",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-SC",
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "US-TN",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-TX",
+    "events": 23,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 23,
+    "unmapped": 0
+  },
+  {
+    "code": "US-UT",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-VA",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "US-VT",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-WA",
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "US-WI",
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-angiang",
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-bacninh",
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-cantho",
+    "events": 2,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-caobang",
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-daklak",
+    "events": 18,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 18,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-danang",
+    "events": 11,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 11,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-dongnai",
+    "events": 14,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 14,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-dongthap",
+    "events": 9,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 9,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-gialai",
+    "events": 12,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 12,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-haiphong",
+    "events": 13,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 13,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-hanoi",
+    "events": 34,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 34,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-hatinh",
+    "events": 10,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 10,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-hue",
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 5,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-hungyen",
+    "events": 8,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 8,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-khanhhoa",
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 5,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-laichau",
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 1,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-lamdong",
+    "events": 23,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 23,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-langson",
+    "events": 4,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 4,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-laocai",
+    "events": 6,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-nghean",
+    "events": 18,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 18,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-ninhbinh",
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 5,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-phutho",
+    "events": 14,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 14,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-quangngai",
+    "events": 4,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 4,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-quangninh",
+    "events": 6,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 6,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-quangtri",
+    "events": 13,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 13,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-sonla",
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-tayninh",
+    "events": 8,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 8,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-thainguyen",
+    "events": 2,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 2,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-thanhhoa",
+    "events": 7,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 7,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-tphochiminh",
+    "events": 40,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 40,
+    "unmapped": 0
+  },
+  {
+    "code": "VNM-tuyenquang",
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 3,
+    "unmapped": 0
+  },
+  {
+    "code": null,
+    "events": 5,
+    "iso": "AUS",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 5
+  },
+  {
+    "code": null,
+    "events": 4,
+    "iso": "CAN",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 4
+  },
+  {
+    "code": null,
+    "events": 1,
+    "iso": "EGY",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 1
+  },
+  {
+    "code": null,
+    "events": 16,
+    "iso": "GBR",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 16
+  },
+  {
+    "code": null,
+    "events": 25,
+    "iso": "IND",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 25
+  },
+  {
+    "code": null,
+    "events": 1,
+    "iso": "IRL",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 1
+  },
+  {
+    "code": null,
+    "events": 1,
+    "iso": "UKR",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 1
+  },
+  {
+    "code": null,
+    "events": 779,
+    "iso": "USA",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 779
+  },
+  {
+    "code": null,
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 5
+  },
+  {
+    "code": null,
+    "events": 1,
+    "iso": "ZWE",
+    "level": "adm1",
+    "mapped": 0,
+    "unmapped": 1
+  }
+]

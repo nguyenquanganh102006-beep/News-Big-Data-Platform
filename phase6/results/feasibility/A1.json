@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "event_id",
+  "improve": "Kiểm tra khóa sau mỗi lần ghép lại.",
+  "insight": "1496 vụ riêng biệt là mẫu số tính độ phủ, mỗi vụ có trọng số bằng nhau dù nhiều bài.",
+  "limits": "Chỉ gồm vụ đã ghép trong kho này.",
+  "missing": 0,
+  "name": "Số vụ",
+  "operations": "COUNT DISTINCT event_id",
+  "question": "Có bao nhiêu vụ riêng biệt?",
+  "result": "../expected_queries/AQ1.A1.json",
+  "rules": "Khóa không null và duy nhất trên canonical.",
+  "score": {
+    "correctness": [
+      2,
+      "Khóa không null và duy nhất trên canonical."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "1496 vụ riêng biệt là mẫu số tính độ phủ, mỗi vụ có trọng số bằng nhau dù nhiều bài."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "READY",
+  "total": 1496
+}

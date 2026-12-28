@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 146" font-family="Arial" font-size="14">
+<rect width="100%" height="100%" fill="#f6f9fc"/>
+<text x="20" y="28" font-size="18" fill="#12334b">Phân bố thương vong · số vụ</text>
+<text x="20" y="60">Có thương vong</text><rect x="252" y="47" width="416.8" height="15" rx="3" fill="#087f83"/><text x="742" y="60">695</text>
+<text x="20" y="87">Xác nhận cả hai bằng 0</text><rect x="252" y="74" width="8.4" height="15" rx="3" fill="#087f83"/><text x="742" y="87">14</text>
+<text x="20" y="114">Chưa đủ thông tin</text><rect x="252" y="101" width="472.0" height="15" rx="3" fill="#087f83"/><text x="742" y="114">787</text>
+</svg>

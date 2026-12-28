@@ -1,0 +1,40 @@
+{
+  "coverage": 0.3549465240641711,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 531,
+  "fields": "event_id, total_fatalities",
+  "improve": "Đối chiếu cực trị với bản tin gốc.",
+  "insight": "767 người trên 531/1496 vụ biết số tử vong, gồm 15 vụ ghi 0. Có 113 vụ trên ngưỡng IQR cần đối chiếu bằng chứng.",
+  "limits": "Tổng đã biết có thể thiếu do tin chưa cập nhật.",
+  "missing": 965,
+  "name": "Tổng số người tử vong",
+  "operations": "SUM(total_fatalities), COUNT(total_fatalities), COUNT IF zero, Q3 + 1.5 IQR",
+  "question": "Ghi nhận bao nhiêu người tử vong?",
+  "result": "../expected_queries/AQ1.A2.json",
+  "rules": "Chỉ cộng số nguyên không âm. Không có số hợp lệ thì tổng null. Giữ ngoại lệ để rà soát.",
+  "score": {
+    "correctness": [
+      1,
+      "Tổng đã biết có thể thiếu do tin chưa cập nhật."
+    ],
+    "coverage": [
+      1,
+      "531/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "767 người trên 531/1496 vụ biết số tử vong, gồm 15 vụ ghi 0. Có 113 vụ trên ngưỡng IQR cần đối chiếu bằng chứng."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

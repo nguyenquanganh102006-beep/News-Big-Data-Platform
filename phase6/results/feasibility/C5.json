@@ -1,0 +1,40 @@
+{
+  "coverage": 0.32419786096256686,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 485,
+  "fields": "event_id, country, city, region, province",
+  "improve": "Thêm mã thành phố đã xác thực và từ điển thị trấn nhỏ.",
+  "insight": "485 vụ gắn được vào 259 tâm thành phố. 1011 vụ ngoài bản đồ khiến thị trấn nhỏ dễ bị thiếu.",
+  "limits": "Tâm tổng hợp không chỉ hiện trường. Tên duy nhất trong từ điển có thể trùng ngoài từ điển. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước.",
+  "missing": 1011,
+  "name": "Bản đồ thành phố",
+  "operations": "Join city aliases within country and supplied ADM1, keep unique matches, group by GeoNames ID",
+  "question": "Bao nhiêu vụ ghép được tâm thành phố?",
+  "result": "../expected_queries/AQ3.C5.json",
+  "rules": "GeoNames cities15000 ngoại tuyến, chỉ xét tên thành phố có sẵn. Diện tích điểm tỷ lệ số vụ.",
+  "score": {
+    "correctness": [
+      1,
+      "Tâm tổng hợp không chỉ hiện trường. Tên duy nhất trong từ điển có thể trùng ngoài từ điển. Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước."
+    ],
+    "coverage": [
+      1,
+      "485/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "485 vụ gắn được vào 259 tâm thành phố. 1011 vụ ngoài bản đồ khiến thị trấn nhỏ dễ bị thiếu."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events + aggregation_evidence",
+  "status": "PARTIAL",
+  "total": 1496
+}

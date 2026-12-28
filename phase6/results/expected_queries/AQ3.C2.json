@@ -1,0 +1,6422 @@
+[
+  {
+    "adm1_code": "AU-QLD",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "adm1",
+    "region": "Queensland",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "airds",
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "berry springs",
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brisbane",
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fulham",
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "warrawong",
+    "district": null,
+    "events": 1,
+    "iso": "AUS",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": "CA-BC",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "CAN",
+    "level": "adm1",
+    "region": "British Columbia",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "austin",
+    "district": null,
+    "events": 1,
+    "iso": "CAN",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brantford",
+    "district": null,
+    "events": 1,
+    "iso": "CAN",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north york",
+    "district": null,
+    "events": 1,
+    "iso": "CAN",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west kelowna",
+    "district": null,
+    "events": 1,
+    "iso": "CAN",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "EGY",
+    "level": "adm1",
+    "region": "giza",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "giza",
+    "district": null,
+    "events": 1,
+    "iso": "EGY",
+    "level": "city",
+    "region": "giza",
+    "ward": null
+  },
+  {
+    "adm1_code": "GB-ENG",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "GBR",
+    "level": "adm1",
+    "region": "England",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "adm1",
+    "region": "staffordshire",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "belfast",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "birmingham",
+    "district": null,
+    "events": 2,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "broad street",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cannock",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "clydebank",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "crawley",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dundee",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "forfar",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kirkcaldy",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "larbert",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "moira",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "morpeth",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "st. james",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "wolverhampton",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": "GB-ENG",
+    "city": "maryport",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": "England",
+    "ward": null
+  },
+  {
+    "adm1_code": "GB-ENG",
+    "city": "stoke-on-trent",
+    "district": null,
+    "events": 1,
+    "iso": "GBR",
+    "level": "city",
+    "region": "England",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-AP",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Andhra Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-AS",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Assam",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-HR",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Haryana",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-JH",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Jharkhand",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-MH",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Maharashtra",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-TN",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Tamil Nadu",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-TG",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Telangana",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-UP",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "Uttar Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "adm1",
+    "region": "jammu and kashmir",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "ahmedabad",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bareilly",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bhopal",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chennai",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chotila",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "delhi",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "faridabad",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "guna",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hisar",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "jadcherla",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "jaipur",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "karur",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kochi",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mandi",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mandya",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mauli jagran",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "moradabad",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "nagpur",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "nuh",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "raipur",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "ramgarh",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "uri",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "visakhapatnam",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "warangal",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-AP",
+    "city": "pakala",
+    "district": null,
+    "events": 1,
+    "iso": "IND",
+    "level": "city",
+    "region": "Andhra Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-AP",
+    "city": "pakala",
+    "district": "chittoor",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Andhra Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-JH",
+    "city": null,
+    "district": "ramgarh",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Jharkhand",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-MH",
+    "city": null,
+    "district": "nagpur",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Maharashtra",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-TN",
+    "city": null,
+    "district": "tiruchirappalli",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Tamil Nadu",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-UP",
+    "city": null,
+    "district": "bahraich",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Uttar Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": "IN-UP",
+    "city": null,
+    "district": "mirzapur",
+    "events": 1,
+    "iso": "IND",
+    "level": "district",
+    "region": "Uttar Pradesh",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "callan",
+    "district": null,
+    "events": 1,
+    "iso": "IRL",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "UKR",
+    "level": "adm1",
+    "region": "luhansk",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "luhansk",
+    "district": null,
+    "events": 1,
+    "iso": "UKR",
+    "level": "city",
+    "region": "luhansk",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-AL",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Alabama",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-AZ",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Arizona",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-AR",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Arkansas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": null,
+    "events": 26,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": null,
+    "district": null,
+    "events": 19,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CT",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Connecticut",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-DE",
+    "city": null,
+    "district": null,
+    "events": 21,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Delaware",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": null,
+    "district": null,
+    "events": 36,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-GA",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Georgia",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-ID",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Idaho",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IL",
+    "city": null,
+    "district": null,
+    "events": 12,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Illinois",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IN",
+    "city": null,
+    "district": null,
+    "events": 10,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Indiana",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IA",
+    "city": null,
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Iowa",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-KY",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Kentucky",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-LA",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Louisiana",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": null,
+    "district": null,
+    "events": 18,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MA",
+    "city": null,
+    "district": null,
+    "events": 20,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Massachusetts",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MI",
+    "city": null,
+    "district": null,
+    "events": 12,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Michigan",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MN",
+    "city": null,
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Minnesota",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MO",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Missouri",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NH",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "New Hampshire",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": null,
+    "events": 55,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NY",
+    "city": null,
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "New York",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-OH",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Ohio",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-OK",
+    "city": null,
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Oklahoma",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": null,
+    "events": 31,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-RI",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Rhode Island",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-SC",
+    "city": null,
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "South Carolina",
+    "ward": null
+  },
+  {
+    "adm1_code": "SU-SD",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "South Dakota",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TN",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Tennessee",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": null,
+    "events": 23,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-UT",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Utah",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-VT",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Vermont",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-VA",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Virginia",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-WA",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Washington",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-WI",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "adm1",
+    "region": "Wisconsin",
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "absecon",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "ala moana",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "alhambra",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "allentown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "alvin",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "amarillo",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "anaheim",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "anahuac",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "apple valley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "arlington",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "arlington heights",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "atascocita",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "atlantic city",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "auburn",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "auburn gresham",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "aurora",
+    "district": null,
+    "events": 7,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "azusa",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "balboa",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "baldwin",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "baltimore",
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "barrington",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "baytown",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bedford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "beloit",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bennett",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bensalem",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "beverly",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "blaine",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bloomington",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "boston",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "boulder",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "boyle heights",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brenham",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brewerytown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bridgeview",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brockton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brooklyn",
+    "district": null,
+    "events": 10,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brooklyn park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brooksville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "brookville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "bunker hill",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "burbank",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "camarillo",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "camden",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "canoga park",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "canton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cardwell",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "carmichael",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "carteret",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "castaic",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "centennial",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "center city",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "central park",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cerritos",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chatsworth",
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chelsea",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cheltenham",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cheshire",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chester",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chesterton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chicago",
+    "district": null,
+    "events": 15,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chinatown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "chino",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "claremont",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "clinton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "clinton township",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "collins",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "colorado",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "colton",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "commerce",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "commerce city",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "compton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "conroe",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "conway",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "covina",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cross",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "crown heights",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "crystal lake",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "culver city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "cypress",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dallas",
+    "district": null,
+    "events": 10,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dania beach",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "davis",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dayton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dearborn heights",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dedham",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "deerfield beach",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "delaware",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "denver",
+    "district": null,
+    "events": 22,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "detroit",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "doral",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dublin",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "dunnigan",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east brunswick",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east flatbush",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east garfield park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east germantown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east rutherford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "east side",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "eastwick",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "effort",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "el monte",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "eldridge",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "elk grove",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "elysian park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "encino",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "englewood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "exposition park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fairbanks",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fairfield",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fairplay",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "farmington",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "farmington hills",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fishtown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "flatlands",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "floral park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "florida",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fontana",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fort collins",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fort lauderdale",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fort worth",
+    "district": null,
+    "events": 8,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "frankford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "frankfort",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "franklin",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fuller park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fullerton",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "fulshear",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "galt",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "galveston",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "garden grove",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "gardena",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "garland",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "gary",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "germantown",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "glencoe",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "glendale",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "glendora",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "glenview",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "gold coast",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "grand junction",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "grayslake",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "greenwich village",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "griffith park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "harbor gateway",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "harlem",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hatboro",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hawthorne",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hegewisch",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hemet",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "highland park",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "highland village",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hillsborough",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "holbrook",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hollywood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hollywood hills",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "holmesburg",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "homestead",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "homewood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "houston",
+    "district": null,
+    "events": 27,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "huber heights",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "humble",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hunting park",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "huntington station",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "huntley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "hyde park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "independence",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "inglewood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "irvine",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "irwindale",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "jamaica plain",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "jersey city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "jersey shore",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "joliet",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kailua",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "katy",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kensington",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kent",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "kirby",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "koreatown",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "la canada flintridge",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "la puente",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lake forest",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lake view terrace",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lakeland",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lakeville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lakewood",
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "las vegas",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lathrup village",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lauderdale lakes",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lauderhill",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "le roy",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "league city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "leimert park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "leonardtown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "libertyville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lincoln heights",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lincoln park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "linden",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lindenwold",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "littleton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lockwood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lodi",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "logan",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lone tree",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "long beach",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "longmont",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "loomis",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "los angeles",
+    "district": null,
+    "events": 14,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "loveland",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "lower manhattan",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "major",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "malden",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "malibu",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "manchester",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "manhattan",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "manhattan beach",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "manteca",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "marathon",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "marlboro",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mays landing",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "medford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "menifee",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mercury",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mesquite",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "miami",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "miami beach",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "miami gardens",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "miami lakes",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mid-city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "midtown",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "midtown manhattan",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "minneapolis",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "mission hills",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "modesto",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "montbello",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "montclair",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "monticello",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "moreno valley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "morrison",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "murfreesboro",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "nanuet",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "naperville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "near north side",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "new bedford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "new hartford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "new lenox",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "new york city",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "newark",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "newton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north center",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north chicago",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north hills",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north hollywood",
+    "district": null,
+    "events": 5,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north loop",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north miami",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north philadelphia",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north port",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north reading",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "north side",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "northbridge",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "northern liberties",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "northlake",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "norton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "norwalk",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "norwood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "oak park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "oakland",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "oceanside",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "odessa",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "old city",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "olney",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "ontario",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "opa-locka",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "orange",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "orangeburg",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "overtown",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "oxford circle",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "oxnard",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pacoima",
+    "district": null,
+    "events": 8,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "palm springs",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "panorama city",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "paramount",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "patterson",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pearland",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "perris",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "philadelphia",
+    "district": null,
+    "events": 46,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "phoenix",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pico rivera",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pico-union",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pikesville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pilsen",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pittsburgh",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "placentia",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "plano",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "plantation",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "playa del rey",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pomona",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pompano beach",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pontiac",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "prospect park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "pueblo",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "queens",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rancho cordova",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rancho cucamonga",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rapid city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "raynham",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "reading",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "reseda",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rialto",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "ridley park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "river forest",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "riverbank",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "riverside",
+    "district": null,
+    "events": 9,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rosedale",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rosemead",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "rosenberg",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "roxborough",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "royal oak",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "royse city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sacramento",
+    "district": null,
+    "events": 7,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "san antonio",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "san bernardino",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "san clemente",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "san francisco",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "santa ana",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "santa clarita",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "santa rosa",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sherman oaks",
+    "district": null,
+    "events": 7,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "silver spring",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "simi valley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south baltimore",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south chicago",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south gate",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south jordan",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south los angeles",
+    "district": null,
+    "events": 11,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "south philadelphia",
+    "district": null,
+    "events": 6,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "spring",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "spring branch",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "spring hill",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "st. petersburg",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "stanton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "stillwater",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "stockton",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "strawberry mansion",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "studio city",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sugar grove",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sugar land",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "summerdale",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "summerville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sun valley",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sunland",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sunrise",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sunset park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "sylmar",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "tampa",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "tarzana",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "taunton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "thornton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "tinley park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "tioga",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "torresdale",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "towson",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "tracy",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "trooper",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "turtle creek",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "university park",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "valley view",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "valley village",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "van nuys",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "victorville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "waller",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "waterford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "watts",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "wauconda",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "waverly",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west covina",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west end",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west englewood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west hollywood",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west islip",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west mifflin",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west palm beach",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west sacramento",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "west side",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "westlake",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "westlake village",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "westwood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "whitehall",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "whitehall township",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "whittier",
+    "district": null,
+    "events": 4,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "wilmington",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "winnetka",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "winter haven",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "woodland",
+    "district": null,
+    "events": 3,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "woodland hills",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "wrightwood",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "wynnefield",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": null,
+    "city": "yonkers",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": null,
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": "apple valley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": "commerce",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": "compton",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": "la puente",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": "georgetown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CT",
+    "city": "hartford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Connecticut",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-DE",
+    "city": "wilmington",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Delaware",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": "doral",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": "oldsmar",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": "palm beach gardens",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-GA",
+    "city": "atlanta",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Georgia",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-GA",
+    "city": "hapeville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Georgia",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IL",
+    "city": "plainfield",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Illinois",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": "towson",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MA",
+    "city": "canton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Massachusetts",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MA",
+    "city": "saugus",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Massachusetts",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MA",
+    "city": "southborough",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Massachusetts",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MI",
+    "city": "brighton",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Michigan",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MI",
+    "city": "pontiac",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Michigan",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MN",
+    "city": "st. paul",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": "Minnesota",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": "gibbstown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": "pleasantville",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-OK",
+    "city": "davis",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Oklahoma",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-OK",
+    "city": "norman",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Oklahoma",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-OK",
+    "city": "oklahoma city",
+    "district": null,
+    "events": 2,
+    "iso": "USA",
+    "level": "city",
+    "region": "Oklahoma",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": "doylestown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": "levittown",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": "philadelphia",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": "royersford",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": "warminster",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": "atascocita",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": "conroe",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": "hockley",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": "missouri city",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-WA",
+    "city": "charleroi",
+    "district": null,
+    "events": 1,
+    "iso": "USA",
+    "level": "city",
+    "region": "Washington",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "alameda",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "humboldt",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "orange",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "placer",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "riverside",
+    "events": 3,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "san bernardino",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "solano",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "sutter",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "tulare",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "ventura",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CA",
+    "city": null,
+    "district": "yolo",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "California",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": null,
+    "district": "arapahoe",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": null,
+    "district": "clear creek",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": null,
+    "district": "pueblo",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-CO",
+    "city": null,
+    "district": "weld",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Colorado",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-DE",
+    "city": null,
+    "district": "new castle",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "Delaware",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": null,
+    "district": "broward",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": null,
+    "district": "manatee",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": null,
+    "district": "pasco",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-FL",
+    "city": null,
+    "district": "pinellas",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Florida",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IN",
+    "city": null,
+    "district": "lake",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Indiana",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IN",
+    "city": null,
+    "district": "laporte",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Indiana",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IA",
+    "city": null,
+    "district": "black hawk",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Iowa",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-IA",
+    "city": null,
+    "district": "polk",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Iowa",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": null,
+    "district": "anne arundel",
+    "events": 4,
+    "iso": "USA",
+    "level": "district",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": null,
+    "district": "baltimore",
+    "events": 6,
+    "iso": "USA",
+    "level": "district",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": null,
+    "district": "prince george’s",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MD",
+    "city": null,
+    "district": "queen anne's",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "Maryland",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MI",
+    "city": null,
+    "district": "oakland",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Michigan",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-MO",
+    "city": null,
+    "district": "callaway",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Missouri",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "bergen",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "burlington",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "cape may",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "gloucester",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "mercer",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NJ",
+    "city": null,
+    "district": "salem",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New Jersey",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NY",
+    "city": null,
+    "district": "rockland",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "New York",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-NY",
+    "city": null,
+    "district": "ulster",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "New York",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "allegheny",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "berks",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "bucks",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "clearfield",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "delaware",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "lebanon",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "lehigh",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "northampton",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-PA",
+    "city": null,
+    "district": "schuylkill",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Pennsylvania",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-SC",
+    "city": null,
+    "district": "georgetown",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "South Carolina",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-SC",
+    "city": null,
+    "district": "horry",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "South Carolina",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-SC",
+    "city": null,
+    "district": "marion",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "South Carolina",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TN",
+    "city": null,
+    "district": "williamson",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Tennessee",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "austin",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "bexar",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "denton",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "fort bend",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "galveston",
+    "events": 2,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "kaufman",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-TX",
+    "city": null,
+    "district": "northeast bexar",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Texas",
+    "ward": null
+  },
+  {
+    "adm1_code": "US-WA",
+    "city": null,
+    "district": "pacific",
+    "events": 1,
+    "iso": "USA",
+    "level": "district",
+    "region": "Washington",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-angiang",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "An Giang",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-bacninh",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Bắc Ninh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-caobang",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Cao Bằng",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-cantho",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Cần Thơ",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-gialai",
+    "city": null,
+    "district": null,
+    "events": 12,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Gia Lai",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-hue",
+    "city": null,
+    "district": null,
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Huế",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-hanoi",
+    "city": null,
+    "district": null,
+    "events": 34,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Hà Nội",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-hatinh",
+    "city": null,
+    "district": null,
+    "events": 10,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Hà Tĩnh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-hungyen",
+    "city": null,
+    "district": null,
+    "events": 8,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Hưng Yên",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-haiphong",
+    "city": null,
+    "district": null,
+    "events": 13,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Hải Phòng",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-khanhhoa",
+    "city": null,
+    "district": null,
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Khánh Hòa",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-laichau",
+    "city": null,
+    "district": null,
+    "events": 1,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Lai Châu",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-laocai",
+    "city": null,
+    "district": null,
+    "events": 6,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Lào Cai",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-lamdong",
+    "city": null,
+    "district": null,
+    "events": 23,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Lâm Đồng",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-langson",
+    "city": null,
+    "district": null,
+    "events": 4,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Lạng Sơn",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-nghean",
+    "city": null,
+    "district": null,
+    "events": 18,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Nghệ An",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-ninhbinh",
+    "city": null,
+    "district": null,
+    "events": 5,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Ninh Bình",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-phutho",
+    "city": null,
+    "district": null,
+    "events": 14,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Phú Thọ",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-quangngai",
+    "city": null,
+    "district": null,
+    "events": 4,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Quảng Ngãi",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-quangninh",
+    "city": null,
+    "district": null,
+    "events": 6,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Quảng Ninh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-quangtri",
+    "city": null,
+    "district": null,
+    "events": 13,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Quảng Trị",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-sonla",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Sơn La",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-tphochiminh",
+    "city": null,
+    "district": null,
+    "events": 40,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "TP Hồ Chí Minh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-thanhhoa",
+    "city": null,
+    "district": null,
+    "events": 7,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Thanh Hóa",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-thainguyen",
+    "city": null,
+    "district": null,
+    "events": 2,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Thái Nguyên",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-tuyenquang",
+    "city": null,
+    "district": null,
+    "events": 3,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Tuyên Quang",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-tayninh",
+    "city": null,
+    "district": null,
+    "events": 8,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Tây Ninh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-danang",
+    "city": null,
+    "district": null,
+    "events": 11,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Đà Nẵng",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-daklak",
+    "city": null,
+    "district": null,
+    "events": 18,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Đắk Lắk",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-dongnai",
+    "city": null,
+    "district": null,
+    "events": 14,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Đồng Nai",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-dongthap",
+    "city": null,
+    "district": null,
+    "events": 9,
+    "iso": "VNM",
+    "level": "adm1",
+    "region": "Đồng Tháp",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-lamdong",
+    "city": null,
+    "district": "ham thuan nam",
+    "events": 1,
+    "iso": "VNM",
+    "level": "district",
+    "region": "Lâm Đồng",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-nghean",
+    "city": null,
+    "district": "yen thanh",
+    "events": 1,
+    "iso": "VNM",
+    "level": "district",
+    "region": "Nghệ An",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-quangtri",
+    "city": null,
+    "district": "bo trach",
+    "events": 1,
+    "iso": "VNM",
+    "level": "district",
+    "region": "Quảng Trị",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-tphochiminh",
+    "city": null,
+    "district": "binh tan",
+    "events": 1,
+    "iso": "VNM",
+    "level": "district",
+    "region": "TP Hồ Chí Minh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-tphochiminh",
+    "city": null,
+    "district": "go vap",
+    "events": 1,
+    "iso": "VNM",
+    "level": "district",
+    "region": "TP Hồ Chí Minh",
+    "ward": null
+  },
+  {
+    "adm1_code": "VNM-lamdong",
+    "city": null,
+    "district": "ham thuan nam",
+    "events": 1,
+    "iso": "VNM",
+    "level": "ward",
+    "region": "Lâm Đồng",
+    "ward": "tan lap"
+  },
+  {
+    "adm1_code": "VNM-quangtri",
+    "city": null,
+    "district": "bo trach",
+    "events": 1,
+    "iso": "VNM",
+    "level": "ward",
+    "region": "Quảng Trị",
+    "ward": "thuong trach"
+  },
+  {
+    "adm1_code": "VNM-tphochiminh",
+    "city": null,
+    "district": "binh tan",
+    "events": 1,
+    "iso": "VNM",
+    "level": "ward",
+    "region": "TP Hồ Chí Minh",
+    "ward": "binh tan"
+  },
+  {
+    "adm1_code": null,
+    "city": "mutare",
+    "district": null,
+    "events": 1,
+    "iso": "ZWE",
+    "level": "city",
+    "region": null,
+    "ward": null
+  }
+]

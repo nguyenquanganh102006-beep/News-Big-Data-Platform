@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "phase_0_1_20261227_112455_UTC+7",
+  "eligible": 1472345,
+  "fields": "domain, normalized URL, captured timestamp, publication timestamp, kind",
+  "improve": "Bổ sung run_id và trạng thái từng feed kể cả khi không có bài.",
+  "insight": "312 miền, 367 khoảng 5 phút có tải. Đỉnh 98807 dòng so với trung vị 3267.0 do thu theo đợt gồm cả lịch sử.",
+  "limits": "Không suy ra lịch chạy liên tục hay số bài xuất bản từ số dòng thu. Chỉ có mã lượt cho một phần RSS.",
+  "missing": 0,
+  "name": "Tải thu thập",
+  "operations": "Roll up capture counts by hour/day/week/month, report distinct URLs by domain and first seen day, valid lag by type",
+  "question": "Các đợt thu dồn tải đến mức nào?",
+  "result": "../expected_queries/AQ7.I2.json",
+  "rules": "Giờ Việt Nam, tuần từ thứ Hai. Đếm lần thu theo kỳ hoạt động, URL duy nhất theo miền, trễ đăng đến thu hợp lệ theo giờ.",
+  "score": {
+    "correctness": [
+      1,
+      "Không suy ra lịch chạy liên tục hay số bài xuất bản từ số dòng thu. Chỉ có mã lượt cho một phần RSS."
+    ],
+    "coverage": [
+      2,
+      "1472345/1472345"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "312 miền, 367 khoảng 5 phút có tải. Đỉnh 98807 dòng so với trung vị 3267.0 do thu theo đợt gồm cả lịch sử."
+    ]
+  },
+  "source": "Kiểm kê Bronze Phase 0.1 ngày 27/12/2026",
+  "status": "PARTIAL",
+  "total": 1472345
+}

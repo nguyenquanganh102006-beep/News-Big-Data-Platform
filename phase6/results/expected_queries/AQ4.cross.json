@@ -1,0 +1,614 @@
+[
+  {
+    "country": "India",
+    "events": 1,
+    "month": "2022-05",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2025-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2025-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 8,
+    "month": "2025-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2025-12",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2025-12",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 7,
+    "month": "2025-12",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2025-12",
+    "severity": "Xác nhận cả hai bằng 0"
+  },
+  {
+    "country": "United States",
+    "events": 1,
+    "month": "2026-01",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 12,
+    "month": "2026-01",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 11,
+    "month": "2026-01",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-01",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 9,
+    "month": "2026-01",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 5,
+    "month": "2026-01",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2026-01",
+    "severity": "Xác nhận cả hai bằng 0"
+  },
+  {
+    "country": "United States",
+    "events": 3,
+    "month": "2026-02",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 16,
+    "month": "2026-02",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 12,
+    "month": "2026-02",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-02",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 6,
+    "month": "2026-02",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 5,
+    "month": "2026-02",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United States",
+    "events": 3,
+    "month": "2026-03",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 14,
+    "month": "2026-03",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 9,
+    "month": "2026-03",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 4,
+    "month": "2026-03",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 10,
+    "month": "2026-03",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 5,
+    "month": "2026-03",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United States",
+    "events": 5,
+    "month": "2026-04",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 21,
+    "month": "2026-04",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 10,
+    "month": "2026-04",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-04",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 11,
+    "month": "2026-04",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 14,
+    "month": "2026-04",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United States",
+    "events": 4,
+    "month": "2026-05",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 21,
+    "month": "2026-05",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 8,
+    "month": "2026-05",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2026-05",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 12,
+    "month": "2026-05",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 8,
+    "month": "2026-05",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 3,
+    "month": "2026-05",
+    "severity": "Xác nhận cả hai bằng 0"
+  },
+  {
+    "country": "United States",
+    "events": 7,
+    "month": "2026-06",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 51,
+    "month": "2026-06",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 14,
+    "month": "2026-06",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2026-06",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 2,
+    "month": "2026-06",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 6,
+    "month": "2026-06",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-06",
+    "severity": "Xác nhận cả hai bằng 0"
+  },
+  {
+    "country": "United States",
+    "events": 9,
+    "month": "2026-07",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 74,
+    "month": "2026-07",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 40,
+    "month": "2026-07",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-07",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 3,
+    "month": "2026-07",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 5,
+    "month": "2026-07",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 1,
+    "month": "2026-08",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 23,
+    "month": "2026-08",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 87,
+    "month": "2026-08",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 37,
+    "month": "2026-08",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 4,
+    "month": "2026-08",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 5,
+    "month": "2026-08",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 6,
+    "month": "2026-08",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 6,
+    "month": "2026-08",
+    "severity": "Xác nhận cả hai bằng 0"
+  },
+  {
+    "country": "United States",
+    "events": 21,
+    "month": "2026-09",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 97,
+    "month": "2026-09",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 61,
+    "month": "2026-09",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 4,
+    "month": "2026-09",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 11,
+    "month": "2026-09",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 12,
+    "month": "2026-09",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 1,
+    "month": "2026-10",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 17,
+    "month": "2026-10",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 104,
+    "month": "2026-10",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 50,
+    "month": "2026-10",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 3,
+    "month": "2026-10",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 11,
+    "month": "2026-10",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 20,
+    "month": "2026-10",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Australia",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Australia",
+    "events": 5,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Canada",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Canada",
+    "events": 3,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Canada",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Egypt",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "India",
+    "events": 6,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "India",
+    "events": 7,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "India",
+    "events": 18,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Ireland",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Ukraine",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 2,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 9,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 5,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United States",
+    "events": 35,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 139,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 95,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 13,
+    "month": "2026-11",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "Vietnam",
+    "events": 39,
+    "month": "2026-11",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "Vietnam",
+    "events": 31,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Zimbabwe",
+    "events": 1,
+    "month": "2026-11",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "India",
+    "events": 2,
+    "month": "2026-12",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "India",
+    "events": 2,
+    "month": "2026-12",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "United Kingdom",
+    "events": 1,
+    "month": "2026-12",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 1,
+    "month": "2026-12",
+    "severity": "Bị thương, tử vong chưa rõ"
+  },
+  {
+    "country": "United States",
+    "events": 3,
+    "month": "2026-12",
+    "severity": "Chưa đủ thông tin"
+  },
+  {
+    "country": "United States",
+    "events": 3,
+    "month": "2026-12",
+    "severity": "Có tử vong"
+  },
+  {
+    "country": "Vietnam",
+    "events": 1,
+    "month": "2026-12",
+    "severity": "Xác nhận cả hai bằng 0"
+  }
+]

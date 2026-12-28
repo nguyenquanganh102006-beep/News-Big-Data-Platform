@@ -1,0 +1,65 @@
+[
+  {
+    "active_days": 17,
+    "calendar_days": 101,
+    "day": "T2",
+    "events": 28,
+    "events_per_day": 0.27722772277227725
+  },
+  {
+    "active_days": 18,
+    "calendar_days": 100,
+    "day": "T3",
+    "events": 32,
+    "events_per_day": 0.32
+  },
+  {
+    "active_days": 18,
+    "calendar_days": 101,
+    "day": "T4",
+    "events": 28,
+    "events_per_day": 0.27722772277227725
+  },
+  {
+    "active_days": 21,
+    "calendar_days": 101,
+    "day": "T5",
+    "events": 27,
+    "events_per_day": 0.26732673267326734
+  },
+  {
+    "active_days": 18,
+    "calendar_days": 101,
+    "day": "T6",
+    "events": 31,
+    "events_per_day": 0.3069306930693069
+  },
+  {
+    "active_days": 17,
+    "calendar_days": 101,
+    "day": "T7",
+    "events": 33,
+    "events_per_day": 0.32673267326732675
+  },
+  {
+    "active_days": 18,
+    "calendar_days": 101,
+    "day": "CN",
+    "events": 30,
+    "events_per_day": 0.297029702970297
+  },
+  {
+    "active_days": 92,
+    "calendar_days": 504,
+    "day": "T2–T6",
+    "events": 146,
+    "events_per_day": 0.2896825396825397
+  },
+  {
+    "active_days": 35,
+    "calendar_days": 202,
+    "day": "T7–CN",
+    "events": 63,
+    "events_per_day": 0.3118811881188119
+  }
+]

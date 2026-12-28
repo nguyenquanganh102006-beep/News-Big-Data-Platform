@@ -1,0 +1,8642 @@
+[
+  {
+    "accident": 6,
+    "accident_rate": 0.05454545454545454,
+    "articles": 110,
+    "events": 0,
+    "month": "all",
+    "source": "1011now.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 338,
+    "events": 0,
+    "month": "all",
+    "source": "24h_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.005263157894736842,
+    "articles": 190,
+    "events": 0,
+    "month": "all",
+    "source": "2sao_vn"
+  },
+  {
+    "accident": 272,
+    "accident_rate": 0.02984092155787164,
+    "articles": 9115,
+    "events": 163,
+    "month": "all",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.0299625468164794,
+    "articles": 267,
+    "events": 4,
+    "month": "all",
+    "source": "7news.com.au"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05,
+    "articles": 20,
+    "events": 1,
+    "month": "all",
+    "source": "939theeagle.com"
+  },
+  {
+    "accident": 283,
+    "accident_rate": 0.03468137254901961,
+    "articles": 8160,
+    "events": 75,
+    "month": "all",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 223,
+    "accident_rate": 0.025858070500927643,
+    "articles": 8624,
+    "events": 152,
+    "month": "all",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.0045,
+    "articles": 2000,
+    "events": 4,
+    "month": "all",
+    "source": "abcnews.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.039473684210526314,
+    "articles": 76,
+    "events": 1,
+    "month": "all",
+    "source": "abcnews4.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 67,
+    "events": 0,
+    "month": "all",
+    "source": "alaskasnewssource.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 700,
+    "events": 0,
+    "month": "all",
+    "source": "amarujala.com"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.23333333333333334,
+    "articles": 30,
+    "events": 6,
+    "month": "all",
+    "source": "arashlaw.com"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.07692307692307693,
+    "articles": 104,
+    "events": 5,
+    "month": "all",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 80,
+    "events": 0,
+    "month": "all",
+    "source": "bakersfieldnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 55,
+    "events": 0,
+    "month": "all",
+    "source": "baochinhphu_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 124,
+    "events": 0,
+    "month": "all",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0038910505836575876,
+    "articles": 257,
+    "events": 1,
+    "month": "all",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0005321979776476849,
+    "articles": 1879,
+    "events": 0,
+    "month": "all",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.008264462809917356,
+    "articles": 363,
+    "events": 1,
+    "month": "all",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 141,
+    "events": 0,
+    "month": "all",
+    "source": "baothanhhoa_vn"
+  },
+  {
+    "accident": 187,
+    "accident_rate": 0.048121461657231086,
+    "articles": 3886,
+    "events": 114,
+    "month": "all",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 120,
+    "events": 0,
+    "month": "all",
+    "source": "bbntimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "beavercountyradio.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.010526315789473684,
+    "articles": 95,
+    "events": 1,
+    "month": "all",
+    "source": "belfastlive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "all",
+    "source": "beloitdailynews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.006944444444444444,
+    "articles": 144,
+    "events": 0,
+    "month": "all",
+    "source": "birminghamworld.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 352,
+    "events": 0,
+    "month": "all",
+    "source": "blueprint.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "bocongan_gov_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05,
+    "articles": 20,
+    "events": 0,
+    "month": "all",
+    "source": "brantbeacon.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 115,
+    "events": 0,
+    "month": "all",
+    "source": "briefly.co.za"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 28,
+    "events": 0,
+    "month": "all",
+    "source": "ca.news.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "all",
+    "source": "ca.style.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 103,
+    "events": 0,
+    "month": "all",
+    "source": "cafef_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0196078431372549,
+    "articles": 51,
+    "events": 0,
+    "month": "all",
+    "source": "cambridge-news.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 78,
+    "events": 0,
+    "month": "all",
+    "source": "canberratimes.com.au"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0055248618784530384,
+    "articles": 362,
+    "events": 1,
+    "month": "all",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.6,
+    "articles": 15,
+    "events": 9,
+    "month": "all",
+    "source": "carrazcolawapc.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.011764705882352941,
+    "articles": 170,
+    "events": 2,
+    "month": "all",
+    "source": "castanet.net"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.027522935779816515,
+    "articles": 109,
+    "events": 1,
+    "month": "all",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.14285714285714285,
+    "articles": 21,
+    "events": 3,
+    "month": "all",
+    "source": "cbs12.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.029411764705882353,
+    "articles": 34,
+    "events": 0,
+    "month": "all",
+    "source": "cbs6albany.com"
+  },
+  {
+    "accident": 1038,
+    "accident_rate": 0.016727905627538193,
+    "articles": 62052,
+    "events": 485,
+    "month": "all",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.014285714285714285,
+    "articles": 70,
+    "events": 0,
+    "month": "all",
+    "source": "channel3000.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "all",
+    "source": "chch.com"
+  },
+  {
+    "accident": 30,
+    "accident_rate": 0.0023169601482854493,
+    "articles": 12948,
+    "events": 19,
+    "month": "all",
+    "source": "chicagotribune.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.009433962264150943,
+    "articles": 106,
+    "events": 0,
+    "month": "all",
+    "source": "chroniclelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "all",
+    "source": "cleveland19.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 106,
+    "events": 0,
+    "month": "all",
+    "source": "clickorlando.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 24,
+    "events": 0,
+    "month": "all",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 35,
+    "accident_rate": 0.00206307102858827,
+    "articles": 16965,
+    "events": 10,
+    "month": "all",
+    "source": "complex.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.002506265664160401,
+    "articles": 399,
+    "events": 1,
+    "month": "all",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 354,
+    "events": 0,
+    "month": "all",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.016129032258064516,
+    "articles": 62,
+    "events": 1,
+    "month": "all",
+    "source": "corkbeo.ie"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.75,
+    "articles": 12,
+    "events": 6,
+    "month": "all",
+    "source": "crashnews.abellawfirm.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03571428571428571,
+    "articles": 28,
+    "events": 1,
+    "month": "all",
+    "source": "crosstimbersgazette.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.15,
+    "articles": 20,
+    "events": 1,
+    "month": "all",
+    "source": "cw34.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 137,
+    "events": 0,
+    "month": "all",
+    "source": "daidoanket_vn"
+  },
+  {
+    "accident": 39,
+    "accident_rate": 0.0055248618784530384,
+    "articles": 7059,
+    "events": 13,
+    "month": "all",
+    "source": "dailybulletin.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.16666666666666666,
+    "articles": 24,
+    "events": 4,
+    "month": "all",
+    "source": "dailydispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "all",
+    "source": "dailyexcelsior.com"
+  },
+  {
+    "accident": 35,
+    "accident_rate": 0.004588960272715353,
+    "articles": 7627,
+    "events": 15,
+    "month": "all",
+    "source": "dailynews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.009009009009009009,
+    "articles": 111,
+    "events": 0,
+    "month": "all",
+    "source": "dailystar.co.uk"
+  },
+  {
+    "accident": 252,
+    "accident_rate": 0.02418426103646833,
+    "articles": 10420,
+    "events": 43,
+    "month": "all",
+    "source": "dantri"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.027777777777777776,
+    "articles": 36,
+    "events": 1,
+    "month": "all",
+    "source": "dayton247now.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.019305019305019305,
+    "articles": 259,
+    "events": 3,
+    "month": "all",
+    "source": "deccanchronicle.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 64,
+    "events": 0,
+    "month": "all",
+    "source": "delta-optimist.com"
+  },
+  {
+    "accident": 52,
+    "accident_rate": 0.01223529411764706,
+    "articles": 4250,
+    "events": 30,
+    "month": "all",
+    "source": "denverpost.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 391,
+    "events": 0,
+    "month": "all",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.015267175572519083,
+    "articles": 131,
+    "events": 0,
+    "month": "all",
+    "source": "docnhanh_vn"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.025,
+    "articles": 400,
+    "events": 1,
+    "month": "all",
+    "source": "doisongphapluat_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 26,
+    "events": 0,
+    "month": "all",
+    "source": "dublinlive.ie"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.030303030303030304,
+    "articles": 99,
+    "events": 2,
+    "month": "all",
+    "source": "english.gujaratsamachar.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.017543859649122806,
+    "articles": 57,
+    "events": 0,
+    "month": "all",
+    "source": "english.nepalnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 141,
+    "events": 0,
+    "month": "all",
+    "source": "english.ratopati.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.078125,
+    "articles": 64,
+    "events": 4,
+    "month": "all",
+    "source": "explorejeffersonpa.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.020689655172413793,
+    "articles": 290,
+    "events": 5,
+    "month": "all",
+    "source": "expressandstar.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.14634146341463414,
+    "articles": 41,
+    "events": 4,
+    "month": "all",
+    "source": "fallriverreporter.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.022222222222222223,
+    "articles": 45,
+    "events": 0,
+    "month": "all",
+    "source": "farminglife.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "all",
+    "source": "fcfreepresspa.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.045454545454545456,
+    "articles": 22,
+    "events": 0,
+    "month": "all",
+    "source": "fox10tv.com"
+  },
+  {
+    "accident": 52,
+    "accident_rate": 0.009617162936933604,
+    "articles": 5407,
+    "events": 18,
+    "month": "all",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.06329113924050633,
+    "articles": 79,
+    "events": 2,
+    "month": "all",
+    "source": "fox17.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.017316017316017316,
+    "articles": 231,
+    "events": 3,
+    "month": "all",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "all",
+    "source": "fox5vegas.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03571428571428571,
+    "articles": 28,
+    "events": 0,
+    "month": "all",
+    "source": "foxcarolina.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.11494252873563218,
+    "articles": 87,
+    "events": 6,
+    "month": "all",
+    "source": "foxsanantonio.com"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.031476997578692496,
+    "articles": 413,
+    "events": 4,
+    "month": "all",
+    "source": "freepressjournal.in"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.02702702702702703,
+    "articles": 74,
+    "events": 0,
+    "month": "all",
+    "source": "gazettelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 75,
+    "events": 0,
+    "month": "all",
+    "source": "giadinh_suckhoedoisong_vn"
+  },
+  {
+    "accident": 16,
+    "accident_rate": 0.06986899563318777,
+    "articles": 229,
+    "events": 4,
+    "month": "all",
+    "source": "gocnhinphaply_nguoiduatin_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 25,
+    "events": 0,
+    "month": "all",
+    "source": "greensboro.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 51,
+    "events": 0,
+    "month": "all",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "all",
+    "source": "hangthat_thuonghieucongluan_com_vn"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.07692307692307693,
+    "articles": 65,
+    "events": 1,
+    "month": "all",
+    "source": "hawaiinewsnow.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.023980815347721823,
+    "articles": 417,
+    "events": 6,
+    "month": "all",
+    "source": "hindustantimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 36,
+    "events": 0,
+    "month": "all",
+    "source": "hometownstation.com"
+  },
+  {
+    "accident": 20,
+    "accident_rate": 0.1,
+    "articles": 200,
+    "events": 16,
+    "month": "all",
+    "source": "hoodline.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 81,
+    "events": 0,
+    "month": "all",
+    "source": "hulldailymail.co.uk"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.07317073170731707,
+    "articles": 41,
+    "events": 1,
+    "month": "all",
+    "source": "iharare.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.018518518518518517,
+    "articles": 54,
+    "events": 1,
+    "month": "all",
+    "source": "illawarramercury.com.au"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.004796163069544364,
+    "articles": 417,
+    "events": 0,
+    "month": "all",
+    "source": "independent.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.004608294930875576,
+    "articles": 217,
+    "events": 1,
+    "month": "all",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.01,
+    "articles": 100,
+    "events": 0,
+    "month": "all",
+    "source": "irishmirror.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 41,
+    "events": 0,
+    "month": "all",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.022222222222222223,
+    "articles": 45,
+    "events": 1,
+    "month": "all",
+    "source": "kashmirlife.net"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.05128205128205128,
+    "articles": 78,
+    "events": 0,
+    "month": "all",
+    "source": "katu.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "all",
+    "source": "katv.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.02631578947368421,
+    "articles": 114,
+    "events": 2,
+    "month": "all",
+    "source": "kbhbradio.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 110,
+    "events": 0,
+    "month": "all",
+    "source": "kenh14_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 31,
+    "events": 0,
+    "month": "all",
+    "source": "keyc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "all",
+    "source": "kgns.tv"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0037174721189591076,
+    "articles": 538,
+    "events": 0,
+    "month": "all",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.017045454545454544,
+    "articles": 176,
+    "events": 1,
+    "month": "all",
+    "source": "khoahocdoisong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "all",
+    "source": "khq.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.019138755980861243,
+    "articles": 209,
+    "events": 1,
+    "month": "all",
+    "source": "kienthuc_net_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 274,
+    "events": 0,
+    "month": "all",
+    "source": "kiprinform.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.024390243902439025,
+    "articles": 41,
+    "events": 1,
+    "month": "all",
+    "source": "kjzz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "kkco11news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "all",
+    "source": "kktv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "all",
+    "source": "kltv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "all",
+    "source": "kmvt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "all",
+    "source": "kmyu.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 53,
+    "events": 0,
+    "month": "all",
+    "source": "kob.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "kplctv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.16666666666666666,
+    "articles": 6,
+    "events": 1,
+    "month": "all",
+    "source": "kptv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 1,
+    "month": "all",
+    "source": "krcgtv.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.06,
+    "articles": 100,
+    "events": 2,
+    "month": "all",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "all",
+    "source": "ksla.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "all",
+    "source": "ktre.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "kutv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "kxii.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.1111111111111111,
+    "articles": 18,
+    "events": 0,
+    "month": "all",
+    "source": "ky3.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 125,
+    "events": 0,
+    "month": "all",
+    "source": "legit.ng"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.02040816326530612,
+    "articles": 49,
+    "events": 1,
+    "month": "all",
+    "source": "lifestyle_zingnews_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 91,
+    "events": 0,
+    "month": "all",
+    "source": "limerickleader.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 35,
+    "events": 0,
+    "month": "all",
+    "source": "limerickpost.ie"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.2222222222222222,
+    "articles": 18,
+    "events": 2,
+    "month": "all",
+    "source": "live5news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "all",
+    "source": "local21news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "all",
+    "source": "longislandpress.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 42,
+    "events": 0,
+    "month": "all",
+    "source": "loveballymena.online"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 145,
+    "events": 0,
+    "month": "all",
+    "source": "m_tinnhanhchungkhoan_vn"
+  },
+  {
+    "accident": 17,
+    "accident_rate": 0.0019342359767891683,
+    "articles": 8789,
+    "events": 4,
+    "month": "all",
+    "source": "mcall.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.01486988847583643,
+    "articles": 269,
+    "events": 2,
+    "month": "all",
+    "source": "metro.co.uk"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.5333333333333333,
+    "articles": 15,
+    "events": 7,
+    "month": "all",
+    "source": "metrolaw.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.075,
+    "articles": 80,
+    "events": 3,
+    "month": "all",
+    "source": "mocoshow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "moneycontrol.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "all",
+    "source": "mundoamerica.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "all",
+    "source": "nbcmontana.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 105,
+    "events": 0,
+    "month": "all",
+    "source": "nemoskva.net"
+  },
+  {
+    "accident": 16,
+    "accident_rate": 0.07079646017699115,
+    "articles": 226,
+    "events": 11,
+    "month": "all",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.23404255319148937,
+    "articles": 47,
+    "events": 1,
+    "month": "all",
+    "source": "news.corksafetyalerts.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0392156862745098,
+    "articles": 51,
+    "events": 0,
+    "month": "all",
+    "source": "news.ssbcrack.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.08547008547008547,
+    "articles": 117,
+    "events": 5,
+    "month": "all",
+    "source": "news.stv.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 255,
+    "events": 0,
+    "month": "all",
+    "source": "nguoiduatin_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 381,
+    "events": 0,
+    "month": "all",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 67,
+    "events": 0,
+    "month": "all",
+    "source": "northantstelegraph.co.uk"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.02631578947368421,
+    "articles": 76,
+    "events": 1,
+    "month": "all",
+    "source": "northernirelandworld.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "all",
+    "source": "northernnewsnow.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.014492753623188406,
+    "articles": 69,
+    "events": 1,
+    "month": "all",
+    "source": "northumberlandgazette.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 82,
+    "events": 0,
+    "month": "all",
+    "source": "nottinghampost.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "all",
+    "source": "nwitimes.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.09090909090909091,
+    "articles": 33,
+    "events": 0,
+    "month": "all",
+    "source": "oberonreview.com.au"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.04,
+    "articles": 25,
+    "events": 0,
+    "month": "all",
+    "source": "okehampton-today.co.uk"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.03333333333333333,
+    "articles": 90,
+    "events": 1,
+    "month": "all",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.02304147465437788,
+    "articles": 434,
+    "events": 3,
+    "month": "all",
+    "source": "patch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 39,
+    "events": 0,
+    "month": "all",
+    "source": "phunumoi_net_vn"
+  },
+  {
+    "accident": 20,
+    "accident_rate": 0.003998400639744102,
+    "articles": 5002,
+    "events": 6,
+    "month": "all",
+    "source": "pressenterprise.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.01020408163265306,
+    "articles": 98,
+    "events": 0,
+    "month": "all",
+    "source": "punchng.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.008403361344537815,
+    "articles": 119,
+    "events": 0,
+    "month": "all",
+    "source": "radiokerry.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 34,
+    "events": 0,
+    "month": "all",
+    "source": "radiotamazuj.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 489,
+    "events": 0,
+    "month": "all",
+    "source": "reflector.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 42,
+    "events": 0,
+    "month": "all",
+    "source": "renfrewshire24.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "all",
+    "source": "richmond-news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 47,
+    "events": 0,
+    "month": "all",
+    "source": "sanfernandosun.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "severeinjurylawyers.com"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.011702127659574468,
+    "articles": 940,
+    "events": 4,
+    "month": "all",
+    "source": "socialnews.xyz"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 304,
+    "events": 0,
+    "month": "all",
+    "source": "sports.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 37,
+    "events": 0,
+    "month": "all",
+    "source": "srpske.rs"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 294,
+    "events": 0,
+    "month": "all",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.008583690987124463,
+    "articles": 233,
+    "events": 0,
+    "month": "all",
+    "source": "suckhoedoisong_vn"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.013043478260869565,
+    "articles": 230,
+    "events": 1,
+    "month": "all",
+    "source": "sussexexpress.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 34,
+    "events": 0,
+    "month": "all",
+    "source": "sydenhamcurrent.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 231,
+    "events": 0,
+    "month": "all",
+    "source": "talksport.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "all",
+    "source": "tavistock-today.co.uk"
+  },
+  {
+    "accident": 22,
+    "accident_rate": 0.005057471264367816,
+    "articles": 4350,
+    "events": 15,
+    "month": "all",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 100,
+    "events": 0,
+    "month": "all",
+    "source": "thanhnienviet_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.019230769230769232,
+    "articles": 52,
+    "events": 0,
+    "month": "all",
+    "source": "theglobalfilipinomagazine.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.018796992481203006,
+    "articles": 266,
+    "events": 0,
+    "month": "all",
+    "source": "thehansindia.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.012371134020618556,
+    "articles": 485,
+    "events": 2,
+    "month": "all",
+    "source": "thehindu.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "all",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 724,
+    "events": 0,
+    "month": "all",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.014285714285714285,
+    "articles": 210,
+    "events": 1,
+    "month": "all",
+    "source": "thenightly.com.au"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.006669630947087594,
+    "articles": 2249,
+    "events": 5,
+    "month": "all",
+    "source": "theoaklandpress.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 68,
+    "events": 0,
+    "month": "all",
+    "source": "theolivepress.es"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "all",
+    "source": "theoutlookonline.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "all",
+    "source": "theshaderoom.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 40,
+    "events": 0,
+    "month": "all",
+    "source": "thesun.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 45,
+    "events": 0,
+    "month": "all",
+    "source": "thesun.ng"
+  },
+  {
+    "accident": 74,
+    "accident_rate": 0.01577152600170503,
+    "articles": 4692,
+    "events": 58,
+    "month": "all",
+    "source": "tienphong"
+  },
+  {
+    "accident": 28,
+    "accident_rate": 1.0,
+    "articles": 28,
+    "events": 13,
+    "month": "all",
+    "source": "timesofindia.indiatimes.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.012658227848101266,
+    "articles": 79,
+    "events": 0,
+    "month": "all",
+    "source": "tmz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "all",
+    "source": "todaysnorthumberland.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 81,
+    "events": 0,
+    "month": "all",
+    "source": "triblive.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.016129032258064516,
+    "articles": 124,
+    "events": 0,
+    "month": "all",
+    "source": "tuko.co.ke"
+  },
+  {
+    "accident": 29,
+    "accident_rate": 0.007297433316557625,
+    "articles": 3974,
+    "events": 20,
+    "month": "all",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "all",
+    "source": "turnto10.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.00038446751249519417,
+    "articles": 2601,
+    "events": 1,
+    "month": "all",
+    "source": "ua.news"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.022222222222222223,
+    "articles": 45,
+    "events": 0,
+    "month": "all",
+    "source": "uk.news.yahoo.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.008695652173913044,
+    "articles": 230,
+    "events": 1,
+    "month": "all",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "all",
+    "source": "uppermichiganssource.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "all",
+    "source": "usa.streetsblog.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11014,
+    "events": 0,
+    "month": "all",
+    "source": "vietnam_vn"
+  },
+  {
+    "accident": 59,
+    "accident_rate": 0.03646477132262052,
+    "articles": 1618,
+    "events": 40,
+    "month": "all",
+    "source": "vietnamnet_vn"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.005378657487091222,
+    "articles": 4648,
+    "events": 16,
+    "month": "all",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.03170731707317073,
+    "articles": 410,
+    "events": 8,
+    "month": "all",
+    "source": "vnexpress"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 320,
+    "events": 0,
+    "month": "all",
+    "source": "voh_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.2,
+    "articles": 5,
+    "events": 0,
+    "month": "all",
+    "source": "vovgiaothong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.003236245954692557,
+    "articles": 618,
+    "events": 1,
+    "month": "all",
+    "source": "vtcnews_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.006134969325153374,
+    "articles": 163,
+    "events": 0,
+    "month": "all",
+    "source": "vtv_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "all",
+    "source": "wabi.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "all",
+    "source": "wach.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "all",
+    "source": "walb.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 110,
+    "events": 0,
+    "month": "all",
+    "source": "walesonline.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.07142857142857142,
+    "articles": 14,
+    "events": 1,
+    "month": "all",
+    "source": "wbay.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 1,
+    "month": "all",
+    "source": "wbrc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "all",
+    "source": "wbtv.com"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.12962962962962962,
+    "articles": 54,
+    "events": 3,
+    "month": "all",
+    "source": "wbtw.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.037037037037037035,
+    "articles": 27,
+    "events": 1,
+    "month": "all",
+    "source": "wcax.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "all",
+    "source": "wcjb.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.1,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "wctv.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "all",
+    "source": "wdam.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.18181818181818182,
+    "articles": 11,
+    "events": 1,
+    "month": "all",
+    "source": "wdrbwave.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 45,
+    "events": 0,
+    "month": "all",
+    "source": "wdwnt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "wect.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "all",
+    "source": "westernadvocate.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "all",
+    "source": "wgem.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.012658227848101266,
+    "articles": 79,
+    "events": 0,
+    "month": "all",
+    "source": "whec.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.05454545454545454,
+    "articles": 55,
+    "events": 1,
+    "month": "all",
+    "source": "who13.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.05555555555555555,
+    "articles": 54,
+    "events": 3,
+    "month": "all",
+    "source": "wibc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "all",
+    "source": "wibw.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 56,
+    "events": 0,
+    "month": "all",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.3333333333333333,
+    "articles": 6,
+    "events": 1,
+    "month": "all",
+    "source": "wistv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "all",
+    "source": "witn.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "all",
+    "source": "wjla.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "all",
+    "source": "wkyt.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.1875,
+    "articles": 16,
+    "events": 2,
+    "month": "all",
+    "source": "wmbfnews.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.038461538461538464,
+    "articles": 52,
+    "events": 1,
+    "month": "all",
+    "source": "wnyt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "all",
+    "source": "wsaz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 21,
+    "events": 0,
+    "month": "all",
+    "source": "wsmv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05555555555555555,
+    "articles": 18,
+    "events": 0,
+    "month": "all",
+    "source": "wtoc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "all",
+    "source": "wtva.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.1,
+    "articles": 10,
+    "events": 0,
+    "month": "all",
+    "source": "wtvy.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.020833333333333332,
+    "articles": 48,
+    "events": 1,
+    "month": "all",
+    "source": "wwaytv3.com"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.006669630947087594,
+    "articles": 2249,
+    "events": 11,
+    "month": "all",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 43,
+    "events": 0,
+    "month": "all",
+    "source": "yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 85,
+    "events": 0,
+    "month": "all",
+    "source": "yen.com.gh"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.05454545454545454,
+    "articles": 110,
+    "events": 0,
+    "month": "2026-11",
+    "source": "1011now.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 338,
+    "events": 0,
+    "month": "2026-11",
+    "source": "24h_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.005263157894736842,
+    "articles": 190,
+    "events": 0,
+    "month": "2026-11",
+    "source": "2sao_vn"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.018427518427518427,
+    "articles": 814,
+    "events": 9,
+    "month": "2026-01",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.0203527815468114,
+    "articles": 737,
+    "events": 10,
+    "month": "2026-02",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.018844221105527637,
+    "articles": 796,
+    "events": 10,
+    "month": "2026-03",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 20,
+    "accident_rate": 0.025510204081632654,
+    "articles": 784,
+    "events": 14,
+    "month": "2026-04",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 32,
+    "accident_rate": 0.03532008830022075,
+    "articles": 906,
+    "events": 15,
+    "month": "2026-05",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.03209242618741977,
+    "articles": 779,
+    "events": 16,
+    "month": "2026-06",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 34,
+    "accident_rate": 0.03736263736263736,
+    "articles": 910,
+    "events": 19,
+    "month": "2026-07",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 23,
+    "accident_rate": 0.026589595375722544,
+    "articles": 865,
+    "events": 13,
+    "month": "2026-08",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.02944640753828033,
+    "articles": 849,
+    "events": 16,
+    "month": "2026-09",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 37,
+    "accident_rate": 0.04257767548906789,
+    "articles": 869,
+    "events": 23,
+    "month": "2026-10",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 30,
+    "accident_rate": 0.037783375314861464,
+    "articles": 794,
+    "events": 17,
+    "month": "2026-11",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.08333333333333333,
+    "articles": 12,
+    "events": 1,
+    "month": "2026-12",
+    "source": "6abc.com"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.03773584905660377,
+    "articles": 212,
+    "events": 4,
+    "month": "2026-11",
+    "source": "7news.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 55,
+    "events": 0,
+    "month": "2026-12",
+    "source": "7news.com.au"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 1,
+    "month": "2026-11",
+    "source": "939theeagle.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "939theeagle.com"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.033783783783783786,
+    "articles": 740,
+    "events": 5,
+    "month": "2026-01",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 17,
+    "accident_rate": 0.024251069900142655,
+    "articles": 701,
+    "events": 6,
+    "month": "2026-02",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 28,
+    "accident_rate": 0.03444034440344403,
+    "articles": 813,
+    "events": 7,
+    "month": "2026-03",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 17,
+    "accident_rate": 0.021683673469387755,
+    "articles": 784,
+    "events": 4,
+    "month": "2026-04",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 23,
+    "accident_rate": 0.027980535279805353,
+    "articles": 822,
+    "events": 4,
+    "month": "2026-05",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 26,
+    "accident_rate": 0.03350515463917526,
+    "articles": 776,
+    "events": 7,
+    "month": "2026-06",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 23,
+    "accident_rate": 0.028894472361809045,
+    "articles": 796,
+    "events": 4,
+    "month": "2026-07",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 34,
+    "accident_rate": 0.0416156670746634,
+    "articles": 817,
+    "events": 9,
+    "month": "2026-08",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 28,
+    "accident_rate": 0.038834951456310676,
+    "articles": 721,
+    "events": 14,
+    "month": "2026-09",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 34,
+    "accident_rate": 0.05573770491803279,
+    "articles": 610,
+    "events": 9,
+    "month": "2026-10",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 28,
+    "accident_rate": 0.04852686308492201,
+    "articles": 577,
+    "events": 6,
+    "month": "2026-11",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "abc13.com"
+  },
+  {
+    "accident": 18,
+    "accident_rate": 0.02158273381294964,
+    "articles": 834,
+    "events": 9,
+    "month": "2026-01",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 24,
+    "accident_rate": 0.030456852791878174,
+    "articles": 788,
+    "events": 14,
+    "month": "2026-02",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.012106537530266344,
+    "articles": 826,
+    "events": 9,
+    "month": "2026-03",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 16,
+    "accident_rate": 0.020100502512562814,
+    "articles": 796,
+    "events": 14,
+    "month": "2026-04",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 20,
+    "accident_rate": 0.022962112514351322,
+    "articles": 871,
+    "events": 13,
+    "month": "2026-05",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.018726591760299626,
+    "articles": 801,
+    "events": 12,
+    "month": "2026-06",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.028216704288939052,
+    "articles": 886,
+    "events": 20,
+    "month": "2026-07",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 29,
+    "accident_rate": 0.03415783274440518,
+    "articles": 849,
+    "events": 21,
+    "month": "2026-08",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 30,
+    "accident_rate": 0.04059539918809202,
+    "articles": 739,
+    "events": 16,
+    "month": "2026-09",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 12,
+    "accident_rate": 0.019169329073482427,
+    "articles": 626,
+    "events": 8,
+    "month": "2026-10",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 23,
+    "accident_rate": 0.03814262023217247,
+    "articles": 603,
+    "events": 15,
+    "month": "2026-11",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.2,
+    "articles": 5,
+    "events": 1,
+    "month": "2026-12",
+    "source": "abc7.com"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.0045,
+    "articles": 2000,
+    "events": 4,
+    "month": "2026-11",
+    "source": "abcnews.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.039473684210526314,
+    "articles": 76,
+    "events": 1,
+    "month": "2026-11",
+    "source": "abcnews4.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 67,
+    "events": 0,
+    "month": "2026-11",
+    "source": "alaskasnewssource.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 700,
+    "events": 0,
+    "month": "2026-11",
+    "source": "amarujala.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-03",
+    "source": "arashlaw.com"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.25,
+    "articles": 28,
+    "events": 6,
+    "month": "2026-11",
+    "source": "arashlaw.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-07",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 24,
+    "events": 0,
+    "month": "2026-08",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.041666666666666664,
+    "articles": 24,
+    "events": 1,
+    "month": "2026-09",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.1,
+    "articles": 30,
+    "events": 2,
+    "month": "2026-10",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.17391304347826086,
+    "articles": 23,
+    "events": 2,
+    "month": "2026-11",
+    "source": "auburnexaminer.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-10",
+    "source": "bakersfieldnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 78,
+    "events": 0,
+    "month": "2026-11",
+    "source": "bakersfieldnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-10",
+    "source": "baochinhphu_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 39,
+    "events": 0,
+    "month": "2026-11",
+    "source": "baochinhphu_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baochinhphu_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-04",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-06",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-07",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-09",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-10",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 114,
+    "events": 0,
+    "month": "2026-11",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baodauthau_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 44,
+    "events": 0,
+    "month": "2025-06",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2025-07",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-04",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-08",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-09",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 28,
+    "events": 0,
+    "month": "2026-10",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.006134969325153374,
+    "articles": 163,
+    "events": 1,
+    "month": "2026-11",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baogialai_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 32,
+    "events": 0,
+    "month": "2026-06",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 303,
+    "events": 0,
+    "month": "2026-07",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 310,
+    "events": 0,
+    "month": "2026-08",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 300,
+    "events": 0,
+    "month": "2026-09",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 351,
+    "events": 0,
+    "month": "2026-10",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.001736111111111111,
+    "articles": 576,
+    "events": 0,
+    "month": "2026-11",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baohatinh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-05",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-07",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-08",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-09",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03333333333333333,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-10",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.004048582995951417,
+    "articles": 247,
+    "events": 0,
+    "month": "2026-11",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.020833333333333332,
+    "articles": 48,
+    "events": 1,
+    "month": "2026-12",
+    "source": "baolaocai_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 127,
+    "events": 0,
+    "month": "2026-11",
+    "source": "baothanhhoa_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baothanhhoa_vn"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.050955414012738856,
+    "articles": 157,
+    "events": 4,
+    "month": "2025-11",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.03426791277258567,
+    "articles": 321,
+    "events": 7,
+    "month": "2025-12",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 12,
+    "accident_rate": 0.041811846689895474,
+    "articles": 287,
+    "events": 5,
+    "month": "2026-01",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.05116279069767442,
+    "articles": 215,
+    "events": 6,
+    "month": "2026-02",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.04472843450479233,
+    "articles": 313,
+    "events": 6,
+    "month": "2026-03",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 19,
+    "accident_rate": 0.05654761904761905,
+    "articles": 336,
+    "events": 12,
+    "month": "2026-04",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.0297029702970297,
+    "articles": 303,
+    "events": 6,
+    "month": "2026-05",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.0440251572327044,
+    "articles": 318,
+    "events": 6,
+    "month": "2026-06",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.04568527918781726,
+    "articles": 197,
+    "events": 3,
+    "month": "2026-07",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.041935483870967745,
+    "articles": 310,
+    "events": 8,
+    "month": "2026-08",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.03133903133903134,
+    "articles": 351,
+    "events": 10,
+    "month": "2026-09",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 27,
+    "accident_rate": 0.06537530266343826,
+    "articles": 413,
+    "events": 24,
+    "month": "2026-10",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 29,
+    "accident_rate": 0.08238636363636363,
+    "articles": 352,
+    "events": 17,
+    "month": "2026-11",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "2026-12",
+    "source": "baoxaydung"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-10",
+    "source": "bbntimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 116,
+    "events": 0,
+    "month": "2026-11",
+    "source": "bbntimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-09",
+    "source": "beavercountyradio.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.011111111111111112,
+    "articles": 90,
+    "events": 1,
+    "month": "2026-11",
+    "source": "belfastlive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-12",
+    "source": "belfastlive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-11",
+    "source": "beloitdailynews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.007462686567164179,
+    "articles": 134,
+    "events": 0,
+    "month": "2026-11",
+    "source": "birminghamworld.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "birminghamworld.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 291,
+    "events": 0,
+    "month": "2026-10",
+    "source": "blueprint.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 40,
+    "events": 0,
+    "month": "2026-11",
+    "source": "blueprint.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-12",
+    "source": "blueprint.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "unknown",
+    "source": "blueprint.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "2026-11",
+    "source": "bocongan_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "bocongan_gov_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 0,
+    "month": "2026-11",
+    "source": "brantbeacon.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "brantbeacon.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-07",
+    "source": "briefly.co.za"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 84,
+    "events": 0,
+    "month": "2026-11",
+    "source": "briefly.co.za"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "briefly.co.za"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 24,
+    "events": 0,
+    "month": "2026-09",
+    "source": "ca.news.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-11",
+    "source": "ca.news.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-11",
+    "source": "ca.style.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 49,
+    "events": 0,
+    "month": "2026-11",
+    "source": "cafef_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 54,
+    "events": 0,
+    "month": "2026-12",
+    "source": "cafef_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.020833333333333332,
+    "articles": 48,
+    "events": 0,
+    "month": "2026-11",
+    "source": "cambridge-news.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "cambridge-news.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 72,
+    "events": 0,
+    "month": "2026-11",
+    "source": "canberratimes.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-12",
+    "source": "canberratimes.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-02",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-04",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-05",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-06",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-07",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-08",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-09",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-10",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.006802721088435374,
+    "articles": 294,
+    "events": 1,
+    "month": "2026-11",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 35,
+    "events": 0,
+    "month": "2026-12",
+    "source": "cand_vn"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.6,
+    "articles": 15,
+    "events": 9,
+    "month": "2026-11",
+    "source": "carrazcolawapc.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.012903225806451613,
+    "articles": 155,
+    "events": 2,
+    "month": "2026-11",
+    "source": "castanet.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-12",
+    "source": "castanet.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2017-11",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2018-10",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 12,
+    "events": 0,
+    "month": "2022-08",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2022-09",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2022-10",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2022-11",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2022-12",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2023-01",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.03896103896103896,
+    "articles": 77,
+    "events": 1,
+    "month": "2026-11",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "cbc.ca"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.14285714285714285,
+    "articles": 21,
+    "events": 3,
+    "month": "2026-11",
+    "source": "cbs12.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.029411764705882353,
+    "articles": 34,
+    "events": 0,
+    "month": "2026-11",
+    "source": "cbs6albany.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2017-11",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2018-01",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 27,
+    "events": 0,
+    "month": "2025-03",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-08",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 88,
+    "accident_rate": 0.015177647464642981,
+    "articles": 5798,
+    "events": 36,
+    "month": "2026-06",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 193,
+    "accident_rate": 0.01635177497246463,
+    "articles": 11803,
+    "events": 79,
+    "month": "2026-07",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 192,
+    "accident_rate": 0.01665076749631428,
+    "articles": 11531,
+    "events": 101,
+    "month": "2026-08",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 201,
+    "accident_rate": 0.017873021518762227,
+    "articles": 11246,
+    "events": 88,
+    "month": "2026-09",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 223,
+    "accident_rate": 0.019167955991060685,
+    "articles": 11634,
+    "events": 107,
+    "month": "2026-10",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 141,
+    "accident_rate": 0.014101410141014101,
+    "articles": 9999,
+    "events": 74,
+    "month": "2026-11",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-12",
+    "source": "cbsnews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.014285714285714285,
+    "articles": 70,
+    "events": 0,
+    "month": "2026-11",
+    "source": "channel3000.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "chch.com"
+  },
+  {
+    "accident": 18,
+    "accident_rate": 0.003278688524590164,
+    "articles": 5490,
+    "events": 12,
+    "month": "2026-09",
+    "source": "chicagotribune.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.000989853996535511,
+    "articles": 4041,
+    "events": 2,
+    "month": "2026-10",
+    "source": "chicagotribune.com"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.002341235001463272,
+    "articles": 3417,
+    "events": 5,
+    "month": "2026-11",
+    "source": "chicagotribune.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 83,
+    "events": 0,
+    "month": "2026-11",
+    "source": "chroniclelive.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05555555555555555,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-12",
+    "source": "chroniclelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "unknown",
+    "source": "chroniclelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-11",
+    "source": "cleveland19.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 90,
+    "events": 0,
+    "month": "2026-11",
+    "source": "clickorlando.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-12",
+    "source": "clickorlando.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "unknown",
+    "source": "clickorlando.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-04",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-05",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-06",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-07",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-09",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-10",
+    "source": "coloradolaw.net"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.0028328611898017,
+    "articles": 1412,
+    "events": 1,
+    "month": "2026-01",
+    "source": "complex.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.0036469730123997084,
+    "articles": 1371,
+    "events": 1,
+    "month": "2026-02",
+    "source": "complex.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0012658227848101266,
+    "articles": 1580,
+    "events": 0,
+    "month": "2026-03",
+    "source": "complex.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.0018999366687777073,
+    "articles": 1579,
+    "events": 3,
+    "month": "2026-04",
+    "source": "complex.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.002602472348731295,
+    "articles": 1537,
+    "events": 1,
+    "month": "2026-05",
+    "source": "complex.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.000663129973474801,
+    "articles": 1508,
+    "events": 0,
+    "month": "2026-06",
+    "source": "complex.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.0037593984962406013,
+    "articles": 1596,
+    "events": 1,
+    "month": "2026-07",
+    "source": "complex.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.001277139208173691,
+    "articles": 1566,
+    "events": 0,
+    "month": "2026-08",
+    "source": "complex.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.0024906600249066002,
+    "articles": 1606,
+    "events": 2,
+    "month": "2026-09",
+    "source": "complex.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0005970149253731343,
+    "articles": 1675,
+    "events": 1,
+    "month": "2026-10",
+    "source": "complex.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.001954397394136808,
+    "articles": 1535,
+    "events": 0,
+    "month": "2026-11",
+    "source": "complex.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2023-06",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-04",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-08",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-05",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-02",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-03",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-05",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 28,
+    "events": 0,
+    "month": "2026-06",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-07",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 46,
+    "events": 0,
+    "month": "2026-08",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.01818181818181818,
+    "articles": 55,
+    "events": 1,
+    "month": "2026-09",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 94,
+    "events": 0,
+    "month": "2026-10",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 131,
+    "events": 0,
+    "month": "2026-11",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "congan_laichau_gov_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-02",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 67,
+    "events": 0,
+    "month": "2026-03",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 40,
+    "events": 0,
+    "month": "2026-04",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 55,
+    "events": 0,
+    "month": "2026-05",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-06",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 37,
+    "events": 0,
+    "month": "2026-07",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 27,
+    "events": 0,
+    "month": "2026-08",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-09",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 42,
+    "events": 0,
+    "month": "2026-10",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 31,
+    "events": 0,
+    "month": "2026-11",
+    "source": "congly_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.016666666666666666,
+    "articles": 60,
+    "events": 1,
+    "month": "2026-11",
+    "source": "corkbeo.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "corkbeo.ie"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.75,
+    "articles": 12,
+    "events": 6,
+    "month": "2026-11",
+    "source": "crashnews.abellawfirm.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.038461538461538464,
+    "articles": 26,
+    "events": 1,
+    "month": "2026-11",
+    "source": "crosstimbersgazette.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "crosstimbersgazette.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.15,
+    "articles": 20,
+    "events": 1,
+    "month": "2026-11",
+    "source": "cw34.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 133,
+    "events": 0,
+    "month": "2026-11",
+    "source": "daidoanket_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "daidoanket_vn"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.008705745792222866,
+    "articles": 1723,
+    "events": 6,
+    "month": "2026-09",
+    "source": "dailybulletin.com"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.0037709976002742542,
+    "articles": 2917,
+    "events": 2,
+    "month": "2026-10",
+    "source": "dailybulletin.com"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.005374121537825548,
+    "articles": 2419,
+    "events": 5,
+    "month": "2026-11",
+    "source": "dailybulletin.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.16666666666666666,
+    "articles": 24,
+    "events": 4,
+    "month": "2026-11",
+    "source": "dailydispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "2026-11",
+    "source": "dailyexcelsior.com"
+  },
+  {
+    "accident": 16,
+    "accident_rate": 0.007226738934056007,
+    "articles": 2214,
+    "events": 8,
+    "month": "2026-09",
+    "source": "dailynews.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.0033079722130334105,
+    "articles": 3023,
+    "events": 5,
+    "month": "2026-10",
+    "source": "dailynews.com"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.0037656903765690376,
+    "articles": 2390,
+    "events": 2,
+    "month": "2026-11",
+    "source": "dailynews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 75,
+    "events": 0,
+    "month": "2026-11",
+    "source": "dailystar.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.04,
+    "articles": 25,
+    "events": 0,
+    "month": "2026-12",
+    "source": "dailystar.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "unknown",
+    "source": "dailystar.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2025-11",
+    "source": "dantri"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2025-12",
+    "source": "dantri"
+  },
+  {
+    "accident": 38,
+    "accident_rate": 0.055800293685756244,
+    "articles": 681,
+    "events": 1,
+    "month": "2026-01",
+    "source": "dantri"
+  },
+  {
+    "accident": 25,
+    "accident_rate": 0.0380517503805175,
+    "articles": 657,
+    "events": 2,
+    "month": "2026-02",
+    "source": "dantri"
+  },
+  {
+    "accident": 35,
+    "accident_rate": 0.03388189738625363,
+    "articles": 1033,
+    "events": 2,
+    "month": "2026-03",
+    "source": "dantri"
+  },
+  {
+    "accident": 24,
+    "accident_rate": 0.022770398481973434,
+    "articles": 1054,
+    "events": 3,
+    "month": "2026-04",
+    "source": "dantri"
+  },
+  {
+    "accident": 32,
+    "accident_rate": 0.0350109409190372,
+    "articles": 914,
+    "events": 3,
+    "month": "2026-05",
+    "source": "dantri"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.015086206896551725,
+    "articles": 928,
+    "events": 2,
+    "month": "2026-06",
+    "source": "dantri"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.007454739084132056,
+    "articles": 939,
+    "events": 2,
+    "month": "2026-07",
+    "source": "dantri"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.013539651837524178,
+    "articles": 1034,
+    "events": 3,
+    "month": "2026-08",
+    "source": "dantri"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.01701093560145808,
+    "articles": 823,
+    "events": 4,
+    "month": "2026-09",
+    "source": "dantri"
+  },
+  {
+    "accident": 12,
+    "accident_rate": 0.014285714285714285,
+    "articles": 840,
+    "events": 3,
+    "month": "2026-10",
+    "source": "dantri"
+  },
+  {
+    "accident": 36,
+    "accident_rate": 0.025034770514603615,
+    "articles": 1438,
+    "events": 18,
+    "month": "2026-11",
+    "source": "dantri"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.019230769230769232,
+    "articles": 52,
+    "events": 0,
+    "month": "2026-12",
+    "source": "dantri"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.027777777777777776,
+    "articles": 36,
+    "events": 1,
+    "month": "2026-11",
+    "source": "dayton247now.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0106951871657754,
+    "articles": 187,
+    "events": 1,
+    "month": "2026-11",
+    "source": "deccanchronicle.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.05,
+    "articles": 60,
+    "events": 2,
+    "month": "2026-12",
+    "source": "deccanchronicle.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 12,
+    "events": 0,
+    "month": "unknown",
+    "source": "deccanchronicle.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 47,
+    "events": 0,
+    "month": "2026-11",
+    "source": "delta-optimist.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 17,
+    "events": 0,
+    "month": "2026-12",
+    "source": "delta-optimist.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.013513513513513514,
+    "articles": 444,
+    "events": 2,
+    "month": "2026-08",
+    "source": "denverpost.com"
+  },
+  {
+    "accident": 15,
+    "accident_rate": 0.01192368839427663,
+    "articles": 1258,
+    "events": 11,
+    "month": "2026-09",
+    "source": "denverpost.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.007147962830593281,
+    "articles": 1399,
+    "events": 4,
+    "month": "2026-10",
+    "source": "denverpost.com"
+  },
+  {
+    "accident": 21,
+    "accident_rate": 0.018276762402088774,
+    "articles": 1149,
+    "events": 13,
+    "month": "2026-11",
+    "source": "denverpost.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-08",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-09",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-10",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 360,
+    "events": 0,
+    "month": "2026-11",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-12",
+    "source": "doanhnghiepcuocsong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.017241379310344827,
+    "articles": 116,
+    "events": 0,
+    "month": "2026-11",
+    "source": "docnhanh_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-12",
+    "source": "docnhanh_vn"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.025,
+    "articles": 400,
+    "events": 1,
+    "month": "2026-11",
+    "source": "doisongphapluat_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 26,
+    "events": 0,
+    "month": "2026-11",
+    "source": "dublinlive.ie"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.030303030303030304,
+    "articles": 99,
+    "events": 2,
+    "month": "2026-11",
+    "source": "english.gujaratsamachar.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.02631578947368421,
+    "articles": 38,
+    "events": 0,
+    "month": "2026-11",
+    "source": "english.nepalnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 12,
+    "events": 0,
+    "month": "2026-12",
+    "source": "english.nepalnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "unknown",
+    "source": "english.nepalnews.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 96,
+    "events": 0,
+    "month": "2026-11",
+    "source": "english.ratopati.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "english.ratopati.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "unknown",
+    "source": "english.ratopati.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.078125,
+    "articles": 64,
+    "events": 4,
+    "month": "2026-11",
+    "source": "explorejeffersonpa.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.016736401673640166,
+    "articles": 239,
+    "events": 4,
+    "month": "2026-11",
+    "source": "expressandstar.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.04,
+    "articles": 50,
+    "events": 1,
+    "month": "2026-12",
+    "source": "expressandstar.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "unknown",
+    "source": "expressandstar.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-10",
+    "source": "fallriverreporter.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.18181818181818182,
+    "articles": 33,
+    "events": 4,
+    "month": "2026-11",
+    "source": "fallriverreporter.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "fallriverreporter.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.023255813953488372,
+    "articles": 43,
+    "events": 0,
+    "month": "2026-11",
+    "source": "farminglife.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "farminglife.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-11",
+    "source": "fcfreepresspa.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.045454545454545456,
+    "articles": 22,
+    "events": 0,
+    "month": "2026-11",
+    "source": "fox10tv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-01",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-02",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-03",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0033003300330033004,
+    "articles": 606,
+    "events": 1,
+    "month": "2026-04",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.004559270516717325,
+    "articles": 658,
+    "events": 0,
+    "month": "2026-05",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.003236245954692557,
+    "articles": 618,
+    "events": 1,
+    "month": "2026-06",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0029850746268656717,
+    "articles": 670,
+    "events": 0,
+    "month": "2026-07",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.006349206349206349,
+    "articles": 630,
+    "events": 2,
+    "month": "2026-08",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.008951406649616368,
+    "articles": 782,
+    "events": 4,
+    "month": "2026-09",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 14,
+    "accident_rate": 0.021212121212121213,
+    "articles": 660,
+    "events": 5,
+    "month": "2026-10",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 18,
+    "accident_rate": 0.02406417112299465,
+    "articles": 748,
+    "events": 5,
+    "month": "2026-11",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "fox13news.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.06329113924050633,
+    "articles": 79,
+    "events": 2,
+    "month": "2026-11",
+    "source": "fox17.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-05",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-06",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-07",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-08",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.07142857142857142,
+    "articles": 14,
+    "events": 1,
+    "month": "2026-09",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "2026-10",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.017543859649122806,
+    "articles": 171,
+    "events": 2,
+    "month": "2026-11",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "fox5ny.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2026-11",
+    "source": "fox5vegas.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03571428571428571,
+    "articles": 28,
+    "events": 0,
+    "month": "2026-11",
+    "source": "foxcarolina.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.11494252873563218,
+    "articles": 87,
+    "events": 6,
+    "month": "2026-11",
+    "source": "foxsanantonio.com"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.028481012658227847,
+    "articles": 316,
+    "events": 4,
+    "month": "2026-11",
+    "source": "freepressjournal.in"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.041237113402061855,
+    "articles": 97,
+    "events": 0,
+    "month": "2026-12",
+    "source": "freepressjournal.in"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.02857142857142857,
+    "articles": 70,
+    "events": 0,
+    "month": "2026-11",
+    "source": "gazettelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "gazettelive.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 71,
+    "events": 0,
+    "month": "2026-11",
+    "source": "giadinh_suckhoedoisong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "giadinh_suckhoedoisong_vn"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.06310679611650485,
+    "articles": 206,
+    "events": 4,
+    "month": "2026-11",
+    "source": "gocnhinphaply_nguoiduatin_vn"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.13043478260869565,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-12",
+    "source": "gocnhinphaply_nguoiduatin_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 25,
+    "events": 0,
+    "month": "2026-11",
+    "source": "greensboro.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2025-12",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-05",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-06",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-07",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-08",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-09",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-10",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-11",
+    "source": "greenspans-law.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "2026-11",
+    "source": "hangthat_thuonghieucongluan_com_vn"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.07692307692307693,
+    "articles": 65,
+    "events": 1,
+    "month": "2026-11",
+    "source": "hawaiinewsnow.com"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.020895522388059702,
+    "articles": 335,
+    "events": 5,
+    "month": "2026-11",
+    "source": "hindustantimes.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.036585365853658534,
+    "articles": 82,
+    "events": 1,
+    "month": "2026-12",
+    "source": "hindustantimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 36,
+    "events": 0,
+    "month": "2026-11",
+    "source": "hometownstation.com"
+  },
+  {
+    "accident": 19,
+    "accident_rate": 0.10734463276836158,
+    "articles": 177,
+    "events": 16,
+    "month": "2026-11",
+    "source": "hoodline.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.043478260869565216,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-12",
+    "source": "hoodline.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 74,
+    "events": 0,
+    "month": "2026-11",
+    "source": "hulldailymail.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-12",
+    "source": "hulldailymail.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-08",
+    "source": "iharare.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-09",
+    "source": "iharare.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.10714285714285714,
+    "articles": 28,
+    "events": 1,
+    "month": "2026-11",
+    "source": "iharare.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "iharare.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.02127659574468085,
+    "articles": 47,
+    "events": 1,
+    "month": "2026-11",
+    "source": "illawarramercury.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-12",
+    "source": "illawarramercury.com.au"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.006622516556291391,
+    "articles": 302,
+    "events": 0,
+    "month": "2026-11",
+    "source": "independent.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 97,
+    "events": 0,
+    "month": "2026-12",
+    "source": "independent.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "unknown",
+    "source": "independent.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "1997-08",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "1997-09",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "1997-10",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "1997-11",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 41,
+    "events": 0,
+    "month": "1997-12",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "1999-11",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2012-12",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2021-07",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2022-03",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2022-04",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 1.0,
+    "articles": 1,
+    "events": 1,
+    "month": "2022-05",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2022-09",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2022-10",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2022-12",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2023-02",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2023-08",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-02",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2024-04",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-05",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-06",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-11",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-12",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-03",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-06",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-07",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-08",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-09",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-10",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 75,
+    "events": 0,
+    "month": "2026-11",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-12",
+    "source": "indiatoday.in"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.012345679012345678,
+    "articles": 81,
+    "events": 0,
+    "month": "2026-11",
+    "source": "irishmirror.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-12",
+    "source": "irishmirror.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "unknown",
+    "source": "irishmirror.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-08",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 34,
+    "events": 0,
+    "month": "2026-11",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "juneauindependent.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-10",
+    "source": "kashmirlife.net"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03125,
+    "articles": 32,
+    "events": 1,
+    "month": "2026-11",
+    "source": "kashmirlife.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "kashmirlife.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "unknown",
+    "source": "kashmirlife.net"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.05128205128205128,
+    "articles": 78,
+    "events": 0,
+    "month": "2026-11",
+    "source": "katu.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-11",
+    "source": "katv.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.02631578947368421,
+    "articles": 114,
+    "events": 2,
+    "month": "2026-11",
+    "source": "kbhbradio.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 52,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kenh14_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 58,
+    "events": 0,
+    "month": "2026-12",
+    "source": "kenh14_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-08",
+    "source": "keyc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-11",
+    "source": "keyc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kgns.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-03",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2024-08",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2024-09",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2024-10",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2024-11",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2024-12",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-01",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-02",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-03",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2025-04",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2025-05",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2025-06",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2025-07",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-08",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-09",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-10",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-11",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-04",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-05",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-06",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-07",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 36,
+    "events": 0,
+    "month": "2026-08",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-09",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-10",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.005434782608695652,
+    "articles": 368,
+    "events": 0,
+    "month": "2026-11",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 33,
+    "events": 0,
+    "month": "2026-12",
+    "source": "khaleejtimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 45,
+    "events": 0,
+    "month": "2026-10",
+    "source": "khoahocdoisong_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.01098901098901099,
+    "articles": 91,
+    "events": 1,
+    "month": "2026-11",
+    "source": "khoahocdoisong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.05,
+    "articles": 40,
+    "events": 0,
+    "month": "2026-12",
+    "source": "khoahocdoisong_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-11",
+    "source": "khq.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.012269938650306749,
+    "articles": 163,
+    "events": 1,
+    "month": "2026-11",
+    "source": "kienthuc_net_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.043478260869565216,
+    "articles": 46,
+    "events": 0,
+    "month": "2026-12",
+    "source": "kienthuc_net_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 274,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kiprinform.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.024390243902439025,
+    "articles": 41,
+    "events": 1,
+    "month": "2026-11",
+    "source": "kjzz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kkco11news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kktv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kltv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kmvt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kmyu.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 38,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kob.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-12",
+    "source": "kob.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kplctv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.16666666666666666,
+    "articles": 6,
+    "events": 1,
+    "month": "2026-11",
+    "source": "kptv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 1,
+    "month": "2026-11",
+    "source": "krcgtv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-03",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-07",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-09",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-11",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-12",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.06493506493506493,
+    "articles": 77,
+    "events": 1,
+    "month": "2026-11",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0625,
+    "articles": 16,
+    "events": 1,
+    "month": "2026-12",
+    "source": "ksat.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-11",
+    "source": "ksla.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-11",
+    "source": "ktre.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kutv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-11",
+    "source": "kxii.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.1111111111111111,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-11",
+    "source": "ky3.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 88,
+    "events": 0,
+    "month": "2026-11",
+    "source": "legit.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "legit.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "unknown",
+    "source": "legit.ng"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.02040816326530612,
+    "articles": 49,
+    "events": 1,
+    "month": "2025-11",
+    "source": "lifestyle_zingnews_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 86,
+    "events": 0,
+    "month": "2026-11",
+    "source": "limerickleader.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-12",
+    "source": "limerickleader.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 34,
+    "events": 0,
+    "month": "2026-11",
+    "source": "limerickpost.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "limerickpost.ie"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.2222222222222222,
+    "articles": 18,
+    "events": 2,
+    "month": "2026-11",
+    "source": "live5news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-06",
+    "source": "local21news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-07",
+    "source": "local21news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-08",
+    "source": "local21news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-09",
+    "source": "local21news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-11",
+    "source": "longislandpress.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "longislandpress.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 42,
+    "events": 0,
+    "month": "2026-11",
+    "source": "loveballymena.online"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 95,
+    "events": 0,
+    "month": "2026-11",
+    "source": "m_tinnhanhchungkhoan_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "2026-12",
+    "source": "m_tinnhanhchungkhoan_vn"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.002001779359430605,
+    "articles": 4496,
+    "events": 1,
+    "month": "2026-10",
+    "source": "mcall.com"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.0018634987188446308,
+    "articles": 4293,
+    "events": 3,
+    "month": "2026-11",
+    "source": "mcall.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.008,
+    "articles": 250,
+    "events": 2,
+    "month": "2026-11",
+    "source": "metro.co.uk"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.10526315789473684,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-12",
+    "source": "metro.co.uk"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.5333333333333333,
+    "articles": 15,
+    "events": 7,
+    "month": "2026-11",
+    "source": "metrolaw.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.06578947368421052,
+    "articles": 76,
+    "events": 2,
+    "month": "2026-11",
+    "source": "mocoshow.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.25,
+    "articles": 4,
+    "events": 1,
+    "month": "2026-12",
+    "source": "mocoshow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2024-04",
+    "source": "moneycontrol.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-11",
+    "source": "mundoamerica.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-11",
+    "source": "nbcmontana.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-02",
+    "source": "nemoskva.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 100,
+    "events": 0,
+    "month": "2026-11",
+    "source": "nemoskva.net"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-02",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-08",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.0755813953488372,
+    "articles": 172,
+    "events": 10,
+    "month": "2026-11",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.061224489795918366,
+    "articles": 49,
+    "events": 1,
+    "month": "2026-12",
+    "source": "newportdispatch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-04",
+    "source": "news.corksafetyalerts.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-08",
+    "source": "news.corksafetyalerts.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.25,
+    "articles": 40,
+    "events": 1,
+    "month": "2026-11",
+    "source": "news.corksafetyalerts.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.25,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "news.corksafetyalerts.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-08",
+    "source": "news.ssbcrack.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.06666666666666667,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-11",
+    "source": "news.ssbcrack.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "news.ssbcrack.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "unknown",
+    "source": "news.ssbcrack.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.09345794392523364,
+    "articles": 107,
+    "events": 5,
+    "month": "2026-11",
+    "source": "news.stv.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "news.stv.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 236,
+    "events": 0,
+    "month": "2026-11",
+    "source": "nguoiduatin_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-12",
+    "source": "nguoiduatin_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2023-12",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-04",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-11",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-02",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-03",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-04",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 27,
+    "events": 0,
+    "month": "2025-05",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 26,
+    "events": 0,
+    "month": "2025-06",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2025-07",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2025-08",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "2025-09",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2025-10",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2025-11",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2025-12",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 106,
+    "events": 0,
+    "month": "2026-01",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-02",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 12,
+    "events": 0,
+    "month": "2026-03",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "2026-04",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-05",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-06",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 17,
+    "events": 0,
+    "month": "2026-07",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-08",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-09",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-10",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "2026-11",
+    "source": "noivuxahoi_dantri_com_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 62,
+    "events": 0,
+    "month": "2026-11",
+    "source": "northantstelegraph.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-12",
+    "source": "northantstelegraph.co.uk"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.028169014084507043,
+    "articles": 71,
+    "events": 1,
+    "month": "2026-11",
+    "source": "northernirelandworld.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-12",
+    "source": "northernirelandworld.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-11",
+    "source": "northernnewsnow.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.015625,
+    "articles": 64,
+    "events": 1,
+    "month": "2026-11",
+    "source": "northumberlandgazette.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-12",
+    "source": "northumberlandgazette.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 73,
+    "events": 0,
+    "month": "2026-11",
+    "source": "nottinghampost.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-12",
+    "source": "nottinghampost.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "nwitimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-05",
+    "source": "nwitimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-06",
+    "source": "nwitimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-08",
+    "source": "nwitimes.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-10",
+    "source": "oberonreview.com.au"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.10344827586206896,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-11",
+    "source": "oberonreview.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "oberonreview.com.au"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.047619047619047616,
+    "articles": 21,
+    "events": 0,
+    "month": "2026-11",
+    "source": "okehampton-today.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-12",
+    "source": "okehampton-today.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-09",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-10",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.04838709677419355,
+    "articles": 62,
+    "events": 1,
+    "month": "2026-11",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 17,
+    "events": 0,
+    "month": "2026-12",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "unknown",
+    "source": "onmanorama.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.02304147465437788,
+    "articles": 434,
+    "events": 3,
+    "month": "2026-11",
+    "source": "patch.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-11",
+    "source": "phunumoi_net_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-12",
+    "source": "phunumoi_net_vn"
+  },
+  {
+    "accident": 7,
+    "accident_rate": 0.0027121270825261525,
+    "articles": 2581,
+    "events": 1,
+    "month": "2026-10",
+    "source": "pressenterprise.com"
+  },
+  {
+    "accident": 13,
+    "accident_rate": 0.0053696819496076,
+    "articles": 2421,
+    "events": 5,
+    "month": "2026-11",
+    "source": "pressenterprise.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 62,
+    "events": 0,
+    "month": "2026-11",
+    "source": "punchng.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03333333333333333,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "punchng.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "unknown",
+    "source": "punchng.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.009009009009009009,
+    "articles": 111,
+    "events": 0,
+    "month": "2026-11",
+    "source": "radiokerry.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-12",
+    "source": "radiokerry.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 33,
+    "events": 0,
+    "month": "2026-11",
+    "source": "radiotamazuj.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "radiotamazuj.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 489,
+    "events": 0,
+    "month": "2026-11",
+    "source": "reflector.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-09",
+    "source": "renfrewshire24.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-10",
+    "source": "renfrewshire24.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 33,
+    "events": 0,
+    "month": "2026-11",
+    "source": "renfrewshire24.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "renfrewshire24.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-11",
+    "source": "richmond-news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "richmond-news.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-01",
+    "source": "sanfernandosun.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-11",
+    "source": "sanfernandosun.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-11",
+    "source": "severeinjurylawyers.com"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.011049723756906077,
+    "articles": 905,
+    "events": 4,
+    "month": "2026-11",
+    "source": "socialnews.xyz"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.02857142857142857,
+    "articles": 35,
+    "events": 0,
+    "month": "2026-12",
+    "source": "socialnews.xyz"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 212,
+    "events": 0,
+    "month": "2026-11",
+    "source": "sports.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 47,
+    "events": 0,
+    "month": "2026-12",
+    "source": "sports.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 45,
+    "events": 0,
+    "month": "unknown",
+    "source": "sports.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 37,
+    "events": 0,
+    "month": "2026-11",
+    "source": "srpske.rs"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-05",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-06",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-07",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-08",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 50,
+    "events": 0,
+    "month": "2026-09",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-10",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 196,
+    "events": 0,
+    "month": "2026-11",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-12",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "unknown",
+    "source": "standardmedia.co.ke"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.005952380952380952,
+    "articles": 168,
+    "events": 0,
+    "month": "2026-11",
+    "source": "suckhoedoisong_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.015384615384615385,
+    "articles": 65,
+    "events": 0,
+    "month": "2026-12",
+    "source": "suckhoedoisong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.01,
+    "articles": 200,
+    "events": 1,
+    "month": "2026-11",
+    "source": "sussexexpress.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.03333333333333333,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "sussexexpress.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "sydenhamcurrent.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-11",
+    "source": "sydenhamcurrent.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "sydenhamcurrent.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 221,
+    "events": 0,
+    "month": "2026-11",
+    "source": "talksport.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-12",
+    "source": "talksport.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "unknown",
+    "source": "talksport.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-11",
+    "source": "tavistock-today.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "tavistock-today.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2021-12",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2022-01",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2022-02",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2022-03",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2024-08",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.01818181818181818,
+    "articles": 165,
+    "events": 2,
+    "month": "2025-11",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 328,
+    "events": 0,
+    "month": "2025-12",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.006622516556291391,
+    "articles": 302,
+    "events": 2,
+    "month": "2026-01",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.00423728813559322,
+    "articles": 236,
+    "events": 0,
+    "month": "2026-02",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.010899182561307902,
+    "articles": 367,
+    "events": 3,
+    "month": "2026-03",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.009287925696594427,
+    "articles": 323,
+    "events": 3,
+    "month": "2026-04",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0029411764705882353,
+    "articles": 340,
+    "events": 1,
+    "month": "2026-05",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 348,
+    "events": 0,
+    "month": "2026-06",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 362,
+    "events": 0,
+    "month": "2026-07",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 364,
+    "events": 0,
+    "month": "2026-08",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.008450704225352112,
+    "articles": 355,
+    "events": 2,
+    "month": "2026-09",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.004962779156327543,
+    "articles": 403,
+    "events": 1,
+    "month": "2026-10",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.007894736842105263,
+    "articles": 380,
+    "events": 1,
+    "month": "2026-11",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 27,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thanhnien"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 91,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thanhnienviet_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thanhnienviet_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 42,
+    "events": 0,
+    "month": "2026-11",
+    "source": "theglobalfilipinomagazine.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.1,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "theglobalfilipinomagazine.com"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.02197802197802198,
+    "articles": 182,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thehansindia.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.016666666666666666,
+    "articles": 60,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thehansindia.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 24,
+    "events": 0,
+    "month": "unknown",
+    "source": "thehansindia.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-10",
+    "source": "thehindu.com"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.012315270935960592,
+    "articles": 406,
+    "events": 1,
+    "month": "2026-11",
+    "source": "thehindu.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.016666666666666666,
+    "articles": 60,
+    "events": 1,
+    "month": "2026-12",
+    "source": "thehindu.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "unknown",
+    "source": "thehindu.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-01",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-04",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-07",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-09",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thenevadaglobe.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 39,
+    "events": 0,
+    "month": "2026-06",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-07",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-10",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 631,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 39,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "unknown",
+    "source": "thenews.com.pk"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.016574585635359115,
+    "articles": 181,
+    "events": 1,
+    "month": "2026-11",
+    "source": "thenightly.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thenightly.com.au"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.004301075268817204,
+    "articles": 930,
+    "events": 2,
+    "month": "2026-10",
+    "source": "theoaklandpress.com"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.008339651250947688,
+    "articles": 1319,
+    "events": 3,
+    "month": "2026-11",
+    "source": "theoaklandpress.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 65,
+    "events": 0,
+    "month": "2026-11",
+    "source": "theolivepress.es"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "theolivepress.es"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-11",
+    "source": "theoutlookonline.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-11",
+    "source": "theshaderoom.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "theshaderoom.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thesun.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thesun.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "unknown",
+    "source": "thesun.ie"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-11",
+    "source": "thesun.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-12",
+    "source": "thesun.ng"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 5,
+    "events": 0,
+    "month": "unknown",
+    "source": "thesun.ng"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.015228426395939087,
+    "articles": 197,
+    "events": 3,
+    "month": "2025-11",
+    "source": "tienphong"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.007594936708860759,
+    "articles": 395,
+    "events": 2,
+    "month": "2025-12",
+    "source": "tienphong"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.018072289156626505,
+    "articles": 332,
+    "events": 6,
+    "month": "2026-01",
+    "source": "tienphong"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.018050541516245487,
+    "articles": 277,
+    "events": 3,
+    "month": "2026-02",
+    "source": "tienphong"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.0106951871657754,
+    "articles": 374,
+    "events": 4,
+    "month": "2026-03",
+    "source": "tienphong"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.014450867052023121,
+    "articles": 346,
+    "events": 5,
+    "month": "2026-04",
+    "source": "tienphong"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.02586206896551724,
+    "articles": 348,
+    "events": 8,
+    "month": "2026-05",
+    "source": "tienphong"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.008547008547008548,
+    "articles": 351,
+    "events": 3,
+    "month": "2026-06",
+    "source": "tienphong"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.010582010582010581,
+    "articles": 378,
+    "events": 3,
+    "month": "2026-07",
+    "source": "tienphong"
+  },
+  {
+    "accident": 10,
+    "accident_rate": 0.023809523809523808,
+    "articles": 420,
+    "events": 8,
+    "month": "2026-08",
+    "source": "tienphong"
+  },
+  {
+    "accident": 9,
+    "accident_rate": 0.022113022113022112,
+    "articles": 407,
+    "events": 5,
+    "month": "2026-09",
+    "source": "tienphong"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.013953488372093023,
+    "articles": 430,
+    "events": 4,
+    "month": "2026-10",
+    "source": "tienphong"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.014634146341463415,
+    "articles": 410,
+    "events": 3,
+    "month": "2026-11",
+    "source": "tienphong"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.037037037037037035,
+    "articles": 27,
+    "events": 1,
+    "month": "2026-12",
+    "source": "tienphong"
+  },
+  {
+    "accident": 28,
+    "accident_rate": 1.0,
+    "articles": 28,
+    "events": 13,
+    "month": "2026-11",
+    "source": "timesofindia.indiatimes.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.014084507042253521,
+    "articles": 71,
+    "events": 0,
+    "month": "2026-11",
+    "source": "tmz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-12",
+    "source": "tmz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 22,
+    "events": 0,
+    "month": "2026-11",
+    "source": "todaysnorthumberland.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-12",
+    "source": "todaysnorthumberland.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 62,
+    "events": 0,
+    "month": "2026-11",
+    "source": "triblive.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-12",
+    "source": "triblive.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.022222222222222223,
+    "articles": 90,
+    "events": 0,
+    "month": "2026-11",
+    "source": "tuko.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-12",
+    "source": "tuko.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "unknown",
+    "source": "tuko.co.ke"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 159,
+    "events": 0,
+    "month": "2025-11",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.009771986970684038,
+    "articles": 307,
+    "events": 2,
+    "month": "2025-12",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.014388489208633094,
+    "articles": 278,
+    "events": 3,
+    "month": "2026-01",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.009259259259259259,
+    "articles": 216,
+    "events": 1,
+    "month": "2026-02",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.007272727272727273,
+    "articles": 275,
+    "events": 0,
+    "month": "2026-03",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.003676470588235294,
+    "articles": 272,
+    "events": 1,
+    "month": "2026-04",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.01702127659574468,
+    "articles": 235,
+    "events": 3,
+    "month": "2026-05",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 301,
+    "events": 0,
+    "month": "2026-06",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.002777777777777778,
+    "articles": 360,
+    "events": 1,
+    "month": "2026-07",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.005970149253731343,
+    "articles": 335,
+    "events": 1,
+    "month": "2026-08",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 5,
+    "accident_rate": 0.015432098765432098,
+    "articles": 324,
+    "events": 4,
+    "month": "2026-09",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.00554016620498615,
+    "articles": 361,
+    "events": 2,
+    "month": "2026-10",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.005780346820809248,
+    "articles": 519,
+    "events": 2,
+    "month": "2026-11",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 32,
+    "events": 0,
+    "month": "2026-12",
+    "source": "tuoitre"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-11",
+    "source": "turnto10.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.00038446751249519417,
+    "articles": 2601,
+    "events": 1,
+    "month": "2026-11",
+    "source": "ua.news"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 43,
+    "events": 0,
+    "month": "2026-09",
+    "source": "uk.news.yahoo.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.5,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-11",
+    "source": "uk.news.yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2025-08",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2025-09",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2025-10",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2025-11",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 17,
+    "events": 0,
+    "month": "2025-12",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 13,
+    "events": 0,
+    "month": "2026-01",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-02",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-03",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-04",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 41,
+    "events": 0,
+    "month": "2026-05",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-06",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-07",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-08",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.037037037037037035,
+    "articles": 54,
+    "events": 1,
+    "month": "2026-11",
+    "source": "ullaw.ca"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 14,
+    "events": 0,
+    "month": "2026-11",
+    "source": "uppermichiganssource.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-11",
+    "source": "usa.streetsblog.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "usa.streetsblog.org"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11014,
+    "events": 0,
+    "month": "2026-11",
+    "source": "vietnam_vn"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.04878048780487805,
+    "articles": 123,
+    "events": 4,
+    "month": "2026-10",
+    "source": "vietnamnet_vn"
+  },
+  {
+    "accident": 52,
+    "accident_rate": 0.03537414965986395,
+    "articles": 1470,
+    "events": 36,
+    "month": "2026-11",
+    "source": "vietnamnet_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.04,
+    "articles": 25,
+    "events": 0,
+    "month": "2026-12",
+    "source": "vietnamnet_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.005494505494505495,
+    "articles": 182,
+    "events": 1,
+    "month": "2025-11",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.00625,
+    "articles": 320,
+    "events": 2,
+    "month": "2025-12",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0028169014084507044,
+    "articles": 355,
+    "events": 0,
+    "month": "2026-01",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.003861003861003861,
+    "articles": 259,
+    "events": 1,
+    "month": "2026-02",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.0053475935828877,
+    "articles": 374,
+    "events": 1,
+    "month": "2026-03",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.002840909090909091,
+    "articles": 352,
+    "events": 1,
+    "month": "2026-04",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.005747126436781609,
+    "articles": 348,
+    "events": 1,
+    "month": "2026-05",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0029239766081871343,
+    "articles": 342,
+    "events": 1,
+    "month": "2026-06",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 378,
+    "events": 0,
+    "month": "2026-07",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.008356545961002786,
+    "articles": 359,
+    "events": 1,
+    "month": "2026-08",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 333,
+    "events": 0,
+    "month": "2026-09",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.007462686567164179,
+    "articles": 402,
+    "events": 1,
+    "month": "2026-10",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 8,
+    "accident_rate": 0.014010507880910683,
+    "articles": 571,
+    "events": 6,
+    "month": "2026-11",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 73,
+    "events": 0,
+    "month": "2026-12",
+    "source": "vietnamplus"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.038461538461538464,
+    "articles": 26,
+    "events": 1,
+    "month": "2026-10",
+    "source": "vnexpress"
+  },
+  {
+    "accident": 11,
+    "accident_rate": 0.030136986301369864,
+    "articles": 365,
+    "events": 7,
+    "month": "2026-11",
+    "source": "vnexpress"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05263157894736842,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-12",
+    "source": "vnexpress"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 320,
+    "events": 0,
+    "month": "2026-11",
+    "source": "voh_com_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.2,
+    "articles": 5,
+    "events": 0,
+    "month": "2026-11",
+    "source": "vovgiaothong_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.003236245954692557,
+    "articles": 618,
+    "events": 1,
+    "month": "2026-11",
+    "source": "vtcnews_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.006493506493506494,
+    "articles": 154,
+    "events": 0,
+    "month": "2026-11",
+    "source": "vtv_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-12",
+    "source": "vtv_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wabi.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-10",
+    "source": "wach.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wach.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 11,
+    "events": 0,
+    "month": "2026-11",
+    "source": "walb.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 75,
+    "events": 0,
+    "month": "2026-11",
+    "source": "walesonline.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 25,
+    "events": 0,
+    "month": "2026-12",
+    "source": "walesonline.co.uk"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "unknown",
+    "source": "walesonline.co.uk"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.07142857142857142,
+    "articles": 14,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wbay.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.058823529411764705,
+    "articles": 17,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wbrc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 9,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wbtv.com"
+  },
+  {
+    "accident": 6,
+    "accident_rate": 0.125,
+    "articles": 48,
+    "events": 2,
+    "month": "2026-11",
+    "source": "wbtw.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.16666666666666666,
+    "articles": 6,
+    "events": 1,
+    "month": "2026-12",
+    "source": "wbtw.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.037037037037037035,
+    "articles": 27,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wcax.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wcjb.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.1,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wctv.tv"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wdam.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.18181818181818182,
+    "articles": 11,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wdrbwave.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 23,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wdwnt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 7,
+    "events": 0,
+    "month": "2026-12",
+    "source": "wdwnt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "unknown",
+    "source": "wdwnt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wect.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-11",
+    "source": "westernadvocate.com.au"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 15,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wgem.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.013157894736842105,
+    "articles": 76,
+    "events": 0,
+    "month": "2026-11",
+    "source": "whec.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "whec.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.05660377358490566,
+    "articles": 53,
+    "events": 1,
+    "month": "2026-11",
+    "source": "who13.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-12",
+    "source": "who13.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.058823529411764705,
+    "articles": 51,
+    "events": 3,
+    "month": "2026-11",
+    "source": "wibc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-12",
+    "source": "wibc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 8,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wibw.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 4,
+    "events": 0,
+    "month": "2026-01",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-02",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-03",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-04",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-05",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-07",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 3,
+    "events": 0,
+    "month": "2026-08",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 2,
+    "events": 0,
+    "month": "2026-09",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-10",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 29,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wisconsinrightnow.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.3333333333333333,
+    "articles": 6,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wistv.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 19,
+    "events": 0,
+    "month": "2026-11",
+    "source": "witn.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 1,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wjla.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 30,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wkyt.com"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.1875,
+    "articles": 16,
+    "events": 2,
+    "month": "2026-11",
+    "source": "wmbfnews.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.021739130434782608,
+    "articles": 46,
+    "events": 1,
+    "month": "2026-11",
+    "source": "wnyt.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.16666666666666666,
+    "articles": 6,
+    "events": 0,
+    "month": "2026-12",
+    "source": "wnyt.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 16,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wsaz.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 21,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wsmv.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.05555555555555555,
+    "articles": 18,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wtoc.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 20,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wtva.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.1,
+    "articles": 10,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wtvy.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 40,
+    "events": 0,
+    "month": "2026-11",
+    "source": "wwaytv3.com"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.125,
+    "articles": 8,
+    "events": 1,
+    "month": "2026-12",
+    "source": "wwaytv3.com"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.009852216748768473,
+    "articles": 203,
+    "events": 1,
+    "month": "2026-01",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.0056179775280898875,
+    "articles": 178,
+    "events": 0,
+    "month": "2026-02",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 4,
+    "accident_rate": 0.017167381974248927,
+    "articles": 233,
+    "events": 3,
+    "month": "2026-03",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.00425531914893617,
+    "articles": 235,
+    "events": 1,
+    "month": "2026-04",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 3,
+    "accident_rate": 0.013888888888888888,
+    "articles": 216,
+    "events": 3,
+    "month": "2026-05",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 191,
+    "events": 0,
+    "month": "2026-06",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 192,
+    "events": 0,
+    "month": "2026-07",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 2,
+    "accident_rate": 0.00975609756097561,
+    "articles": 205,
+    "events": 2,
+    "month": "2026-08",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.005376344086021506,
+    "articles": 186,
+    "events": 1,
+    "month": "2026-09",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 201,
+    "events": 0,
+    "month": "2026-10",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 1,
+    "accident_rate": 0.004784688995215311,
+    "articles": 209,
+    "events": 0,
+    "month": "2026-11",
+    "source": "xanhx_vn"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 43,
+    "events": 0,
+    "month": "2026-11",
+    "source": "yahoo.com"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 68,
+    "events": 0,
+    "month": "2026-11",
+    "source": "yen.com.gh"
+  },
+  {
+    "accident": 0,
+    "accident_rate": 0.0,
+    "articles": 17,
+    "events": 0,
+    "month": "2026-12",
+    "source": "yen.com.gh"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "coverage": 0.033003300330033,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 10,
+  "fields": "event_id, total_fatalities, total_injuries, incident_date, country, country_method",
+  "improve": "Xác minh lịch riêng từng quốc gia và độ phủ nguồn theo ngày.",
+  "insight": "1 vụ trong 14 ngày nghỉ và 9 vụ trong 28 ngày đối chiếu. Mẫu nhỏ chỉ mô tả lượng ghi nhận.",
+  "limits": "Chỉ Việt Nam. Ngày thiếu tin không chứng minh vắng tai nạn. Không suy luận nhân quả.",
+  "missing": 293,
+  "name": "Lễ và Tết tại Việt Nam",
+  "operations": "JOIN VN holiday windows, GROUP BY holiday, relative period",
+  "question": "Ghi nhận mỗi ngày trong kỳ nghỉ so với trước và sau thế nào?",
+  "result": "../expected_queries/AQ2.B6.json",
+  "rules": "[Lịch nghỉ công chức 2026](https://xaydungchinhsach.chinhphu.vn/de-xuat-phuong-an-nghi-tet-am-lich-nghi-le-quoc-khanh-nam-2026-119251002130522291.htm) gồm cuối tuần. So hai khoảng liền kề dài bằng kỳ nghỉ, loại publisher_default và phương pháp không rõ. Mẫu số là số ngày lịch, độ phủ đầu mục là tỷ lệ vụ VN trong sáu khoảng.",
+  "score": {
+    "correctness": [
+      1,
+      "Chỉ Việt Nam. Ngày thiếu tin không chứng minh vắng tai nạn. Không suy luận nhân quả."
+    ],
+    "coverage": [
+      1,
+      "10/303"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "1 vụ trong 14 ngày nghỉ và 9 vụ trong 28 ngày đối chiếu. Mẫu nhỏ chỉ mô tả lượng ghi nhận."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 303
+}

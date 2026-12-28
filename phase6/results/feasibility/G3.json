@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 3228,
+  "fields": "is_duplicate, accident_label, review_reasons, article_key, event_id, decision, status",
+  "improve": "Đối chiếu quyết định ghép với mẫu đã gán nhãn.",
+  "insight": "1533/3228 bài gắn vào vụ, 1695 chờ ghép. 155234 bài chưa rõ nhãn ở bước lọc không thuộc mẫu số matching.",
+  "limits": "Đây là tỷ lệ gắn khóa, không đo độ đúng của quyết định.",
+  "missing": 0,
+  "name": "Tỷ lệ ghép vụ",
+  "operations": "Partition eligible keys by decision and pending status, COUNT and divide per stage",
+  "question": "Bao nhiêu bài đã được gắn vào vụ?",
+  "result": "../expected_queries/AQ7.G3.json",
+  "rules": "Mẫu số theo từng bước. Linked = new_event + matched. Pending tách khỏi linked. Extraction đếm bài đủ điều kiện có cờ, không mặc nhiên là pending.",
+  "score": {
+    "correctness": [
+      2,
+      "Mẫu số theo từng bước. Linked = new_event + matched. Pending tách khỏi linked. Extraction đếm bài đủ điều kiện có cờ, không mặc nhiên là pending."
+    ],
+    "coverage": [
+      2,
+      "3228/3228"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "1533/3228 bài gắn vào vụ, 1695 chờ ghép. 155234 bài chưa rõ nhãn ở bước lọc không thuộc mẫu số matching."
+    ]
+  },
+  "source": "Silver catalog, extracted + Gold canonical_events, canonical_event_articles, canonical_articles, canonical_match_reviews",
+  "status": "READY",
+  "total": 3228
+}

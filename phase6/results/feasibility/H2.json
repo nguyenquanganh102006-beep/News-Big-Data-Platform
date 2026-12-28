@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "first_published_at, event_id, country, city, vehicles_involved, total_fatalities, total_injuries, article_count, source, language, article_key",
+  "improve": "Cố định phiên bản chuẩn hóa Unicode và cursor theo snapshot.",
+  "insight": "11/12 bộ lọc có kết quả. United States giữ 74.7% vụ, cần cả truy vấn rộng.",
+  "limits": "Trong snapshot đã công bố, không bao gồm toàn văn ngoài Gold.",
+  "missing": 0,
+  "name": "Bộ lọc kết hợp",
+  "operations": "AND, list contains, same-article EXISTS, order, page",
+  "question": "Điều kiện nào thu hẹp tập sự kiện?",
+  "result": "../expected_queries/AQ6.H2.json",
+  "rules": "[start,end) UTC. NULL tường minh. Ngày đăng đầu giảm, ID tăng, 10 dòng đầu.",
+  "score": {
+    "correctness": [
+      2,
+      "[start,end) UTC. NULL tường minh. Ngày đăng đầu giảm, ID tăng, 10 dòng đầu."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "11/12 bộ lọc có kết quả. United States giữ 74.7% vụ, cần cả truy vấn rộng."
+    ]
+  },
+  "source": "Gold canonical events, articles, event_articles",
+  "status": "READY",
+  "total": 1496
+}

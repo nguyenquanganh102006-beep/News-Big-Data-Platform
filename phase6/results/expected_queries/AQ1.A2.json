@@ -1,0 +1,14 @@
+[
+  {
+    "above_fence": 113,
+    "coverage": 0.3549465240641711,
+    "invalid": 0,
+    "known": 531,
+    "maximum": 22,
+    "metric": "total_fatalities",
+    "missing": 965,
+    "total": 767,
+    "upper_fence": 1.0,
+    "zero": 15
+  }
+]

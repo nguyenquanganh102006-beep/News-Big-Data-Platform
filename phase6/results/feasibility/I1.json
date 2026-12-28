@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 238106,
+  "fields": "rows, normalized URL, article_key, is_duplicate, accident_label, event_id, pending_reviews",
+  "improve": "Lưu danh sách tệp Bronze tại thời điểm tạo Silver.",
+  "insight": "3228 bài tai nạn gồm 1533 bài được gắn vào 1496 vụ và 1695 bài chờ ghép. Bài chờ chưa tạo vụ.",
+  "limits": "Không có cùng cohort Bronze để tính tỷ lệ loại từ đầu.",
+  "missing": 0,
+  "name": "Đối chiếu các lớp",
+  "operations": "Union separately labelled counts by snapshot and stage, validate partition of confirmed Silver articles",
+  "question": "Bao nhiêu bản ghi ở từng bước?",
+  "result": "../expected_queries/AQ7.I1.json",
+  "rules": "Hai phạm vi độc lập. Chỉ đối chiếu từ Silver sang Gold trong cùng bản công bố.",
+  "score": {
+    "correctness": [
+      1,
+      "Không có cùng cohort Bronze để tính tỷ lệ loại từ đầu."
+    ],
+    "coverage": [
+      2,
+      "238106/238106"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "3228 bài tai nạn gồm 1533 bài được gắn vào 1496 vụ và 1695 bài chờ ghép. Bài chờ chưa tạo vụ."
+    ]
+  },
+  "source": "Bronze audit 27/12 + Silver và Gold 01/12",
+  "status": "PARTIAL",
+  "total": 238106
+}

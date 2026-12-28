@@ -1,0 +1,40 @@
+{
+  "coverage": 0.13970588235294118,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 209,
+  "fields": "event_id, incident_date",
+  "improve": "Bổ sung nhật ký độ phủ nguồn từng ngày.",
+  "insight": "63 vụ cuối tuần trên 202 ngày lịch, 146 vụ trong tuần trên 504 ngày. Cần chuẩn hóa theo ngày.",
+  "limits": "Khoảng trống có thể do thiếu tin.",
+  "missing": 1287,
+  "name": "Ngày trong tuần",
+  "operations": "GROUP BY ISO weekday, weekday/weekend. Divide by calendar days",
+  "question": "Ngày thường và cuối tuần khác nhau ra sao?",
+  "result": "../expected_queries/AQ2.B4.json",
+  "rules": "Theo ngày xảy ra. Đếm ngày lịch từ min đến max và ngày có vụ riêng. Hai dòng cuối tổng hợp lại bảy dòng đầu.",
+  "score": {
+    "correctness": [
+      1,
+      "Khoảng trống có thể do thiếu tin."
+    ],
+    "coverage": [
+      1,
+      "209/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "63 vụ cuối tuần trên 202 ngày lịch, 146 vụ trong tuần trên 504 ngày. Cần chuẩn hóa theo ngày."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

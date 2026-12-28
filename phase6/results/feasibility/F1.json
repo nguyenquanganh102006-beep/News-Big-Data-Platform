@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 236419,
+  "fields": "source, pub_date, accident_label, is_duplicate, article_key, event_id",
+  "improve": "Lưu lịch hoạt động nguồn để phân biệt ngày vắng tin và ngày không thu.",
+  "insight": "cbsnews.com đứng đầu với 1038/62052 bài tai nạn, liên kết tới 485 vụ. Số bài gồm cả tin chưa ghép.",
+  "limits": "Một vụ có thể được nhiều nguồn đưa tin qua nhiều tháng. Không cộng số vụ giữa các nhóm.",
+  "missing": 0,
+  "name": "Nguồn đưa tin",
+  "operations": "Exclude duplicates, left join article_key, group by source and publication month or source, count labels and distinct event_id",
+  "question": "Nguồn nào đăng nhiều bài tai nạn và bao nhiêu vụ?",
+  "result": "../expected_queries/AQ5.F1.json",
+  "rules": "Mẫu số gồm bài giữ lại của nguồn, kể cả uncertain. Tháng đăng UTC, unknown nếu thiếu, all cho toàn kỳ.",
+  "score": {
+    "correctness": [
+      2,
+      "Mẫu số gồm bài giữ lại của nguồn, kể cả uncertain. Tháng đăng UTC, unknown nếu thiếu, all cho toàn kỳ."
+    ],
+    "coverage": [
+      2,
+      "236419/236419"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "cbsnews.com đứng đầu với 1038/62052 bài tai nạn, liên kết tới 485 vụ. Số bài gồm cả tin chưa ghép."
+    ]
+  },
+  "source": "Silver catalog + canonical_event_articles",
+  "status": "READY",
+  "total": 236419
+}

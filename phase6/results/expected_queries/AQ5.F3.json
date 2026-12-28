@@ -1,0 +1,68 @@
+[
+  {
+    "actual": 1,
+    "events": 1467,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 1
+  },
+  {
+    "actual": 2,
+    "events": 5,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 1
+  },
+  {
+    "actual": 2,
+    "events": 19,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 2
+  },
+  {
+    "actual": 3,
+    "events": 3,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 3
+  },
+  {
+    "actual": 4,
+    "events": 1,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 4
+  },
+  {
+    "actual": 5,
+    "events": 1,
+    "maximum": 5,
+    "mean": 1.0247326203208555,
+    "median": 1.0,
+    "multiple": 29,
+    "p95": 1.0,
+    "single": 1467,
+    "sources": 4
+  }
+]

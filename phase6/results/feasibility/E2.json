@@ -1,0 +1,40 @@
+{
+  "coverage": 0.35427807486631013,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 530,
+  "fields": "event_id, total_fatalities, total_injuries",
+  "improve": "Ghi rõ bằng chứng phủ định cho từng trường hợp 0.",
+  "insight": "179 vụ có người bị thương nhưng chưa biết số tử vong cần tách riêng. 966/1496 vụ chưa đủ dữ liệu phân loại dứt khoát.",
+  "limits": "Mẫu số tỷ trọng gồm tất cả vụ. Đây là quy ước phân tích, không phải phân loại pháp lý.",
+  "missing": 966,
+  "name": "Nhóm mức độ nghiêm trọng",
+  "operations": "CASE mutually exclusive groups, COUNT, share",
+  "question": "Có bao nhiêu vụ thuộc từng nhóm?",
+  "result": "../expected_queries/AQ1.E2.json",
+  "rules": "Dương ở một trường là có thương vong. Chỉ cặp (0,0) xác nhận không có. E2 ưu tiên tử vong.",
+  "score": {
+    "correctness": [
+      1,
+      "Mẫu số tỷ trọng gồm tất cả vụ. Đây là quy ước phân tích, không phải phân loại pháp lý."
+    ],
+    "coverage": [
+      1,
+      "530/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "179 vụ có người bị thương nhưng chưa biết số tử vong cần tách riêng. 966/1496 vụ chưa đủ dữ liệu phân loại dứt khoát."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

@@ -1,0 +1,40 @@
+{
+  "coverage": 0.10160427807486631,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 152,
+  "fields": "event_id, total_fatalities, total_injuries, first_published_at, incident_date",
+  "improve": "Tách cờ năm suy luận và đánh dấu ngày không quan sát.",
+  "insight": "209/1496 vụ có ngày xảy ra, 1496 có ngày đăng đầu. Hai chuỗi có mẫu số riêng. 60/321 ngày có tin thiếu cả hai số cho mọi vụ.",
+  "limits": "Độ phủ đầu mục tính trên trục xảy ra. Năm có thể được suy từ ngày đăng.",
+  "missing": 1344,
+  "name": "Thương vong theo kỳ",
+  "operations": "GROUP BY axis, calendar bucket + SUM, COUNT KNOWN, coverage",
+  "question": "Mỗi ngày, tuần, tháng, quý và năm ghi nhận bao nhiêu?",
+  "result": "../expected_queries/AQ2.B2.json",
+  "rules": "reported theo đăng đầu UTC, occurred theo ngày trích xuất. Tuần từ thứ Hai. Chỉ kỳ có vụ, tổng rỗng null.",
+  "score": {
+    "correctness": [
+      1,
+      "Độ phủ đầu mục tính trên trục xảy ra. Năm có thể được suy từ ngày đăng."
+    ],
+    "coverage": [
+      1,
+      "152/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "209/1496 vụ có ngày xảy ra, 1496 có ngày đăng đầu. Hai chuỗi có mẫu số riêng. 60/321 ngày có tin thiếu cả hai số cho mọi vụ."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

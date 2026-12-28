@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 3228,
+  "fields": "article_key, title, description, event_id",
+  "improve": "Cố định phiên bản chuẩn hóa Unicode và cursor theo snapshot.",
+  "insight": "‘crash’ khớp 1696 bài và 880 vụ. Bài chờ ghép vẫn tìm được theo bài.",
+  "limits": "Trong snapshot đã công bố, không bao gồm toàn văn ngoài Gold.",
+  "missing": 0,
+  "name": "Tìm từ khóa",
+  "operations": "Normalize, substring, semi-join, distinct, page",
+  "question": "Truy vấn song ngữ trả về bao nhiêu bài và vụ?",
+  "result": "../expected_queries/AQ6.H1.json",
+  "rules": "NFC casefold, tùy chọn bỏ dấu và đ → d. Sắp ID tăng rồi lấy offset, limit.",
+  "score": {
+    "correctness": [
+      2,
+      "NFC casefold, tùy chọn bỏ dấu và đ → d. Sắp ID tăng rồi lấy offset, limit."
+    ],
+    "coverage": [
+      2,
+      "3228/3228"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "‘crash’ khớp 1696 bài và 880 vụ. Bài chờ ghép vẫn tìm được theo bài."
+    ]
+  },
+  "source": "Gold canonical events, articles, event_articles",
+  "status": "READY",
+  "total": 3228
+}

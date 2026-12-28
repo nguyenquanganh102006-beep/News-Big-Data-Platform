@@ -1,0 +1,40 @@
+{
+  "coverage": 0.9966577540106952,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1491,
+  "fields": "event_id, country, country_method, province, region, city, district, ward",
+  "improve": "Lưu mã hành chính theo phiên bản và khóa cha.",
+  "insight": "1491 vụ có địa phương. Chỉ 3 vụ đủ khóa phường, nên xem cả cấp rộng hơn.",
+  "limits": "Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước. Thiếu tên cha có thể làm trùng tên thành phố.",
+  "missing": 5,
+  "name": "Số vụ theo địa phương",
+  "operations": "Group by country and administrative hierarchy separately per level, count distinct event_id",
+  "question": "Có thể chia nhỏ số vụ tới cấp hành chính nào?",
+  "result": "../expected_queries/AQ3.C2.json",
+  "rules": "Khóa gồm nước, cấp, cha và tên chuẩn Unicode. ADM1 ghép bí danh duy nhất, tên chưa khớp giữ dạng chuẩn văn bản. Quận cần tỉnh, phường cần quận. Không cộng chéo các cấp.",
+  "score": {
+    "correctness": [
+      1,
+      "Có 442 vụ gán nước theo nguồn báo. Mức đưa tin khác nhau giữa các nước. Thiếu tên cha có thể làm trùng tên thành phố."
+    ],
+    "coverage": [
+      1,
+      "1491/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "1491 vụ có địa phương. Chỉ 3 vụ đủ khóa phường, nên xem cả cấp rộng hơn."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events + aggregation_evidence",
+  "status": "PARTIAL",
+  "total": 1496
+}

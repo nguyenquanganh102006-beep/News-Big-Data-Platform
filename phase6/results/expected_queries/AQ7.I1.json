@@ -1,0 +1,72 @@
+[
+  {
+    "count": 2404214,
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "stage": "physical"
+  },
+  {
+    "count": 931869,
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "stage": "discovery_rows"
+  },
+  {
+    "count": 1472345,
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "stage": "captures"
+  },
+  {
+    "count": 1471171,
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "stage": "usable"
+  },
+  {
+    "count": 1418382,
+    "snapshot": "phase_0_1_20261227_112455_UTC+7",
+    "stage": "unique_urls"
+  },
+  {
+    "count": 238106,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "silver"
+  },
+  {
+    "count": 1687,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "duplicate"
+  },
+  {
+    "count": 236419,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "retained"
+  },
+  {
+    "count": 3228,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "accident"
+  },
+  {
+    "count": 77957,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "not_accident"
+  },
+  {
+    "count": 155234,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "uncertain"
+  },
+  {
+    "count": 1533,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "linked_articles"
+  },
+  {
+    "count": 1496,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "events"
+  },
+  {
+    "count": 1695,
+    "snapshot": "20261201_101702_b5297a0d",
+    "stage": "pending_review"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "events.*, article_key, source, url, title, published_at, decision, extraction_payload",
+  "improve": "Cố định phiên bản chuẩn hóa Unicode và cursor theo snapshot.",
+  "insight": "Vụ nhiều bài nhất có 5 bài từ 4 nguồn. Đếm bài thay vụ sẽ làm lệch chỉ số.",
+  "limits": "Trong snapshot đã công bố, không bao gồm toàn văn ngoài Gold.",
+  "missing": 0,
+  "name": "Chi tiết sự kiện",
+  "operations": "Lookup event_id, join members, validate unique keys and cardinality",
+  "question": "Có truy vết được tới từng bài không?",
+  "result": "../expected_queries/AQ5.H3.json",
+  "rules": "Đối chiếu mọi số đếm. Chi tiết cục bộ theo article_key, verified NULL là chưa rõ.",
+  "score": {
+    "correctness": [
+      2,
+      "Đối chiếu mọi số đếm. Chi tiết cục bộ theo article_key, verified NULL là chưa rõ."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Vụ nhiều bài nhất có 5 bài từ 4 nguồn. Đếm bài thay vụ sẽ làm lệch chỉ số."
+    ]
+  },
+  "source": "Gold canonical events, articles, event_articles",
+  "status": "READY",
+  "total": 1496
+}

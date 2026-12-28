@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 389" font-family="Arial" font-size="14">
+<rect width="100%" height="100%" fill="#f6f9fc"/>
+<text x="20" y="28" font-size="18" fill="#12334b">Số vụ theo tháng đăng đầu UTC · 2026 · Tháng 12 chưa kết thúc</text>
+<text x="20" y="60">2026-01</text><rect x="252" y="47" width="46.7" height="15" rx="3" fill="#087f83"/><text x="742" y="60">41</text>
+<text x="20" y="87">2026-02</text><rect x="252" y="74" width="49.0" height="15" rx="3" fill="#087f83"/><text x="742" y="87">43</text>
+<text x="20" y="114">2026-03</text><rect x="252" y="101" width="51.3" height="15" rx="3" fill="#087f83"/><text x="742" y="114">45</text>
+<text x="20" y="141">2026-04</text><rect x="252" y="128" width="70.7" height="15" rx="3" fill="#087f83"/><text x="742" y="141">62</text>
+<text x="20" y="168">2026-05</text><rect x="252" y="155" width="66.1" height="15" rx="3" fill="#087f83"/><text x="742" y="168">58</text>
+<text x="20" y="195">2026-06</text><rect x="252" y="182" width="94.6" height="15" rx="3" fill="#087f83"/><text x="742" y="195">83</text>
+<text x="20" y="222">2026-07</text><rect x="252" y="209" width="150.5" height="15" rx="3" fill="#087f83"/><text x="742" y="222">132</text>
+<text x="20" y="249">2026-08</text><rect x="252" y="236" width="192.7" height="15" rx="3" fill="#087f83"/><text x="742" y="249">169</text>
+<text x="20" y="276">2026-09</text><rect x="252" y="263" width="234.9" height="15" rx="3" fill="#087f83"/><text x="742" y="276">206</text>
+<text x="20" y="303">2026-10</text><rect x="252" y="290" width="234.9" height="15" rx="3" fill="#087f83"/><text x="742" y="303">206</text>
+<text x="20" y="330">2026-11</text><rect x="252" y="317" width="472.0" height="15" rx="3" fill="#087f83"/><text x="742" y="330">414</text>
+<text x="20" y="357">2026-12</text><rect x="252" y="344" width="14.8" height="15" rx="3" fill="#087f83"/><text x="742" y="357">13</text>
+</svg>

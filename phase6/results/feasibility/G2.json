@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 236419,
+  "fields": "source, language, pub_date, is_duplicate, accident_label",
+  "improve": "Kiểm tra thủ công theo nguồn và ngôn ngữ.",
+  "insight": "Có 155234/236419 bài chưa chắc chắn. 3228 bài xác định tai nạn chỉ là kết quả phân loại hiện tại.",
+  "limits": "Chưa có nhãn chuẩn độc lập để tính recall.",
+  "missing": 0,
+  "name": "Phân bố nhãn",
+  "operations": "Exclude duplicates, group separately by source, language, publication month and source × language, count and divide by group size",
+  "question": "Tỷ lệ từng nhãn lọc thay đổi ra sao?",
+  "result": "../expected_queries/AQ4.G2.json",
+  "rules": "Tỷ lệ tính riêng trong mỗi nhóm sau khử trùng, tháng đăng UTC hoặc unknown.",
+  "score": {
+    "correctness": [
+      2,
+      "Tỷ lệ tính riêng trong mỗi nhóm sau khử trùng, tháng đăng UTC hoặc unknown."
+    ],
+    "coverage": [
+      2,
+      "236419/236419"
+    ],
+    "incremental": [
+      2,
+      "Trừ bản cũ và thêm bản mới theo khóa."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Có 155234/236419 bài chưa chắc chắn. 3228 bài xác định tai nạn chỉ là kết quả phân loại hiện tại."
+    ]
+  },
+  "source": "Silver catalog",
+  "status": "READY",
+  "total": 236419
+}

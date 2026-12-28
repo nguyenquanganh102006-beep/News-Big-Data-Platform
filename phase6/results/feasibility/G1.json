@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 3228,
+  "fields": "article_key, source, language(s), event_id, incident_date, location_text/full, province, region, district, ward, city, road, vehicles(_involved), (total_)fatalities/injuries",
+  "improve": "Lưu độ chính xác ngày và bằng chứng từng trường khi tổng hợp.",
+  "insight": "Thiếu ngày xảy ra ở 2919/3228 bài và 1287/1496 vụ. Phân tích ngày xảy ra chỉ bao phủ một phần.",
+  "limits": "Hai mẫu số riêng. Trường có giá trị vẫn có thể suy luận hoặc sai.",
+  "missing": 0,
+  "name": "Thiếu trường ở hai cấp",
+  "operations": "Count missing fields by layer, language and distinct event-source pairs. Coverage denominator here is confirmed Silver articles",
+  "question": "Thiếu thông tin gì trong bài và vụ?",
+  "result": "../expected_queries/AQ4.G1.json",
+  "rules": "Đếm thiếu ngày xảy ra, địa điểm dưới cấp quốc gia trống, danh sách xe rỗng, thương vong NULL. Tỷ lệ trên records. Một vụ một lần mỗi nguồn.",
+  "score": {
+    "correctness": [
+      2,
+      "Đếm thiếu ngày xảy ra, địa điểm dưới cấp quốc gia trống, danh sách xe rỗng, thương vong NULL. Tỷ lệ trên records. Một vụ một lần mỗi nguồn."
+    ],
+    "coverage": [
+      2,
+      "3228/3228"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Thiếu ngày xảy ra ở 2919/3228 bài và 1287/1496 vụ. Phân tích ngày xảy ra chỉ bao phủ một phần."
+    ]
+  },
+  "source": "Silver catalog + canonical_dashboard_events + canonical_event_articles",
+  "status": "READY",
+  "total": 3228
+}

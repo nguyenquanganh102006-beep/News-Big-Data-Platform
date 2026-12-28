@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 29,
+  "fields": "event_id, article_key, published_at, first_published_at, last_published_at, article_count",
+  "improve": "Thu thập nhãn độc lập cho các cặp tin cách xa nhau.",
+  "insight": "Trong 29/29 vụ nhiều bài đủ ngày đăng, 1 vụ vượt 72 giờ. 1467 vụ một bài làm dồn khối lượng vào 0 giờ.",
+  "limits": "Không đo recall của matching. Vụ một bài có khoảng bằng 0.",
+  "missing": 0,
+  "name": "Khoảng đưa tin",
+  "operations": "Validate member times then compute last minus first, quantiles and bins by cohort",
+  "question": "Các bài cùng vụ cách nhau bao lâu?",
+  "result": "../expected_queries/AQ5.F4.json",
+  "rules": "Đối chiếu min/max thành viên, yêu cầu đủ giờ đăng UTC. Đơn vị giờ. Các tỷ lệ trên số vụ hợp lệ từng nhóm. Phân vị tuyến tính. Độ phủ đầu mục tính trên vụ nhiều bài.",
+  "score": {
+    "correctness": [
+      2,
+      "Đối chiếu min/max thành viên, yêu cầu đủ giờ đăng UTC. Đơn vị giờ. Các tỷ lệ trên số vụ hợp lệ từng nhóm. Phân vị tuyến tính. Độ phủ đầu mục tính trên vụ nhiều bài."
+    ],
+    "coverage": [
+      2,
+      "29/29"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Trong 29/29 vụ nhiều bài đủ ngày đăng, 1 vụ vượt 72 giờ. 1467 vụ một bài làm dồn khối lượng vào 0 giờ."
+    ]
+  },
+  "source": "Gold canonical_events, canonical_event_articles, canonical_articles",
+  "status": "READY",
+  "total": 29
+}

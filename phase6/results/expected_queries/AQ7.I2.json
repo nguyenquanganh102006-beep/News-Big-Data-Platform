@@ -1,0 +1,2795 @@
+[
+  {
+    "count": 410,
+    "key": "2026-11-02T22:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 820,
+    "key": "2026-11-10T21:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-10T22:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-10T23:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-11T08:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 330,
+    "key": "2026-11-16T21:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 15052,
+    "key": "2026-11-16T22:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 4638,
+    "key": "2026-11-16T23:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-17T23:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 760,
+    "key": "2026-11-18T07:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 8001,
+    "key": "2026-11-28T08:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 4836,
+    "key": "2026-11-28T09:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 15288,
+    "key": "2026-11-28T10:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 63,
+    "key": "2026-11-28T11:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 9380,
+    "key": "2026-11-29T15:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 41719,
+    "key": "2026-11-29T23:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 311526,
+    "key": "2026-11-30T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 104870,
+    "key": "2026-11-30T01:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 11961,
+    "key": "2026-11-30T02:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 11265,
+    "key": "2026-11-30T03:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 10987,
+    "key": "2026-11-30T04:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 12027,
+    "key": "2026-11-30T05:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 14301,
+    "key": "2026-11-30T06:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 12320,
+    "key": "2026-11-30T07:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 662,
+    "key": "2026-11-30T08:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 1903,
+    "key": "2026-11-30T09:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 9393,
+    "key": "2026-12-01T16:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 71781,
+    "key": "2026-12-26T15:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 35817,
+    "key": "2026-12-26T16:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 93157,
+    "key": "2026-12-26T17:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 40919,
+    "key": "2026-12-26T18:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 39245,
+    "key": "2026-12-26T19:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 37735,
+    "key": "2026-12-26T20:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 38093,
+    "key": "2026-12-26T21:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 37225,
+    "key": "2026-12-26T22:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 48923,
+    "key": "2026-12-26T23:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 40342,
+    "key": "2026-12-27T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 42405,
+    "key": "2026-12-27T01:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 42244,
+    "key": "2026-12-27T02:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 43470,
+    "key": "2026-12-27T03:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 43140,
+    "key": "2026-12-27T04:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 41739,
+    "key": "2026-12-27T05:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 45723,
+    "key": "2026-12-27T06:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 48553,
+    "key": "2026-12-27T07:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 49239,
+    "key": "2026-12-27T08:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 18559,
+    "key": "2026-12-27T09:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 9884,
+    "key": "2026-12-27T11:00:00",
+    "median_hours": null,
+    "metric": "capture_1h",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-02T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 1640,
+    "key": "2026-11-10T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-11T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 20020,
+    "key": "2026-11-16T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-17T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 760,
+    "key": "2026-11-18T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 28188,
+    "key": "2026-11-28T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 51099,
+    "key": "2026-11-29T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 491822,
+    "key": "2026-11-30T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 9393,
+    "key": "2026-12-01T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 442895,
+    "key": "2026-12-26T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 425298,
+    "key": "2026-12-27T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1d",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-02T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 2050,
+    "key": "2026-11-09T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 21190,
+    "key": "2026-11-16T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 79287,
+    "key": "2026-11-23T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 501215,
+    "key": "2026-11-30T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 868193,
+    "key": "2026-12-21T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1w",
+    "p95_hours": null
+  },
+  {
+    "count": 594759,
+    "key": "2026-11-01T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1mo",
+    "p95_hours": null
+  },
+  {
+    "count": 877586,
+    "key": "2026-12-01T00:00:00",
+    "median_hours": null,
+    "metric": "capture_1mo",
+    "p95_hours": null
+  },
+  {
+    "count": 764,
+    "key": "1011now.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10294,
+    "key": "24h.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 429,
+    "key": "2sao.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10820,
+    "key": "6abc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8578,
+    "key": "7news.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 64,
+    "key": "939theeagle.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9124,
+    "key": "abc13.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9893,
+    "key": "abc7.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3055,
+    "key": "abcnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 299,
+    "key": "abcnews4.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 35,
+    "key": "agustincomotto.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 669,
+    "key": "alaskasnewssource.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2293,
+    "key": "amarujala.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2,
+    "key": "aol.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8358,
+    "key": "aol.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 321,
+    "key": "arashlaw.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 41,
+    "key": "asiaone.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 376,
+    "key": "auburnexaminer.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2197,
+    "key": "audacy.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 462,
+    "key": "bakersfieldnow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8532,
+    "key": "bangordailynews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 55,
+    "key": "baochinhphu.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11728,
+    "key": "baodauthau.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11834,
+    "key": "baogialai.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 13256,
+    "key": "baohatinh.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9876,
+    "key": "baolaocai.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 26875,
+    "key": "baothanhhoa.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 13422,
+    "key": "baoxaydung.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 29,
+    "key": "bayarea.binnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1418,
+    "key": "bbc.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 124,
+    "key": "bbntimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2336,
+    "key": "beavercountyradio.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7813,
+    "key": "belfastlive.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 359,
+    "key": "beloitdailynews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 25,
+    "key": "binnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 248,
+    "key": "birminghamworld.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2040,
+    "key": "blueprint.ng",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4999,
+    "key": "bocongan.gov.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1043,
+    "key": "brantbeacon.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 937,
+    "key": "briefly.co.za",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 40,
+    "key": "bromsgrovestandard.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10831,
+    "key": "ca.news.yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10847,
+    "key": "ca.style.yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10045,
+    "key": "cafef.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5204,
+    "key": "cambridge-news.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8301,
+    "key": "canberratimes.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10665,
+    "key": "cand.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31,
+    "key": "carnegieendowment.org",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 691,
+    "key": "carrazcolawapc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 225,
+    "key": "castanet.net",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 176,
+    "key": "cbc.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 489,
+    "key": "cbs12.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 500,
+    "key": "cbs6albany.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 63329,
+    "key": "cbsnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 501,
+    "key": "channel3000.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5416,
+    "key": "chch.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 65948,
+    "key": "chicagotribune.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7790,
+    "key": "chroniclelive.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 178,
+    "key": "citizen.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 778,
+    "key": "cleveland19.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 428,
+    "key": "clickorlando.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 143,
+    "key": "coloradolaw.net",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 17059,
+    "key": "complex.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 999,
+    "key": "congan.dongnai.gov.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1811,
+    "key": "congan.hatinh.gov.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 446,
+    "key": "congan.laichau.gov.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9592,
+    "key": "congly.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5828,
+    "key": "corkbeo.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3867,
+    "key": "cp24.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 498,
+    "key": "crashnews.abellawfirm.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1598,
+    "key": "crosstimbersgazette.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 741,
+    "key": "cw34.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11445,
+    "key": "daidoanket.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31912,
+    "key": "dailybulletin.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2709,
+    "key": "dailydispatch.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3810,
+    "key": "dailyexcelsior.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31889,
+    "key": "dailynews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9759,
+    "key": "dailypioneer.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8276,
+    "key": "dailystar.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 19528,
+    "key": "dantri.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 640,
+    "key": "dayton247now.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1717,
+    "key": "deccanchronicle.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 97,
+    "key": "delta-optimist.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 15048,
+    "key": "denverpost.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3449,
+    "key": "doanhnghiepcuocsong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10193,
+    "key": "docnhanh.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10134,
+    "key": "doisongphapluat.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 6988,
+    "key": "dublinlive.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 41,
+    "key": "en.vijesti.me",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1768,
+    "key": "english.gujaratsamachar.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 99,
+    "key": "english.nepalnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 196,
+    "key": "english.ratopati.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8946,
+    "key": "eva.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3553,
+    "key": "exploreclarion.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4674,
+    "key": "explorejeffersonpa.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1117,
+    "key": "expressandstar.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 129,
+    "key": "fallriverreporter.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 84,
+    "key": "farminglife.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1489,
+    "key": "fcfreepresspa.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 864,
+    "key": "fox10tv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10204,
+    "key": "fox13news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 536,
+    "key": "fox17.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2611,
+    "key": "fox5ny.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 816,
+    "key": "fox5vegas.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 807,
+    "key": "foxcarolina.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 486,
+    "key": "foxsanantonio.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 12885,
+    "key": "freepressjournal.in",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7743,
+    "key": "gazettelive.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9715,
+    "key": "giadinh.suckhoedoisong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 6123,
+    "key": "gocnhinphaply.nguoiduatin.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 279,
+    "key": "greensboro.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 363,
+    "key": "greenspans-law.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 109,
+    "key": "gulfcoastnewsnow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 128,
+    "key": "hangthat.thuonghieucongluan.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 862,
+    "key": "hawaiinewsnow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 40,
+    "key": "hebrides-news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 16361,
+    "key": "hindustantimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 395,
+    "key": "home.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4757,
+    "key": "hometownstation.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 309,
+    "key": "hoodline.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7361,
+    "key": "hulldailymail.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4126,
+    "key": "iharare.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4454,
+    "key": "illawarramercury.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9525,
+    "key": "independent.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1264,
+    "key": "indiatoday.in",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7715,
+    "key": "irishmirror.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7063,
+    "key": "irishtimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 34,
+    "key": "jgmarkslaw.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3772,
+    "key": "juneauindependent.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 429,
+    "key": "kashmirlife.net",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 495,
+    "key": "katu.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 555,
+    "key": "katv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 437,
+    "key": "kbhbradio.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 116,
+    "key": "kcci.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 134,
+    "key": "kcra.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8777,
+    "key": "kenh14.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 671,
+    "key": "keyc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 699,
+    "key": "kgns.tv",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 6493,
+    "key": "khaleejtimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 12793,
+    "key": "khoahocdoisong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 301,
+    "key": "khq.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 29266,
+    "key": "kienthuc.net.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7024,
+    "key": "kiprinform.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 682,
+    "key": "kjzz.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 330,
+    "key": "kkco11news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 374,
+    "key": "kktv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 825,
+    "key": "kltv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 363,
+    "key": "kmvt.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 649,
+    "key": "kmyu.tv",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3148,
+    "key": "kob.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 788,
+    "key": "kplctv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 738,
+    "key": "kptv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 589,
+    "key": "krcgtv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 395,
+    "key": "ksat.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 752,
+    "key": "ksla.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 725,
+    "key": "ktre.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 431,
+    "key": "kutv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 673,
+    "key": "kxii.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 390,
+    "key": "kxly.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 811,
+    "key": "ky3.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2,
+    "key": "lawtext.in",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3326,
+    "key": "legit.ng",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 50,
+    "key": "lifestyle.zingnews.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 218,
+    "key": "limerickleader.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4179,
+    "key": "limerickpost.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 794,
+    "key": "live5news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 504,
+    "key": "local21news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3084,
+    "key": "longislandpress.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1523,
+    "key": "loveballymena.online",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 211,
+    "key": "m.tinnhanhchungkhoan.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 57193,
+    "key": "mcall.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8366,
+    "key": "metro.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 809,
+    "key": "metrolaw.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7288,
+    "key": "mocoshow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1479,
+    "key": "moneycontrol.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5858,
+    "key": "montrealgazette.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 26,
+    "key": "mundoamerica.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 263,
+    "key": "myhorrynews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 481,
+    "key": "nbcmontana.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4492,
+    "key": "nemoskva.net",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8947,
+    "key": "newportdispatch.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4624,
+    "key": "news.corksafetyalerts.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 64,
+    "key": "news.ssbcrack.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5464,
+    "key": "news.stv.tv",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 354,
+    "key": "news3lv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 365,
+    "key": "news4sanantonio.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 116,
+    "key": "nghean24h.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11101,
+    "key": "nguoiduatin.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 977,
+    "key": "noivuxahoi.dantri.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 157,
+    "key": "northantstelegraph.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 196,
+    "key": "northernirelandworld.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 709,
+    "key": "northernnewsnow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 144,
+    "key": "northumberlandgazette.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7812,
+    "key": "nottinghampost.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 114,
+    "key": "nwitimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31,
+    "key": "nz.news.yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1172,
+    "key": "oberonreview.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 60,
+    "key": "okehampton-today.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5884,
+    "key": "onmanorama.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4,
+    "key": "pacificattorneygroup.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9800,
+    "key": "patch.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 992,
+    "key": "phunumoi.net.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31960,
+    "key": "pressenterprise.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 101,
+    "key": "punchng.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9160,
+    "key": "qdnd.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5328,
+    "key": "radiokerry.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5154,
+    "key": "radiotamazuj.org",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1386,
+    "key": "reflector.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1805,
+    "key": "renfrewshire24.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 98,
+    "key": "richmond-news.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 40,
+    "key": "riverreporter.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31,
+    "key": "rlsmedia.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1726,
+    "key": "sanfernandosun.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 285,
+    "key": "severeinjurylawyers.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 41,
+    "key": "seymourtelegraph.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9287,
+    "key": "socialnews.xyz",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 12938,
+    "key": "sports.yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 9835,
+    "key": "srpske.rs",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 952,
+    "key": "standardmedia.co.ke",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10665,
+    "key": "suckhoedoisong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 433,
+    "key": "sussexexpress.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4936,
+    "key": "sydenhamcurrent.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 233,
+    "key": "talksport.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 65,
+    "key": "tavistock-today.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 15093,
+    "key": "thanhnien.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10304,
+    "key": "thanhnienviet.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 949,
+    "key": "theglobalfilipinomagazine.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7929,
+    "key": "thehansindia.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1756,
+    "key": "thehindu.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1228,
+    "key": "thenevadaglobe.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 826,
+    "key": "thenews.com.pk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8519,
+    "key": "thenightly.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 16779,
+    "key": "theoaklandpress.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4901,
+    "key": "theolivepress.es",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2221,
+    "key": "theoutlookonline.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3072,
+    "key": "theshaderoom.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 31,
+    "key": "thesun.ie",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1476,
+    "key": "thesun.ng",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 21589,
+    "key": "tienphong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1,
+    "key": "timeslive.co.za",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8528,
+    "key": "timesofindia.indiatimes.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10273,
+    "key": "tmz.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8183,
+    "key": "todaysnorthumberland.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 146,
+    "key": "triblive.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1270,
+    "key": "tuko.co.ke",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 14089,
+    "key": "tuoitre.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 309,
+    "key": "turnto10.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8098,
+    "key": "ua.news",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11279,
+    "key": "uk.news.yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 3759,
+    "key": "ullaw.ca",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1090,
+    "key": "unfilteredwithkiran.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 754,
+    "key": "uppermichiganssource.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 783,
+    "key": "usa.streetsblog.org",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 32550,
+    "key": "vietnam.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11878,
+    "key": "vietnamnet.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 15997,
+    "key": "vietnamplus.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 550,
+    "key": "vnexpress.net",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 7918,
+    "key": "voh.com.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1632,
+    "key": "vovgiaothong.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 11015,
+    "key": "vtcnews.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8447,
+    "key": "vtv.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 761,
+    "key": "wabi.tv",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 375,
+    "key": "wach.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 741,
+    "key": "walb.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 8186,
+    "key": "walesonline.co.uk",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 74,
+    "key": "wbaltv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 821,
+    "key": "wbay.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 754,
+    "key": "wbrc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 770,
+    "key": "wbtv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 166,
+    "key": "wbtw.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 850,
+    "key": "wcax.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 741,
+    "key": "wcjb.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 406,
+    "key": "wcti12.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 717,
+    "key": "wctv.tv",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 767,
+    "key": "wdam.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 807,
+    "key": "wdrbwave.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 10118,
+    "key": "wdwnt.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 250,
+    "key": "weartv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 753,
+    "key": "wect.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 146,
+    "key": "wesh.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2569,
+    "key": "westernadvocate.com.au",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 127,
+    "key": "wgal.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 737,
+    "key": "wgem.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4137,
+    "key": "whec.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2738,
+    "key": "whky.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 185,
+    "key": "who13.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 5770,
+    "key": "wibc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 797,
+    "key": "wibw.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 438,
+    "key": "wisconsinrightnow.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 806,
+    "key": "wistv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 808,
+    "key": "witn.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 124,
+    "key": "wjcl.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 225,
+    "key": "wjla.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 901,
+    "key": "wkyt.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 111,
+    "key": "wlky.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 718,
+    "key": "wmbfnews.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 101,
+    "key": "wmur.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 4077,
+    "key": "wnyt.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 706,
+    "key": "wsaz.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 872,
+    "key": "wsmv.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 100,
+    "key": "wtae.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 894,
+    "key": "wtoc.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 750,
+    "key": "wtva.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 643,
+    "key": "wtvy.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 75,
+    "key": "wvtm13.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 274,
+    "key": "wwaytv3.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 101,
+    "key": "wxii12.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 109,
+    "key": "wyff4.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 2663,
+    "key": "xanhx.vn",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 12571,
+    "key": "yahoo.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 1525,
+    "key": "yen.com.gh",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 345,
+    "key": "yoursourceone.com",
+    "median_hours": null,
+    "metric": "unique_urls_by_domain",
+    "p95_hours": null
+  },
+  {
+    "count": 410,
+    "key": "2026-11-02",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 305,
+    "key": "2026-11-10",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 20,
+    "key": "2026-11-11",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 20020,
+    "key": "2026-11-16",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 294,
+    "key": "2026-11-17",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 26,
+    "key": "2026-11-18",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 16705,
+    "key": "2026-11-28",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 42803,
+    "key": "2026-11-29",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 464807,
+    "key": "2026-11-30",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 4799,
+    "key": "2026-12-01",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 442895,
+    "key": "2026-12-26",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 425298,
+    "key": "2026-12-27",
+    "median_hours": null,
+    "metric": "first_seen_urls",
+    "p95_hours": null
+  },
+  {
+    "count": 530841,
+    "key": "archive",
+    "median_hours": 2205.8296113544443,
+    "metric": "valid_lag",
+    "p95_hours": 7274.967200756944
+  },
+  {
+    "count": 868193,
+    "key": "backfill",
+    "median_hours": 2268.2715654002777,
+    "metric": "valid_lag",
+    "p95_hours": 7605.224531300444
+  },
+  {
+    "count": 2564,
+    "key": "body",
+    "median_hours": 2140.2944234769448,
+    "metric": "valid_lag",
+    "p95_hours": 7248.947109158665
+  },
+  {
+    "count": 7536,
+    "key": "english_expanded",
+    "median_hours": 14.097060524583334,
+    "metric": "valid_lag",
+    "p95_hours": 960.0926406788888
+  },
+  {
+    "count": 20633,
+    "key": "english_rss",
+    "median_hours": 26.4519881225,
+    "metric": "valid_lag",
+    "p95_hours": 22029.077739275723
+  },
+  {
+    "count": 0,
+    "key": "english_seeds",
+    "median_hours": null,
+    "metric": "valid_lag",
+    "p95_hours": null
+  },
+  {
+    "count": 20020,
+    "key": "history_old",
+    "median_hours": 4165.304043182222,
+    "metric": "valid_lag",
+    "p95_hours": 8366.087627946916
+  },
+  {
+    "count": 19624,
+    "key": "rss",
+    "median_hours": 94.44667436611111,
+    "metric": "valid_lag",
+    "p95_hours": 9122.254014229584
+  }
+]

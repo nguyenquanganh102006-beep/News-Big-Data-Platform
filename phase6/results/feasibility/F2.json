@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "article_key, is_duplicate, language, event_id",
+  "improve": "Đối chiếu nội dung các nguồn song ngữ.",
+  "insight": "0/1496 vụ có hơn một ngôn ngữ xác định. Không thể cộng số bài của 3228 đầu vào Gold để thay cho số vụ.",
+  "limits": "Độ phủ đầu mục đếm vụ có ngôn ngữ đầy đủ. Nhãn có thể mặc định từ nguồn.",
+  "missing": 0,
+  "name": "Ngôn ngữ bài và vụ",
+  "operations": "COUNT articles by language, JOIN links, GROUP BY sorted distinct language sets",
+  "question": "Các nguồn tin dùng ngôn ngữ nào?",
+  "result": "../expected_queries/AQ5.F2.json",
+  "rules": "Silver bỏ trùng. Mỗi vụ đóng góp đúng một tập ngôn ngữ đã sắp xếp, kể cả unknown.",
+  "score": {
+    "correctness": [
+      2,
+      "Silver bỏ trùng. Mỗi vụ đóng góp đúng một tập ngôn ngữ đã sắp xếp, kể cả unknown."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "0/1496 vụ có hơn một ngôn ngữ xác định. Không thể cộng số bài của 3228 đầu vào Gold để thay cho số vụ."
+    ]
+  },
+  "source": "Silver catalog + Gold canonical_events, canonical_event_articles, canonical_articles",
+  "status": "READY",
+  "total": 1496
+}

@@ -1,0 +1,40 @@
+{
+  "coverage": 0.49933155080213903,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 747,
+  "fields": "event_id, total_fatalities, total_injuries",
+  "improve": "Tăng độ phủ tin cập nhật.",
+  "insight": "tử vong trung bình 1.44, P95 4.00 trên 531 vụ, bị thương trung bình 2.41, P95 8.00 trên 353 vụ. Phân vị giúp xem phần đuôi trong mẫu đã biết.",
+  "limits": "Mẫu số hai chỉ số khác nhau.",
+  "missing": 749,
+  "name": "Thương vong mỗi vụ",
+  "operations": "GROUP BY metric, amount + AVG, MEDIAN, P95, IQR per metric",
+  "question": "Mức trung bình và phần đuôi phân bố ra sao?",
+  "result": "../expected_queries/AQ1.E4.json",
+  "rules": "Loại null riêng mỗi chỉ số. Phân vị nội suy tuyến tính. Thống kê chung lặp trên các bin, không cộng.",
+  "score": {
+    "correctness": [
+      1,
+      "Mẫu số hai chỉ số khác nhau."
+    ],
+    "coverage": [
+      1,
+      "747/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "tử vong trung bình 1.44, P95 4.00 trên 531 vụ, bị thương trung bình 2.41, P95 8.00 trên 353 vụ. Phân vị giúp xem phần đuôi trong mẫu đã biết."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

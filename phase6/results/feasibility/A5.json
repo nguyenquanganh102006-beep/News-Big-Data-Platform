@@ -1,0 +1,40 @@
+{
+  "coverage": 1.0,
+  "dataset": "20261201_101702_b5297a0d",
+  "eligible": 1496,
+  "fields": "event_id, total_fatalities, total_injuries, first_published_at",
+  "improve": "So khớp cùng giờ chốt khi có watermark.",
+  "insight": "Ngày chốt 2026-12-01 có 13 vụ, hôm trước 25. Ngày chốt chưa hết nên chưa thể kết luận xu hướng.",
+  "limits": "Hôm nay cố định theo snapshot 2026-12-01T10:17:29.756800+00:00. Không ngoại suy ngoài dữ liệu.",
+  "missing": 0,
+  "name": "So sánh kỳ",
+  "operations": "GROUP BY calendar period, current − previous, 100 × delta / previous",
+  "question": "Lượng ghi nhận và thương vong thay đổi ra sao?",
+  "result": "../expected_queries/AQ2.A5.json",
+  "rules": "Ngày UTC theo tin đầu. Tuần từ thứ Hai. Kỳ hiện tại dở dang, kỳ trước đầy đủ. Mẫu 0 hoặc thiếu cho % null.",
+  "score": {
+    "correctness": [
+      1,
+      "Hôm nay cố định theo snapshot 2026-12-01T10:17:29.756800+00:00. Không ngoại suy ngoài dữ liệu."
+    ],
+    "coverage": [
+      2,
+      "1496/1496"
+    ],
+    "incremental": [
+      1,
+      "Tính lại nhóm liên quan khi thành viên hoặc mẫu số đổi."
+    ],
+    "replay": [
+      2,
+      "Đã chạy lại được phép tính hoặc kiểm tra đầu vào theo manifest và SHA-256."
+    ],
+    "value": [
+      2,
+      "Ngày chốt 2026-12-01 có 13 vụ, hôm trước 25. Ngày chốt chưa hết nên chưa thể kết luận xu hướng."
+    ]
+  },
+  "source": "Gold canonical_dashboard_events",
+  "status": "PARTIAL",
+  "total": 1496
+}

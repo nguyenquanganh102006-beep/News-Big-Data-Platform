@@ -1,0 +1,2074 @@
+[
+  {
+    "center_lat": 29.76328,
+    "center_lon": -95.36327,
+    "city": "Houston",
+    "city_id": 4699066,
+    "events": 27,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.73915,
+    "center_lon": -104.9847,
+    "city": "Denver",
+    "city_id": 5419384,
+    "events": 22,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.85003,
+    "center_lon": -87.65005,
+    "city": "Chicago",
+    "city_id": 4887398,
+    "events": 15,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.05223,
+    "center_lon": -118.24368,
+    "city": "Los Angeles",
+    "city_id": 5368361,
+    "events": 14,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 32.72541,
+    "center_lon": -97.32085,
+    "city": "Fort Worth",
+    "city_id": 4691930,
+    "events": 8,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.58157,
+    "center_lon": -121.4944,
+    "city": "Sacramento",
+    "city_id": 5389489,
+    "events": 7,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.15112,
+    "center_lon": -118.44925,
+    "city": "Sherman Oaks",
+    "city_id": 5395244,
+    "events": 7,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.81954,
+    "center_lon": -80.35533,
+    "city": "Doral",
+    "city_id": 4153471,
+    "events": 6,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.29038,
+    "center_lon": -76.61219,
+    "city": "Baltimore",
+    "city_id": 4347778,
+    "events": 6,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.25723,
+    "center_lon": -118.6012,
+    "city": "Chatsworth",
+    "city_id": 5336054,
+    "events": 6,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.77427,
+    "center_lon": -80.19366,
+    "city": "Miami",
+    "city_id": 4164138,
+    "events": 5,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.0339,
+    "center_lon": -118.20535,
+    "city": "Boyle Heights",
+    "city_id": 5330413,
+    "events": 5,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.17223,
+    "center_lon": -118.37897,
+    "city": "North Hollywood",
+    "city_id": 5377654,
+    "events": 5,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.23786,
+    "center_lon": -80.12477,
+    "city": "Pompano Beach",
+    "city_id": 4169014,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.10455,
+    "center_lon": -74.95128,
+    "city": "Bensalem",
+    "city_id": 5179995,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.15917,
+    "center_lon": -118.50119,
+    "city": "Encino",
+    "city_id": 5346649,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.05779,
+    "center_lon": -118.30091,
+    "city": "Koreatown",
+    "city_id": 5363748,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.18667,
+    "center_lon": -118.44897,
+    "city": "Van Nuys",
+    "city_id": 5405693,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.97918,
+    "center_lon": -118.03284,
+    "city": "Whittier",
+    "city_id": 5409059,
+    "events": 4,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.12231,
+    "center_lon": -80.14338,
+    "city": "Fort Lauderdale",
+    "city_id": 4155966,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.89009,
+    "center_lon": -80.18671,
+    "city": "North Miami",
+    "city_id": 4166232,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 27.94752,
+    "center_lon": -82.45843,
+    "city": "Tampa",
+    "city_id": 4174757,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.36415,
+    "center_lon": -74.42306,
+    "city": "Atlantic City",
+    "city_id": 4500546,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.42412,
+    "center_lon": -98.49363,
+    "city": "San Antonio",
+    "city_id": 4726206,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.35843,
+    "center_lon": -71.05977,
+    "city": "Boston",
+    "city_id": 4930956,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.33143,
+    "center_lon": -83.04575,
+    "city": "Detroit",
+    "city_id": 4990729,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.71427,
+    "center_lon": -74.00597,
+    "city": "New York City",
+    "city_id": 5128581,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.83529,
+    "center_lon": -117.9145,
+    "city": "Anaheim",
+    "city_id": 5323810,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.89585,
+    "center_lon": -118.22007,
+    "city": "Compton",
+    "city_id": 5339066,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.06862,
+    "center_lon": -118.02757,
+    "city": "El Monte",
+    "city_id": 5345743,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.87029,
+    "center_lon": -117.92534,
+    "city": "Fullerton",
+    "city_id": 5351247,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.74761,
+    "center_lon": -116.97307,
+    "city": "Hemet",
+    "city_id": 5356277,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.66946,
+    "center_lon": -117.82311,
+    "city": "Irvine",
+    "city_id": 5359777,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.80437,
+    "center_lon": -122.2708,
+    "city": "Oakland",
+    "city_id": 5378538,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.74557,
+    "center_lon": -117.86783,
+    "city": "Santa Ana",
+    "city_id": 5392900,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.39166,
+    "center_lon": -118.54259,
+    "city": "Santa Clarita",
+    "city_id": 5393049,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.80832,
+    "center_lon": -104.93387,
+    "city": "Commerce City",
+    "city_id": 5417737,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.25445,
+    "center_lon": -104.60914,
+    "city": "Pueblo",
+    "city_id": 5435464,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.5963,
+    "center_lon": -119.77602,
+    "city": "Sun Valley",
+    "city_id": 5513307,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.9512,
+    "center_lon": -75.15923,
+    "city": "Center City",
+    "city_id": 9958118,
+    "events": 3,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 52.48142,
+    "center_lon": -1.89983,
+    "city": "Birmingham",
+    "city_id": 2655603,
+    "events": 2,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 26.31841,
+    "center_lon": -80.09977,
+    "city": "Deerfield Beach",
+    "city_id": 4153071,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.79065,
+    "center_lon": -80.13005,
+    "city": "Miami Beach",
+    "city_id": 4164143,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.90871,
+    "center_lon": -80.30866,
+    "city": "Miami Lakes",
+    "city_id": 4164186,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.13421,
+    "center_lon": -80.23184,
+    "city": "Plantation",
+    "city_id": 4168782,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 28.02224,
+    "center_lon": -81.73286,
+    "city": "Winter Haven",
+    "city_id": 4178552,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.4015,
+    "center_lon": -76.60191,
+    "city": "Towson",
+    "city_id": 4371582,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.46756,
+    "center_lon": -97.51643,
+    "city": "Oklahoma City",
+    "city_id": 4544349,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.99883,
+    "center_lon": -95.1766,
+    "city": "Atascocita",
+    "city_id": 4671524,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.7355,
+    "center_lon": -94.97743,
+    "city": "Baytown",
+    "city_id": 4672731,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 30.31188,
+    "center_lon": -95.45605,
+    "city": "Conroe",
+    "city_id": 4682991,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.99883,
+    "center_lon": -95.26216,
+    "city": "Humble",
+    "city_id": 4699442,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.78579,
+    "center_lon": -95.8244,
+    "city": "Katy",
+    "city_id": 4702732,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.01984,
+    "center_lon": -96.69889,
+    "city": "Plano",
+    "city_id": 4719457,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.75003,
+    "center_lon": -87.80422,
+    "city": "Bridgeview",
+    "city_id": 4885573,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.18169,
+    "center_lon": -87.80034,
+    "city": "Highland Park",
+    "city_id": 4895876,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.52519,
+    "center_lon": -88.0834,
+    "city": "Joliet",
+    "city_id": 4898015,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.30982,
+    "center_lon": -71.12033,
+    "city": "Jamaica Plain",
+    "city_id": 4940764,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.63892,
+    "center_lon": -83.29105,
+    "city": "Pontiac",
+    "city_id": 5006166,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 44.97997,
+    "center_lon": -93.26384,
+    "city": "Minneapolis",
+    "city_id": 5037649,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 44.94441,
+    "center_lon": -93.09327,
+    "city": "Saint Paul",
+    "city_id": 5045360,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.74427,
+    "center_lon": -73.48207,
+    "city": "Bethpage",
+    "city_id": 5108955,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.0165,
+    "center_lon": -75.14379,
+    "city": "Hunting Park",
+    "city_id": 5194584,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.74066,
+    "center_lon": -71.30866,
+    "city": "Barrington",
+    "city_id": 5220798,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.50835,
+    "center_lon": -89.03178,
+    "city": "Beloit",
+    "city_id": 5245387,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.20112,
+    "center_lon": -118.59814,
+    "city": "Canoga Park",
+    "city_id": 5333913,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.01223,
+    "center_lon": -117.68894,
+    "city": "Chino",
+    "city_id": 5336537,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.09668,
+    "center_lon": -117.71978,
+    "city": "Claremont",
+    "city_id": 5337696,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.0739,
+    "center_lon": -117.31365,
+    "city": "Colton",
+    "city_id": 5338783,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.25464,
+    "center_lon": -121.29995,
+    "city": "Galt",
+    "city_id": 5351428,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.77391,
+    "center_lon": -117.94145,
+    "city": "Garden Grove",
+    "city_id": 5351515,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.02001,
+    "center_lon": -117.94951,
+    "city": "La Puente",
+    "city_id": 5364066,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.72835,
+    "center_lon": -117.14642,
+    "city": "Menifee",
+    "city_id": 5372205,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.06334,
+    "center_lon": -117.65089,
+    "city": "Ontario",
+    "city_id": 5379439,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.1975,
+    "center_lon": -119.17705,
+    "city": "Oxnard",
+    "city_id": 5380184,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.05529,
+    "center_lon": -117.75228,
+    "city": "Pomona",
+    "city_id": 5384170,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.20112,
+    "center_lon": -118.53647,
+    "city": "Reseda",
+    "city_id": 5387152,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.10834,
+    "center_lon": -117.28977,
+    "city": "San Bernardino",
+    "city_id": 5391710,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.77493,
+    "center_lon": -122.41942,
+    "city": "San Francisco",
+    "city_id": 5391959,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.23639,
+    "center_lon": -118.48472,
+    "city": "North Hills",
+    "city_id": 5394409,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.14862,
+    "center_lon": -118.39647,
+    "city": "Studio City",
+    "city_id": 5399438,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.26695,
+    "center_lon": -118.3023,
+    "city": "Sunland",
+    "city_id": 5399976,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.30778,
+    "center_lon": -118.44925,
+    "city": "Sylmar",
+    "city_id": 5400784,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 36.17497,
+    "center_lon": -115.13722,
+    "city": "Las Vegas",
+    "city_id": 5506956,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.58526,
+    "center_lon": -105.08442,
+    "city": "Fort Collins",
+    "city_id": 5577147,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.39776,
+    "center_lon": -105.07498,
+    "city": "Loveland",
+    "city_id": 5579368,
+    "events": 2,
+    "iso": "USA"
+  },
+  {
+    "center_lat": -27.46794,
+    "center_lon": 153.02809,
+    "city": "Brisbane",
+    "city_id": 2174003,
+    "events": 1,
+    "iso": "AUS"
+  },
+  {
+    "center_lat": 43.1334,
+    "center_lon": -80.26636,
+    "city": "Brantford",
+    "city_id": 5907990,
+    "events": 1,
+    "iso": "CAN"
+  },
+  {
+    "center_lat": 49.8625,
+    "center_lon": -119.58333,
+    "city": "West Kelowna",
+    "city_id": 7281936,
+    "events": 1,
+    "iso": "CAN"
+  },
+  {
+    "center_lat": 30.00944,
+    "center_lon": 31.20861,
+    "city": "Giza",
+    "city_id": 360995,
+    "events": 1,
+    "iso": "EGY"
+  },
+  {
+    "center_lat": 52.58547,
+    "center_lon": -2.12296,
+    "city": "Wolverhampton",
+    "city_id": 2633691,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 53.00415,
+    "center_lon": -2.18538,
+    "city": "Stoke-on-Trent",
+    "city_id": 2636841,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 56.11683,
+    "center_lon": -3.15999,
+    "city": "Kirkcaldy",
+    "city_id": 2645298,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 56.46913,
+    "center_lon": -2.97489,
+    "city": "Dundee",
+    "city_id": 2650752,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 51.11303,
+    "center_lon": -0.18312,
+    "city": "Crawley",
+    "city_id": 2652053,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 55.90137,
+    "center_lon": -4.4057,
+    "city": "Clydebank",
+    "city_id": 2652730,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 52.69045,
+    "center_lon": -2.03085,
+    "city": "Cannock",
+    "city_id": 2653883,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 54.59682,
+    "center_lon": -5.92541,
+    "city": "Belfast",
+    "city_id": 2655984,
+    "events": 1,
+    "iso": "GBR"
+  },
+  {
+    "center_lat": 18.0,
+    "center_lon": 79.58333,
+    "city": "Warangal",
+    "city_id": 1252948,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 13.44903,
+    "center_lon": 79.11493,
+    "city": "Pākāla",
+    "city_id": 1260830,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 28.10296,
+    "center_lon": 77.00144,
+    "city": "Nūh",
+    "city_id": 1261145,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 21.14631,
+    "center_lon": 79.08491,
+    "city": "Nagpur",
+    "city_id": 1262180,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 28.83893,
+    "center_lon": 78.77684,
+    "city": "Morādābād",
+    "city_id": 1262801,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 12.5223,
+    "center_lon": 76.89746,
+    "city": "Mandya",
+    "city_id": 1263814,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 31.71194,
+    "center_lon": 76.93273,
+    "city": "Mandi",
+    "city_id": 1263862,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 13.08784,
+    "center_lon": 80.27847,
+    "city": "Chennai",
+    "city_id": 1264527,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 10.95771,
+    "center_lon": 78.08095,
+    "city": "Karur",
+    "city_id": 1267648,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 26.91962,
+    "center_lon": 75.78781,
+    "city": "Jaipur",
+    "city_id": 1269515,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 16.77381,
+    "center_lon": 78.13666,
+    "city": "Jadcherla",
+    "city_id": 1269625,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 29.15394,
+    "center_lon": 75.72294,
+    "city": "Hisar",
+    "city_id": 1270022,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 24.64691,
+    "center_lon": 77.3113,
+    "city": "Guna",
+    "city_id": 1270711,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 28.41124,
+    "center_lon": 77.31316,
+    "city": "Faridabad",
+    "city_id": 1271951,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 28.65195,
+    "center_lon": 77.23149,
+    "city": "Delhi",
+    "city_id": 1273294,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 9.93988,
+    "center_lon": 76.26022,
+    "city": "Kochi",
+    "city_id": 1273874,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 22.42347,
+    "center_lon": 71.19641,
+    "city": "Chotila",
+    "city_id": 1273960,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 23.25469,
+    "center_lon": 77.40289,
+    "city": "Bhopal",
+    "city_id": 1275841,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 23.02579,
+    "center_lon": 72.58727,
+    "city": "Ahmedabad",
+    "city_id": 1279233,
+    "events": 1,
+    "iso": "IND"
+  },
+  {
+    "center_lat": 48.56814,
+    "center_lon": 39.30553,
+    "city": "Luhansk",
+    "city_id": 702658,
+    "events": 1,
+    "iso": "UKR"
+  },
+  {
+    "center_lat": 39.74595,
+    "center_lon": -75.54659,
+    "city": "Wilmington",
+    "city_id": 4145381,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.05231,
+    "center_lon": -80.14393,
+    "city": "Dania Beach",
+    "city_id": 4152772,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.46872,
+    "center_lon": -80.47756,
+    "city": "Homestead",
+    "city_id": 4159050,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 28.03947,
+    "center_lon": -81.9498,
+    "city": "Lakeland",
+    "city_id": 4161438,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.16647,
+    "center_lon": -80.20838,
+    "city": "Lauderdale Lakes",
+    "city_id": 4161616,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.14036,
+    "center_lon": -80.21338,
+    "city": "Lauderhill",
+    "city_id": 4161625,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.94204,
+    "center_lon": -80.2456,
+    "city": "Miami Gardens",
+    "city_id": 4164167,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 25.90232,
+    "center_lon": -80.25033,
+    "city": "Opa-locka",
+    "city_id": 4167003,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.82339,
+    "center_lon": -80.13865,
+    "city": "Palm Beach Gardens",
+    "city_id": 4167519,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 27.77086,
+    "center_lon": -82.67927,
+    "city": "St. Petersburg",
+    "city_id": 4171563,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.13397,
+    "center_lon": -80.1131,
+    "city": "Sunrise",
+    "city_id": 4174402,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 26.71534,
+    "center_lon": -80.05337,
+    "city": "West Palm Beach",
+    "city_id": 4177887,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.749,
+    "center_lon": -84.38798,
+    "city": "Atlanta",
+    "city_id": 4180439,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.9556,
+    "center_lon": -90.18678,
+    "city": "Godfrey",
+    "city_id": 4239509,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.37427,
+    "center_lon": -76.72247,
+    "city": "Pikesville",
+    "city_id": 4365387,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.99067,
+    "center_lon": -77.02609,
+    "city": "Silver Spring",
+    "city_id": 4369596,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.92595,
+    "center_lon": -75.11962,
+    "city": "Camden",
+    "city_id": 4501018,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.82428,
+    "center_lon": -74.99767,
+    "city": "Lindenwold",
+    "city_id": 4502687,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.38984,
+    "center_lon": -74.52404,
+    "city": "Pleasantville",
+    "city_id": 4503646,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.75895,
+    "center_lon": -84.19161,
+    "city": "Dayton",
+    "city_id": 4509884,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.84395,
+    "center_lon": -84.12466,
+    "city": "Huber Heights",
+    "city_id": 4514746,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.22257,
+    "center_lon": -97.43948,
+    "city": "Norman",
+    "city_id": 4543762,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.96511,
+    "center_lon": -75.13545,
+    "city": "Fishtown",
+    "city_id": 4557983,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.95238,
+    "center_lon": -75.16362,
+    "city": "Philadelphia",
+    "city_id": 4560349,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.98345,
+    "center_lon": -75.18268,
+    "city": "Strawberry Mansion",
+    "city_id": 4561553,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.0185,
+    "center_lon": -80.17565,
+    "city": "Summerville",
+    "city_id": 4597919,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.01424,
+    "center_lon": -85.2519,
+    "city": "East Ridge",
+    "city_id": 4620131,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.84562,
+    "center_lon": -86.39027,
+    "city": "Murfreesboro",
+    "city_id": 4644312,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.42385,
+    "center_lon": -95.2441,
+    "city": "Alvin",
+    "city_id": 4670592,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 30.16688,
+    "center_lon": -96.39774,
+    "city": "Brenham",
+    "city_id": 4676206,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.30135,
+    "center_lon": -94.7977,
+    "city": "Galveston",
+    "city_id": 4692883,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 32.91262,
+    "center_lon": -96.63888,
+    "city": "Garland",
+    "city_id": 4693003,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.09179,
+    "center_lon": -97.04668,
+    "city": "Highland Village",
+    "city_id": 4697645,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.50745,
+    "center_lon": -95.09493,
+    "city": "League City",
+    "city_id": 4705692,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.61857,
+    "center_lon": -95.53772,
+    "city": "Missouri City",
+    "city_id": 4711801,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.56357,
+    "center_lon": -95.28605,
+    "city": "Pearland",
+    "city_id": 4718097,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.55718,
+    "center_lon": -95.80856,
+    "city": "Rosenberg",
+    "city_id": 4723914,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 30.07994,
+    "center_lon": -95.41716,
+    "city": "Spring",
+    "city_id": 4733624,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 29.61968,
+    "center_lon": -95.63495,
+    "city": "Sugar Land",
+    "city_id": 4734825,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.76371,
+    "center_lon": -72.68509,
+    "city": "Hartford",
+    "city_id": 4835797,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.08836,
+    "center_lon": -87.98063,
+    "city": "Arlington Heights",
+    "city_id": 4883555,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.24113,
+    "center_lon": -88.3162,
+    "city": "Crystal Lake",
+    "city_id": 4889229,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.88087,
+    "center_lon": -87.70283,
+    "city": "East Garfield Park",
+    "city_id": 4890507,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.87753,
+    "center_lon": -88.06701,
+    "city": "Glen Ellyn",
+    "city_id": 4893811,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.06975,
+    "center_lon": -87.78784,
+    "city": "Glenview",
+    "city_id": 4893886,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.34447,
+    "center_lon": -88.04175,
+    "city": "Grayslake",
+    "city_id": 4894465,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.28308,
+    "center_lon": -87.95313,
+    "city": "Libertyville",
+    "city_id": 4899739,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.78586,
+    "center_lon": -88.14729,
+    "city": "Naperville",
+    "city_id": 4903279,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.90003,
+    "center_lon": -87.6345,
+    "city": "Near North Side",
+    "city_id": 4903360,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.51198,
+    "center_lon": -87.96561,
+    "city": "New Lenox",
+    "city_id": 4903535,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.95392,
+    "center_lon": -87.67895,
+    "city": "North Center",
+    "city_id": 4903858,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.32558,
+    "center_lon": -87.84118,
+    "city": "North Chicago",
+    "city_id": 4903862,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.62697,
+    "center_lon": -88.20395,
+    "city": "Plainfield",
+    "city_id": 4906125,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.73977,
+    "center_lon": -87.55425,
+    "city": "South Chicago",
+    "city_id": 4911863,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.57337,
+    "center_lon": -87.78449,
+    "city": "Tinley Park",
+    "city_id": 4913723,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.77809,
+    "center_lon": -87.66672,
+    "city": "West Englewood",
+    "city_id": 4915989,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.59337,
+    "center_lon": -87.34643,
+    "city": "Gary",
+    "city_id": 4920607,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.55843,
+    "center_lon": -70.88005,
+    "city": "Beverly",
+    "city_id": 4930505,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.08343,
+    "center_lon": -71.01838,
+    "city": "Brockton",
+    "city_id": 4931429,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.15843,
+    "center_lon": -71.14477,
+    "city": "Canton",
+    "city_id": 4932214,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.24177,
+    "center_lon": -71.16616,
+    "city": "Dedham",
+    "city_id": 4934664,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.4251,
+    "center_lon": -71.06616,
+    "city": "Malden",
+    "city_id": 4942939,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.63526,
+    "center_lon": -70.92701,
+    "city": "New Bedford",
+    "city_id": 4945121,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.96677,
+    "center_lon": -71.18699,
+    "city": "Norton",
+    "city_id": 4945911,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.9001,
+    "center_lon": -71.08977,
+    "city": "Taunton",
+    "city_id": 4952629,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.58698,
+    "center_lon": -82.91992,
+    "city": "Clinton Township",
+    "city_id": 4989133,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.33698,
+    "center_lon": -83.27326,
+    "city": "Dearborn Heights",
+    "city_id": 4990512,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.48531,
+    "center_lon": -83.37716,
+    "city": "Farmington Hills",
+    "city_id": 4992523,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.48948,
+    "center_lon": -83.14465,
+    "city": "Royal Oak",
+    "city_id": 5007804,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 42.7392,
+    "center_lon": -84.62081,
+    "city": "Waverly",
+    "city_id": 5014208,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 45.1608,
+    "center_lon": -93.23495,
+    "city": "Blaine",
+    "city_id": 5018651,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 45.09413,
+    "center_lon": -93.35634,
+    "city": "Brooklyn Park",
+    "city_id": 5019335,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 44.64969,
+    "center_lon": -93.24272,
+    "city": "Lakeville",
+    "city_id": 5034059,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.57733,
+    "center_lon": -74.2282,
+    "city": "Carteret",
+    "city_id": 5096316,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.42788,
+    "center_lon": -74.41598,
+    "city": "East Brunswick",
+    "city_id": 5097402,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.72816,
+    "center_lon": -74.07764,
+    "city": "Jersey City",
+    "city_id": 5099836,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.65371,
+    "center_lon": -73.93042,
+    "city": "East Flatbush",
+    "city_id": 5115843,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.62122,
+    "center_lon": -73.93486,
+    "city": "Flatlands",
+    "city_id": 5117388,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.72371,
+    "center_lon": -73.70485,
+    "city": "Floral Park",
+    "city_id": 5117438,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.81232,
+    "center_lon": -73.07844,
+    "city": "Holbrook",
+    "city_id": 5120987,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.08871,
+    "center_lon": -74.01347,
+    "city": "Nanuet",
+    "city_id": 5128266,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.70621,
+    "center_lon": -73.30623,
+    "city": "West Islip",
+    "city_id": 5143866,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.9304,
+    "center_lon": -73.89789,
+    "city": "Yonkers",
+    "city_id": 5145215,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.29867,
+    "center_lon": -83.06797,
+    "city": "Delaware",
+    "city_id": 5151891,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.45532,
+    "center_lon": -81.91792,
+    "city": "Westlake",
+    "city_id": 5176517,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.0415,
+    "center_lon": -75.02795,
+    "city": "Holmesburg",
+    "city_id": 5193955,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.15511,
+    "center_lon": -74.82877,
+    "city": "Levittown",
+    "city_id": 5197796,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.05011,
+    "center_lon": -75.07184,
+    "city": "Oxford Circle",
+    "city_id": 5204783,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.3634,
+    "center_lon": -79.86644,
+    "city": "West Mifflin",
+    "city_id": 5218802,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.66676,
+    "center_lon": -75.49991,
+    "city": "Whitehall Township",
+    "city_id": 5219287,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.49899,
+    "center_lon": -72.90066,
+    "city": "Cheshire",
+    "city_id": 5283837,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.50083,
+    "center_lon": -117.18588,
+    "city": "Apple Valley",
+    "city_id": 5324363,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.13362,
+    "center_lon": -117.90756,
+    "city": "Azusa",
+    "city_id": 5325423,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.21639,
+    "center_lon": -119.0376,
+    "city": "Camarillo",
+    "city_id": 5333180,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.61713,
+    "center_lon": -121.32828,
+    "city": "Carmichael",
+    "city_id": 5334336,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.48888,
+    "center_lon": -118.62287,
+    "city": "Castaic",
+    "city_id": 5334799,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.85835,
+    "center_lon": -118.06479,
+    "city": "Cerritos",
+    "city_id": 5335663,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.09001,
+    "center_lon": -117.89034,
+    "city": "Covina",
+    "city_id": 5340175,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.02112,
+    "center_lon": -118.39647,
+    "city": "Culver City",
+    "city_id": 5341114,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.54491,
+    "center_lon": -121.74052,
+    "city": "Davis",
+    "city_id": 5341704,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.09223,
+    "center_lon": -117.43505,
+    "city": "Fontana",
+    "city_id": 5349755,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.88835,
+    "center_lon": -118.30896,
+    "city": "Gardena",
+    "city_id": 5351549,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.13612,
+    "center_lon": -117.86534,
+    "city": "Glendora",
+    "city_id": 5352439,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.96168,
+    "center_lon": -118.35313,
+    "city": "Inglewood",
+    "city_id": 5359488,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.19917,
+    "center_lon": -118.18785,
+    "city": "La Cañada Flintridge",
+    "city_id": 5363859,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.88474,
+    "center_lon": -118.41091,
+    "city": "Manhattan Beach",
+    "city_id": 5370082,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.79743,
+    "center_lon": -121.21605,
+    "city": "Manteca",
+    "city_id": 5370164,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.6391,
+    "center_lon": -120.99688,
+    "city": "Modesto",
+    "city_id": 5373900,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.93752,
+    "center_lon": -117.23059,
+    "city": "Moreno Valley",
+    "city_id": 5374732,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.41968,
+    "center_lon": -119.01955,
+    "city": "Oildale",
+    "city_id": 5378870,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.88946,
+    "center_lon": -118.15979,
+    "city": "Paramount",
+    "city_id": 5381110,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.4716,
+    "center_lon": -121.12966,
+    "city": "Patterson",
+    "city_id": 5381515,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.78252,
+    "center_lon": -117.22865,
+    "city": "Perris",
+    "city_id": 5382146,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.98307,
+    "center_lon": -118.09673,
+    "city": "Pico Rivera",
+    "city_id": 5382496,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.87224,
+    "center_lon": -117.87034,
+    "city": "Placentia",
+    "city_id": 5383527,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.58907,
+    "center_lon": -121.30273,
+    "city": "Rancho Cordova",
+    "city_id": 5385941,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.1064,
+    "center_lon": -117.59311,
+    "city": "Rancho Cucamonga",
+    "city_id": 5385955,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.1064,
+    "center_lon": -117.37032,
+    "city": "Rialto",
+    "city_id": 5387288,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.73604,
+    "center_lon": -120.93549,
+    "city": "Riverbank",
+    "city_id": 5387844,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.08057,
+    "center_lon": -118.07285,
+    "city": "Rosemead",
+    "city_id": 5388867,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 33.42697,
+    "center_lon": -117.61199,
+    "city": "San Clemente",
+    "city_id": 5391791,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.26945,
+    "center_lon": -118.78148,
+    "city": "Simi Valley",
+    "city_id": 5396003,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 37.73987,
+    "center_lon": -121.42618,
+    "city": "Tracy",
+    "city_id": 5403191,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.53611,
+    "center_lon": -117.29116,
+    "city": "Victorville",
+    "city_id": 5406222,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.06862,
+    "center_lon": -117.93895,
+    "city": "West Covina",
+    "city_id": 5407933,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 38.58046,
+    "center_lon": -121.53023,
+    "city": "West Sacramento",
+    "city_id": 5408211,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.21334,
+    "center_lon": -118.57203,
+    "city": "Winnetka",
+    "city_id": 5410095,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.57916,
+    "center_lon": -104.87692,
+    "city": "Centennial",
+    "city_id": 5416541,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.06387,
+    "center_lon": -108.55065,
+    "city": "Grand Junction",
+    "city_id": 5423573,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.61332,
+    "center_lon": -105.01665,
+    "city": "Littleton",
+    "city_id": 5429032,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 39.86804,
+    "center_lon": -104.97192,
+    "city": "Thornton",
+    "city_id": 5441492,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 35.222,
+    "center_lon": -101.8313,
+    "city": "Amarillo",
+    "city_id": 5516233,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 31.84568,
+    "center_lon": -102.36764,
+    "city": "Odessa",
+    "city_id": 5527554,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.16721,
+    "center_lon": -105.10193,
+    "city": "Longmont",
+    "city_id": 5579276,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 44.08054,
+    "center_lon": -103.23101,
+    "city": "Rapid City",
+    "city_id": 5768233,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 40.56217,
+    "center_lon": -111.92966,
+    "city": "South Jordan",
+    "city_id": 5781770,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 21.40241,
+    "center_lon": -157.74054,
+    "city": "Kailua",
+    "city_id": 5847486,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 64.83778,
+    "center_lon": -147.71639,
+    "city": "Fairbanks",
+    "city_id": 5861897,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 41.74179,
+    "center_lon": -87.65322,
+    "city": "Auburn Gresham",
+    "city_id": 8436084,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": 34.04126,
+    "center_lon": -118.36058,
+    "city": "Mid-City",
+    "city_id": 13157343,
+    "events": 1,
+    "iso": "USA"
+  },
+  {
+    "center_lat": -18.9707,
+    "center_lon": 32.67086,
+    "city": "Mutare",
+    "city_id": 884979,
+    "events": 1,
+    "iso": "ZWE"
+  }
+]

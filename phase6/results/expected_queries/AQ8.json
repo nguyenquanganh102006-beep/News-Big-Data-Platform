@@ -1,0 +1,44 @@
+[
+  {
+    "action": "baseline",
+    "by_source": "d0d58bffac863720dc618519732990c3956257822d70da1dbec60ccc981753e0",
+    "events": 1495,
+    "members": 1532,
+    "membership": "0c6ea09f8cfce00351d7711af8e94d43f78f4ee1f0ea88767e1a1aeff8b301c4"
+  },
+  {
+    "action": "insert",
+    "by_source": "438351fc8f98da0d6f029ae5cfc2b190ceb5c25126cb422f56874ae8e01c0368",
+    "events": 1496,
+    "members": 1533,
+    "membership": "5b380e34a875083abf822b87f24e556567c6749a9d2d3dede7eed95a881d830c"
+  },
+  {
+    "action": "article_update",
+    "by_source": "0d209391596540f8e507917a34f8e0bc7c6b4a0598db1f4f11cd72390848d0d5",
+    "events": 1496,
+    "members": 1533,
+    "membership": "8ce39fc4f5977884b64cd3a0482a466ffb89cb397a27a766696c6151860a8179"
+  },
+  {
+    "action": "merge",
+    "by_source": "3c7d32272375cc58e08faf18eab3c9dd5ad6d71d6e3599cb866ca4ae7e2dadd2",
+    "events": 1495,
+    "members": 1533,
+    "membership": "4f496a1b59cab116145afc40cc877184b694a6bb47162756feeaddd33b9739a9"
+  },
+  {
+    "action": "reassign",
+    "by_source": "0f03702944915b6ecb94dd333454aa8ace83b0947b329f2144657d8fadeb3a18",
+    "events": 1496,
+    "members": 1533,
+    "membership": "0348212531362e6976dd1821d38a71ab03736f9eda824622275d9e10d5a06aa8"
+  },
+  {
+    "action": "delete",
+    "by_source": "d0d58bffac863720dc618519732990c3956257822d70da1dbec60ccc981753e0",
+    "events": 1495,
+    "members": 1532,
+    "membership": "d37158531d964a0e114fde6b9e6a0bdf4a92852a40b90a2828d7071097019969"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "events": 695,
+    "group": "Có thương vong",
+    "share": 0.464572192513369
+  },
+  {
+    "events": 14,
+    "group": "Xác nhận cả hai bằng 0",
+    "share": 0.009358288770053475
+  },
+  {
+    "events": 787,
+    "group": "Chưa đủ thông tin",
+    "share": 0.5260695187165776
+  }
+]

@@ -246,7 +246,9 @@ Cập nhật **{now}** · Giờ Việt Nam
 | [3 · Streaming](../phase3/v2/a2/reports/progress.md) | **{state}** | **{percent(n,265)}** · còn {left} lượt |
 | [4 · Gold Database](phase4_database_report.md) | {gold_state} | {percent(done,321)} · gồm warm-up |
 | [5 · Message Broker](phase5_broker_report.md) | {p5_state} | {percent(p5,552)} · riêng Q1–Q6 đạt {totals['official']}/456 |
-| 6 · Analytics & Query | Chưa chốt | Truy vấn thống kê, tìm kiếm và cache |
+| [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 30 chức năng · 11 READY · 17 PARTIAL · 2 BLOCKED |
+| [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 33 kết quả tham chiếu · 20 kiểm thử đạt |
+| 6.2 · Analytics & Query | Chưa chạy | Chưa chọn engine |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
 
