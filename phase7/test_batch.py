@@ -13,6 +13,20 @@ from phase7.stream import normalize
 
 
 class BatchTests(TestCase):
+    def test_frozen_window_rejects_new_content_but_allows_replay(self):
+        from phase7.batch import validate_inputs
+        observed = {"a": dict(revision=9, input_fingerprint="new")}
+        validate_inputs(observed, {"a": "new"}, 8)
+        validate_inputs(observed, {"b": "other"}, 8)
+        with self.assertRaises(RevisionConflict):
+            validate_inputs(observed, {"a": "old"}, 8)
+
+    def test_only_retry_transient_webhdfs_failures(self):
+        from phase7.relay import transient_hdfs
+        self.assertTrue(transient_hdfs(Mock(status_code=403, text="SafeModeException")))
+        self.assertTrue(transient_hdfs(Mock(status_code=503)))
+        self.assertFalse(transient_hdfs(Mock(status_code=403, text="AccessControlException")))
+
     def setUp(self):
         self.window = BatchWindow.incremental(datetime(2026, 12, 28, 8, tzinfo=timezone.utc))
 

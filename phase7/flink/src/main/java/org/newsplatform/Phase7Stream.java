@@ -6,6 +6,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.OffsetDateTime;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
@@ -16,6 +17,10 @@ import com.rabbitmq.client.ConnectionFactory;
 import com.rabbitmq.client.GetResponse;
 import org.apache.flink.api.common.restartstrategy.RestartStrategies;
 import org.apache.flink.api.common.state.CheckpointListener;
+import org.apache.flink.api.common.state.ValueState;
+import org.apache.flink.api.common.state.ValueStateDescriptor;
+import org.apache.flink.api.common.state.StateTtlConfig;
+import org.apache.flink.api.common.eventtime.WatermarkStrategy;
 import org.apache.flink.api.common.time.Time;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.runtime.state.FunctionInitializationContext;
@@ -116,6 +121,7 @@ public final class Phase7Stream {
     static final class GoldSink extends RichSinkFunction<String> {
         private final String target;
         private transient HttpClient client;
+        private transient ValueState<Long> lastPublished;
 
         GoldSink(String target) {
             this.target = target;
@@ -124,17 +130,28 @@ public final class Phase7Stream {
         @Override
         public void open(Configuration config) {
             client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+            ValueStateDescriptor<Long> descriptor = new ValueStateDescriptor<>("latest-publication-ms", Long.class);
+            descriptor.enableTimeToLive(StateTtlConfig.newBuilder(Duration.ofDays(4)).build());
+            lastPublished = getRuntimeContext().getState(descriptor);
         }
 
         @Override
         public void invoke(String value, Context context) throws Exception {
+            Long published = context.timestamp();
+            Long previous = lastPublished.value();
+            boolean late = published != null && published != Long.MIN_VALUE &&
+                    (published <= context.currentWatermark() || (previous != null && published < previous));
             HttpRequest request = HttpRequest.newBuilder(URI.create(target))
                     .timeout(Duration.ofMinutes(3))
                     .header("Content-Type", "application/json")
+                    .header("X-Phase7-Late", Boolean.toString(late))
                     .POST(HttpRequest.BodyPublishers.ofString(value, StandardCharsets.UTF_8))
                     .build();
             int status = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
             if (status != 204) throw new IllegalStateException("Gold commit did not succeed: HTTP " + status);
+            if (published != null && published != Long.MIN_VALUE && (previous == null || published > previous)) {
+                lastPublished.update(published);
+            }
         }
     }
 
@@ -143,6 +160,16 @@ public final class Phase7Stream {
             return JSON.readTree(value).path("article_key").asText("__quarantine__");
         } catch (Exception malformed) {
             return "__quarantine__";
+        }
+    }
+
+    private static long publishedAt(String value) {
+        try {
+            return OffsetDateTime.parse(JSON.readTree(value).path("article").path("pub_date").asText())
+                    .toInstant().toEpochMilli();
+        } catch (Exception malformed) {
+            // Validation and quarantine remain at the durable sink.
+            return Long.MIN_VALUE;
         }
     }
 
@@ -164,6 +191,10 @@ public final class Phase7Stream {
         environment.setRestartStrategy(RestartStrategies.fixedDelayRestart(12, Time.seconds(5)));
         environment.addSource(new RabbitSource(required("PHASE7_RABBIT_URL"), 64))
                 .name("RabbitMQ articles").uid("phase7-rabbit-v1").setParallelism(1)
+                .assignTimestampsAndWatermarks(WatermarkStrategy.<String>forBoundedOutOfOrderness(
+                        Duration.ofMinutes(5)).withTimestampAssigner((value, ignored) -> publishedAt(value))
+                        .withIdleness(Duration.ofMinutes(1)))
+                .uid("phase7-publication-watermark-v1")
                 .keyBy(Phase7Stream::key)
                 .addSink(new GoldSink(required("PHASE7_STREAM_SINK_URL")))
                 .name("Silver and Gold commit").uid("phase7-stream-commit-v1");

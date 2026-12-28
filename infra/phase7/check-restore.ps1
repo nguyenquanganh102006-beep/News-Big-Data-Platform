@@ -3,6 +3,7 @@
 [CmdletBinding()]
 param(
     [switch] $Execute,
+    [string] $PreviousJar,
     [ValidateRange(15, 600)] [int] $TimeoutSeconds = 180
 )
 $ErrorActionPreference = "Stop"
@@ -32,7 +33,8 @@ $endpoint = docker compose -f $compose port jobmanager 8081
 if ($LASTEXITCODE -ne 0 -or "$endpoint" -ne "127.0.0.1:18081") { throw "Unexpected Flink endpoint" }
 $remote = docker compose -f $compose exec -T jobmanager sha256sum /tmp/phase7-stream.jar
 $sha = (Get-FileHash $jar -Algorithm SHA256).Hash
-if ($LASTEXITCODE -ne 0 -or ($remote -split '\s+')[0] -ne $sha) { throw "JobManager JAR mismatch" }
+$previousSha = if ($PreviousJar) { (Get-FileHash -LiteralPath $PreviousJar -Algorithm SHA256).Hash } else { $sha }
+if ($LASTEXITCODE -ne 0 -or ($remote -split '\s+')[0] -ne $previousSha) { throw "JobManager JAR mismatch" }
 $jobs = @(Get-IntegrationJobs)
 if ($jobs.Count -ne 1 -or $jobs[0].state -ne "RUNNING" -or $jobs[0].name -cne $jobName) {
     throw "Expected only the running Phase 7 RabbitMQ job"
@@ -85,6 +87,7 @@ do {
             [ordered]@{
                 started_utc = $started.ToString("o")
                 jar_sha256 = $sha
+                previous_jar_sha256 = $previousSha
                 canceled_job = $old
                 restored_job = $new
                 restored_checkpoint = $restore

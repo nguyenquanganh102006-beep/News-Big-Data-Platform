@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from pymongo import MongoClient
 
-from .gold import GoldStore, RevisionConflict
+from .gold import GoldStore, RevisionConflict, read_outbox
 
 
 def verify(uri):
@@ -30,6 +30,37 @@ def verify(uri):
             final, snapshot = store.snapshot()
             assert final == 2 and not snapshot["events"]
             assert store.db.revisions.count_documents({}) == 2
+            links = [{"_id": key, "event_id": event} for key, event in
+                     (("a", "one"), ("b", "one"), ("c", "two"))]
+            assert store.commit("seed", 2, {"links": links, "catalog": [{"_id": key} for key in "abc"]},
+                                {}, source="stream") == 3
+            revision, subset = store.snapshot(article_key="a")
+            assert revision == 3 and [r["_id"] for r in subset["catalog"]] == ["a"]
+            assert len(subset["links"]) == 3
+            for expected, label, key, before, after in [
+                (3, "merge", "c", "two", "one"), (4, "split", "b", "one", "three"),
+                (5, "unlink", "a", "one", None), (6, "promote", "a", None, "three")
+            ]:
+                patch = {"links": [{"_id": key, "event_id": after}]} if after else {}
+                deletes = {} if after else {"links": [key]}
+                for _ in range(2):
+                    assert store.commit(label, expected, patch, deletes, source="batch") == expected + 1
+                assert store.db.revisions.find_one({"_id": expected + 1})["membership_changes"] == [
+                    {"article_key": key, "before": before, "after": after}]
+            assert store.db.revisions.count_documents({}) == 7
+            large = [{"_id": str(i), "body": "x" * 1_000_000} for i in range(17)]
+            assert store.commit("large", 7, {"catalog": large}, {}, source="batch") == 8
+            header = store.db.revisions.find_one({"_id": 8})
+            assert header["chunks"] == 3
+            assert read_outbox(store.db, header)["upserts"]["catalog"] == [
+                dict(row, revision=8) for row in large]
+            store.db.revision_chunks.delete_one({"_id": "8:1"})
+            try:
+                read_outbox(store.db, header)
+            except ValueError as error:
+                assert "Missing chunk" in str(error)
+            else:
+                raise AssertionError("Accepted incomplete batch")
         finally:
             client.drop_database(name)
 

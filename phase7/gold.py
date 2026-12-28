@@ -1,11 +1,46 @@
 """Transactional MongoDB Gold and its revision outbox."""
 from datetime import datetime, timezone
+from hashlib import sha256
 
 from bson import BSON
+from pymongo import ReplaceOne
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
 
 TABLES = ("events", "articles", "links", "reviews", "catalog", "extracted")
+CHUNK_BYTES = 8 * 1024**2
+
+
+def write_outbox(db, change, session):
+    payload = BSON.encode(change)
+    if len(payload) <= CHUNK_BYTES:
+        db.revisions.insert_one(change, session=session)
+        return
+    header = {k: change[k] for k in ("_id", "source", "operation_id", "committed_at")}
+    header["sha256"] = sha256(payload).hexdigest()
+    header["chunks"] = (len(payload) + CHUNK_BYTES - 1) // CHUNK_BYTES
+    for number, start in enumerate(range(0, len(payload), CHUNK_BYTES)):
+        db.revision_chunks.insert_one({"_id": f"{change['_id']}:{number}",
+            "payload": payload[start:start+CHUNK_BYTES]}, session=session)
+    db.revisions.insert_one(header, session=session)
+
+
+def read_outbox(db, header):
+    if "chunks" not in header:
+        return header
+    pieces = []
+    for number in range(header["chunks"]):
+        part = db.revision_chunks.find_one({"_id": f"{header['_id']}:{number}"})
+        if not part:
+            raise ValueError("Missing chunk in Gold outbox")
+        pieces.append(part["payload"])
+    payload = b"".join(pieces)
+    if sha256(payload).hexdigest() != header["sha256"]:
+        raise ValueError("Damaged Gold outbox")
+    change = BSON(payload).decode(codec_options=db.codec_options)
+    if any(change[k] != header[k] for k in ("_id", "source", "operation_id", "committed_at")):
+        raise ValueError("Gold outbox header mismatch")
+    return change
 
 
 class RevisionConflict(RuntimeError):
@@ -18,7 +53,7 @@ class GoldStore:
 
     def initialize(self):
         from pymongo.errors import CollectionInvalid
-        for name in (*TABLES, "head", "revisions"):
+        for name in (*TABLES, "head", "revisions", "revision_chunks"):
             try:
                 self.db.create_collection(name)
             except CollectionInvalid:
@@ -35,13 +70,15 @@ class GoldStore:
             return session.with_transaction(action, read_concern=ReadConcern("snapshot"),
                 write_concern=WriteConcern(w="majority", j=True))
 
-    def snapshot(self):
+    def snapshot(self, *, article_key=None):
         def read(session):
             head = self.db.head.find_one({"_id": "gold"}, session=session)
             if head is None:
                 raise RuntimeError("GoldStore has not been initialized")
             return head["revision"], {
-                name: list(self.db[name].find({}, session=session)) for name in TABLES
+                name: list(self.db[name].find(
+                    {"_id": article_key} if article_key is not None and name in {"catalog", "extracted"}
+                    else {}, session=session)) for name in TABLES
             }
         return self._transaction(read)
 
@@ -63,8 +100,6 @@ class GoldStore:
                 raise ValueError(f"Invalid or repeated document ID in {name}")
         change = dict(_id=revision, operation_id=operation_id, source=source,
             committed_at=datetime.now(timezone.utc), upserts=documents, deletes=removals)
-        if len(BSON.encode(change)) >= 16 * 1024**2:
-            raise ValueError("ChangeSet exceeds the MongoDB outbox document limit")
 
         def apply(session):
             previous = self.db.revisions.find_one({"operation_id": operation_id}, session=session)
@@ -78,13 +113,24 @@ class GoldStore:
             )
             if not matched.matched_count:
                 raise RevisionConflict(f"Gold revision {expected_revision} is stale")
+            changed_links = {row["_id"]: row["event_id"] for row in documents.get("links", [])}
+            changed_links.update(dict.fromkeys(removals.get("links", [])))
+            if changed_links:
+                old_links = {row["_id"]: row["event_id"] for row in self.db.links.find(
+                    {"_id": {"$in": list(changed_links)}}, {"event_id": 1}, session=session)}
+                change["membership_changes"] = [
+                    {"article_key": key, "before": old_links.get(key), "after": target}
+                    for key, target in sorted(changed_links.items()) if old_links.get(key) != target
+                ]
             for name, rows in documents.items():
-                for row in rows:
-                    self.db[name].replace_one({"_id": row["_id"]}, row, upsert=True, session=session)
+                if rows:
+                    self.db[name].bulk_write([
+                        ReplaceOne({"_id": row["_id"]}, row, upsert=True) for row in rows
+                    ], session=session)
             for name, keys in removals.items():
                 if keys:
                     self.db[name].delete_many({"_id": {"$in": keys}}, session=session)
-            self.db.revisions.insert_one(change, session=session)
+            write_outbox(self.db, change, session)
             return revision
 
         return self._transaction(apply)

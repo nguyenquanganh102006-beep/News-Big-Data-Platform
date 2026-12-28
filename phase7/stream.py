@@ -96,7 +96,7 @@ class StreamProcessor:
         self.enrich = enrich
         self.annotations = processing.review_annotations()
 
-    def commit(self, payload):
+    def commit(self, payload, *, late=False):
         message = decode(payload)
         operation = "stream-" + message["message_id"] + "-" + digest(payload)
         prefix = "stream-" + message["message_id"] + "-"
@@ -108,7 +108,7 @@ class StreamProcessor:
 
         key = message["article_key"]
         for _ in range(4):
-            revision, snapshot = self.store.snapshot()
+            revision, snapshot = self.store.snapshot(article_key=key)
             previous = next((doc for doc in snapshot["catalog"] if doc["_id"] == key), None)
             raw, fingerprint, bronze = normalize(message, previous)
             if previous and previous.get("raw_fingerprint") == fingerprint:
@@ -132,6 +132,7 @@ class StreamProcessor:
                     upserts["extracted"] = [dict(row, _id=key)]
                 elif any(doc["_id"] == key for doc in snapshot["extracted"]):
                     deletes["extracted"] = [key]
+            next_catalog["late_arrival"] = late or bool(next_catalog.get("late_arrival"))
             try:
                 return self.store.commit(operation, revision, upserts, deletes, source="stream")
             except RevisionConflict:
@@ -176,7 +177,7 @@ def serve(processor, database, host, port):
             payload = self.rfile.read(int(length))
             try:
                 try:
-                    processor.commit(payload)
+                    processor.commit(payload, late=self.headers.get("X-Phase7-Late") == "true")
                 except InvalidArticle as error:
                     quarantine(database, processor.storage, payload, str(error))
             except Exception:

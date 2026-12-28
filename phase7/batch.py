@@ -82,7 +82,15 @@ def publish_partition(store, operation_id, window, build_proposal, *, attempts=1
             sleep(min(0.25 * 2**attempt, 4))
 
 
-def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *, enrich=True):
+def validate_inputs(previous, fingerprints, watermark):
+    for key, fingerprint in fingerprints.items():
+        current = previous.get(key)
+        if current and current.get("revision", 0) > watermark and current.get("input_fingerprint") != fingerprint:
+            raise RevisionConflict("Bronze inputs changed while batch was running; rescan manifests")
+
+
+def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *,
+                     enrich=True, watermark=None):
     """Run L1, feature processing and A2 L2 for a frozen set of normalized inputs."""
     import polars as pl
     from phase7.a2_kernel import portable, propose_gold
@@ -90,7 +98,13 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
     normalized = pl.DataFrame(normalized_rows, infer_schema_length=None)
     if normalized.is_empty():
         return None
-    silver = process_window(normalized, window, directory, enrich=enrich)
+    from a2.processing import review_annotations
+    fingerprints = dict(normalized.select("article_key", "input_fingerprint").iter_rows())
+    if watermark is None:
+        watermark = store.db.head.find_one({"_id": "gold"})["revision"]
+    cached = {row["_id"]: row for row in store.db.catalog.find({"_id": {"$in": list(fingerprints)}})}
+    silver = process_window(normalized, window, directory, enrich=enrich,
+                            cached=cached, annotations=review_annotations())
     if silver.is_empty():
         return None
     rows_by_day = {}
@@ -99,14 +113,19 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
         rows_by_day.setdefault(day, []).append(portable(row))
 
     def proposal(_, revision, snapshot):
+        previous = {row["_id"]: row for row in snapshot.get("catalog", ())}
+        validate_inputs(previous, fingerprints, watermark)
         upserts, deletes = propose_gold(snapshot, silver, 72, reconcile=True)
         rows = [row for partition in rows_by_day.values() for row in partition]
-        previous = {row["_id"]: row for row in snapshot.get("catalog", ())}
         upserts["catalog"] = [
             dict(previous.get(row["article_key"], {}), **row, _id=row["article_key"])
             for row in rows
         ]
-        upserts["extracted"] = [dict(row, _id=row["article_key"]) for row in rows]
+        upserts["extracted"] = [dict(row, _id=row["article_key"]) for row in rows
+                                if row["accident_label"] == "accident"]
+        extracted = {row["_id"] for row in snapshot.get("extracted", ())}
+        deletes["extracted"] = [row["article_key"] for row in rows
+                                if row["accident_label"] != "accident" and row["article_key"] in extracted]
 
         def publish():
             for day, partition in rows_by_day.items():
@@ -128,6 +147,9 @@ def run_window(store, medallion, window, *, enrich=True):
     from phase7.relay import envelope
     from phase7.storage import digest, json_bytes
 
+    watermark = getattr(medallion, "watermark", None)
+    if watermark is None:
+        watermark = store.db.head.find_one({"_id": "gold"})["revision"]
     manifests = []
     day = window.context.date()
     while day <= window.end.date():
@@ -135,7 +157,7 @@ def run_window(store, medallion, window, *, enrich=True):
         day += timedelta(days=1)
     manifests.sort(key=lambda item: item[0])
     operation = "batch-" + digest(json_bytes([
-        window.start.isoformat(), window.end.isoformat(), version(), enrich,
+        "phase7-batch-v2", window.context.isoformat(), window.start.isoformat(), window.end.isoformat(), version(), enrich,
         [(path, manifest["sha256"]) for path, manifest in manifests],
     ]))
     existing = store.db.revisions.find_one({"operation_id": operation}, {"_id": 1})
@@ -158,7 +180,8 @@ def run_window(store, medallion, window, *, enrich=True):
             normalized = [dict(json.loads(payload), input_fingerprint=fingerprint) for payload, fingerprint in raw]
         finally:
             state.db.close()
-        return reconcile_window(store, medallion, normalized, window, directory, operation, enrich=enrich)
+        return reconcile_window(store, medallion, normalized, window, directory, operation,
+                                enrich=enrich, watermark=watermark)
 
 
 def main():

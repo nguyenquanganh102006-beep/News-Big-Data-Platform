@@ -126,7 +126,7 @@ services:
     volumes: ["./init-mongo.js:/bootstrap/init-mongo.js:ro"]
   gold-init:
     <<: *app-build
-    profiles: ["stream", "analytics", "batch"]
+    profiles: ["stream", "analytics", "batch", "schedule"]
     mem_limit: 256m
     command: ["python", "-c", "from phase7.gold import GoldStore; from phase7.relay import mongo; client, db = mongo(); GoldStore(db).initialize(); client.close()"]
     depends_on:
@@ -249,6 +249,18 @@ services:
       analytics:
         condition: service_healthy
     ports: ["127.0.0.1:18501:8501"]
+  schedule:
+    <<: *app-build
+    profiles: ["schedule"]
+    cpus: 1.5
+    mem_limit: 2048m
+    command: ["python", "-m", "phase7.schedule"]
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+      namenode:
+        condition: service_healthy
+    environment: *app-env
   batch:
     <<: *app-build
     profiles: ["batch"]

@@ -94,7 +94,8 @@ def import_parquet(storage, filename):
 
 def main():
     import pika
-    from requests.exceptions import ConnectionError, Timeout
+    from pymongo.errors import AutoReconnect
+    from requests.exceptions import ConnectionError, HTTPError, Timeout
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--import-parquet", type=Path)
@@ -119,18 +120,29 @@ def main():
                 count = relay_once(storage, database["relay_receipts"], publish)
                 if count or options.once:
                     print(f"Published {count} article messages", flush=True)
-            except (ConnectionError, Timeout, pika.exceptions.AMQPConnectionError):
-                if options.once:
+            except (AutoReconnect, ConnectionError, Timeout, HTTPError,
+                    pika.exceptions.AMQPConnectionError) as exc:
+                if options.once or (isinstance(exc, HTTPError) and not transient_hdfs(exc.response)):
                     raise
                 logging.exception("Temporary relay connection failure; retrying from confirmed manifests")
             finally:
                 if connection is not None and connection.is_open:
-                    connection.close()
+                    try:
+                        connection.close()
+                    except pika.exceptions.AMQPConnectionError:
+                        logging.warning("Broker disconnected during relay cleanup")
             if options.once:
                 return
             time.sleep(5)
     finally:
         client.close()
+
+
+def transient_hdfs(response):
+    return response is not None and (
+        response.status_code in {408, 429, 500, 502, 503, 504}
+        or (response.status_code == 403 and "SafeModeException" in response.text)
+    )
 
 
 if __name__ == "__main__":

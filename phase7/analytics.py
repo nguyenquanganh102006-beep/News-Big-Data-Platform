@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 import argparse
 import json
 import logging
@@ -61,6 +61,35 @@ SCHEMAS = {
 }
 QUERY_IDS = frozenset({"Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "AQ6.H2"})
 
+# Reference quality labels are deliberately separate from observed coverage.
+CAPABILITIES = {
+    "A1": "Số vụ", "A2": "Tử vong", "A3": "Bị thương", "A4": "Phân bố thương vong",
+    "A5": "So sánh kỳ", "B1": "Số vụ theo kỳ", "B2": "Thương vong theo kỳ",
+    "B4": "Ngày trong tuần", "B6": "Lễ và Tết Việt Nam năm 2026",
+    "C1": "Quốc gia", "C2": "Địa phương", "C3": "Thương vong theo địa phương",
+    "C4": "Bản đồ hành chính", "C5": "Bản đồ thành phố", "E2": "Mức độ nghiêm trọng",
+    "E4": "Thương vong mỗi vụ", "F1": "Nguồn đưa tin", "F2": "Ngôn ngữ bài và vụ",
+    "F3": "Bài và nguồn trên vụ", "F4": "Khoảng đưa tin", "G1": "Thiếu trường",
+    "G2": "Nhãn bộ lọc", "G3": "Tỷ lệ ghép vụ", "H1": "Tìm từ khóa",
+    "H2": "Lọc kết hợp", "H3": "Chi tiết sự kiện", "I1": "Đối chiếu các lớp",
+    "I2": "Tải thu thập",
+}
+READY = frozenset("A1 F1 F2 F3 F4 G1 G2 G3 H1 H2 H3".split())
+CAPABILITY_PATH = "/analytics/capability/"
+NATIVE_REPORTS = {
+    "A1": ("AQ1.A1", "Chỉ đếm vụ đã ghép."),
+    "A2": ("AQ1.A2", "Thiếu số tử vong được giữ trống."),
+    "A3": ("AQ1.A3", "Thiếu số bị thương được giữ trống."),
+    "A4": ("AQ1.A4", "Mẫu số gồm cả vụ thiếu dữ liệu."),
+    "E2": ("AQ1.E2", "Nhóm phân tích không xác định trách nhiệm pháp lý."),
+    "E4": ("AQ1.E4", "Mỗi chỉ số có mẫu số riêng. Không cộng thống kê giữa các ô."),
+    "F1": ("AQ5.F1", "Một vụ có thể xuất hiện trong nhiều nguồn và nhiều tháng."),
+    "F3": ("AQ5.F3", "Bản đăng lại có thể làm tăng số bài."),
+    "G2": ("AQ4.G2", "Nhãn do hệ thống gán, chưa có nhãn kiểm chứng độc lập."),
+    "G3": ("AQ7.G3", "Tỷ lệ ghép không đo độ chính xác của quyết định."),
+    "H1": ("AQ6.H1", "Tìm trong tiêu đề và mô tả bài Gold."),
+}
+
 
 def _value(value, dtype):
     if value is None:
@@ -97,6 +126,9 @@ class Projection(DuckDB):
 
     def __init__(self, path, memory_limit="384MiB"):
         super().__init__()
+        self._geo_lock = Lock()
+        self._geo_snapshot = None
+        self._geo_reports = None
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = duckdb.connect(str(path), config={
@@ -217,6 +249,16 @@ class Projection(DuckDB):
     def close(self):
         self.db.close()
 
+    def geography(self, snapshot, code):
+        from phase6 import geo
+
+        # GeoNames is expensive. Retain at most one generation of aggregate rows.
+        with self._geo_lock:
+            if self._geo_snapshot is not snapshot:
+                self._geo_reports = geo.run(self.read_table("events"), None, None)
+                self._geo_snapshot = snapshot
+            return self._geo_reports[code]
+
 
 def _snapshot_time(db, revision):
     if not revision:
@@ -229,7 +271,7 @@ def _snapshot_time(db, revision):
 
 def sync_once(db, projection):
     """Handle new files and retention gaps by rebuilding a consistent Mongo snapshot."""
-    from phase7.gold import GoldStore
+    from phase7.gold import GoldStore, read_outbox
     from pymongo.read_concern import ReadConcern
 
     db = db.with_options(read_concern=ReadConcern("majority"))
@@ -247,7 +289,7 @@ def sync_once(db, projection):
         for change in changes:
             if change["_id"] != revision + 1:
                 break
-            projection.apply_revision(change)
+            projection.apply_revision(read_outbox(db, change))
             revision = change["_id"]
             count += 1
         else:
@@ -265,6 +307,89 @@ class LiveAnalytics(AnalyticsService):
         self.engine = projection
         self.key = snapshot.key
         self.metadata = {"id": f"gold:{snapshot.revision}", "watermark": snapshot.watermark}
+
+    def get(self, path, **params):
+        if not path.startswith(CAPABILITY_PATH):
+            return super().get(path, **params)
+        code = path.removeprefix(CAPABILITY_PATH)
+        if code not in CAPABILITIES or code == "I2":
+            raise KeyError(code)
+        with self.engine.pin() as snapshot:
+            if self.metadata["id"] != f"gold:{snapshot.revision}":
+                raise RuntimeError("Changed revision")
+            response = self._report(snapshot, code, params)
+            return {"capability": code, "reference_status": "READY" if code in READY else "PARTIAL",
+                    "dataset_version": self.metadata["id"], "watermark": snapshot.watermark,
+                    "revision": snapshot.revision, "data_semantics": CAPABILITIES[code], **response}
+
+    def _report(self, snapshot, code, params):
+        from phase6 import layers, membership, time_kpi
+        from phase6.integration import Request
+
+        if code in {"A5", "H2", "B1", "B2", "I1"}:
+            route = {"A5": "/analytics/comparison", "H2": "/events/search",
+                     "I1": "/analytics/pipeline"}.get(code, "/analytics/time-series")
+            result = super().get(route, **params)
+            if code == "B1":
+                result["result"] = [{k: row[k] for k in ("axis", "grain", "start", "events")}
+                                    for row in result["result"]]
+            return result
+        if code == "H3":
+            if set(params) != {"event_id"} or params["event_id"] == "search":
+                raise ValueError("An event ID is required")
+            return super().get("/events/" + params["event_id"])
+        if code == "H1":
+            if set(params) - {"term", "fold", "offset", "limit"} or not params.get("term", "").strip():
+                raise ValueError("Supply a search term")
+            Request(**params)
+        elif params:
+            raise ValueError("This report covers the full revision")
+        if code in NATIVE_REPORTS:
+            query, limit = NATIVE_REPORTS[code]
+            return {"result": self.engine.execute_query(query, params), "limitations": [limit]}
+        if code.startswith("C"):
+            feature = self.engine.geography(snapshot, code)
+        elif code in ("F2", "F4"):
+            feature = membership.run(**{k: self.engine.read_table(k) for k in NAMES})[code]
+        elif code in ("B4", "B6"):
+            events = self.engine.read_table("events").with_columns(
+                pl.col("incident_date").str.to_date("%Y-%m-%d", strict=False).alias("occurred"),
+                *(pl.when(pl.col(k) >= 0).then(pl.col(k)).alias(k) for k in time_kpi.METRICS),
+            )
+            if code == "B4":
+                dates = events["occurred"].drop_nulls().to_list()
+                return {"result": time_kpi.weekdays(dates), "known_records": len(dates),
+                        "total_records": len(events), "limitations": ["Chỉ đếm ngày xảy ra đã biết. Hai dòng cuối gộp các ngày trong tuần."]}
+            vn = events.filter(pl.col("country").is_in(["Vietnam", "VN", "VNM", "Việt Nam"]),
+                               pl.col("country_method") != "publisher_default")
+            rows = time_kpi.holidays(vn)
+            return {"result": rows, "known_records": sum(r["events"] for r in rows),
+                    "total_records": len(vn), "limitations": [
+                        "Chỉ các kỳ nghỉ Việt Nam năm 2026. Loại quốc gia suy theo nguồn hoặc thiếu căn cứ.",
+                        "Ngày thiếu tin không chứng minh không có tai nạn."]}
+        elif code == "G1":
+            events = self.engine.read_table("events")
+            articles = self.engine.read_table("articles")
+            extracted = self.engine.read_table("extracted").join(
+                articles.select("article_key"), on="article_key", how="semi")
+            sources = self.engine.read_table("links").join(
+                articles.select("article_key", "source"), on="article_key").select("event_id", "source").unique()
+            rows = []
+            for data, level, dimensions in ((extracted, "Silver", (None, "source", "language")),
+                                             (events, "Gold", (None, "languages")),
+                                             (events.join(sources, on="event_id"), "Gold", ("source",))):
+                if data.height:
+                    for dimension in dimensions:
+                        rows.extend(layers.missing(data, level, dimension))
+            for row in rows:
+                for field in ("language", "languages", "source"):
+                    row.setdefault(field, None)
+            return {"result": rows, "limitations": ["Tính riêng bài đủ điều kiện vào Gold và vụ đã ghép."]}
+        else:
+            raise KeyError(code)
+        return {"result": feature["rows"], "known_records": feature["eligible"],
+                "total_records": feature["total"], "observed_status": feature["status"],
+                "data_semantics": feature["rules"], "limitations": [feature["limits"]]}
 
 
 def dashboard_params(query):
@@ -297,6 +422,53 @@ def crawl_inventory(medallion):
         "data_semantics": "Counts by Bronze partition from committed HDFS manifests",
         "limitations": ["A capture can repeat an article. There is no shared Gold revision."],
     }
+
+
+def capture_metrics(medallion):
+    """Explicit detailed Bronze audit, independent of the fast manifest inventory."""
+    from preprocessors.rss_generic import parse_rss_date, VN_TZ
+    from preprocessors.utils import dedup_normalize_article_url
+    from phase6.engines.queries import pct
+
+    buckets, first_seen, domains, lag = Counter(), {}, Counter(), {}
+    total = dated = 0
+    for _, manifest in medallion.manifests("bronze"):
+        for row in medallion.rows(manifest):
+            total += 1
+            stamp = parse_rss_date(row.get("crawled_at") or row.get("collected_at")
+                                   or row.get("system_created_at"))
+            url = dedup_normalize_article_url(row.get("link") or row.get("url"))
+            if url and url not in first_seen:
+                domains[urlsplit(url).hostname] += 1
+                first_seen[url] = None
+            if not stamp:
+                continue
+            dated += 1
+            local = stamp.astimezone(VN_TZ)
+            if url and (first_seen[url] is None or first_seen[url] > local):
+                first_seen[url] = local
+            for unit, pattern in (("1h", "%Y-%m-%dT%H:00"), ("1d", "%Y-%m-%d"),
+                                  ("1w", "%G-W%V"), ("1mo", "%Y-%m")):
+                buckets["capture_" + unit, local.strftime(pattern)] += 1
+            published = parse_rss_date(row.get("pub_date") or row.get("published_at"))
+            if published and stamp >= published:
+                kind = row.get("kind") or manifest["observation"].split("/", 1)[0]
+                lag.setdefault(kind, []).append((stamp - published).total_seconds() / 3600)
+    for stamp in first_seen.values():
+        if stamp:
+            buckets["first_seen_urls", stamp.date().isoformat()] += 1
+    for domain, count in domains.items():
+        buckets["unique_urls_by_domain", domain] = count
+    rows = [dict(metric=metric, key=k, count=count) for (metric, k), count in sorted(buckets.items())]
+    for kind, values in sorted(lag.items()):
+        values.sort()
+        rows.append(dict(metric="valid_lag", key=kind, count=len(values), median_hours=pct(values, .5),
+                         p95_hours=pct(values, .95)))
+    return {"result": rows, "capability": "I2", "reference_status": "PARTIAL",
+            "dataset_version": "hdfs-bronze", "revision": None, "unit": "capture",
+            "known_records": dated, "total_records": total,
+            "data_semantics": "Lần thu theo giờ Việt Nam, URL chuẩn hóa và độ trễ hợp lệ theo giờ",
+            "limitations": ["Lần thu có thể lặp bài. Bronze độc lập với revision Gold."]}
 
 
 def serve(db, projection, address):
@@ -338,12 +510,12 @@ def serve(db, projection, address):
                 ready = projection.revision is not None and not status["degraded"]
                 self.reply(200 if ready else 503, {**status, "revision": projection.revision})
                 return
-            if path == "/analytics/crawl":
+            if path in ("/analytics/crawl", CAPABILITY_PATH + "I2"):
                 from phase7.storage import Medallion
                 try:
                     if url.query:
                         raise ValueError("Crawl inventory covers all committed partitions")
-                    inventory = crawl_inventory(Medallion())
+                    inventory = (crawl_inventory if path == "/analytics/crawl" else capture_metrics)(Medallion())
                     self.reply(200, inventory)
                 except ValueError:
                     self.reply(400, {"error": "invalid crawl inventory request"})
