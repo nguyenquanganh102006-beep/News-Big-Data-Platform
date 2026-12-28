@@ -16,7 +16,7 @@ class Benchmark(unittest.TestCase):
         rows=[r for r in workloads.matrix() if r["stage"]=="official"]
         self.assertEqual(len(rows),50)
         self.assertEqual({r["users"] for r in rows},{1,4,8})
-        self.assertTrue(all(r["warmups"]==1 and r["repetitions"]==3 for r in rows))
+        self.assertTrue(all(r["warmups"]==int(r["scenario"] not in ("cold","sync","refresh")) and r["repetitions"]==3 for r in rows))
         for r in rows:
             self.assertEqual(len(workloads.sequence(r)),r["requests"])
         ids=workloads.sequence(next(workloads.cells("correctness","AN1")))
@@ -64,7 +64,7 @@ class Benchmark(unittest.TestCase):
               for axis,metrics in scoring.CONFIG["metrics"].items()}) for i in range(5)}
         scores=scoring.sensitivity(data,True)
         self.assertNotIn("AN0",scores["proposed"])
-        self.assertEqual(len(scores),3)
+        self.assertEqual(len(scores),4)
 
     def test_civil_period_projection(self):
         stamp=datetime(2024,2,29,18,tzinfo=timezone.utc)
@@ -73,36 +73,9 @@ class Benchmark(unittest.TestCase):
             total_fatalities=[0,3,None],total_injuries=[None,1,2]))
         self.assertEqual(list(comparison(events,stamp)),compare(events,stamp))
 
-    def test_source_reuses_chunks_and_replays(self):
-        from phase6.synchronization.source import Source, GOLD
-
-        class Collection:
-            def __init__(self):
-                self.docs={}
-            def replace_one(self,query,row,upsert):
-                self.docs[query["_id"]]=row
-            def update_one(self,query,change,upsert):
-                key=query["_id"]
-                old=key in self.docs
-                self.docs.setdefault(key,change["$setOnInsert"])
-                return SimpleNamespace(upserted_id=None if old else key)
-            def find_one(self,query):
-                return self.docs[query["_id"]]
-
-        source=Source.__new__(Source)
-        source.db=SimpleNamespace(chunks=Collection(),state=Collection())
-        source.current=None
-        source.cache={}
-        frames={name:pl.DataFrame({"id":[i]}) for i,name in enumerate(GOLD)}
-        source.commit(frames,full=True)
-        source.read()
-        new=dict(frames,events=pl.DataFrame({"id":[9]}))
-        source.commit(new)
-        self.assertTrue(source.read(incremental=True)["events"].equals(new["events"]))
-        self.assertGreater(source.transfer_bytes,0)
-        self.assertEqual(source.commit(new)["new_chunk_bytes"],0)
-        source.read(incremental=True)
-        self.assertEqual(source.transfer_bytes,0)
+    def test_incremental_source(self):
+        from phase6.tests.test_sync6 import check_source
+        check_source(self)
 
     def test_stack(self):
         result=monitor.stack_summary([dict(t=i,services={

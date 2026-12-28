@@ -1,11 +1,20 @@
+version: 3
 status: PROPOSED
 weights:
   proposed: {performance: 35, concurrency: 20, freshness: 20, resources: 15, operations: 10}
+  performance_first: {performance: 50, concurrency: 20, freshness: 10, resources: 10, operations: 10}
   freshness_first: {performance: 25, concurrency: 20, freshness: 30, resources: 15, operations: 10}
   constrained: {performance: 25, concurrency: 15, freshness: 20, resources: 30, operations: 10}
 metrics:
   performance: {p50_ms: lower, p95_ms: lower, success_qps: higher}
-  concurrency: {multi_p95_ms: lower, multi_qps: higher}
-  freshness: {sync_p95_ms: lower, full_refresh_ms: lower}
-  resources: {cpu_s_per_request: lower, peak_ram_mib: lower, storage_bytes: lower}
-  operations: {services: lower, copies: lower, maintenance_rubric: lower}
+  concurrency: {multi_p95_ms: lower, multi_qps: higher, error_rate: lower, timeout_rate: lower}
+  freshness: {visibility_p95_ms: lower, stale_rate: lower, transfer_bytes_per_update: lower}
+  resources: {cpu_s_per_request: lower, peak_ram_mib: lower, storage_bytes: lower, sync_cpu_s_per_update: lower}
+  operations: {services: lower, copies: lower, synchronization: lower, maintenance: lower}
+# Predeclared architecture attributes. E2E service counts include the API.
+operations:
+  AN0: {services: 2, copies: 0, synchronization: 0, maintenance: 0}
+  AN1: {services: 2, copies: 1, synchronization: 2, maintenance: 2}
+  AN2: {services: 2, copies: 1, synchronization: 1, maintenance: 1}
+  AN3: {services: 3, copies: 1, synchronization: 2, maintenance: 3}
+  AN4: {services: 3, copies: 0, synchronization: 0, maintenance: 1}

@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from functools import lru_cache
 from math import floor
 import unicodedata
+import json
 
 import geonamescache
 import polars as pl
@@ -28,6 +29,41 @@ def normalize(s, fold):
                    if not unicodedata.combining(c))
 
 
+def project_events(e):
+    """Row-local derived columns, charged to ingestion and every affected revision."""
+    from phase6.time_kpi import BUCKETS
+    from phase6.layers import LOCATION
+    d,i=(pl.when(pl.col(k)>=0).then(pl.col(k)).otherwise(None) for k in METRICS)
+    extra=[d.alias("p_d"),i.alias("p_i"),
+           (pl.col("incident_date").cast(pl.String).fill_null("").str.strip_chars()=="").alias("p_no_date"),
+           (d.is_not_null() | i.is_not_null()).cast(pl.Int64).alias("p_known"),
+           (d.is_null() | i.is_null()).alias("p_missing"),
+           ((d>0) | (i>0)).fill_null(False).alias("p_positive"),
+           (pl.col("country_method")=="publisher_default").fill_null(False).cast(pl.Int64).alias("p_publisher"),
+           pl.when(d>0).then(pl.lit(SEVERITY[0]))
+           .when((i>0)&(d==0)).then(pl.lit(SEVERITY[1]))
+           .when(i>0).then(pl.lit(SEVERITY[2]))
+           .when((d==0)&(i==0)).then(pl.lit(SEVERITY[3]))
+           .otherwise(pl.lit(SEVERITY[4])).alias("p_severity")]
+    for label,tz in (("p_utc","UTC"),("p_local","Asia/Ho_Chi_Minh"),("p_incident",None)):
+        dt=(pl.col("first_published_at").dt.convert_time_zone(tz).dt.date() if tz else
+            pl.col("incident_date").cast(pl.String).str.to_date("%Y-%m-%d",strict=False))
+        extra.append(dt.cast(pl.String).alias(label))
+        for grain,step in BUCKETS.items():
+            if grain!="day":
+                extra.append(dt.dt.truncate(step).cast(pl.String).alias(label+"_"+grain))
+    if "vehicles_involved" in e.columns:
+        def tokens(value):
+            return "".join("|"+v.encode().hex()+"|" for v in (json.loads(value) or []) if v is not None)
+        extra.append(pl.col("vehicles_involved").fill_null("[]").map_elements(
+            tokens,return_dtype=pl.String).alias("p_vehicle"))
+    loc=LOCATION+["location_full"]
+    if set(loc)<=set(e.columns):
+        extra.append(pl.any_horizontal([pl.col(k).fill_null("").str.strip_chars()!="" for k in loc])
+                     .cast(pl.Int64).alias("p_location"))
+    return e.with_columns(extra)
+
+
 def projections(frames):
     """Charge search keys, dates and denormalized joins to load/refresh."""
     e, a, links = (frames[n] for n in ("events", "articles", "links"))
@@ -38,11 +74,9 @@ def projections(frames):
     flag = frames["extracted"].select("article_key",
         pl.col("review_reasons").list.len().fill_null(0).gt(0).alias("p_flag"))
     text = pl.concat_str(pl.col("title").fill_null(""),pl.col("description").fill_null(""),separator=" ")
-    times = [pl.col("first_published_at").dt.convert_time_zone(tz).dt.date().cast(pl.String).alias(col)
-             for tz,col in (("UTC","p_utc"),("Asia/Ho_Chi_Minh","p_local"))]
     return {
         **frames,
-        "events":e.with_columns(*times),
+        "events":project_events(e),
         "articles":a.join(member,on="article_key",how="left",validate="1:1").join(
             flag,on="article_key",how="left",validate="1:1").with_columns(
             text.map_elements(lambda x:normalize(x,False),return_dtype=pl.String).alias("p_text"),

@@ -47,6 +47,17 @@ class DatasetTest(unittest.TestCase):
         for value in a["events"]["aggregation_evidence"]:
             self.assertIn(json.loads(value)["city"][0]["article_key"],keys)
 
+    def test_payload_and_scale_axes(self):
+        base=example()
+        base["articles"]=base["articles"].with_columns(
+            extraction_payload=pl.lit(json.dumps({"evidence":"x"*2000})))
+        base["catalog"]=base["catalog"].vstack(base["catalog"].head(1).with_columns(
+            article_key=pl.lit("outside"),accident_label=pl.lit("other")))
+        for axis,background in (("gold",1),("e2e",6)):
+            synthetic=generate(base,6,axis=axis)
+            self.assertEqual(validate(synthetic)["catalog"],18+background)
+            self.assertGreater(synthetic["articles"]["extraction_payload"].str.len_bytes().min(),2000)
+
     def test_integrity_and_identity(self):
         s = example()
         validate(s)

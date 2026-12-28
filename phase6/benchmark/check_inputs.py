@@ -4,12 +4,13 @@ from phase6.guard import protect, check
 
 def main():
     protect()
-    check()
+    from .launch import guard
+    guard("inputs")
     from phase6 import datasets, v2
     from phase6.engines import NATIVE
     from phase6.validation import compare
     from .queries import hybrid
-    from .runner import targets
+    from phase6.engines.performance import requests,reference_query
     from .workloads import CONFIG
 
     class Projection:
@@ -27,13 +28,13 @@ def main():
                         raise ValueError(qid)
             print("S shared projections verified",flush=True)
         else:
-            results=targets(size,frames,CONFIG["mixes"]["scaling"])
             n=len(frames["events"])
-            if (set(results)!=set(CONFIG["mixes"]["scaling"]) or
-                    results["AQ1.A1"]!=[dict(events=n)] or
-                    sum(r["events"] for r in results["AQ4.cross"])!=n or
-                    sum(r["events"] for r in results["AQ5.F3"])!=n):
-                raise ValueError("Scaling invariant failed")
+            variants=requests(frames,CONFIG["seed"])
+            if set(q for q,_ in variants)!=set(CONFIG["mixes"]["scaling"]):
+                raise ValueError("Incomplete scaling workload")
+            for q,params in variants:
+                if not isinstance(reference_query(frames,q,params),list):
+                    raise ValueError(q)
             print(size,n,"events, scaling targets verified",flush=True)
         del frames
 

@@ -9,7 +9,7 @@ CONFIG=yaml.safe_load((ROOT/"config/scoring.yaml").read_text(encoding="utf8"))
 
 def normalized(values,direction):
     if not values or direction not in ("higher","lower") or any(
-            isinstance(v,bool) or not math.isfinite(v) or v<0 for v in values):
+            not isinstance(v,(float,int)) or isinstance(v,bool) or not math.isfinite(v) or v<0 for v in values):
         raise ValueError("Missing or invalid metric")
     lo,hi=min(values),max(values)
     if lo==hi:
@@ -17,7 +17,7 @@ def normalized(values,direction):
     return [((v-lo) if direction=="higher" else (hi-v))/(hi-lo) for v in values]
 
 
-def sensitivity(profiles, approved=False):
+def axes_for(profiles, approved=False):
     """profiles[id] = {correct: bool, axes: {axis: {group: {metric: value}}}}."""
     if not approved or set(profiles)!={f"AN{i}" for i in range(5)}:
         raise ValueError("Incomplete or unapproved matrix")
@@ -29,12 +29,23 @@ def sensitivity(profiles, approved=False):
         groups=[profiles[k]["axes"][axis] for k in eligible]
         if not groups[0] or any(set(g)!=set(groups[0]) for g in groups):
             raise ValueError("Unequal query coverage")
-        scores=[]
+        scores={}
         for name in sorted(groups[0]):
             if any(any(g[name].get(m) is None for m in metrics) for g in groups):
                 raise ValueError("Missing metric")
             rows=[normalized([g[name][m] for g in groups],direction) for m,direction in metrics.items()]
-            scores.append(list(map(fmean,zip(*rows))))
-        axes[axis]=dict(zip(eligible,map(fmean,zip(*scores))))
+            scores.setdefault(name.split("::")[0],[]).append(list(map(fmean,zip(*rows))))
+        # Equal class weights within each cell, then equal weights between cells.
+        cells=[list(map(fmean,zip(*members))) for members in scores.values()]
+        axes[axis]=dict(zip(eligible,map(fmean,zip(*cells))))
+    return axes
+
+
+def sensitivity(profiles, approved=False):
+    axes=axes_for(profiles,approved)
+    eligible=axes["performance"]
+    if any(set(w)!=set(axes) or sum(w.values())!=100 or min(w.values())<0
+           for w in CONFIG["weights"].values()):
+        raise ValueError("Invalid weights")
     return {label:{k:sum(axes[axis][k]*w for axis,w in weights.items()) for k in eligible}
             for label,weights in CONFIG["weights"].items()}

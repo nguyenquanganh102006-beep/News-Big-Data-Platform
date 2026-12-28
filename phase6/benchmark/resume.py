@@ -38,7 +38,9 @@ def done(folder,key):
     path=folder/key/"passed.json"
     if path.exists():
         r=json.loads(path.read_bytes())
-        if r["run_key"]!=key or r["status"]!="PASS":
+        raw=folder/key/(r["run_id"]+".json")
+        if (r["run_key"]!=key or r["status"]!="PASS" or
+                not raw.is_file() or json.loads(raw.read_bytes())!=r):
             raise ValueError("Invalid checkpoint")
         return True
     # Recover a completed attempt after power loss between the two atomic renames.
@@ -47,6 +49,8 @@ def done(folder,key):
     if len(passed)>1:
         raise ValueError("Ambiguous checkpoint")
     if passed:
+        if json.loads((folder/key/(passed[0]["run_id"]+".json")).read_bytes())!=passed[0]:
+            raise ValueError("Ambiguous raw evidence")
         atomic(path,passed[0])
         return True
     return False

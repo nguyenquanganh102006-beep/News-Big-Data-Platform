@@ -12,9 +12,12 @@ def cells(stage, engine):
     if engine not in CONFIG["engines"]:
         raise ValueError(engine)
     for i, (size,scenario,users,mix,n,scope) in enumerate(CONFIG["cells"][stage]):
+        rounds = CONFIG["rounds"][stage].copy()
+        if scenario in ("cold","refresh","sync"):
+            rounds["warmups"] = 0
         yield dict(cell=f"{stage}-{engine}-{i:02}", stage=stage, engine=engine, size=size,
                    scenario=scenario, users=users, mix=mix, requests=n, scope=scope,
-                   **CONFIG["rounds"][stage])
+                   **rounds)
 
 
 def sequence(cell):
@@ -27,28 +30,34 @@ def sequence(cell):
     return ids
 
 
+def pilot_keys(engine):
+    return [row["cell"]+"-1" for row in cells("pilot",engine)]
+
+
 def matrix():
+    groups = dict(catalog="B0", cold="B1", warm="B2+B4", mixed="B3", scale="B4",
+                  sync="B5", read_write="B6", refresh="B7")
     for stage in CONFIG["cells"]:
         for engine in CONFIG["engines"]:
             for row in cells(stage,engine):
-                attempts=row["warmups"]+row["repetitions"]
-                requests=attempts*(row["requests"]+int(row["scenario"]=="read_write"))
-                assumptions=CONFIG["estimate"]
-                seconds=(row["requests"]*assumptions["request_ms"]/1000+
-                         assumptions["startup_s"]+assumptions["refresh_s"]*
-                         (14 if row["scenario"] in ("catalog","sync","read_write") else 1))
-                yield dict(**row,parallel_write_traces=int(row["scenario"]=="read_write"),total_requests=requests,estimated_s=round(seconds*attempts,2),
+                count = row["repetitions"]
+                scenario = row["scenario"]
+                applicable = not (scenario=="refresh" and engine in ("AN0","AN4"))
+                yield dict(**row, group=groups[scenario], restarts=count,
+                           warmup_passes=count*row["warmups"],
+                           total_requests=count*(row["requests"]+int(scenario=="read_write")) if applicable else 0,
+                           operation="measure" if applicable else "provision_only",
                            stack_ram_mib=CONFIG["budget"]["ram_mib"],
-                           disk_reserve_gib=assumptions["disk_gib"])
+                           disk_reserve_gib=CONFIG["estimate"]["disk_gib"])
 
 
 if __name__=="__main__":
     rows=list(matrix())
-    with (ROOT/"reports/matrix.csv").open("w",encoding="utf8",newline="") as f:
+    with (ROOT/"reports/matrix_v3.csv").open("w",encoding="utf8",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     for stage in CONFIG["cells"]:
         group=[r for r in rows if r["stage"]==stage]
         print(stage,len(group),*[sum(r[k] for r in group)
-              for k in ("warmups","repetitions","total_requests","estimated_s")])
+              for k in ("warmup_passes","repetitions","total_requests","restarts")])

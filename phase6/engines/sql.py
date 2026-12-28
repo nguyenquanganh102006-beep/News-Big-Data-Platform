@@ -22,5 +22,8 @@ class SQL(Engine):
         return self._query(sql,args)
 
     def explain(self,qid=None):
+        # Trino profiles only the pilot warm-up statement. No ANALYZE during timed samples.
+        from .trino import Trino
         sql,args=self._thread.last
-        return self._query("EXPLAIN "+sql,args)
+        prefix="EXPLAIN ANALYZE " if isinstance(self,Trino) else "EXPLAIN "
+        return self._query(prefix+sql,args)

@@ -16,7 +16,7 @@ from phase6.guard import check
 from phase6.inventory import checksum
 from .resume import BASE,session,lock,done,require,atomic,fingerprint
 from .monitor import stack_summary
-from .workloads import ROOT,CONFIG,cells
+from .workloads import ROOT,CONFIG,cells,pilot_keys
 
 PROJECT="a2phase6bench"
 PHASE5=Path("data_artifacts/phase5_chain/progress.md")
@@ -25,7 +25,7 @@ DOCKER=ROOT/"docker"
 
 def approval():
     return fingerprint({name:checksum(ROOT/name) for name in (
-        "reports/matrix.csv","config/benchmark.yaml","config/scoring.yaml","config/engines.yaml")})
+        "reports/matrix_v3.csv","config/benchmark.yaml","config/scoring.yaml","config/engines.yaml")})
 
 
 def guard(stage,marker=PHASE5):
@@ -47,6 +47,9 @@ def compose(engine,scope):
     override=DOCKER/(engine+".yaml")
     if override.is_file():
         cmd+=["-f",str(override)]
+    extra=DOCKER/(engine+"-isolated.yaml")
+    if scope=="isolated" and extra.is_file():
+        cmd+=["-f",str(extra)]
     return cmd+["--profile","runner","--profile",engine+("-isolated" if scope=="isolated" else "")]
 
 
@@ -72,6 +75,8 @@ def settings(client,env):
     info=client.info()
     if client.containers.list():
         raise SystemExit("WAITING_FOR_EXECUTION: another container is running")
+    if str(info.get("CgroupVersion"))!="2":
+        raise SystemExit("cgroup v2 required for stack pressure counters")
     if info["NCPU"]<8 or info["MemTotal"]<6*2**30:
         raise SystemExit("Docker resource reserve insufficient")
     result=dict(approval=approval(),git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -109,20 +114,113 @@ def exclusive():
 
 
 def stats(client):
-    points={}
-    for con in client.containers.list(filters={"label":"com.docker.compose.project="+PROJECT}):
+    """Read counters in parallel to minimize skew between containers."""
+    from concurrent.futures import ThreadPoolExecutor
+    def point(con):
         try:
             raw=con.stats(stream=False,one_shot=True)
-            io=raw.get("blkio_stats",{}).get("io_service_bytes_recursive") or []
+            io=raw.get("blkio_stats",{}).get("io_service_bytes_recursive")
             cpu=raw["cpu_stats"]
-            points[con.labels["com.docker.compose.service"]]=dict(
-                cpu_s=cpu["cpu_usage"]["total_usage"]/1e9,rss=raw["memory_stats"].get("usage"),
+            net=raw.get("networks")
+            mem=raw["memory_stats"]
+            return con.labels["com.docker.compose.service"],dict(
+                cpu_s=cpu["cpu_usage"]["total_usage"]/1e9,rss=mem.get("usage"),
                 throttled=cpu.get("throttling_data",{}).get("throttled_time"),
-                read=sum(v["value"] for v in io if v["op"].lower()=="read") if io else None,
-                write=sum(v["value"] for v in io if v["op"].lower()=="write") if io else None)
+                read=sum(v["value"] for v in io if v["op"].lower()=="read") if io is not None else None,
+                write=sum(v["value"] for v in io if v["op"].lower()=="write") if io is not None else None,
+                rx=sum(v["rx_bytes"] for v in net.values()) if net else None,
+                tx=sum(v["tx_bytes"] for v in net.values()) if net else None,
+                swap=mem.get("stats",{}).get("swap"),
+                oom_killed=con.attrs["State"].get("OOMKilled"))
         except (KeyError,RuntimeError,NotFound):
-            continue
-    return points
+            return None
+    containers=client.containers.list(filters={"label":"com.docker.compose.project="+PROJECT})
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return dict(item for item in pool.map(point,containers) if item)
+
+
+def pressure(client):
+    """One out-of-band check after the idle window, before releasing the client."""
+    result={}
+    for container in client.containers.list(filters={"label":"com.docker.compose.project="+PROJECT}):
+        name=container.labels["com.docker.compose.service"]
+        def read(path):
+            code,out=container.exec_run(["cat","/sys/fs/cgroup/"+path])
+            return out.decode().strip() if code==0 else None
+        events=read("memory.events")
+        swap=read("memory.swap.current")
+        high=read("memory.swap.peak")
+        if not events or swap is None:
+            raise RuntimeError("cgroup v2 memory telemetry unavailable for "+name)
+        values={k:int(n) for k,n in (line.split() for line in events.splitlines())}
+        result[name]=dict(oom=values["oom"],oom_kill=values["oom_kill"],
+                          swap_bytes=int(swap),swap_peak_bytes=int(high) if high is not None else None)
+    return result
+
+
+class HostMeter:
+    """Fresh handshake per run. Never acknowledge a partial or reset counter."""
+    def __init__(self, folder, names, startup, client):
+        self.folder=folder
+        self.names=[*names,"client"]
+        self.startup=startup
+        self.client=client
+        self.points=[]
+        self.origin=monotonic()
+        self.run_id=None
+        self.existing=set(folder.glob("*.start"))
+        self.windows={}
+        self.next_sample=0
+
+    def sample(self):
+        begin=monotonic()
+        values=stats(self.client)
+        self.points.append(dict(t=(begin+monotonic())/2-self.origin,services=values,
+                                collection_s=monotonic()-begin))
+        self.next_sample=monotonic()+.25
+
+    def poll(self):
+        if self.windows:
+            return
+        starts=set(self.folder.glob("*.start"))-self.existing
+        if not starts:
+            if monotonic()>=self.next_sample:
+                self.sample()
+            return
+        if len(starts)!=1:
+            raise ValueError("Ambiguous runner")
+        signal=starts.pop()
+        if self.run_id:
+            signal=signal.with_suffix(".stop")
+            if not signal.exists():
+                if monotonic()>=self.next_sample:
+                    self.sample()
+                return
+        if signal.stem!=json.loads(signal.read_bytes())["run_id"]:
+            raise ValueError("Invalid meter signal")
+        self.sample()
+        if set(self.points[-1]["services"])!=set(self.names):
+            raise RuntimeError("Incomplete service sample")
+        if not self.run_id:
+            self.run_id=signal.stem
+            self.begin=len(self.points)-1
+        else:
+            end=len(self.points)-1
+            measured=stack_summary(self.points[self.begin:end+1],self.names)
+            if (measured["cpu_seconds"] is None or measured["missing_samples"] or
+                    any(s["oom_killed"] or s["peak_swap_bytes"] for s in measured["services"].values())):
+                raise RuntimeError("Missing or invalid stack measurements")
+            # Observe residual work with the client held idle. Not a full compaction cycle.
+            sleep(1)
+            self.sample()
+            measured["pressure"]=pressure(self.client)
+            if set(measured["pressure"])!=set(self.names) or any(
+                    any(v.values()) for v in measured["pressure"].values()):
+                raise RuntimeError("OOM, swap usage or incomplete cgroup telemetry")
+            self.windows=dict(preparation=stack_summary(self.points[:self.begin+1],self.names),
+                              measured=measured,background=stack_summary(self.points[end:],self.names))
+        atomic(signal.with_suffix(signal.suffix+".ack"),
+               dict(run_id=self.run_id,startup_s=self.startup,**self.windows))
 
 
 def attempt(client,env,folder,cell,rep):
@@ -133,7 +231,7 @@ def attempt(client,env,folder,cell,rep):
     if client.volumes.list(filters={"label":"com.docker.compose.project="+PROJECT}):
         raise RuntimeError("Inspect pre-existing Phase 6 volumes before continuing")
     start=monotonic()
-    samples=[]
+    meter=None
     exit_code=None
     path=folder/key/("host-"+uuid4().hex+".log")
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -142,7 +240,8 @@ def attempt(client,env,folder,cell,rep):
             subprocess.run([*cmd,"up","--wait","--wait-timeout","150","--pull","never",*names],
                            check=True,env=env)
         startup=monotonic()-start
-        samples.append(dict(t=0,services=stats(client)))
+        meter=HostMeter(path.parent,names,startup,client)
+        meter.sample()
         proc=subprocess.Popen([*cmd,"run","--rm","-T","--no-deps","--pull","never","client",
                     "--session",folder.name,"--stage",cell["stage"],"--engine",eng,
                     "--cell",cell["cell"],"--rep",str(rep)],env=env)
@@ -152,16 +251,19 @@ def attempt(client,env,folder,cell,rep):
                     raise TimeoutError(key)
                 if PHASE5.read_text(encoding="utf8").splitlines()[2]!="Completed":
                     raise RuntimeError("Phase 5 status changed")
-                samples.append(dict(t=monotonic()-start-startup,services=stats(client)))
-                sleep(1)
+                meter.poll()
+                sleep(.025)
             exit_code=proc.returncode
-            if proc.returncode or not done(folder,key):
+            if proc.returncode or not meter.windows or not done(folder,key):
                 raise RuntimeError("Failed cell "+key)
         finally:
             if proc.poll() is None:
                 proc.terminate()
     finally:
-        atomic(path,dict(run_key=key,exit_code=exit_code,stack=stack_summary(samples),startup_s=locals().get("startup"),points=samples,
+        samples=meter.points if meter else []
+        atomic(path,dict(run_key=key,exit_code=exit_code,stack=stack_summary(samples,[*names,"client"]),
+                         run_id=meter.run_id if meter else None,startup_s=locals().get("startup"),points=samples,
+                         **(meter.windows if meter else {}),
                          wall_s=monotonic()-start,done=done(folder,key)))
         subprocess.run([*cmd,"down","--volumes"],env=env,check=True)
 
@@ -174,8 +276,10 @@ def main():
     p.add_argument("--approved",help="SHA-256 reviewed by project owner")
     args=p.parse_args()
     official=args.stage in ("official","stress")
-    if official and args.approved!=approval():
-        raise SystemExit("WAITING_FOR_EXECUTION: matrix and weights need owner approval")
+    if official:
+        from .pilot import evidence
+        if not args.approved or args.approved!=evidence(session(args.session))[0]:
+            raise SystemExit("WAITING_FOR_EXECUTION: matrix, scoring and pilot need owner approval")
     guard(args.stage)
     import docker
     from contextlib import closing
@@ -193,21 +297,30 @@ def main():
                 guard(args.stage)
                 subprocess.run([*compose(eng,"e2e"),"pull",name],env=env,check=True)
             return
+        from phase6.datasets import manifest
+        from phase6.datasets.validator import fingerprint as dataset_hash
+        for size in (("S","M","L","XL") if args.stage=="stress" else ("S","M","L")):
+            meta=manifest(size)
+            if dataset_hash(meta)!=meta["checksum"] or (size!="S" and
+                  (meta["generator_version"]!=3 or meta["scale_axis"]!="e2e")):
+                raise ValueError("Dataset lock mismatch "+size)
         config=settings(client,env)
         path=folder/"lock.json"
         if path.exists():
             config["git"]=json.loads(path.read_bytes())["git"]
         lock(folder,config)
+        if args.stage!="correctness":
+            require(folder,[f"correctness-{eng}-00-1" for eng in CONFIG["engines"]])
         if official:
             for candidate in CONFIG["engines"]:
-                require(folder,[f"correctness-{candidate}-00-1",f"pilot-{candidate}-00-1"])
+                require(folder,[f"correctness-{candidate}-00-1",*pilot_keys(candidate)])
         for eng in ([args.engine] if args.engine else CONFIG["engines"]):
             if args.stage!="correctness":
                 require(folder,[f"correctness-{eng}-00-1"])
             if official:
-                require(folder,[f"pilot-{eng}-00-1"])
+                require(folder,pilot_keys(eng))
             for cell in cells(args.stage,eng):
-                for rep in range(1-cell["warmups"],cell["repetitions"]+1):
+                for rep in range(1,cell["repetitions"]+1):
                     key=cell["cell"]+"-"+str(rep)
                     if done(folder,key):
                         continue
@@ -217,7 +330,7 @@ def main():
                     if any(config[k]!=live[k] for k in config if k!="git"):
                         raise RuntimeError("Locked environment changed")
                     if official:
-                        atomic(folder/"approved.json",dict(approval=args.approved))
+                        atomic(folder/"approved.json",dict(approval=config["approval"],pilot=args.approved))
                     atomic(folder/"progress.json",dict(state="BENCHMARK_RUNNING",key=key))
                     try:
                         attempt(client,env,folder,cell,rep)

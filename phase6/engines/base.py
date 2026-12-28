@@ -1,8 +1,9 @@
-"""Single-writer, immutable snapshot generations. No adapter can address production tables."""
+"""Single writer, revision-pinned readers. No adapter can address production tables."""
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
-from threading import Lock, local
+from threading import Lock, Condition, local
+from phase6.synchronization.changes import ChangeSet
 from uuid import uuid4
 import polars as pl
 
@@ -16,25 +17,36 @@ class Snapshot:
     key: str
     watermark: str
     schemas: dict
-    readers: int = 0
+    revision: int = 0
 
 
 class Engine:
+    direct = False
+    concurrent_writes = False
     version = "uninitialized"
 
     def __init__(self):
         self._writer = Lock()
-        self._lock = Lock()
+        self._lock = Condition()
+        self._blocked = self._invalid = False
+        self.last_write = {}
         self._thread = local()
         self._current = None
+        self._active = {}
 
     def prepare_dataset(self, frames, watermark):
+        if self.direct and self._current:
+            if str(watermark) != self._current.watermark:
+                raise ValueError("Direct Gold already provisioned with a different watermark")
+            return self._current.key
         return self.refresh(frames, watermark)
 
     def refresh(self, frames, watermark):
         if set(frames)!=set(NAMES):
             raise ValueError("A complete six-table generation is required")
         with self._writer:
+            if self.direct and self._current:
+                raise ValueError("Direct engine has no analytics mirror to rebuild")
             snap = Snapshot("p6_"+uuid4().hex, str(watermark), {k:f.schema for k,f in frames.items()})
             enriched = projections(frames)
             try:
@@ -47,14 +59,64 @@ class Engine:
                 raise
             with self._lock:
                 prior, self._current = self._current, snap
-                reclaim = prior and not prior.readers
+                self._invalid = False
+                if prior:
+                    snap.revision = prior.revision
+                reclaim = prior and prior.key not in self._active
             if reclaim:
                 self._remove(prior)
             return snap.key
 
-    def apply_updates(self, frames, watermark):
-        """Input is the complete post-update image. Charge the entire replacement."""
-        return self.refresh(frames,watermark)
+    def apply_updates(self, delta, watermark=None):
+        """Publish only committed ChangeSets. Frame input is for offline fixtures."""
+        if not self.concurrent_writes and getattr(self._thread,"active",None):
+            raise RuntimeError("Cannot upgrade active reader to writer")
+        with self._writer:
+            prior = self._current
+            if not prior or self._invalid:
+                raise RuntimeError("No valid generation")
+            if not isinstance(delta, ChangeSet):
+                before = {k:self.read_table(k) for k in NAMES}
+                delta = ChangeSet.between(before,delta,prior.revision+1,"fixture").project(delta)
+            if watermark is not None and delta.commit and delta.commit != watermark:
+                raise ValueError("Commit mismatch")
+            if delta.revision <= prior.revision:
+                if delta.revision == prior.revision and delta.commit != prior.watermark:
+                    raise ValueError("Conflicting revision")
+                return prior.key
+            if delta.revision != prior.revision + 1:
+                raise ValueError("Revision gap")
+            if not self.direct and not (watermark or delta.commit):
+                raise ValueError("Missing commit")
+            snap = Snapshot(prior.key, str(watermark or delta.commit), prior.schemas, revision=delta.revision)
+            with self._lock:
+                self._blocked = True
+                try:
+                    if not self.concurrent_writes:
+                        self._lock.wait_for(lambda: prior.key not in self._active)
+                    self.last_write = self._apply(snap,delta) if self.direct or delta.upserts or delta.deletes else {}
+                    if not snap.watermark:
+                        from phase6.synchronization.source import now
+                        snap.watermark = now()
+                    self._current = snap
+                except Exception:
+                    # Standalone document/column stores may have accepted a partial batch.
+                    # Expose no further reads until the isolated repetition is reset.
+                    self._invalid = True
+                    raise
+                finally:
+                    self._blocked = False
+                    self._lock.notify_all()
+                reclaim = prior.key not in self._active and snap.key != prior.key
+            if reclaim:
+                self._remove(prior)
+            return snap.key
+
+    def _begin_read(self, snap):
+        pass
+
+    def _end_read(self):
+        pass
 
     @contextmanager
     def pin(self):
@@ -62,18 +124,26 @@ class Engine:
             yield self._thread.active
             return
         with self._lock:
+            self._lock.wait_for(lambda: not self._blocked)
             snap = self._current
-            if not snap:
+            if not snap or self._invalid:
                 raise RuntimeError("No visible snapshot")
-            snap.readers += 1
+            self._begin_read(snap)
+            self._active[snap.key] = self._active.get(snap.key,0) + 1
         self._thread.active = snap
         try:
             yield snap
         finally:
             del self._thread.active
-            with self._lock:
-                snap.readers -= 1
-                reclaim = snap is not self._current and snap.readers == 0
+            try:
+                self._end_read()
+            finally:
+                with self._lock:
+                    self._active[snap.key] -= 1
+                    if not self._active[snap.key]:
+                        del self._active[snap.key]
+                    self._lock.notify_all()
+                    reclaim = snap.key != self._current.key and snap.key not in self._active
             if reclaim:
                 self._remove(snap)
 
@@ -83,6 +153,9 @@ class Engine:
 
     def execute_query(self,qid,params=None):
         with self.pin() as snap:
+            if qid.startswith("Q") or qid == "AQ6.H2":
+                from .performance import query
+                return query(self,snap,qid,params or {})
             def group(name,keys,predicate=None):
                 return self._group(snap,name,keys,predicate)
             return execute(group,qid,params or {})
@@ -105,7 +178,7 @@ class Engine:
         with self._writer:
             with self._lock:
                 current = self._current
-                if current and current.readers:
+                if self._active:
                     raise RuntimeError("Close readers before cleanup")
                 self._current = None
             if current:

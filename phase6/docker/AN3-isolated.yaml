@@ -1,0 +1,5 @@
+services:
+  clickhouse:
+    cpus: 4
+    mem_limit: 3072m
+    memswap_limit: 3072m

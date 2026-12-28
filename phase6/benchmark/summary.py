@@ -15,9 +15,9 @@ RUN = ("run_id","run_key",*DIMS,"rep","status")
 UNITS = {
     "latency": ("p95_ms", "Mean of run P95 (ms)"),
     "throughput": ("success_qps","Successful requests/s"),
-    "resources": ("peak_ram_mib","Mean peak client RAM (MiB)"),
+    "resources": ("peak_ram_mib","Mean peak measured RAM (MiB)"),
     "scaling": ("p95_ms","Scaling • mean of run P95 (ms)"),
-    "freshness": ("sync_ms","Mean visible update delay (ms)"),
+    "freshness": ("sync_ms","Mean synchronization time (ms)"),
 }
 
 
@@ -55,6 +55,23 @@ def collect(rows):
         metadata = {k:v for k,v in row.items() if k not in
                     ("samples","updates","metrics","per_query","resources","plans")}
         run = {**ids,**dict(flatten(metadata)),**metrics,**dict(flatten(resources))}
+        stack = row.get("stack")
+        if stack:
+            # Retain old process counters under their own namespace.
+            for k in resources:
+                if k in run:
+                    run["client_"+k]=run.pop(k)
+            run.update(peak_ram_mib=stack["stack_peak_bytes"]/2**20,
+                       avg_ram_mib=stack["stack_avg_bytes"]/2**20,
+                       cpu_seconds=stack["cpu_seconds"],average_cores=stack["average_cores"],
+                       cpu_s_per_request=stack["cpu_seconds"]/metrics["successful"]
+                           if metrics.get("successful") and row["scenario"] not in ("sync","read_write","refresh","catalog") else None,
+                       resource_scope="stack")
+        else:
+            run["resource_scope"]="client_only" if resources else "missing"
+        if metrics.get("requests"):
+            run["timeout_rate"]=metrics["timeouts"]/metrics["requests"]
+            run["error_rate"]=(metrics["errors"]-metrics["timeouts"])/metrics["requests"]
         by_query = defaultdict(list)
         for sample in row.get("samples",[]):
             by_query[sample["qid"]].append(sample)
@@ -68,6 +85,10 @@ def collect(rows):
         visible = [c["sync_ms"] for c in changes if c.get("sync_ms") is not None]
         run["sync_ms"] = fmean(visible) if visible else None
         run["sync_p95_ms"] = monitor.percentile(visible,.95)
+        lag=[c["visibility_ms"] for c in changes if c.get("visibility_ms") is not None]
+        run["visibility_p95_ms"]=monitor.percentile(lag,.95)
+        if row["scenario"]=="read_write" and metrics.get("successful") and changes and all("stale_responses" in c for c in changes):
+            run["stale_rate"]=sum(c["stale_responses"] for c in changes)/metrics["successful"]
         runs.append(run)
         if row["rep"]>0 and row["stage"]!="correctness":
             groups[tuple(row[k] for k in DIMS)].append(run)
@@ -82,7 +103,8 @@ def collect(rows):
         cell.update(valid=len(valid),failures=len(trials)-len(valid),required=required,
                     complete=reps==set(range(1,required+1)))
         for name in ("p50_ms","p95_ms","p99_ms","mean_ms","tail_ratio","success_qps","qps",
-                     "average_cores","cpu_seconds","peak_ram_mib","sync_ms"):
+                     "average_cores","cpu_seconds","peak_ram_mib","sync_ms","visibility_p95_ms",
+                     "timeout_rate","error_rate","stale_rate","cpu_s_per_request"):
             values = [r[name] for r in valid if r.get(name) is not None]
             if values and len(values)==len(valid):
                 cell[name] = fmean(values)
@@ -136,14 +158,17 @@ def render(folder):
              f"{len(runs)} lượt lưu, gồm {failures} lượt lỗi. "
              f"{sum(r['complete'] for r in stability)}/{len(stability)} ô đã bắt đầu có đủ lượt đo đạt.", "",
              "[Lượt đo](runs.csv) · [Theo query](queries.csv) · [Cập nhật](updates.csv) · [Biến thiên](stability.csv)", "",
-             "CSV giữ cả warm-up và lỗi. Biểu đồ chỉ gồm ô đủ lượt đạt, loại warm-up và vòng correctness. "
+             "CSV ghi số yêu cầu làm nóng và giữ cả lượt lỗi. Biểu đồ chỉ gồm ô đủ lượt đạt, loại warm-up và vòng correctness. "
              "Mỗi thanh ghi engine, vòng, kịch bản, số client, tập và phạm vi. So sánh trong cùng điều kiện. "
-             "RAM chỉ đo tiến trình client. QPS của từng query dùng mẫu số là thời gian cả lượt. "
+             "RAM v3 là đỉnh quan sát đồng thời của toàn stack. Dữ liệu cũ chỉ có client được ghi nhãn riêng. QPS của từng query dùng mẫu số là thời gian cả lượt. "
              "CV là độ lệch chuẩn tổng thể chia trung bình. "
              f"Chỉ báo P99 khi có từ {CONFIG['min_p99_samples']} mẫu thành công trên từng phép thống kê.", ""]
-    for name,(key,title) in UNITS.items():
+    units=UNITS.copy()
+    if any(r.get("visibility_p95_ms") is not None for r in stability):
+        units["freshness"]=("visibility_p95_ms","Mean P95 commit to verified visibility (ms)")
+    for name,(key,title) in units.items():
         pairs = [(" · ".join(str(r[k]) for k in DIMS),r[key]) for r in stability
-                 if r["complete"] and r.get(key) is not None and (name!="scaling" or r["scenario"]=="scale")]
+                 if r["complete"] and r.get(key) is not None and (name!="scaling" or r["scenario"] in ("warm","scale"))]
         if pairs:
             chart(out/(name+".svg"),title,pairs)
             lines.append(f"![{title}]({name}.svg)")

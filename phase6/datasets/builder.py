@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import LOCKS, NAMES, ROOT, SIZES, VERSION
+from . import locations, NAMES, ROOT, SIZES, VERSION
 
 
 def distribution(events, articles, catalog):
@@ -21,7 +21,7 @@ def distribution(events, articles, catalog):
                          ("total_fatalities","total_injuries","incident_date","city","country")})
 
 
-def materialize(size, frames, source, staged):
+def materialize(size, frames, source, staged, axis="e2e"):
     import pyarrow
     import pyarrow.parquet as pq
     from phase6.layers import bronze
@@ -57,45 +57,69 @@ def materialize(size, frames, source, staged):
                 distribution=distribution(events,frames["articles"],frames["catalog"]),
                 bytes=sum(f["bytes"] for f in inputs.values()),files=inputs,
                 storage=f"pyarrow {pyarrow.__version__}, Parquet 2.6 Snappy")
+    if synthetic:
+        meta.update(id=f"analytics-v3-{axis}-{size}-{source['snapshot_id']}",
+                    generator_version=3,scale_axis=axis,
+                    silver_background="scaled by event ratio" if axis=="e2e" else "fixed",
+                    logical_bytes={k:f.estimated_size() for k,f in frames.items()},
+                    payload_bytes={c:frames[t][c].str.len_bytes().sum() for t,c in (
+                        ("articles","extraction_payload"),("extracted","evidence_json"),
+                        ("events","aggregation_evidence"),("articles","title"),("articles","description"))},
+                    casualties={k:events[k].value_counts().sort(k).to_dicts()
+                                for k in ("total_fatalities","total_injuries")})
     meta["checksum"] = fingerprint(meta)
     (staged/"manifest.json").write_text(json.dumps(meta,indent=2,sort_keys=True,ensure_ascii=False)
                                          +"\n",encoding="utf8")
     return meta
 
 
-def build(sizes, check):
+def build(sizes, check, axis="e2e"):
     from phase6.inventory import read
     from .synthetic import generate
     from .validator import read_verified
     original = json.loads(Path("phase6/data/manifest.json").read_bytes())
     ROOT.mkdir(parents=True,exist_ok=True)
-    LOCKS.mkdir(parents=True,exist_ok=True)
     base = None
     for size in sizes:
         if size not in SIZES:
             raise ValueError("Unexpected dataset")
         check()
-        lock, destination = LOCKS/f"{size}.json", ROOT/size
+        destination, lock = locations(size,axis)
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        lock.parent.mkdir(parents=True,exist_ok=True)
         if destination.exists():
             read_verified(destination,json.loads(lock.read_bytes()))
             print(size,"already verified",flush=True)
             continue
         if base is None:
-            base, source = read()
+            if size=="S":
+                base, source = read()
+            else:
+                from . import load
+                base, source = load("S"), original
             if source["checksum"]!=original["checksum"] or source["rows"]!=original["rows"]:
                 raise ValueError("Real input drift")
             check()
         with TemporaryDirectory(dir=ROOT) as tmp:
             staged = Path(tmp)/size
-            frames = base if size=="S" else generate(base,SIZES[size])
+            frames = base if size=="S" else generate(base,SIZES[size],axis=axis)
             check()
+            if size!="S":
+                for name,column in (("articles","extraction_payload"),("events","aggregation_evidence"),
+                                    ("extracted","evidence_json")):
+                    mean=base[name][column].str.len_bytes().mean()
+                    measured=frames[name][column].str.len_bytes().mean()
+                    if mean and (not measured or not .8 <= measured/mean <= 1.2):
+                        raise ValueError(f"Payload drift at {name}.{column}")
             meta = materialize(size,frames,source,staged)
             del frames
             gc.collect()
             if lock.exists() and json.loads(lock.read_bytes())!=meta:
                 raise ValueError("Immutable dataset changed. Review inputs and version before rebuilding.")
             check()
-            read_verified(staged,meta)
+            verified = read_verified(staged,meta)
+            del verified
+            gc.collect()
             if not lock.exists():
                 with lock.open("xb") as dest:
                     dest.write((staged/"manifest.json").read_bytes())
@@ -107,9 +131,13 @@ def main():
     from phase6.guard import check, protect
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size",choices=[*SIZES,"all"],default="S")
+    parser.add_argument("--axis",choices=("gold","e2e"),default="e2e")
     args = parser.parse_args()
     protect()
-    build(SIZES if args.size=="all" else [args.size],check)
+    if args.size!="S":
+        from phase6.benchmark.launch import guard
+        guard("datasets")
+    build(("S","M","L") if args.size=="all" else [args.size],check,args.axis)
 
 
 if __name__=="__main__":

@@ -14,6 +14,7 @@ PATHS = tuple("/analytics/"+k for k in ROUTES)+("/events/search","/events/{event
 class Reader(Protocol):
     def pin(self): ...
     def read_table(self, name): ...
+    def execute_query(self, qid, params): ...
     def get_watermark(self): ...
 
 
@@ -42,6 +43,10 @@ class Request:
     sort: str = "-first_published_at"
 
     def __post_init__(self):
+        for value in (self.source,self.language,self.city,self.region,self.province,self.country,
+                      self.vehicle,self.term,self.start,self.end):
+            if value is not None and not isinstance(value,str):
+                raise ValueError("Expected scalar text filters")
         ZoneInfo(self.timezone)
         if self.start:
             date.fromisoformat(self.start)

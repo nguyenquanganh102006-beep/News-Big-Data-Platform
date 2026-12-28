@@ -24,7 +24,8 @@ def small_trace(engine,frames):
 
 def main():
     protect()
-    check()
+    from phase6.benchmark.launch import guard
+    guard("local")
     from phase6 import datasets,v2,validation
     from phase6.benchmark.queries import read_back
     from . import create,NATIVE

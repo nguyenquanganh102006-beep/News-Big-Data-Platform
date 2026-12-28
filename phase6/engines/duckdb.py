@@ -5,9 +5,13 @@ import polars as pl
 import duckdb
 
 from .sql import SQL
+from phase6.synchronization.changes import key
+from contextlib import contextmanager
 
 
 class DuckDB(SQL):
+    concurrent_writes = True
+
     def initialize(self):
         self.version=duckdb.__version__
         root=Path(os.environ.get("PHASE6_TMP","data_artifacts/phase6/tmp"))
@@ -31,20 +35,70 @@ class DuckDB(SQL):
             c.execute(f"CREATE SCHEMA {snap.key}")
             for name,frame in frames.items():
                 c.register("input_frame",frame.to_arrow())
-                c.execute(f"CREATE TABLE {self._table(snap,name)} AS SELECT * FROM input_frame")
+                table = self._table(snap,name)
+                pk = key(name)
+                order = "first_published_at, country" if name=="events" else pk
+                c.execute(f"CREATE TABLE {table} AS SELECT * FROM input_frame ORDER BY {order}")
+                if name != "extracted":
+                    c.execute(f"ALTER TABLE {table} ADD PRIMARY KEY ({pk})")
                 c.unregister("input_frame")
 
-    def _read(self,snap,name):
+        self.db.execute("CHECKPOINT")
+
+    def _apply(self, snap, delta):
         with self.db.cursor() as c:
+            c.execute("BEGIN TRANSACTION")
+            try:
+                for name,ids in delta.deletes.items():
+                    c.execute(f"DELETE FROM {self._table(snap,name)} WHERE {key(name)} IN (SELECT unnest(?))",
+                              [list(ids)])
+                for name,frame in delta.upserts.items():
+                    c.register("patch",frame.to_arrow())
+                    pk = key(name)
+                    table = self._table(snap,name)
+                    c.execute(f"MERGE INTO {table} t USING patch p ON t.{pk}=p.{pk} "
+                              "WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *")
+                    c.unregister("patch")
+                c.execute("COMMIT")
+            except Exception:
+                c.execute("ROLLBACK")
+                raise
+        return {"affected_tables":len(set(delta.deletes)|set(delta.upserts))}
+
+    def _begin_read(self, snap):
+        c = self.db.cursor()
+        try:
+            c.execute("BEGIN TRANSACTION")
+            c.execute(f"SELECT event_id FROM {self._table(snap,'events')} LIMIT 1").fetchall()
+        except Exception:
+            c.close()
+            raise
+        self._thread.reader = c
+
+    def _end_read(self):
+        self._thread.reader.close()
+        del self._thread.reader
+
+    @contextmanager
+    def _reader(self):
+        if hasattr(self._thread,"reader"):
+            yield self._thread.reader
+        else:
+            with self.db.cursor() as c:
+                yield c
+
+    def _read(self,snap,name):
+        with self._reader() as c:
             keys=",".join(f'"{key}"' for key in snap.schemas[name])
             return pl.from_arrow(c.execute(f"SELECT {keys} FROM {self._table(snap,name)}").to_arrow_table())
 
     def _query(self,sql,args):
-        with self.db.cursor() as c:
+        with self._reader() as c:
             return c.execute(sql,args).fetchall()
 
     def measure_resources(self):
-        return {"snapshot_bytes":sum(p.stat().st_size for p in Path(self._tmp.name).rglob("*") if p.is_file())}
+        size = sum(p.stat().st_size for p in Path(self._tmp.name).rglob("*") if p.is_file())
+        return dict(snapshot_bytes=size, storage_bytes=size)
 
     def _remove(self,snap):
         self.db.execute(f"DROP SCHEMA IF EXISTS {snap.key} CASCADE")

@@ -1,6 +1,6 @@
 """Seeded balanced bootstrap over complete Gold clusters. No generated business evidence."""
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 import json
 import random
@@ -37,7 +37,6 @@ def clone(row, days):
 
 def rewrite_evidence(raw, mapping, days):
     # Keep field-level decisions, with all keys and dates relative to the simulated cohort.
-    from datetime import datetime
     fields = json.loads(raw)
     for name, entries in fields.items():
         for item in entries:
@@ -51,11 +50,35 @@ def rewrite_evidence(raw, mapping, days):
     return json.dumps(fields, ensure_ascii=False, sort_keys=True)
 
 
-def generate(base, target, seed=SEED):
+def clone_payload(row):
+    raw = row["extraction_payload"]
+    if raw is None:
+        return None
+    # Raw publisher fields and evidence remain source observations.
+    obj = json.loads(raw.replace(row["old"],row["new"]) if len(row["old"])>=32 else raw)
+    if "article_key" in obj:
+        obj["article_key"] = row["new"]
+    if obj.get("incident_date"):
+        obj["incident_date"] = shift_date(obj["incident_date"],row["days"])
+    for field in ("published_at","collected_at"):
+        if obj.get(field) and isinstance(obj[field],str):
+            try:
+                obj[field] = (datetime.fromisoformat(obj[field].replace("Z","+00:00")) -
+                              timedelta(days=row["days"])).isoformat()
+            except ValueError:
+                pass  # Raw, non-ISO publisher text is preserved.
+    if obj.get("input_fingerprint"):
+        obj["input_fingerprint"] = row["new"]
+    return json.dumps(obj,ensure_ascii=False,separators=(",",":"))
+
+
+def generate(base, target, seed=SEED, axis="e2e"):
+    if axis not in ("gold", "e2e"):
+        raise ValueError(axis)
     if target<=0:
         raise ValueError("Positive population required")
     rng = random.Random(seed)
-    prefix = f"phase6-v2-{target}-{seed}"
+    prefix = f"phase6-v3-{target}-{seed}"
     events = base["events"].sort("event_id")
     articles,links,reviews = (base[k] for k in ("articles","links","reviews"))
     members = defaultdict(list)
@@ -71,7 +94,7 @@ def generate(base, target, seed=SEED):
         return mapping
 
     for i,idx in enumerate(balanced(range(events.height),target,rng)):
-        days = rng.randint(1,21)
+        days = rng.randint(0,2)
         row = clone(events.row(idx,named=True),days)
         eid = str(uuid5(NAMESPACE_URL,f"{prefix}-{i}"))
         mapping = add(members[row["event_id"]],f"linked-{i}",eid,days)
@@ -80,7 +103,7 @@ def generate(base, target, seed=SEED):
         event_rows.append(row)
     n_review = round(target*reviews.height/events.height)
     for i,key in enumerate(balanced(sorted(reviews["article_key"]),n_review,rng)):
-        add([key],f"pending-{i}",None,rng.randint(1,21))
+        add([key],f"pending-{i}",None,rng.randint(0,2))
 
     mapping = pl.DataFrame(pairs, schema={"old":pl.String,"new":pl.String,"eid":pl.String,
                                         "days":pl.Int32},orient="row")
@@ -98,34 +121,26 @@ def generate(base, target, seed=SEED):
                 expr = pl.col(name)-pl.duration(days=pl.col("days"))
             elif name=="incident_date":
                 expr = (pl.col(name).str.to_date("%Y-%m-%d")-pl.duration(days=pl.col("days"))).dt.strftime("%Y-%m-%d")
-            elif name in ("collected_at","published_at") and dtype==pl.String:
-                expr = pl.lit(None,dtype=pl.String)  # raw publisher metadata is not a simulated clock
-            elif name=="url":
-                expr = pl.lit("https://example.invalid/")+pl.col("new")
-            elif name=="title":
-                expr = pl.col(name)+" [sim "+pl.col("new").str.slice(0,12)+"]"
+            elif name=="extraction_payload":
+                expr = pl.struct("old","new","days",name).map_elements(
+                    clone_payload,return_dtype=pl.String)
             elif name in ("input_fingerprint","config_fingerprint","model_fingerprint"):
-                expr = pl.lit("synthetic-")+pl.col("new")
-            elif name in ("score_details","evidence_json","extraction_payload"):
-                expr = pl.lit('{"synthetic":true}')
+                expr = pl.when(pl.col(name).is_not_null()).then(pl.col("new"))
             else:
                 expr = pl.col(name)
             exprs.append(expr.alias(name))
         return joined.select(exprs)
 
-    article_projection = articles.with_columns(pl.lit('{}').alias("extraction_payload"))
-    a = expand(article_projection)
-    x = expand(base["extracted"].select(pl.all().exclude("evidence_json"),pl.lit('{}').alias("evidence_json")))
-    payload = (x.select("article_key","language","country","country_method","province","district","ward",
-                        "road","region","city","incident_date","review_reasons","evidence_json")
-               .with_columns(pl.lit(True).alias("synthetic"),pl.lit(None,dtype=pl.Boolean).alias("verified"))
-               .select("article_key",pl.struct(pl.all()).struct.json_encode().alias("new_payload")))
-    a = (a.join(payload,on="article_key",maintain_order="left",validate="1:1")
-         .with_columns(extraction_payload=pl.col("new_payload")).drop("new_payload"))
-    background = (base["catalog"].filter(pl.col("is_duplicate") | (pl.col("accident_label")!="accident"))
-                  .with_row_index("_i")
-                  .with_columns(article_key=pl.lit(prefix+"-bg-")+pl.col("_i").cast(pl.String)).drop("_i"))
+    # Sample complete Silver background cycles. The partial cycle is a seeded permutation.
+    bg = base["catalog"].filter(pl.col("is_duplicate") | (pl.col("accident_label")!="accident"))
+    n = round(bg.height*target/events.height) if axis=="e2e" else bg.height
+    parts = []
+    while n:
+        part = bg if n>=bg.height else bg.sample(n=n,seed=seed,shuffle=True)
+        part = part.with_columns(article_key=pl.lit(f"{len(parts):08x}")+pl.col("article_key"))
+        parts.append(part)
+        n -= part.height
     return dict(events=pl.DataFrame(event_rows,schema=events.schema).sort("event_id"),
-                articles=a.sort("article_key"),links=expand(links).sort("article_key"),
-                reviews=expand(reviews).sort("article_key"),extracted=x.sort("article_key"),
-                catalog=pl.concat([background,expand(base["catalog"])],rechunk=False))
+                articles=expand(articles).sort("article_key"),links=expand(links).sort("article_key"),
+                reviews=expand(reviews).sort("article_key"),extracted=expand(base["extracted"]).sort("article_key"),
+                catalog=pl.concat([*parts,expand(base["catalog"])],rechunk=False))

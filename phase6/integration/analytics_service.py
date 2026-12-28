@@ -5,7 +5,7 @@ import json
 import polars as pl
 
 from phase6 import layers, reference, time_kpi
-from phase6.v2.calendar import compare, time_series, visible, utc
+from phase6.v2.calendar import compare, time_series, visible, utc, DASHBOARD_TZ
 from .contracts import Reader, Request, ROUTES
 
 
@@ -98,8 +98,8 @@ class AnalyticsService:
             mark=utc(self.engine.get_watermark())
             if mark!=utc(self.metadata["watermark"]):
                 raise RuntimeError("Watermark changed")
-            read=self.engine.read_table
             dataset=self.metadata["id"]
+            execute=getattr(self.engine,"execute_query",None)
             if name in ("pipeline","crawl"):
                 if params:
                     raise ValueError("System counts cover whole cohorts only")
@@ -109,17 +109,25 @@ class AnalyticsService:
                     return _envelope(rows,"capture",meta["snapshot"],None,self.key,
                         sum(k["captured"] for k in meta["kinds"]),n,"Bronze rollup",
                         ["Đợt Bronze độc lập. Không có watermark Gold chung."])
-                y=read("catalog")
-                kept=y.filter(~pl.col("is_duplicate"))
-                n=len(kept)
-                labels=Counter(kept["accident_label"])
-                result=dict(silver=len(y),duplicates=len(y)-n,retained=n,labels=labels,
-                            linked=len(read("links")),pending=len(read("reviews")),events=len(read("events")))
-                return _envelope(result,"article",dataset,mark,self.key,n-labels["uncertain"],n,
+                if execute:
+                    result=execute("Qpipeline",{})[0]
+                else:
+                    read=self.engine.read_table
+                    y=read("catalog")
+                    kept=y.filter(~pl.col("is_duplicate"))
+                    result=dict(silver=len(y),duplicates=len(y)-len(kept),retained=len(kept),
+                                labels=Counter(kept["accident_label"]),linked=len(read("links")),
+                                pending=len(read("reviews")),events=len(read("events")))
+                n=result["retained"]
+                return _envelope(result,"article",dataset,mark,self.key,n-result["labels"].get("uncertain",0),n,
                     "Silver labels after deduplication and canonical Gold counts",
                     ["Không tính tỷ lệ loại từ Bronze độc lập."])
             if name=="comparison" and (q.start or q.end or q.axis!="reported"):
                 raise ValueError("A5 uses watermark-relative publication windows")
+            if execute and q.timezone in ("UTC",DASHBOARD_TZ):
+                return self._native(path,name,q,params,mark,detail)
+            # Legacy readers and non-indexed civil time zones use the reference route.
+            read=self.engine.read_table
             e=visible(read("events"),mark)
             a,l=read("articles"),read("links")
             events,matches=_filter(e,a,l,q)
@@ -181,3 +189,55 @@ class AnalyticsService:
                 limits.append(f"Tử vong đã biết ở {stats['total_fatalities_known']}/{n} vụ, "
                               f"bị thương ở {stats['total_injuries_known']}/{n}. Giữ NULL khi thiếu.")
             return _envelope(rows,"event",dataset,mark,self.key,eligible,n,sem,limits)
+
+
+    def _native(self,path,name,q,params,mark,detail):
+        scope=dict(params,mark=mark)
+        if detail:
+            scope["event_id"]=path[8:]
+
+        def fetch(qid,**extra):
+            return self.engine.execute_query(qid,scope|extra)
+
+        stats=fetch("Qsummary")[0]
+        n=eligible=stats["events"]
+        limits=["Chỉ các vụ đã ghép. Độ phủ bài báo không đo mức độ an toàn."]
+        if stats["publisher"]:
+            limits.append("Một phần quốc gia được suy từ nhà xuất bản.")
+        sem=f"canonical event_id · {q.axis} · {q.timezone} · [start,end)"
+        if detail:
+            if not n:
+                raise KeyError(path[8:])
+            rows=fetch("Q8")[0]
+        elif path=="/events/search":
+            rows=fetch("Q7")
+        elif name=="overview":
+            rows={k:v for k,v in stats.items() if k not in ("publisher","incident_known","country_known")}
+            eligible=rows["known_any"]
+            sem+=" · known = at least one casualty field"
+        elif name=="comparison":
+            rows=fetch("Q2",compare=True)
+            eligible=stats["known_any"]
+            sem+=" · known = any casualty indicator across scope, coverage by period in result"
+        elif name=="time-series":
+            rows=fetch("Q2")
+            eligible=sum(r["events"] for r in rows)
+        elif name=="geography":
+            rows=fetch("Qgeo")
+            eligible=stats["country_known"]
+        elif name=="severity":
+            rows={r["severity"]:r["events"] for r in fetch("Q4")}
+            eligible=n-rows.get("Chưa đủ thông tin",0)-rows.get("Bị thương, tử vong chưa rõ",0)
+            sem+=" · non-legal categories"
+        elif name=="sources":
+            rows=fetch("Q6")
+            eligible=fetch("Qsourcecoverage")[0]["events"]
+            limits.append("Một vụ có thể thuộc nhiều nguồn. Chỉ tính thành viên khớp bộ lọc.")
+        else:
+            rows=fetch("Qquality")
+            eligible=stats["incident_known"]
+            sem+=" · coverage of incident_date"
+        if any(stats[k+"_known"]<n for k in time_kpi.METRICS):
+            limits.append(f"Tử vong đã biết ở {stats['total_fatalities_known']}/{n} vụ, "
+                          f"bị thương ở {stats['total_injuries_known']}/{n}. Giữ NULL khi thiếu.")
+        return _envelope(rows,"event",self.metadata["id"],mark,self.key,eligible,n,sem,limits)

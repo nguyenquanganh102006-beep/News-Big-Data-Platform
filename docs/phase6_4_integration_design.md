@@ -4,9 +4,7 @@
 
 ## Luồng dữ liệu và độ mới
 
-MongoDB là nơi quyết định trạng thái Gold. Một lần đồng bộ nhận phiên bản đã commit, giữ nguyên tập khóa và quan hệ, dựng thế hệ đọc mới rồi kiểm tra đủ bảng. Trước khi phục vụ thật phải kiểm tra nội dung sau đọc, checksum, quan hệ, AQ0 và AQ8. Thay con trỏ khi thế hệ mới sẵn sàng. Mỗi yêu cầu giữ một thế hệ đến khi trả lời xong. Thu hồi bản trước sau khi hết người đọc. Nếu đồng bộ lỗi, giữ bản đang hoạt động và báo tuổi watermark. Không sửa canonical từ API và không gộp hai tập canonical, provisional bằng phép cộng.
-
-Trong benchmark, [nguồn cách ly](../phase6/synchronization/source.py) lưu bản xuất Gold dạng khối và con trỏ thế hệ. Đây là mô phỏng giao nhận snapshot, chưa có CDC production. [Lớp engine](../phase6/engines/base.py) thay toàn bộ thế hệ, tính trọn chi phí thay thế kể cả khi chỉ một bài đổi. Xóa bằng cách bỏ khóa ở thế hệ tiếp theo. Dùng [AQ8](phase6_reference_v2.md) để kiểm tra replay, cập nhật và xóa trước khi nhận phiên bản mới. Khi chuyển sang CDC, cần khóa upsert gồm loại thực thể, ID và revision, tombstone có revision, checkpoint sau khi xác minh. Không hiểu revision đến muộn là lệnh ghi đè mới hơn.
+V3 giữ nguyên hợp đồng dataset_version, watermark, coverage, limitations và NULL. MongoDB là nguồn Gold. [ChangeSet](../phase6/synchronization/README.md) truyền các khóa đổi cho AN1–AN3. AN0 và AN4 truy vấn trực tiếp. Reader giữ revision đến khi trả xong, lỗi ghi dở làm lượt thử mất hiệu lực. Mỗi request đi qua AnalyticsService và execute_query trên engine khi hỗ trợ. Lọc, tổng hợp, semi-join và phân trang được thực hiện theo [ma trận thực thi](../phase6/config/query_execution_v3.csv). Các phép chuẩn hóa nghiệp vụ, ghép chi tiết và định dạng API vẫn nằm ở client. Đường đọc bảng còn dùng cho reader tương thích cũ và múi giờ chưa có cột dẫn xuất. Kiểm thử với Polars và DuckDB dùng engine thật trên fixture nhỏ, chưa thay thế kiểm thử stack trên S.
 
 Trễ đồng bộ tính từ commit Gold đến khi truy vấn thấy đúng kết quả. Theo dõi riêng tuổi watermark, khoảng thời gian trả dữ liệu cũ và thời gian refresh. Chưa chốt SLA. Đo trễ, chi phí nguồn và footprint tổng trước khi đề xuất bất kỳ SLA nào.
 

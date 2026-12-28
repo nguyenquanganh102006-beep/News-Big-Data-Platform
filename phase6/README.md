@@ -19,40 +19,45 @@ Trình chạy giới hạn một CPU, một luồng Polars, hạ ưu tiên CPU v
 Không chạy benchmark công nghệ trong hai bước này.
 
 
-## Phase 6.2–6.4 · Bản tham chiếu 2.0
+## Phase 6.2–6.4 · Protocol v3 và reference 2.0
 
-[Trạng thái](../docs/phase6_3_benchmark_report.md) · [Thay đổi truy vấn](../docs/phase6_reference_v2.md) · [Tập dữ liệu](../docs/phase6_datasets.md) · [Ứng viên](../docs/phase6_2_technology_design.md) · [Phương pháp](../docs/phase6_3_benchmark_methodology.md) · [Hợp đồng API](../docs/phase6_4_integration_design.md)
+[Thiết kế](../docs/phase6_2_technology_design.md) · [Phương pháp](../docs/phase6_3_benchmark_methodology.md) · [Checklist](../docs/phase6_3_benchmark_report.md) · [Scoring](../docs/phase6_resources_scoring.md)
 
-Các lệnh dưới đây dùng PowerShell tại thư mục gốc. Dùng các thư viện host đã nêu trên cùng PyYAML, tzdata và các phiên bản trong [requirements](docker/requirements.txt) nếu cần. Dữ liệu và kết quả đo cục bộ lưu ngoài Git ở data_artifacts/phase6. Bản v1 vẫn có thể đọc độc lập.
+Chạy PowerShell ở gốc repository. Trong lúc Phase 5 hoạt động chỉ kiểm mã, cấu hình và fixture nhỏ khi guard cho phép.
 
 ~~~powershell
-$py = '.venv/Scripts/python.exe'
-$env:PYTHONUTF8 = '1'
-$env:PYTHONPATH = 'src;tests'
-& $py -m phase6.v2.build
-& $py -m phase6.datasets.builder --size all
+$py = ".venv/Scripts/python.exe"
+$env:POLARS_MAX_THREADS = "1"
+& $py -m phase6.benchmark.workloads
+& $py -m phase6.engines.execution_matrix
+& $py -c "from phase6.guard import check,protect; protect(); check(); import unittest; unittest.main(module=None,argv=['test','discover','-s','phase6/tests'])"
+~~~
+
+### Sau Phase 5
+
+Dùng phiên mới. Cần Docker Linux cgroup v2, Compose v2, không có container khác, đủ đĩa và RAM. Kiểm manifest sau khi tạo, trước khi khóa phiên. Tùy chọn tạo thêm bộ Gold riêng bằng --axis gold. XL chỉ dành cho stress nếu tài nguyên phù hợp. Khóa gồm danh tính image, nguồn, cấu hình và manifest.
+
+~~~powershell
+$id = "analytics-v3-01"
+& $py -m phase6.datasets.builder --size all --axis e2e
 & $py -m phase6.benchmark.check_inputs
 & $py -m phase6.engines.check_local
-& $py -m phase6.benchmark.workloads
-& $py -m unittest discover -s phase6/tests
+& $py -m phase6.benchmark.launch --session $id --stage prepare
+& $py -m phase6.benchmark.launch --session $id --stage correctness
+& $py -m phase6.benchmark.launch --session $id --stage pilot
+& $py -m phase6.benchmark.pilot --session $id
 ~~~
 
-### Chỉ sau khi Phase 5 hoàn tất
+Dừng nếu lệnh lỗi. Resume bằng cách chạy lại chính lệnh stage bị gián đoạn cùng mã phiên, bỏ qua prepare. Có thể thêm --engine AN1 để xử lý riêng một ứng viên. Kiểm tra progress.json, từng JSON, tệp timeout và host log trong data_artifacts/phase6/bench/$id. Khi mất điện kiểm tra riêng tài nguyên a2phase6bench trước khi tiếp tục. Không dọn toàn Docker. Không ghi đè lượt đạt hoặc sửa khóa để bỏ qua lỗi.
 
-Launcher yêu cầu Docker Desktop Linux, Compose v2, không có container nào khác chạy, dự phòng RAM và đĩa. Dùng phiên mới cho lần đầu. Chuẩn bị image một lần, bỏ qua prepare khi tiếp tục. Từng giai đoạn phải thành công trước khi sang bước sau. Khi có lỗi xem progress.json, JSON, tệp .timeout và host-*.log trong thư mục phiên. Nếu máy tắt đột ngột, kiểm tra riêng dự án a2phase6bench còn sót trước khi dọn thủ công. Không reset Docker. Tái chạy cùng lệnh và cùng mã phiên để bỏ qua checkpoint đã hoàn tất. Dùng --engine AN1 để cô lập bước kiểm tra của một ứng viên khi cần.
+### Chỉ sau khi chủ dự án duyệt
+
+Xem forecast-v3.json và kiểm tra bằng chứng pilot. Biến PHASE6_APPROVED chứa mã do chủ dự án xác nhận cho đúng phiên. Mã đối chiếu nội dung, không phải chữ ký số. Không tự cấp mã.
 
 ~~~powershell
-& $py -m phase6.benchmark.launch --session analytics01 --stage prepare
-& $py -m phase6.benchmark.launch --session analytics01 --stage correctness
-& $py -m phase6.benchmark.launch --session analytics01 --stage pilot
-& $py -c "from phase6.benchmark.launch import approval; print(approval())"
+& $py -m phase6.benchmark.launch --session $id --stage official --approved $env:PHASE6_APPROVED
+& $py -m phase6.benchmark.summary --session $id
+& $py -m phase6.benchmark.ranking --session $id
 ~~~
 
-Gửi chủ dự án ma trận, cấu hình, ước lượng sau pilot và mã băm để duyệt. Biến PHASE6_APPROVED phải chứa đúng mã được chủ dự án duyệt. Không tự gán khi chưa duyệt. Tham số này là xác nhận vận hành, không phải chữ ký số.
-
-~~~powershell
-& $py -m phase6.benchmark.launch --session analytics01 --stage official --approved $env:PHASE6_APPROVED
-& $py -m phase6.benchmark.summary --session analytics01
-~~~
-
-Tập XL chưa được cấp phát. Không chạy stress trong phiên này. Báo cáo chưa tính điểm khi thiếu dữ liệu hoặc chưa duyệt trọng số.
+Có thể sinh summary từng phần. Xếp hạng cần đủ bằng chứng. Không đấu nối production.

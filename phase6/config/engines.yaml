@@ -1,4 +1,4 @@
-version: 2
+version: 3
 budget: {cpu: 8, ram_mib: 5120}
 # CPU and MiB allocations. The client includes synchronization, API formatting and validation.
 services:
@@ -12,24 +12,27 @@ engines:
     isolated: [mongo, client]
     e2e: [mongo, client]
     override: {mongo: {cpu: 4, ram_mib: 3072}}
-    layout: generation_databases_indexed
+    layout: direct_indexed
   AN1:
     name: Python + Polars
     isolated: [client]
     e2e: [mongo, client]
+    isolated_override: {client: {cpu: 8, ram_mib: 5120}}
     override: {client: {cpu: 6, ram_mib: 4096}}
     layout: lazy_parquet_zstd
   AN2:
     name: DuckDB
     isolated: [client]
     e2e: [mongo, client]
+    isolated_override: {client: {cpu: 8, ram_mib: 5120}}
     override: {client: {cpu: 6, ram_mib: 4096}}
     layout: native_tables
   AN3:
     name: ClickHouse
     isolated: [clickhouse, client]
     e2e: [mongo, clickhouse, client]
-    layout: immutable_mergetree
+    isolated_override: {clickhouse: {cpu: 4, ram_mib: 3072}}
+    layout: versioned_mergetree
   AN4:
     name: Trino
     isolated: [mongo, trino, client]
