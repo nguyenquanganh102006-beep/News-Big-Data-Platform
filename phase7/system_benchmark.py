@@ -152,10 +152,11 @@ def containers(compose):
 
 
 def resources(compose, stop, sample_every, records):
-    ids = containers(compose)
-    if not ids:
-        raise RuntimeError("No live Compose containers")
     while not stop.is_set():
+        # Include short-lived compose run workers that start after the stream.
+        ids = containers(compose)
+        if not ids:
+            raise RuntimeError("No live Compose containers")
         timestamp = now().isoformat()
         sample = {"sampled_at": timestamp}
         jobs = {
@@ -410,6 +411,8 @@ def _measure_fixture(pool, compose, db, cursor, fixture, run_id, args, report):
         report["batch"]["stream_commits_during_command"] = sum(
             began <= datetime.fromisoformat(row["committed_at"]) <= ended for row in commits.values()
         )
+        if not report["batch"]["stream_commits_during_command"]:
+            raise RuntimeError("Profile C did not observe a stream commit during the batch command")
     if recovery is not None:
         evidence = recovery
         restarted = datetime.fromisoformat(evidence["restart_started"])

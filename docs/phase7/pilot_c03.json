@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "run_id": "fe8cebc520af4d979ad63b90c5e946a5",
+  "started_at": "2026-12-28T11:18:05.575756+00:00",
+  "fixture": "phase7-fixture.json",
+  "fixture_sha256": "d903fb5578bcc19f15e935825677beef134d1096f239847300ff236b6637fe1f",
+  "fixture_rows": 30,
+  "profile": "C",
+  "status": "passed",
+  "recovery": {
+    "status": "not_run"
+  },
+  "batch": {
+    "status": "command_finished",
+    "command_started": "2026-12-28T11:18:21.432247+00:00",
+    "command_finished": "2026-12-28T11:18:30.006579+00:00",
+    "output": "127",
+    "stream_commits_during_command": 30
+  },
+  "before_revision": 96,
+  "initial_queue": {
+    "ready": 0,
+    "unacked": 0
+  },
+  "disk_before": {
+    "hdfs_content_summary": {
+      "directoryCount": 24,
+      "ecPolicy": "",
+      "fileCount": 92,
+      "length": 402171,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 1206513,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 833050.0,
+    "mongo_storage_bytes": 806912.0,
+    "mongo_index_bytes": 536576.0,
+    "duckdb_file_bytes": 288785
+  },
+  "stream": {
+    "expected": 30,
+    "committed": 30,
+    "analytics_visible": 30,
+    "missing_message_ids": [],
+    "dashboard_ms": {
+      "samples": 20,
+      "p50": 17.520250024972484,
+      "p95": 190.87715499044864,
+      "p99": null,
+      "max": 220.93810001388192
+    },
+    "committed_per_second": 2.3514675901141167,
+    "bronze_to_gold_ms": {
+      "samples": 30,
+      "p50": 10955.99,
+      "p95": 12537.89,
+      "p99": null,
+      "max": 12757.99
+    },
+    "gold_to_analytics_ms": {
+      "samples": 30,
+      "p50": 2498.3085,
+      "p95": 4148.7022,
+      "p99": null,
+      "max": 4308.165
+    },
+    "bronze_to_analytics_ms": {
+      "samples": 30,
+      "p50": 13299.914499999999,
+      "p95": 16390.571,
+      "p99": null,
+      "max": 16390.571
+    }
+  },
+  "backlog": {
+    "empty_observed_at": "2026-12-28T11:18:40.737207+00:00",
+    "submission_to_empty_seconds": 24.920197
+  },
+  "disk_after": {
+    "hdfs_content_summary": {
+      "directoryCount": 24,
+      "ecPolicy": "",
+      "fileCount": 98,
+      "length": 445206,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 1335618,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 1011607.0,
+    "mongo_storage_bytes": 872448.0,
+    "mongo_index_bytes": 540672.0,
+    "duckdb_file_bytes": 383422
+  },
+  "consistency": {
+    "revision": 127,
+    "mongo": {
+      "events": 2,
+      "articles": 2
+    },
+    "duckdb": {
+      "events": 2,
+      "articles": 2
+    },
+    "expected_catalog_keys": 30,
+    "seen_catalog_keys": 30,
+    "affected_event_count": 0,
+    "checked_memberships": {},
+    "equal": true,
+    "verification_query_ms": 34.22460000729188
+  },
+  "finished_at": "2026-12-28T11:18:41.201022+00:00"
+}

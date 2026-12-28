@@ -1,13 +1,13 @@
-# Ti?u ch? nghi?m thu Phase 7
+# Tiêu chí nghiệm thu Phase 7
 
-| Phase | B?ng ch?ng b?t bu?c |
+| Phase | Bằng chứng bắt buộc |
 |---|---|
-| 7.0 | Audit code, ??i chi?u l?ch s?, contract t?ng d? li?u, stream/batch, MongoDB/DuckDB, t?i nguy?n, failure matrix, s? ?? v? danh s?ch quy?t ??nh m?. Review tr??c khi b?t ??u tri?n khai |
-| 7.1 | Boot v? restart tr?n profile A/B/C, ki?m tra ???ng ?i m?ng v? readiness th?c t?. RF3 tr?n ??ng 3 DataNode, ki?m tra volume v? replica set, l?u CPU/RAM/disk quan s?t |
-| 7.2 | Golden fixture x?c nh?n matching nh? V2, t??ng ???ng ? c?p b?i v? s? ki?n, redelivery idempotent, x? l? watermark, DLQ v? ACK ??ng ranh gi?i khi crash |
-| 7.3 | L1 t?i batch, L2 ??i so?t, full v? incremental replay, revision conflict, split/merge/promotion ??ng lineage, b?i m?i kh?ng m?t khi batch ch?y |
-| 7.4 | AQ8 v? ki?m th? ChangeSet, read API, replay v? rebuild, ki?m tra t?i truy v?n khi writer ?ang ghi, ??i chi?u ?? 28 ch?c n?ng |
-| 7.5 | End-to-end parity theo t?ng layer, l?i trong failure matrix, RPO/RTO th?c, recovery kh?ng ph? lineage v? to?n v?n d? li?u |
-| 7.6 | B?o c?o throughput, P50/P95/P99 ?? m?u, usage to?n stack, backlog, freshness, correctness v? recovery theo profile, log v? m?i tr??ng t?i l?p |
+| 7.0 | Audit code, đối chiếu lịch sử, contract tầng dữ liệu, stream/batch, MongoDB/DuckDB, tài nguyên, failure matrix, sơ đồ và danh sách quyết định mở. Review trước khi bắt đầu triển khai |
+| 7.1 | Boot và restart trên profile A/B/C, kiểm tra đường đi mạng và readiness thực tế. RF3 trên đúng 3 DataNode, kiểm tra volume và replica set, lưu CPU/RAM/disk quan sát |
+| 7.2 | Golden fixture xác nhận matching nhẹ V2, tương đương ở cấp bài và sự kiện, redelivery idempotent, xử lý watermark, DLQ và ACK đúng ranh giới khi crash |
+| 7.3 | L1 tại batch, L2 đối soát, full và incremental replay, revision conflict, split/merge/promotion đúng lineage, bài mới không mất khi batch chạy |
+| 7.4 | AQ8 và kiểm thử ChangeSet, read API, replay và rebuild, kiểm tra tải truy vấn khi writer đang ghi, đối chiếu đủ 28 chức năng |
+| 7.5 | End-to-end parity theo từng layer, lỗi trong failure matrix, RPO/RTO thực, recovery không phá lineage và toàn vẹn dữ liệu |
+| 7.6 | Báo cáo throughput, P50/P95/P99 đủ mẫu, usage toàn stack, backlog, freshness, correctness và recovery theo profile, log và môi trường tái lập |
 
-M?i b??c ph?i ghi fixture v? version, log th?c, s? l??t th? l?i v? ti?u ch? ??t. C?c kh? n?ng ch?a ki?m ch?ng ???c ghi UNVERIFIED. C?c thay ??i h?p ??ng nghi?p v?, ID, confidence v? SLO c?n ch? d? ?n duy?t.
+Mỗi bước phải ghi fixture và version, log thực, số lượt thử lại và tiêu chí đạt. Các khả năng chưa kiểm chứng được ghi UNVERIFIED. Các thay đổi hợp đồng nghiệp vụ, ID, confidence và SLO cần chủ dự án duyệt.

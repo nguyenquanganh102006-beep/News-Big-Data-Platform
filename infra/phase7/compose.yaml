@@ -184,6 +184,26 @@ services:
       interval: 10s
       timeout: 5s
       retries: 15
+  # Opt in explicitly. Fixture replay and benchmark profiles never poll RSS.
+  collector:
+    <<: *app-build
+    profiles: ["collector"]
+    cpus: 0.5
+    mem_limit: 512m
+    command: ["python", "-m", "phase7.collector", "--interval", "300"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode1:
+        condition: service_started
+      datanode2:
+        condition: service_started
+      datanode3:
+        condition: service_started
+    environment:
+      PHASE7_WEBHDFS: http://namenode:9870
+      PHASE7_DATANODE_HOSTS: datanode1,datanode2,datanode3
+      PHASE7_HDFS_ROOT: ${PHASE7_HDFS_ROOT:-/a2}
   relay:
     <<: *app-build
     profiles: ["stream"]

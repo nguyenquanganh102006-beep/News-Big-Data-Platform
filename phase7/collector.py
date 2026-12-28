@@ -1,6 +1,6 @@
 """Collect configured RSS sources directly into immutable HDFS Bronze shards."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 import json
 import logging
@@ -20,7 +20,7 @@ LOG = logging.getLogger("phase7.collector")
 
 def fetch_source(name, config):
     frames = []
-    for feed in config.get("urls", [config["url"]]):
+    for feed in config.get("urls") or [config["url"]]:
         try:
             frame = crawl_rss(feed, config["meta_keys"], config["entry_keys"], config["schema"],
                               language=config["language"])
@@ -52,15 +52,26 @@ def publish_source(storage, name, frame, captured_at):
 
 def collect(storage, sources, workers):
     counts, errors = {}, {}
+    # Bound buffered RSS frames even when WebHDFS writes lag behind fetches.
+    remaining = iter(dict.fromkeys(sources))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        tasks = {pool.submit(fetch_source, name, RSS_SOURCES[name]): name for name in sources}
-        for task in as_completed(tasks):
-            name = tasks[task]
-            try:
-                counts[name] = publish_source(storage, name, task.result(), datetime.now(timezone.utc))
-            except Exception as error:
-                LOG.exception("Bronze collection failed for %s", name)
-                errors[name] = type(error).__name__
+        tasks = {}
+        while True:
+            while len(tasks) < workers:
+                name = next(remaining, None)
+                if name is None:
+                    break
+                tasks[pool.submit(fetch_source, name, RSS_SOURCES[name])] = name
+            if not tasks:
+                break
+            done, _ = wait(tasks, return_when=FIRST_COMPLETED)
+            for task in done:
+                name = tasks.pop(task)
+                try:
+                    counts[name] = publish_source(storage, name, task.result(), datetime.now(timezone.utc))
+                except Exception as error:
+                    LOG.exception("Bronze collection failed for %s", name)
+                    errors[name] = type(error).__name__
     return counts, errors
 
 
