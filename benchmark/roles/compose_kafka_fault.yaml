@@ -1,4 +1,0 @@
-services:
-  p4-log:
-    volumes: !override
-      - /var/lib/kafka/data

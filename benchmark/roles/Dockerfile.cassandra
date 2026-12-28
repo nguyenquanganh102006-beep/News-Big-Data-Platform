@@ -1,3 +1,0 @@
-ARG BASE_IMAGE=news-role-worker:roles-v1
-FROM ${BASE_IMAGE}
-RUN pip install --no-cache-dir cassandra-driver==3.29.2 geomet==0.2.1.post1

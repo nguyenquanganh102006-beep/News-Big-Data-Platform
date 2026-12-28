@@ -1,3 +1,0 @@
-ARG BASE_IMAGE=news-role-worker:roles-v1
-FROM ${BASE_IMAGE}
-RUN pip install --no-cache-dir boto3==1.36.26 botocore==1.36.26 s3transfer==0.11.2 jmespath==1.0.1

@@ -1,10 +1,7 @@
-# Role-benchmark build context: never send credentials, datasets or the venv.
+# Never send credentials, datasets or the virtual environment.
 **
 !src/
 !src/**
-!benchmark/
-!benchmark/roles/
-!benchmark/roles/**
 !pyproject.toml
 **/__pycache__/
 **/*.pyc
