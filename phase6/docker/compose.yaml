@@ -50,7 +50,12 @@ services:
       - ./trino/config.properties:/etc/trino/config.properties:ro
       - ./trino/jvm.config:/etc/trino/jvm.config:ro
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/v1/info"]
+      # HTTP 200 alone is possible while queries still fail with SERVER_STARTING_UP.
+      test:
+        - CMD-SHELL
+        - >-
+          curl -fsS http://localhost:8080/v1/info |
+          grep -Eq '"starting"[[:space:]]*:[[:space:]]*false[[:space:]]*[,}]'
       interval: 8s
       timeout: 6s
       retries: 20
