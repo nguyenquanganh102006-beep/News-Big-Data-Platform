@@ -39,6 +39,22 @@ class ChainTests(TestCase):
         self.assertEqual(jobs,[["build"]]+[[mode,db] for mode in
             ("init","correctness","smoke","pilot","resume") for db in chain.launch.DBS])
 
+    def test_pressure_retries_only_the_interrupted_stage(self):
+        import subprocess
+        for code in (75, 1):
+            with patch.object(chain,"wait_resources"), patch.object(chain,"run") as run, \
+                 patch.object(chain.time,"sleep"), patch.object(chain,"finished",return_value=True), \
+                 patch.object(chain,"status"):
+                run.side_effect = [None, subprocess.CalledProcessError(code,"init")] + [None]*19
+                if code==1:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        chain.gold(reuse_images=True)
+                    self.assertEqual(run.call_count,2)
+                else:
+                    chain.gold(reuse_images=True)
+                    self.assertEqual(run.call_args_list[1],run.call_args_list[2])
+                    self.assertEqual(run.call_args_list[3].args[1],"init-postgres")
+
     def test_official_requires_every_repetition(self):
         rows = [dict(database=db,dataset=size,workload=w,scenario=s,concurrency=n,repetition=i,
                      status="passed",correctness=True,error_count=0,mode="official",

@@ -18,7 +18,13 @@ docker compose -f phase5/docker-compose.yml config --quiet
 
 Chuẩn bị 100 tin chỉ đọc một phần nhỏ Bronze. Không gọi trực tiếp Compose up, không tự cấp biến môi trường để bỏ qua kiểm tra. `check` đọc trạng thái, xem cả `smoke_blockers` và `official_blockers`. Trình chạy yêu cầu đủ bộ kết quả hợp lệ từ hai phase trước và không còn tiến trình liên quan.
 
-## Sau khi đủ điều kiện
+## Chuyển tự động từ Phase 4
+
+Chạy `.venv/Scripts/python.exe -m phase5.chain` một lần trên Windows. Bộ điều phối chỉ đọc trạng thái Phase 4 mỗi 30 giây trong khi chờ. Sau tín hiệu Completed, nó kiểm tra đủ 265 lượt Phase 3 và 321 lượt Phase 4, tài nguyên và tiến trình trước khi chuẩn bị dữ liệu, build nếu cần, chạy phiên msg1 và xuất báo cáo. Không chạy đồng thời lệnh thủ công bên dưới.
+
+Xem `data_artifacts/phase5_chain/progress.md` và log theo từng bước. Tạo `data_artifacts/phase5_chain/STOP` để dừng trước bước kế tiếp. Sau khi khởi động lại Windows, cần chạy lại bộ điều phối nếu còn việc.
+
+## Chạy thủ công sau khi đủ điều kiện
 
 ```powershell
 $py = ".venv/Scripts/python.exe"

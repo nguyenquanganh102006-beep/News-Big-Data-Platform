@@ -66,7 +66,7 @@ def inspect(client):
 
 
 def blockers(hw,small):
-    reasons = previous.blockers(hw,small)
+    reasons = previous.blockers(hw,small,small_mib=2048)
     if any(c["project"]==PROJECT for c in hw["containers"]):
         reasons.append("Phase 5 container already active")
     if hw["prior_active"]:
@@ -174,13 +174,16 @@ def monitored(client,mode,command,env=None,identity=None):
         current = previous._linux()
         disk,now = previous._disk(),time.monotonic()
         usage = shutil.disk_usage(ROOT)
-        if (_busy(previous._active(client)) or current["swap_pages"]>last["swap_pages"]
+        if (_busy(previous._active(client)) or previous.swap_pressure(current,last)
                 or current["available"]<(3*GIB if small else 256*1024**2)
                 or psutil.virtual_memory().available<(3*GIB if small else 512*1024**2)
                 or usage.free<max(10*GIB,usage.total*.1)
                 or (small and (psutil.cpu_count()*(1-psutil.cpu_percent()/100)<2
                                or (disk-io)/(now-stamp)>100*1024**2))):
-            raise RuntimeError("Phase 5 stopped for resource pressure or prior benchmark")
+            raise previous.ResourcePressure(
+                f"Phase 5 pressure host={psutil.virtual_memory().available/GIB:.2f}GiB "
+                f"VM={current['available']/GIB:.2f}GiB swap_out={current['swap_out']-last['swap_out']} "
+                f"disk={(disk-io)/(now-stamp)/1024**2:.1f}MiB/s")
         stamp,io,last = now,disk,current
     process = subprocess.Popen(command,cwd=ROOT,env=env)
     try:
@@ -272,7 +275,7 @@ def main():
             return
         reasons = blockers(hw,args.mode in SMALL)
         if reasons:
-            parser.error(" / ".join(reasons))
+            parser.exit(75," / ".join(reasons)+"\n")
         if args.mode=="build":
             with tempfile.TemporaryDirectory() as folder:
                 for name in ("Dockerfile","requirements.txt"):
@@ -291,4 +294,8 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except previous.ResourcePressure as exc:
+        print(exc,flush=True)
+        raise SystemExit(75) from exc

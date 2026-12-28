@@ -1,0 +1,131 @@
+"""Windows handoff. Run python -m phase5.chain and use data_artifacts/phase5_chain/STOP
+to stop at the next launch boundary. Never starts or changes earlier phases.
+"""
+import argparse
+from contextlib import closing
+from datetime import datetime
+import os
+import subprocess
+import sys
+import time
+
+from . import launch, report
+
+STATE = launch.DATA / "phase5_chain"
+GOLD = launch.chain.STATE / "progress.md"
+SESSION = "msg1"
+RESULTS = launch.HERE / "results" / SESSION
+POLL = 30
+PY = sys.executable
+
+
+def status(stage, detail):
+    stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    text = f"# Phase 4 → Phase 5\n\n{stage}\n\n{detail}\n\nPID {os.getpid()} · {stamp}\n"
+    tmp = STATE / "progress.tmp"
+    tmp.write_text(text, encoding="utf8")
+    tmp.replace(STATE / "progress.md")
+    print(stamp, stage, detail, flush=True)
+
+
+def boundary():
+    if (STATE / "STOP").exists():
+        raise SystemExit("STOP")
+    if launch.previous._read("git", "branch", "--show-current") != "feat/a2-incremental-medallion":
+        raise RuntimeError("Unexpected branch")
+
+
+def blockers(mode):
+    # Only consult the tiny local marker while earlier benchmarks are running.
+    marker = GOLD.read_text(encoding="utf-8-sig").splitlines() if GOLD.exists() else []
+    stage = marker[2].strip() if len(marker) > 2 else "No status"
+    if stage != "Completed":
+        return [f"Phase 4 · {stage}"]
+    with closing(launch.docker.from_env(timeout=10)) as client:
+        hw = launch.inspect(client)
+    return launch.blockers(hw, mode in launch.SMALL)
+
+
+def wait_for(mode, notify):
+    while True:
+        boundary()
+        try:
+            reasons = blockers(mode)
+        except (OSError, launch.docker.errors.DockerException, subprocess.SubprocessError,
+                RuntimeError) as exc:
+            reasons = [f"Guard unavailable · {type(exc).__name__}"]
+        if not reasons:
+            return
+        notify("Waiting", " · ".join(reasons))
+        time.sleep(POLL)
+
+
+def run(stage, command):
+    boundary()
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    log = STATE / f"{stamp}-{stage}.log"
+    status(stage, log.name)
+    with log.open("xb") as out:
+        child = subprocess.Popen(command, cwd=launch.ROOT, stdout=out, stderr=subprocess.STDOUT,
+                                 env=dict(os.environ, PYTHONUTF8="1", PYTHONPATH="src;tests",
+                                          PHASE5_CHAIN="1"))
+        while child.poll() is None:
+            try:
+                child.wait(timeout=POLL)
+            except subprocess.TimeoutExpired:
+                detail = log.name
+                if stage == "measure":
+                    count = sum(1 for _ in RESULTS.glob("*/official/*.json"))
+                    detail += f" · Q1–Q6 JSON {count}/456"
+                status(stage, detail)
+    if child.returncode:
+        raise RuntimeError(f"{stage} failed · exit {child.returncode} · {log.name}")
+
+
+def coordinate():
+    wait_for("prepare", status)
+    run("prepare", [PY, "-m", "phase5.launch", "prepare", "--size", "all"])
+    # Rebuilding after a pilot has started can change image IDs and invalidate its lock.
+    if not any(RESULTS.glob("*/*/*.json")) and not any(RESULTS.glob("*/pilot/*/*.json")):
+        for attempt in range(3):
+            wait_for("build", status)
+            try:
+                run("build", [PY, "-m", "phase5.launch", "build"])
+                break
+            except RuntimeError:
+                if attempt == 2:
+                    raise
+                time.sleep(POLL)
+    wait_for("smoke", status)
+    run("measure", ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                    "-File", "phase5/measure.ps1", "-Session", SESSION, "-Python", PY])
+    gates, _ = report.summarize(report.attempts(RESULTS))
+    expected = {f"{broker}-{profile}" for broker, profiles in launch.PROFILES.items()
+                for profile in profiles}
+    if set(gates) != expected or not all(g["complete"] for g in gates.values()):
+        raise RuntimeError("Incomplete or invalid Phase 5 evidence")
+    status("Completed", "Q0 18/18 · Q1–Q6 456/456 · phase5/reports/msg1")
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--wait-for", choices=("smoke", "pilot", "correctness", "resume"))
+    args = parser.parse_args()
+    if args.wait_for:
+        wait_for(args.wait_for, lambda *parts: print(*parts, flush=True))
+        return
+    import msvcrt
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "chain.lock").open("a+b") as lock:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        try:
+            coordinate()
+        except (Exception, SystemExit) as exc:
+            status("Stopped", str(exc))
+            raise
+
+
+if __name__ == "__main__":
+    main()

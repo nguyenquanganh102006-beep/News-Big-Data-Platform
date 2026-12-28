@@ -17,7 +17,7 @@
 | Q1–Q6 | 0/456, gồm cả lượt khởi động |
 | Tích hợp | Chờ lựa chọn engine và broker. Có bộ đối chiếu bằng chứng với oracle A2 |
 
-Tại lần xem tiến độ lúc 21 giờ 43, Phase 3 đang ở 140/265 lượt và Phase 4 chờ bộ điều phối. Tại lần kiểm tra tài nguyên, Windows còn khoảng 1 GiB RAM khả dụng. Không thể đảm bảo benchmark cũ không bị ảnh hưởng. Chưa pull, build, khởi động broker, tạo fixture lớn hay tiêm lỗi. Phase 5 không tự khởi động khi hai phase kia kết thúc.
+Tại lần xem tiến độ lúc 21 giờ 43, Phase 3 đang ở 140/265 lượt và Phase 4 chờ bộ điều phối. Tại lần kiểm tra tài nguyên, Windows còn khoảng 1 GiB RAM khả dụng. Không thể đảm bảo benchmark cũ không bị ảnh hưởng. Chưa pull, build, khởi động broker, tạo fixture lớn hay tiêm lỗi. Ngày 28/12 đã bổ sung bộ điều phối tự chuyển từ Phase 4 sang Phase 5. Xem [tiến độ chung](benchmark_progress.md) để biết trạng thái mới nhất.
 
 ## Dữ liệu đã xác minh
 

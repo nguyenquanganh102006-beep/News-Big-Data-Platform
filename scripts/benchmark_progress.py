@@ -101,6 +101,22 @@ def render(session):
                 if p5 else "Sẵn sàng kiểm tra tài nguyên" if verified else "Chờ Phase 3 và 4")
     if state == "Đang chạy" and time.time()-(P3/"progress.md").stat().st_mtime>180:
         state = "Chưa có cập nhật mới"
+    handoff = ROOT/"data_artifacts/phase5_chain/progress.md"
+    marker5 = read(handoff).splitlines() if session=="msg1" else []
+    stage5 = marker5[2] if len(marker5)>2 else ""
+    active5 = bool(stage5) and time.time()-handoff.stat().st_mtime<180
+    if stage5=="Completed" and p5==552 and not failed:
+        p5_state = "Đã xác minh"
+    elif stage5=="Stopped":
+        p5_state = "Điều phối đã dừng"
+    elif active5 and stage5=="Waiting":
+        p5_state = "Chờ tài nguyên" if verified else "Tự động chờ Phase 4"
+    elif active5:
+        p5_state = stage5
+    elif stage5:
+        p5_state = "Tín hiệu cũ"
+    detail5 = "Đã bật chuyển tiếp tự động sau khi Phase 4 được xác minh." if active5 and stage5=="Waiting" else ""
+    detail4 = marker[4] if stage=="Waiting for Phase 4" and len(marker)>4 else ""
     lines = stream.splitlines()
     current = [s for s in lines if s.startswith(("Đang đo ","Lượt chưa ghi","Còn khoảng ","Có "))][:3]
     if n==265 or state=="Chưa có cập nhật mới":
@@ -139,7 +155,7 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 4 · Gold Database
 
-**{heartbeat}** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `{stage}`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.
+**{heartbeat}** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `{stage}`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.{(" " + detail4) if detail4 else ""}
 
 | Phiên gold1 | DuckDB | PostgreSQL | MongoDB |
 |---|---:|---:|---:|
@@ -147,7 +163,7 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 5 · Message Broker
 
-Phiên `{session}` · {failed} lượt lỗi ở lần thử gần nhất. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md). Phase 5 cần khởi chạy riêng sau Phase 4.
+Phiên `{session}` · {failed} lượt lỗi ở lần thử gần nhất. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).{(" " + detail5) if detail5 else ""}
 
 | Cấu hình | Smoke | Pilot | Q0 | Q1–Q6 |
 |---|---:|---:|---:|---:|

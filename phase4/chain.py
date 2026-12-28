@@ -135,11 +135,11 @@ def finished(rows):
             and all(len({r["dataset_hash"] for r in rows if r["dataset"]==s})==1 for s in ("S","M","L")))
 
 
-def gold():
+def gold(reuse_images=False):
     wait_resources(False)
     run([PY,"-m","phase4.prepare"],"prepare")
     start = [PY,"-m","phase4.launch"]
-    for attempt in range(3):
+    for attempt in range(0 if reuse_images else 3):
         wait_resources(False)
         try:
             run(start+["build"],"build")
@@ -151,8 +151,16 @@ def gold():
     for mode in ("init","correctness","smoke","pilot","resume"):
         for db in launch.DBS:
             small = mode in ("init","correctness","smoke")
-            wait_resources(small)
-            run(start+[mode,db,"--session",SESSION],mode+"-"+db)
+            while True:
+                wait_resources(small)
+                try:
+                    run(start+[mode,db,"--session",SESSION],mode+"-"+db)
+                    break
+                except subprocess.CalledProcessError as exc:
+                    if exc.returncode!=75:
+                        raise
+                    status("Waiting for Phase 4",f"Resource pressure during {mode}-{db}. Retrying in 60s.")
+                    time.sleep(60)
         if mode in ("pilot","resume"):
             run([PY,"-m","phase4.report","--results",str(RESULTS)],"report-"+mode)
     rows = [json.loads(p.read_bytes()) for p in (RESULTS/"official").glob("*.json")]
@@ -169,7 +177,7 @@ def main():
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         try:
             wait_phase3()
-            gold()
+            gold(reuse_images="--reuse-images" in sys.argv)
         except SystemExit:
             status("Stopped","STOP requested at a stage boundary")
             raise

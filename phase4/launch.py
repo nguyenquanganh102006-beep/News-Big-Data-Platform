@@ -41,7 +41,8 @@ def _linux():
     fields = {row[0].rstrip(":"): int(row[1]) for line in text.splitlines() if (row := line.split())}
     return dict(available=fields["MemAvailable"]*1024,
                 swap=(fields["SwapTotal"]-fields["SwapFree"])*1024,
-                swap_pages=fields["pswpin"]+fields["pswpout"])
+                swap_pages=fields["pswpin"]+fields["pswpout"],
+                swap_out=fields["pswpout"])
 
 
 def _active(client):
@@ -101,7 +102,10 @@ def inspect(client):
                 progress=progress.read_text(encoding="utf8").splitlines()[:5] if progress.exists() else [])
 
 
-def blockers(hw, small):
+SMALL_MIB = 1024
+
+
+def blockers(hw, small, small_mib=SMALL_MIB):
     reasons = []
     if any(c["project"]==PROJECT for c in hw["containers"]):
         reasons.append("Another Phase 4 configuration is active")
@@ -116,8 +120,9 @@ def blockers(hw, small):
     idle = min(hw["engine_cpu"], hw["host_cpu"]*(1-hw["cpu_percent"]/100))
     if idle < (4 if small else 8):
         reasons.append("Insufficient idle logical CPUs")
-    if hw["host_available"] < (5 if small else 2)*GIB:
-        reasons.append("Insufficient physical host headroom")
+    minimum = 3*GIB + small_mib*1024**2 if small else 2*GIB
+    if hw["host_available"] < minimum:
+        reasons.append(f"Host RAM {hw['host_available']/GIB:.2f} GiB available, need {minimum/GIB:.2f}")
     if min(hw["engine_ram"],hw["linux"]["available"]) < 5*GIB:
         reasons.append("Insufficient Linux VM headroom")
     if hw["disk_free"] < 10*GIB or hw["disk_bytes_per_s"] > 100*1024**2:
@@ -127,8 +132,8 @@ def blockers(hw, small):
 
 def environment(mode, db, hardware):
     small = mode in ("init", "correctness", "smoke")
-    cpu, mem = (2, 2048) if small else (8, 5120)
-    server_cpu, server_mem = (1,1024) if small else (4,2560)
+    cpu, mem = (2, SMALL_MIB) if small else (8, 5120)
+    server_cpu, server_mem = (1,512) if small else (4,2560)
     if db=="duckdb":
         client_cpu, client_mem = cpu, mem
     else:
@@ -152,6 +157,17 @@ def environment(mode, db, hardware):
     return env
 
 
+class ResourcePressure(RuntimeError):
+    pass
+
+
+def swap_pressure(current, last):
+    # VM-wide page-ins can simply restore a cold executable. Stop on any
+    # new swap-out or a burst of reads. Container swap stays disabled.
+    return (current["swap_out"] > last["swap_out"] or
+            current["swap_pages"]-last["swap_pages"] >= 256)
+
+
 def guard(client, process, small):
     last = _linux()
     before, stamp = _disk(), time.monotonic()
@@ -165,11 +181,15 @@ def guard(client, process, small):
         io, now = _disk(), time.monotonic()
         if _phase3(_active(client)):
             raise RuntimeError("Phase 3 restarted")
-        if (current["swap_pages"] > last["swap_pages"] or current["available"] < (3*GIB if small else 256*1024**2)
-                or psutil.virtual_memory().available < (3*GIB if small else 512*1024**2)
-                or (small and (psutil.cpu_count()*(1-psutil.cpu_percent()/100)<2
-                               or (io-before)/(now-stamp) > 100*1024**2))):
-            raise RuntimeError("Memory, CPU, swap or disk pressure")
+        host = psutil.virtual_memory().available
+        idle = psutil.cpu_count()*(1-psutil.cpu_percent()/100)
+        rate = (io-before)/(now-stamp)/1024**2
+        swap = current["swap_pages"]-last["swap_pages"]
+        if (swap_pressure(current,last) or current["available"] < (3*GIB if small else 256*1024**2)
+                or host < (3*GIB if small else 512*1024**2)
+                or (small and (idle<2 or rate>100))):
+            raise ResourcePressure(f"host={host/GIB:.2f}GiB VM={current['available']/GIB:.2f}GiB "
+                                   f"idle={idle:.1f} disk={rate:.1f}MiB/s swap_pages={swap} swap_out={current['swap_out']-last['swap_out']}")
         last, before, stamp = current, io, now
     return process.returncode
 
@@ -224,7 +244,7 @@ def main():
             return
         reasons = blockers(hw,args.mode in ("init","correctness","smoke"))
         if reasons:
-            parser.error(" / ".join(reasons))
+            parser.exit(75," / ".join(reasons)+"\n")
         if args.mode=="build":
             # The build context always contains just these two files.
             with tempfile.TemporaryDirectory() as folder:
@@ -239,4 +259,8 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except ResourcePressure as exc:
+        print(f"Resource pressure {exc}",flush=True)
+        raise SystemExit(75) from exc

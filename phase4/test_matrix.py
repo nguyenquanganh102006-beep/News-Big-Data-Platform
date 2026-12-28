@@ -20,6 +20,16 @@ class Matrix(unittest.TestCase):
             self.assertTrue(blockers(dict(env,phase3_active=True),small))
             self.assertTrue(blockers(dict(env,linux={"available":2*GIB}),small))
         self.assertTrue(blockers(dict(env,phase3_verified=264),False))
+        self.assertFalse(blockers(dict(env,host_available=4*GIB),True))
+        self.assertTrue(blockers(dict(env,host_available=4*GIB-1),True))
+        self.assertTrue(blockers(dict(env,host_available=4*GIB),True,small_mib=2048))
+
+    def test_swap_pressure(self):
+        from .launch import swap_pressure
+        before = dict(swap_pages=5, swap_out=3)
+        self.assertFalse(swap_pressure(dict(swap_pages=6, swap_out=3),before))
+        self.assertTrue(swap_pressure(dict(swap_pages=6, swap_out=4),before))
+        self.assertTrue(swap_pressure(dict(swap_pages=261, swap_out=3),before))
 
     def test_matrix(self):
         for size in ("S","M","L"):

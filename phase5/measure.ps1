@@ -5,8 +5,18 @@ param(
 $ErrorActionPreference = "Stop"
 Push-Location (Split-Path -Parent $PSScriptRoot)
 function Invoke-PhaseFiveStep {
-    & $Python -m phase5.launch @args
-    if ($LASTEXITCODE -ne 0) { throw "Phase 5 stopped at $args" }
+    $automatic = $env:PHASE5_CHAIN -eq "1"
+    do {
+        if ($automatic) {
+            & $Python -m phase5.chain --wait-for $args[0]
+            if ($LASTEXITCODE -ne 0) { throw "Phase 5 guard stopped before $args" }
+        }
+        & $Python -m phase5.launch @args
+        $code = $LASTEXITCODE
+        if ($code -eq 0) { return }
+        if (!$automatic -or $code -ne 75) { throw "Phase 5 stopped at $args" }
+        Start-Sleep -Seconds 60
+    } while ($true)
 }
 try {
     $profiles = "kafka-baseline","kafka-durable","redpanda-durable","rabbitmq-durable","redis-baseline","redis-durable"

@@ -71,3 +71,9 @@ Tiếp tục khi gián đoạn bằng tên database đang dở. Lệnh resume ch
 ```
 
 Cleanup mặc định giữ volume. Tùy chọn `--volumes` xóa cả dữ liệu thử và bộ thao tác đã biên dịch của project a2phase4gold. Không dùng khi cần tiếp tục phiên. File thô Silver và mật khẩu sinh cục bộ ở data_artifacts không đưa lên Git.
+
+## Tiếp tục khi tài nguyên biến động
+
+Lệnh `python -m phase4.chain --reuse-images` dành cho máy đã có đủ ba image vừa build và pull cho cùng mã nguồn. Bỏ cờ này khi cần build. Các lệnh init, correctness và smoke dùng tổng 2 CPU và 1 GiB RAM, trong đó máy chủ PostgreSQL hoặc MongoDB dùng 512 MiB. Giữ dự phòng 3 GiB cho máy chủ. Pilot và official vẫn dùng tổng 8 CPU và 5 GiB.
+
+Khi bị chặn bởi tài nguyên, launcher trả mã 75 để bộ điều phối đợi rồi thử lại bước hiện tại. Nếu phát hiện ghi trang mới ra swap hoặc ít nhất 256 trang swap trong một kỳ lấy mẫu, launcher dừng lượt. Container vẫn tắt swap. Các lỗi kiểm chứng và dữ liệu không được bỏ qua. Để chuyển tiếp tới broker, chạy thêm bộ điều phối [Phase 5](../phase5/README.md).
