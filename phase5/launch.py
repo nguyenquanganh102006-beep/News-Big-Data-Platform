@@ -127,19 +127,41 @@ def _broker(client,env,identity=None):
     return candidate
 
 
+def _storage_bytes(client, env, identity, guard):
+    """Retry the same block count when files disappear during a directory walk."""
+    path = PATHS[env["PHASE5_BROKER"]]
+    delays = (0, .1, .2, .4, .8, 1.6)
+    for attempt, delay in enumerate(delays, 1):
+        if delay:
+            time.sleep(delay)
+        guard()
+        broker = _broker(client, env, identity)
+        if broker.status != "running":
+            raise RuntimeError("Broker is not running")
+        code, streams = broker.exec_run(["du", "-sk", path], demux=True)
+        out, err = streams or (None, None)
+        match = re.fullmatch(rb"([0-9]+)[ \t]+" + re.escape(path.encode()) + rb"\r?\n?", out or b"")
+        if code == 0 and match and not err:
+            return int(match[1]) * 1024
+        # A partial total can accompany an error. Never count it or substitute zero.
+        reason = (err or out or b"no output")[:300].decode("utf8", "replace")
+        print(f"storage {env['PHASE5_BROKER']} du attempt {attempt}/{len(delays)} "
+              f"exit={code} diagnostic={reason!a}", flush=True)
+        if code in (126, 127) or b"Permission denied" in (err or b""):
+            break
+    raise RuntimeError(f"Cannot measure persistent storage for {path} after {attempt} attempts")
+
+
 def _handle(client,env,identity,request,mode,guard):
     if not re.fullmatch("[a-f0-9]{32}\\.request",request.name) or request.is_symlink():
         raise RuntimeError("Bad control file")
     action = request.read_text()
-    original = _broker(client,env,identity)
-    if original.status!="running":
-        raise RuntimeError("Broker is not running")
     if action=="storage":
-        code,out = original.exec_run(["du","-sk",PATHS[env["PHASE5_BROKER"]]])
-        if code:
-            raise RuntimeError("Cannot measure persistent storage")
-        value = int(out.split()[0])*1024
+        value = _storage_bytes(client,env,identity,guard)
     elif action=="restart" and mode in ("official","resume"):
+        original = _broker(client,env,identity)
+        if original.status!="running":
+            raise RuntimeError("Broker is not running")
         guard()
         start = time.monotonic()
         original.kill(signal="SIGKILL")
