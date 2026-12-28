@@ -9,6 +9,7 @@ class SchedulerTests(TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         self.store = Mock()
+        self.store.db.catalog.aggregate.return_value = []
         self.store.db.head.find_one.return_value = {"revision": 41}
         self.checkpoint = {}
         checkpoints = self.store.db.batch_schedule
@@ -32,6 +33,23 @@ class SchedulerTests(TestCase):
         version = patch("phase7.schedule.version", return_value="v1")
         version.start()
         self.addCleanup(version.stop)
+
+    def test_late_day_and_dependent_partitions_resume_after_crash(self):
+        self.store.db.catalog.aggregate.return_value = [{"_id": "2026-12-04"}]
+        self.days["2026-12-04"] = [("late", {"sha256": "one"})]
+        self.days["2026-12-07"] = [("dependent", {"sha256": "two"})]
+        self.run_window.side_effect = [41, OSError("crash"), 41, 42, 43]
+        with self.assertRaises(OSError):
+            tick(self.store, self.storage, self.now)
+        self.store.db.catalog.aggregate.return_value = []
+        result = tick(self.store, self.storage, self.now)
+        self.assertEqual([r["revision"] for r in result["backfilled"]], [41, 42])
+        self.assertEqual(self.checkpoint["pending_days"], [])
+        self.assertEqual(result["revision"], 43)
+        dependent = self.run_window.call_args_list[-2].args[1]
+        self.assertTrue(dependent.revisit)
+        self.assertEqual(dependent.dependencies, [("late", "one")])
+        self.assertTrue(self.run_window.call_args.args[1].revisit)
 
     def test_daily_clock_is_independent_of_72h_window(self):
         result = tick(self.store, self.storage, self.now, enrich=False)

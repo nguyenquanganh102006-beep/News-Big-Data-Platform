@@ -124,6 +124,23 @@ def frame(name, rows):
 class Projection(DuckDB):
     """One writer process per database. Reader threads pin committed revisions."""
 
+    def _read(self, snap, name):
+        # On reopening a persisted DuckDB, passing Arrow buffers from a
+        # short-lived HTTP thread directly to Polars can segfault. Materialize
+        # owned values in bounded chunks while the pinned cursor is alive.
+        schema = snap.schemas[name]
+        columns = ",".join(f'"{col}"' for col in schema)
+        with self._reader() as cursor:
+            cursor.execute(f"SELECT {columns} FROM {self._table(snap, name)}")
+            return self._owned_rows(cursor, schema)
+
+    @staticmethod
+    def _owned_rows(cursor, schema):
+        frames = []
+        while rows := cursor.fetchmany(4096):
+            frames.append(pl.DataFrame(rows, schema=schema, orient="row"))
+        return pl.concat(frames) if frames else pl.DataFrame(schema=schema)
+
     def __init__(self, path, memory_limit="384MiB"):
         super().__init__()
         self._geo_lock = Lock()
@@ -226,10 +243,10 @@ class Projection(DuckDB):
                     if name in patches:
                         affected.update(patches[name][pk])
                     columns = ", ".join(f'"{column}"' for column in spec)
-                    original = pl.from_arrow(cursor.execute(
+                    original = self._owned_rows(cursor.execute(
                         f'SELECT {columns} FROM gold."{name}" WHERE {pk} IN (SELECT unnest(?))',
                         [sorted(affected)],
-                    ).to_arrow_table()).cast(spec)
+                    ), spec)
                     removed = list(deletes.get(name, ()))
                     if name in patches:
                         removed.extend(patches[name][pk])

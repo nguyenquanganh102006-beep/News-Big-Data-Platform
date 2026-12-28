@@ -188,7 +188,10 @@ public final class Phase7Stream {
         environment.getCheckpointConfig().setMaxConcurrentCheckpoints(1);
         environment.getCheckpointConfig().setExternalizedCheckpointCleanup(
                 CheckpointConfig.ExternalizedCheckpointCleanup.RETAIN_ON_CANCELLATION);
-        environment.setRestartStrategy(RestartStrategies.fixedDelayRestart(12, Time.seconds(5)));
+        // Recoverable incidents separated by healthy operation must not use
+        // up a lifetime retry budget. Still stop on a sustained outage.
+        environment.setRestartStrategy(RestartStrategies.failureRateRestart(
+                18, Time.minutes(3), Time.seconds(5)));
         environment.addSource(new RabbitSource(required("PHASE7_RABBIT_URL"), 64))
                 .name("RabbitMQ articles").uid("phase7-rabbit-v1").setParallelism(1)
                 .assignTimestampsAndWatermarks(WatermarkStrategy.<String>forBoundedOutOfOrderness(

@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-12-28T11:35:46.2783808Z",
+  "jar_sha256": "E64551B5A5CF3798F2E85F22480BEBCE3078BE7269F7B866F2F96673BEC862A0",
+  "previous_jar_sha256": "0E2482669378889F73664F381170BB6775EC3AF629A9F2A5CE771F3D7521B90E",
+  "canceled_job": "eb27ff2e33298a82cc8bd98be2729153",
+  "restored_job": "600f16f9009cca0c1bf3fa47504c957a",
+  "restored_checkpoint": "hdfs://namenode:8020/a2/flink/checkpoints/eb27ff2e33298a82cc8bd98be2729153/chk-874",
+  "state_bytes": 0,
+  "next_checkpoint": "hdfs://namenode:8020/a2/flink/checkpoints/600f16f9009cca0c1bf3fa47504c957a/chk-875",
+  "seconds_to_running": 16.2743131,
+  "seconds_to_verified_checkpoint": 19.3642644
+}

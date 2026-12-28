@@ -51,9 +51,24 @@ class WebHDFS:
             if target.scheme not in ("http", "https") or target.hostname not in self.redirect_hosts:
                 raise RuntimeError("Unexpected WebHDFS DataNode redirect")
             response.close()
-            response = self.session.request(
-                method, location, data=data, timeout=(5, 120), allow_redirects=False,
-            )
+            try:
+                response = self.session.request(
+                    method, location, data=data, timeout=(5, 120), allow_redirects=False,
+                )
+                response.raise_for_status()
+            except requests.RequestException as exc:
+                # OPEN is safe to repeat. CREATE uses an unpublished staging
+                # key and can be retried only if the connection never opened.
+                retryable = operation == "OPEN" or (
+                    operation == "CREATE" and isinstance(exc, requests.ConnectTimeout))
+                if not retryable or (exc.response is not None and exc.response.status_code < 500):
+                    raise
+                excluded = set(filter(None, params.get("excludeDatanodes", "").split(",")))
+                address = target.hostname + ":9866"  # HDFS transfer port in this Compose cluster
+                if address in excluded or len(excluded) + 1 >= len(self.redirect_hosts):
+                    raise
+                params["excludeDatanodes"] = ",".join(sorted(excluded | {address}))
+                return self._request(method, operation, key, data, **params)
         response.raise_for_status()
         if response.is_redirect:
             raise RuntimeError("Unexpected nested WebHDFS redirect")

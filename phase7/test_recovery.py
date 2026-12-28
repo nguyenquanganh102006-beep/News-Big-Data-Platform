@@ -5,15 +5,28 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+import requests
 
 from phase7.analytics import Projection
-from phase7.storage import Medallion
+from phase7.storage import Medallion, WebHDFS
 from phase7.test_analytics import TIME, change, event
 from phase7.test_stream import MemoryFiles, article
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_exclude_failed_datanode_on_read(self):
+        client = WebHDFS()
+        client.redirect_hosts = {"datanode1", "datanode2", "datanode3"}
+        def redirect(host):
+            return Mock(status_code=307, headers={"Location": f"http://{host}:9864/file"})
+        client.session.request = Mock(side_effect=[
+            redirect("datanode1"), requests.ConnectionError("offline"),
+            redirect("datanode2"), Mock(content=b"ok", is_redirect=False)])
+        self.assertEqual(client.read("file"), b"ok")
+        retry = client.session.request.call_args_list[2]
+        self.assertEqual(retry.kwargs["params"]["excludeDatanodes"], "datanode1:9866")
+
     def test_manifest_interruption_preserves_invisibility_and_replay(self):
         for fault in (OSError(errno.ENOSPC, "no space"), MemoryError()):
             files = MemoryFiles()

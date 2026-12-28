@@ -1,0 +1,41 @@
+{
+  "image": "a2phase7-apps:verified-candidate",
+  "started": "2026-12-28T11:35:36.599405+00:00",
+  "scope": "Isolated cgroup v2 and tmpfs Medallion publication. No live HDFS or MongoDB.",
+  "probes": [
+    {
+      "fault": "enospc",
+      "worker_exit": 0,
+      "oom_kills": 0,
+      "errno": "ENOSPC",
+      "memory_limit_bytes": 134217728,
+      "tmpfs_bytes": 4194304,
+      "recovery_seconds": 1.270808938999835,
+      "visible_after_fault": [
+        1
+      ],
+      "visible_after_two_replays": [
+        1,
+        2
+      ],
+      "elapsed_seconds": 2.6560000000172295
+    },
+    {
+      "fault": "oom",
+      "worker_exit": -9,
+      "oom_kills": 1,
+      "errno": null,
+      "memory_limit_bytes": 134217728,
+      "tmpfs_bytes": 4194304,
+      "recovery_seconds": 1.333116083999812,
+      "visible_after_fault": [
+        1
+      ],
+      "visible_after_two_replays": [
+        1,
+        2
+      ],
+      "elapsed_seconds": 2.8589999999967404
+    }
+  ]
+}

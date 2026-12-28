@@ -325,7 +325,7 @@ Cập nhật **{now}** · Giờ Việt Nam
 | [6.3 · Benchmark phân tích](phase6_progress.md) | {state6} | {counts6} |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | [7.0 · Kiến trúc và kế hoạch tích hợp](phase7/phase7_progress.md) | Đã chốt thiết kế | HDFS 3 DataNode RF3 · Python + Polars · Flink · MongoDB · RabbitMQ · DuckDB |
-| 7.1–7.6 · Tích hợp và đo toàn hệ thống | Đang kiểm chứng | [Pilot B và C](phase7/phase7_6_system_benchmark.md) · 30/30 mỗi lượt · phục hồi checkpoint 553 đạt |
+| 7.1–7.6 · Tích hợp và đo toàn hệ thống | Đang kiểm chứng | [1.000/1.000 bài](phase7/phase7_6_system_benchmark.md) · 65 ngày chạy bù · [7 dịch vụ](phase7/phase7_5_recovery.md) · 28 chức năng |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
 
 ## Phase 3 · Streaming

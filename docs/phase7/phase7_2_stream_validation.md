@@ -29,6 +29,6 @@ Số 69,197 giây của phép thử dòng thật bao gồm thời gian sửa vho
 
 Bộ nhận giao lại được khi chưa ACK. Flink ACK tag sau checkpoint hoàn tất, endpoint trả thành công sau HDFS publish và MongoDB commit. Checkpoint không tuần tự hóa delivery tag của RabbitMQ vì tag chỉ có hiệu lực trên channel hiện tại. Khi khôi phục, delivery chưa ack được RabbitMQ gửi lại và sink đối chiếu operation ID.
 
-Hiện Flink chia khóa theo article key với một slot mặc định. Thời gian xuất bản và giới hạn matching 4 giờ lấy từ logic A2. Watermark Flink, đánh dấu bài muộn ở tầng điều phối, TTL bao phủ replay và mô hình partition tăng song song chưa xác minh. Kiểm thử crash tại từng ranh giới commit, restore checkpoint, hỏng HDFS/Mongo và parity trên dữ liệu lịch sử vẫn cần chạy để nghiệm thu production.
+Hiện Flink chia khóa theo article key với một slot mặc định. Thời gian xuất bản và giới hạn matching 4 giờ lấy từ logic A2. Đã bổ sung watermark trễ 5 phút và TTL 4 ngày theo khóa. Xem [thử gián đoạn, phục hồi có state và các lần thử lại](phase7_5_recovery.md). Cần kiểm chứng trên tải cao hơn trước khi tăng số slot.
 
 Kernel dùng snapshot MongoDB và DuckDB tạm để chạy nguyên thuật toán hiện tại. Khối lượng dữ liệu và chi phí tạo snapshot phải đo trên tải mục tiêu trước khi nâng song song. ORC hiện chứa payload JSON cấp dòng với manifest kiểm tra toàn vẹn. Chiếu cột vật lý theo schema và compact cụm file nhỏ còn cần đánh giá.

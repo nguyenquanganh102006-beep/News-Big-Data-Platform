@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "run_id": "815ef1f835c44cab95fce260bc34b565",
+  "started_at": "2026-12-28T11:20:43.304416+00:00",
+  "fixture": "phase7-rss1000.json",
+  "fixture_sha256": "f2c6e3c663039262089519664d07c445608321f142b9ba20be70a41526d6da07",
+  "fixture_rows": 1000,
+  "profile": "B",
+  "status": "passed",
+  "recovery": {
+    "status": "not_run"
+  },
+  "batch": {
+    "status": "not_run"
+  },
+  "before_revision": 129,
+  "initial_queue": {
+    "ready": 0,
+    "unacked": 0
+  },
+  "disk_before": {
+    "hdfs_content_summary": {
+      "directoryCount": 29,
+      "ecPolicy": "",
+      "fileCount": 107,
+      "length": 481681,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 1445043,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 1105884.0,
+    "mongo_storage_bytes": 905216.0,
+    "mongo_index_bytes": 536576.0,
+    "duckdb_file_bytes": 413406
+  },
+  "stream": {
+    "expected": 1000,
+    "committed": 1000,
+    "analytics_visible": 1000,
+    "missing_message_ids": [],
+    "dashboard_ms": {
+      "samples": 1537,
+      "p50": 17.76720001362264,
+      "p95": 121.25293998979022,
+      "p99": 189.78924399241768,
+      "max": 279.03839998180047
+    },
+    "committed_per_second": 1.1738334360850389,
+    "bronze_to_gold_ms": {
+      "samples": 1000,
+      "p50": 383876.123,
+      "p95": 802510.7729999999,
+      "p99": 842328.4329999998,
+      "max": 851909.623
+    },
+    "gold_to_analytics_ms": {
+      "samples": 1000,
+      "p50": 1495.091,
+      "p95": 2437.4485999999997,
+      "p99": 5839.212999999994,
+      "max": 13879.393
+    },
+    "bronze_to_analytics_ms": {
+      "samples": 1000,
+      "p50": 385499.2835,
+      "p95": 804100.769,
+      "p99": 844823.372,
+      "max": 853540.351
+    }
+  },
+  "backlog": {
+    "empty_observed_at": "2026-12-28T11:35:06.926240+00:00",
+    "submission_to_empty_seconds": 857.396863
+  },
+  "resources": {
+    "containers": "Docker stats working-set memory and CPU percent, simultaneous per sample",
+    "memory_bytes": {
+      "samples": 92,
+      "p50": 3286221455.0,
+      "p95": 3461134418.75,
+      "p99": null,
+      "max": 3547752038
+    },
+    "cpu_cores": {
+      "samples": 92,
+      "p50": 2.1161,
+      "p95": 2.8048500000000005,
+      "p99": null,
+      "max": 3.1097
+    },
+    "backlog_messages": {
+      "samples": 92,
+      "p50": 423.0,
+      "p95": 919.0,
+      "p99": null,
+      "max": 983
+    }
+  },
+  "disk_after": {
+    "hdfs_content_summary": {
+      "directoryCount": 489,
+      "ecPolicy": "",
+      "fileCount": 2237,
+      "length": 9293345,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 27880035,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 9933755.0,
+    "mongo_storage_bytes": 3751936.0,
+    "mongo_index_bytes": 1122304.0,
+    "duckdb_file_bytes": 1685274
+  },
+  "consistency": {
+    "revision": 1129,
+    "mongo": {
+      "events": 15,
+      "articles": 22
+    },
+    "duckdb": {
+      "events": 15,
+      "articles": 22
+    },
+    "expected_catalog_keys": 1000,
+    "seen_catalog_keys": 1000,
+    "affected_event_count": 13,
+    "checked_memberships": [
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      },
+      {
+        "mongo_members": 1,
+        "duckdb_members": 1,
+        "equal": true
+      }
+    ],
+    "equal": true,
+    "verification_query_ms": 25.310800003353506
+  },
+  "finished_at": "2026-12-28T11:35:16.124299+00:00",
+  "service_peaks": {
+    "a2phase7-analytics-1": {
+      "samples": 92,
+      "cpu_cores": 0.3023,
+      "working_set_bytes": 264031437,
+      "first_block_io": "205MB / 946kB",
+      "last_block_io": "229MB / 6.32MB",
+      "first_net_io": "2.29MB / 1.74MB",
+      "last_net_io": "8.26MB / 4.6MB"
+    },
+    "a2phase7-datanode1-1": {
+      "samples": 92,
+      "cpu_cores": 0.2377,
+      "working_set_bytes": 266233446,
+      "first_block_io": "96.8MB / 8.34MB",
+      "last_block_io": "96.8MB / 33.1MB",
+      "first_net_io": "3.68MB / 3.29MB",
+      "last_net_io": "22.9MB / 17.5MB"
+    },
+    "a2phase7-datanode2-1": {
+      "samples": 92,
+      "cpu_cores": 0.23199999999999998,
+      "working_set_bytes": 229008998,
+      "first_block_io": "1.21MB / 8.31MB",
+      "last_block_io": "1.25MB / 33.1MB",
+      "first_net_io": "3.7MB / 3.51MB",
+      "last_net_io": "22.7MB / 18MB"
+    },
+    "a2phase7-datanode3-1": {
+      "samples": 92,
+      "cpu_cores": 0.1891,
+      "working_set_bytes": 235090739,
+      "first_block_io": "41kB / 8.31MB",
+      "last_block_io": "49.2kB / 33.1MB",
+      "first_net_io": "3.69MB / 3.33MB",
+      "last_net_io": "22.9MB / 18.4MB"
+    },
+    "a2phase7-jobmanager-1": {
+      "samples": 92,
+      "cpu_cores": 0.3488,
+      "working_set_bytes": 385456538,
+      "first_block_io": "106MB / 43.9MB",
+      "last_block_io": "106MB / 44.6MB",
+      "first_net_io": "7MB / 17.4MB",
+      "last_net_io": "9.03MB / 19.3MB"
+    },
+    "a2phase7-mongo-1": {
+      "samples": 92,
+      "cpu_cores": 0.8493,
+      "working_set_bytes": 422995558,
+      "first_block_io": "13.1MB / 45.7MB",
+      "last_block_io": "58.5MB / 101MB",
+      "first_net_io": "5.54MB / 28.1MB",
+      "last_net_io": "61.5MB / 2.45GB"
+    },
+    "a2phase7-namenode-1": {
+      "samples": 92,
+      "cpu_cores": 0.7906,
+      "working_set_bytes": 359871283,
+      "first_block_io": "4.34MB / 26MB",
+      "last_block_io": "6.25MB / 82.7MB",
+      "first_net_io": "5.67MB / 7.21MB",
+      "last_net_io": "29.3MB / 46.8MB"
+    },
+    "a2phase7-rabbitmq-1": {
+      "samples": 92,
+      "cpu_cores": 0.7996,
+      "working_set_bytes": 278082355,
+      "first_block_io": "14.7MB / 225kB",
+      "last_block_io": "16.1MB / 2.74MB",
+      "first_net_io": "3.61MB / 2.14MB",
+      "last_net_io": "6.64MB / 4.98MB"
+    },
+    "a2phase7-relay-1": {
+      "samples": 92,
+      "cpu_cores": 0.2583,
+      "working_set_bytes": 199753728,
+      "first_block_io": "13MB / 0B",
+      "last_block_io": "24.7MB / 0B",
+      "first_net_io": "5.71MB / 3.88MB",
+      "last_net_io": "35.8MB / 26.1MB"
+    },
+    "a2phase7-stream-1": {
+      "samples": 92,
+      "cpu_cores": 0.6617000000000001,
+      "working_set_bytes": 782342554,
+      "first_block_io": "1.28GB / 1.21GB",
+      "last_block_io": "1.49GB / 8.99GB",
+      "first_net_io": "301MB / 9.33MB",
+      "last_net_io": "2.7GB / 40MB"
+    },
+    "a2phase7-taskmanager-1": {
+      "samples": 92,
+      "cpu_cores": 0.24420000000000003,
+      "working_set_bytes": 391433421,
+      "first_block_io": "12.6MB / 33MB",
+      "last_block_io": "12.6MB / 33.6MB",
+      "first_net_io": "15.7MB / 8.54MB",
+      "last_net_io": "19.8MB / 13.3MB"
+    }
+  }
+}

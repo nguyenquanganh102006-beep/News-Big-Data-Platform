@@ -167,6 +167,7 @@ services:
         taskmanager.numberOfTaskSlots: 1
   stream:
     <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
     profiles: ["stream"]
     cpus: 0.75
     mem_limit: 768m
@@ -251,6 +252,7 @@ services:
     ports: ["127.0.0.1:18501:8501"]
   schedule:
     <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
     profiles: ["schedule"]
     cpus: 1.5
     mem_limit: 2048m
@@ -263,6 +265,7 @@ services:
     environment: *app-env
   batch:
     <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
     profiles: ["batch"]
     cpus: 1.5
     mem_limit: 2048m
@@ -274,6 +277,7 @@ services:
         condition: service_healthy
     environment: *app-env
 volumes:
+  models:
   namenode:
   datanode1:
   datanode2:

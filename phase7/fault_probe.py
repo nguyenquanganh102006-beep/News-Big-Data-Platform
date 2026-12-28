@@ -22,7 +22,7 @@ from phase7.system_benchmark import (
 )
 
 
-FAULTS = ("taskmanager", "rabbitmq", "mongo", "namenode")
+FAULTS = ("taskmanager", "rabbitmq", "mongo", "namenode", "datanode1", "stream", "analytics")
 STACK = ["docker", "compose", "-f", str(COMPOSE), "-p", "a2phase7", "--profile", "*"]
 FLINK = "http://127.0.0.1:18081/jobs"
 API = "http://127.0.0.1:18084"

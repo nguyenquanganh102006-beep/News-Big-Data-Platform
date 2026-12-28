@@ -21,3 +21,32 @@ Chạy `powershell -ExecutionPolicy Bypass -File infra/phase7/check-restore.ps1 
 Sau đó chạy `docker compose -f infra/phase7/compose.yaml exec -T stream python -m phase7.check_end_to_end --isolated --timeout 100`. Bài mới có manifest Silver sau 3,812 giây ở revision 128, Batch lên 129, replay vẫn giữ 129 và một khóa catalog.
 
 [Chỉ số C-03](pilot_c03.json) · [Thông tin khôi phục](restore.json)
+
+## Đợt 1.000 bài RSS
+
+Ngày 28/12/2026, phát một đợt 1.000 khóa bài riêng biệt từ các tệp thu ngày 01/12. Các bài thuộc 65 ngày xuất bản. Không dùng lượt này để suy ra lưu lượng RSS đều đặn. Tệp [JSON tổng hợp](rss1000.json) lưu checksum, thời gian, thống kê theo dịch vụ và đối chiếu kết quả. Log chứa từng khóa và dữ liệu gốc ở máy đo.
+
+| Phép đo | N | P50 | P95 | P99 |
+|---|---:|---:|---:|---:|
+| Từ đầu đợt đến Gold, giây | 1.000 | 383,88 | 802,51 | 842,33 |
+| Từ Gold đến khi API thấy revision, giây | 1.000 | 1,50 | 2,44 | 5,84 |
+| Từ đầu đợt đến API, giây | 1.000 | 385,50 | 804,10 | 844,82 |
+| HTTP tổng quan trong lúc cập nhật, ms | 1.537 | 17,77 | 121,25 | 189,79 |
+
+- Đã ghi 1.000/1.000 bài và quan sát đủ revision trên API. Tốc độ đến lần ghi cuối đạt 1,174 bài/giây. Hàng đợi về 0 sau 857,397 giây. Hàng đợi lớn nhất quan sát được là 983 tin. Các mốc tính từ đầu đợt gồm thời gian chờ xử lý. Thời gian tới API còn gồm chu kỳ thăm dò.
+- 92 lần lấy mẫu Docker cho thấy tổng working set lớn nhất 3,30 GiB, CPU lớn nhất 3,11 lõi. Worker Streaming dùng tối đa 746 MiB trên trần 768 MiB. Phép đo dùng 11 container phục vụ luồng thử. Không chạy giao diện Streamlit hoặc crawler trong đợt. Các đỉnh lấy mẫu có thể thấp hơn đỉnh tức thời.
+- Tại revision 1129 cả kho có 22 bài Gold, 15 sự kiện. 13 sự kiện có liên quan đến bộ thử. [Sau Batch](batch.json), hai kho vẫn có 22 bài Gold, còn 12 sự kiện, 10 liên quan đến bộ thử. Đã so từng tập khóa thành viên của 13 và 10 sự kiện, tất cả đều khớp. Số liệu cả kho bao gồm dữ liệu thử trước đó.
+- Lượt B này chạy trước thay đổi giới hạn đọc catalog theo khóa, watermark Flink và bản sửa mở lại DuckDB. Chưa dùng kết quả này làm số đo tốc độ của các thay đổi mới. B-02 và C-03 có 30 bài phát lại nên không so tốc độ với bộ 1.000 bài.
+- Khoảng cách giữa thời gian từ đầu đợt và độ trễ từ Gold tới API cho thấy hàng đợi trước Gold chiếm phần lớn thời gian chờ trong đợt này. Cần đo thêm với tốc độ tin đến ổn định trước khi chọn SLO.
+
+### Tái lập đợt tải
+
+Dùng môi trường thử độc lập đã qua [smoke](../../infra/phase7/README.md), profile stream và analytics, hàng đợi trống. Dùng cùng phiên bản dữ liệu Bronze, kiểm tra SHA-256 trước khi phát. Dùng kho sạch nếu muốn đo đường xử lý bài mới. Các revision và tổng số toàn kho phụ thuộc trạng thái đầu.
+
+```powershell
+$env:PYTHONPATH='src;tests'
+.venv/Scripts/python.exe -m phase7.prepare_rss_fixture --output data_artifacts/rss-new.json
+.venv/Scripts/python.exe -m phase7.system_benchmark measure --fixture data_artifacts/rss-new.json --output data_artifacts/b-new.json --profile B --timeout 3600
+```
+
+Chạy lại bộ tạo trên máy đo cho cùng SHA-256 `f2c6e3c663039262089519664d07c445608321f142b9ba20be70a41526d6da07`. Phần [kiểm tra sự cố](phase7_5_recovery.md) có hướng dẫn và kết quả riêng.

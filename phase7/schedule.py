@@ -28,11 +28,22 @@ def midnight(day):
 class FrozenBronze:
     """Keep the dirty check and batch operation ID on the same input snapshot."""
 
-    def __init__(self, store, storage, window):
+    def __init__(self, store, storage, window, *, revisit=False):
         self.watermark = store.db.head.find_one({"_id": "gold"})["revision"]
         self.rows = storage.rows
         self.publish = storage.publish
         self.by_day = {}
+        self.revisit = revisit
+        self.dependencies = []
+        if revisit:
+            # The L1 context spans one day, while a match can depend on the
+            # preceding three days. Fingerprint the extra days without adding
+            # their articles to the writable Silver window.
+            day = window.start - timedelta(hours=72)
+            while day < window.context:
+                self.dependencies.extend(sorted(
+                    (path, m["sha256"]) for path, m in storage.manifests("bronze", day.date().isoformat())))
+                day += DAY
         day = window.context
         while day < window.end:
             key = day.date().isoformat()
@@ -61,7 +72,7 @@ def backfill(store, storage, start, end, *, enrich=True):
     day = midnight(start)
     while day < midnight(end):
         window = BatchWindow(day, day + DAY, day - DAY)
-        frozen = FrozenBronze(store, storage, window)
+        frozen = FrozenBronze(store, storage, window, revisit=True)
         key = day.date().isoformat()
         if key in frozen.by_day:
             revision = run_window(store, frozen, window, enrich=enrich)
@@ -84,22 +95,45 @@ def tick(store, storage, now, *, enrich=True):
     if cutoff > now:
         return {"status": "waiting", "next": cutoff.isoformat()}
     window = BatchWindow.incremental(cutoff)
-    frozen = FrozenBronze(store, storage, window)
+    # A stream article can arrive after the normal 72-hour window has closed.
+    # Persist its day and dependent days until all receipts exist, even if a
+    # crash occurs after the first backfill clears the unchecked label.
+    late = set(checkpoint.get("pending_days", []))
+    for group in store.db.catalog.aggregate([
+        {"$match": {"duplicate_status": "unchecked", "published_at": {"$lt": window.start.isoformat()}}},
+        {"$group": {"_id": {"$substrBytes": ["$published_at", 0, 10]}}},
+    ]):
+        first = date.fromisoformat(group["_id"])
+        for offset in range(4):
+            day = first + offset * DAY
+            if day < window.start.date():
+                late.add(day.isoformat())
+    if late:
+        result = checkpoints.update_one({**key, "next": checkpoint["next"]},
+                                        {"$set": {"pending_days": sorted(late)}})
+        if result.matched_count != 1:
+            raise RuntimeError("Another scheduler advanced this cutoff")
+    recovered = []
+    for iso_day in sorted(late):
+        day = date.fromisoformat(iso_day)
+        recovered.extend(backfill(store, storage, day, day + DAY, enrich=enrich))
+    frozen = FrozenBronze(store, storage, window, revisit=bool(recovered))
     hashes = frozen.fingerprints(enrich)
     previous = checkpoint.get("hashes", {})
     # Yesterday's context can affect a copy in the first eligible UTC day.
-    dirty = any(previous.get(k) != v for k, v in hashes.items())
+    dirty = bool(recovered) or any(previous.get(k) != v for k, v in hashes.items())
     has_rows = any(day >= window.start.date().isoformat() for day in hashes)
     revision = None
     if dirty and has_rows:
         revision = run_window(store, frozen, window, enrich=enrich)
         if revision is None:
             raise RuntimeError("Dated Bronze input produced no batch receipt")
-    result = {"status": "committed" if revision is not None else "unchanged",
+    result = {"status": "committed" if revision is not None or recovered else "unchanged",
+              "backfilled": recovered,
               "cutoff": cutoff.isoformat(), "revision": revision, "next": (cutoff + DAY).isoformat()}
     # On crash after Gold commit the worker recovers the same operation receipt.
     updated = checkpoints.update_one({**key, "next": checkpoint["next"]},
-                                      {"$set": {**result, "hashes": hashes}})
+                                      {"$set": {**result, "hashes": hashes, "pending_days": []}})
     if updated.matched_count != 1:
         raise RuntimeError("Another scheduler advanced this cutoff")
     return result

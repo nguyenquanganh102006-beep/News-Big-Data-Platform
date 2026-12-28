@@ -90,7 +90,7 @@ def validate_inputs(previous, fingerprints, watermark):
 
 
 def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *,
-                     enrich=True, watermark=None):
+                     enrich=True, watermark=None, revisit=False):
     """Run L1, feature processing and A2 L2 for a frozen set of normalized inputs."""
     import polars as pl
     from phase7.a2_kernel import portable, propose_gold
@@ -115,7 +115,7 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
     def proposal(_, revision, snapshot):
         previous = {row["_id"]: row for row in snapshot.get("catalog", ())}
         validate_inputs(previous, fingerprints, watermark)
-        upserts, deletes = propose_gold(snapshot, silver, 72, reconcile=True)
+        upserts, deletes = propose_gold(snapshot, silver, 72, reconcile=True, revisit=revisit)
         rows = [row for partition in rows_by_day.values() for row in partition]
         upserts["catalog"] = [
             dict(previous.get(row["article_key"], {}), **row, _id=row["article_key"])
@@ -156,7 +156,9 @@ def run_window(store, medallion, window, *, enrich=True):
         manifests.extend(medallion.manifests("bronze", day.isoformat()))
         day += timedelta(days=1)
     manifests.sort(key=lambda item: item[0])
+    revisit = getattr(medallion, "revisit", False)
     operation = "batch-" + digest(json_bytes([
+        revisit, getattr(medallion, "dependencies", []),
         "phase7-batch-v2", window.context.isoformat(), window.start.isoformat(), window.end.isoformat(), version(), enrich,
         [(path, manifest["sha256"]) for path, manifest in manifests],
     ]))
@@ -181,7 +183,7 @@ def run_window(store, medallion, window, *, enrich=True):
         finally:
             state.db.close()
         return reconcile_window(store, medallion, normalized, window, directory, operation,
-                                enrich=enrich, watermark=watermark)
+                                enrich=enrich, watermark=watermark, revisit=revisit)
 
 
 def main():

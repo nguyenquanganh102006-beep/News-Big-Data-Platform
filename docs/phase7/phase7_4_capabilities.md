@@ -33,3 +33,7 @@ $env:PYTHONPATH = "src;tests"
 Ngày 28/12/2026, 7 kiểm thử đạt trong 25,869 giây. Bộ S đã xác minh của Phase 6 gồm 238.106 dòng catalog, 3.228 bài Gold và 1.496 vụ. Bộ kiểm thử dựng DuckDB tạm và đối chiếu 27 chức năng trên bộ S theo phạm vi của bảng. Máy thiếu `data_artifacts/phase6/datasets/S/manifest.json` sẽ bỏ qua kiểm thử đối chiếu bộ S và AQ8. Không dùng kết quả khi bị bỏ qua làm bằng chứng đối chiếu.
 
 Đã thử khởi tạo giao diện bằng Streamlit AppTest với HTTP giả lập, mở danh mục 28 mã và chọn C4. Kiểm thử này chưa xác nhận hình ảnh bằng trình duyệt. Kiểm thử I2 dùng dữ liệu nhỏ tại chỗ, chưa đo chi phí quét toàn bộ kho HDFS. Chỉ chạy I2 khi người xem chủ động yêu cầu. Không suy tỷ lệ loại bài từ hai tập Bronze và Gold khác thời điểm.
+
+## Xác nhận HTTP sau khởi động lại
+
+Đã tái hiện lỗi tiến trình thoát mã 139 khi truy vấn ngày trong tuần sau khi mở lại DuckDB. Dấu vết cho thấy lỗi tại bước chuyển Arrow sang Polars trong luồng HTTP. Projection hiện đọc từng nhóm tối đa 4.096 dòng thuộc cursor đang ghim, tạo DataFrame có schema cố định. Thử lại các truy vấn B4, B6, C1, F2, F4 và G1 qua HTTP hai vòng trên bản sao đã mở lại đều thành công. Trên stack thật, [28/28 route ở revision 1249](http.json) và [28/28 sau Batch](http_after_batch.json) đều phản hồi thành công. I2 độc lập với revision của DuckDB. Các lần kiểm tra này xác nhận truy cập, không nâng nhãn PARTIAL thành READY.

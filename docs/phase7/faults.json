@@ -1,0 +1,441 @@
+[
+  {
+    "status": "passed",
+    "run_id": "bad3161b9fe745e489ab67012f6aedd6",
+    "fault": "analytics",
+    "rows": 24,
+    "before": {
+      "job": "9d2f83baf3f35c78557e78c021b87b00",
+      "checkpoint": 989,
+      "revision": 1297
+    },
+    "started_at": "2026-12-28T11:44:55.565311+00:00",
+    "manifests": [
+      "bronze/2026-12-28/30db83406973e5c0436653aad7ba59ebfb892ae2066fd4ad1c41b48f6bccad76.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:45:08.057501+00:00",
+    "stopped_at": "2026-12-28T11:45:23.532957+00:00",
+    "start_requested_at": "2026-12-28T11:45:27.536677+00:00",
+    "start_command_seconds_since_interrupt": 19.73399999999674,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 20.25,
+    "first_commit_after_start_s": 0.265323,
+    "rto_all_gold_observed_s": 20.76500000001397,
+    "last_transient_error": "HTTPError",
+    "rto_all_projected_s": 22.40600000001723,
+    "checkpoint_after": 998,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 25.625,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1321,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 18.34840001538396
+    },
+    "finished_at": "2026-12-28T11:45:38.133003+00:00"
+  },
+  {
+    "status": "failed",
+    "run_id": "1a617678fbbf4b84b6f8c2f61c7b8d92",
+    "fault": "datanode1",
+    "rows": 24,
+    "before": {
+      "job": "600f16f9009cca0c1bf3fa47504c957a",
+      "checkpoint": 946,
+      "revision": 1225
+    },
+    "started_at": "2026-12-28T11:41:07.247731+00:00",
+    "manifests": [
+      "bronze/2026-12-28/bbf8f84bf43e422d258b12d0175bb1f934b6951e2b4b8527c82d35f476ecc213.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:41:13.774948+00:00",
+    "stopped_at": "2026-12-28T11:41:14.612357+00:00",
+    "start_requested_at": "2026-12-28T11:41:18.625294+00:00",
+    "start_command_seconds_since_interrupt": 5.10999999998603,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 69.0,
+    "first_commit_after_start_s": 63.687706,
+    "rto_all_gold_observed_s": 86.45299999997951,
+    "rto_all_projected_s": 87.01600000000326,
+    "error": "TimeoutError: Missing commits, analytical projection, new checkpoint or queue drain",
+    "finished_at": "2026-12-28T11:45:19.242464+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "6cbe301a17544d9f8431df9566d0c6f5",
+    "fault": "datanode1",
+    "rows": 24,
+    "before": {
+      "job": "9d2f83baf3f35c78557e78c021b87b00",
+      "checkpoint": 961,
+      "revision": 1249
+    },
+    "started_at": "2026-12-28T11:43:03.920311+00:00",
+    "manifests": [
+      "bronze/2026-12-28/c82fd2a29a2e41c0e9335febc15596bc12ec4d457a7669db6d2ba89186e65b38.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:43:12.915892+00:00",
+    "stopped_at": "2026-12-28T11:43:13.741171+00:00",
+    "start_requested_at": "2026-12-28T11:43:17.747355+00:00",
+    "start_command_seconds_since_interrupt": 5.125,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 16.95299999997951,
+    "first_commit_after_start_s": 11.660645,
+    "rto_all_gold_observed_s": 33.40600000001723,
+    "rto_all_projected_s": 35.54700000002049,
+    "checkpoint_after": 976,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 39.21899999998277,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1273,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 25.14149999478832
+    },
+    "finished_at": "2026-12-28T11:43:54.324671+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "212f367f6e2e427880bd7e236ce20363",
+    "fault": "mongo",
+    "rows": 24,
+    "before": {
+      "job": "600f16f9009cca0c1bf3fa47504c957a",
+      "checkpoint": 915,
+      "revision": 1177
+    },
+    "started_at": "2026-12-28T11:38:42.302976+00:00",
+    "manifests": [
+      "bronze/2026-12-28/8a854d73047cd2ce0f64429c5b49bdfa4e4f3e08389f6aac6419d6fcd201206f.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:38:49.053119+00:00",
+    "stopped_at": "2026-12-28T11:38:49.720767+00:00",
+    "start_requested_at": "2026-12-28T11:38:53.722506+00:00",
+    "start_command_seconds_since_interrupt": 4.9060000000172295,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 9.98399999999674,
+    "first_commit_after_start_s": 5.086494,
+    "rto_all_gold_observed_s": 24.34299999999348,
+    "rto_all_projected_s": 25.92099999997299,
+    "checkpoint_after": 926,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 28.375,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1201,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 17.605300003197044
+    },
+    "finished_at": "2026-12-28T11:39:18.928220+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "dd4b20f0a7034a239026e3a46b41d741",
+    "fault": "namenode",
+    "rows": 24,
+    "before": {
+      "job": "600f16f9009cca0c1bf3fa47504c957a",
+      "checkpoint": 928,
+      "revision": 1201
+    },
+    "started_at": "2026-12-28T11:39:21.836128+00:00",
+    "manifests": [
+      "bronze/2026-12-28/a075573b2550ade72812b8458479bf575fbb40fa62cdd4bfcb2a8e423832d916.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 0,
+      "confirmed_not_committed": 24
+    },
+    "interrupt_at": "2026-12-28T11:39:29.210913+00:00",
+    "stopped_at": "2026-12-28T11:39:33.215025+00:00",
+    "start_requested_at": "2026-12-28T11:39:37.224971+00:00",
+    "start_command_seconds_since_interrupt": 8.546999999962281,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 55.71899999998277,
+    "first_commit_after_start_s": 47.636029,
+    "rto_all_gold_observed_s": 81.42199999996228,
+    "rto_all_projected_s": 83.57799999997951,
+    "checkpoint_after": 942,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 89.60899999999674,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1225,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 7.593299960717559
+    },
+    "finished_at": "2026-12-28T11:41:03.999859+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "b3c6ec7c2ca341158f1ed6e689c27c7e",
+    "fault": "rabbitmq",
+    "rows": 24,
+    "before": {
+      "job": "600f16f9009cca0c1bf3fa47504c957a",
+      "checkpoint": 901,
+      "revision": 1153
+    },
+    "started_at": "2026-12-28T11:37:46.891244+00:00",
+    "manifests": [
+      "bronze/2026-12-28/bea66a4c3881796c39d02fb112e8bc244012088afeee40b1bd1937ffe0aca4cc.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:37:56.961303+00:00",
+    "stopped_at": "2026-12-28T11:37:58.663681+00:00",
+    "start_requested_at": "2026-12-28T11:38:02.664394+00:00",
+    "start_command_seconds_since_interrupt": 5.9689999999827705,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 20.32799999997951,
+    "first_commit_after_start_s": 14.228606,
+    "rto_all_gold_observed_s": 36.23399999999674,
+    "rto_all_projected_s": 38.38999999995576,
+    "checkpoint_after": 913,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 40.45299999997951,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1177,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 17.01329997740686
+    },
+    "finished_at": "2026-12-28T11:38:38.868379+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "7bdd54dc5fc64ebfb99d76472daf48c3",
+    "fault": "stream",
+    "rows": 24,
+    "before": {
+      "job": "9d2f83baf3f35c78557e78c021b87b00",
+      "checkpoint": 978,
+      "revision": 1273
+    },
+    "started_at": "2026-12-28T11:43:58.117548+00:00",
+    "manifests": [
+      "bronze/2026-12-28/807d7f47ef371c5d01860d6050ab5f84061e8d4fce1a8cb47f20b8f20bba329b.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:44:11.771831+00:00",
+    "stopped_at": "2026-12-28T11:44:27.231803+00:00",
+    "start_requested_at": "2026-12-28T11:44:31.246497+00:00",
+    "start_command_seconds_since_interrupt": 19.82799999997951,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 27.53200000000652,
+    "first_commit_after_start_s": 7.959503,
+    "rto_all_gold_observed_s": 33.18800000002375,
+    "rto_all_projected_s": 34.23499999998603,
+    "checkpoint_after": 987,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 37.51600000000326,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1297,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 5.46280003618449
+    },
+    "finished_at": "2026-12-28T11:44:50.840042+00:00"
+  },
+  {
+    "status": "passed",
+    "run_id": "47cecde723bc4817966744f0bbc9ec3b",
+    "fault": "taskmanager",
+    "rows": 24,
+    "before": {
+      "job": "600f16f9009cca0c1bf3fa47504c957a",
+      "checkpoint": 886,
+      "revision": 1129
+    },
+    "started_at": "2026-12-28T11:36:40.283665+00:00",
+    "manifests": [
+      "bronze/2026-12-28/f49487577eb5ad2a042c3bbfbf7fe0c104ff7f4a4ce0a844119c579eade1bf78.manifest.json"
+    ],
+    "backlog_before": {
+      "confirmed_manifests": 1,
+      "ready": 0,
+      "revision_delta": 1,
+      "confirmed_not_committed": 23
+    },
+    "interrupt_at": "2026-12-28T11:36:51.676319+00:00",
+    "stopped_at": "2026-12-28T11:36:52.137558+00:00",
+    "start_requested_at": "2026-12-28T11:36:56.138214+00:00",
+    "start_command_seconds_since_interrupt": 4.85899999999674,
+    "unobserved_ids": [],
+    "rto_first_gold_observed_s": 22.28100000001723,
+    "first_commit_after_start_s": 17.719786,
+    "rto_all_gold_observed_s": 40.29599999997299,
+    "rto_all_projected_s": 41.92099999997299,
+    "checkpoint_after": 898,
+    "queue_after": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "rto_drained_s": 49.25,
+    "committed": 24,
+    "missing_confirmed_messages": 0,
+    "rto_basis": "Monotonic elapsed from stop request through first successful observation, including hold, restart and polling. Upper bound.",
+    "verified_orc_lineages": 24,
+    "consistency": {
+      "revision": 1153,
+      "mongo": {
+        "events": 15,
+        "articles": 22
+      },
+      "duckdb": {
+        "events": 15,
+        "articles": 22
+      },
+      "expected_catalog_keys": 24,
+      "seen_catalog_keys": 24,
+      "affected_event_count": 0,
+      "checked_memberships": {},
+      "equal": true,
+      "verification_query_ms": 24.756800034083426
+    },
+    "finished_at": "2026-12-28T11:37:42.659082+00:00"
+  }
+]
