@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **11:56:33 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **12:33:54 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -9,7 +9,7 @@ Cập nhật **11:56:33 · 28/12/2026** · Giờ Việt Nam
 | 2 · Batch | Hoàn thành | [B0 Python + Polars](benchmark/phase_2/v2/report.md) đạt 8/8 ở 5 GiB. [7 lượt hết RAM](benchmark/phase_2/v2/retries.md) đạt khi chạy lại bỏ trần |
 | [3 · Streaming](../phase3/v2/a2/reports/progress.md) | **Đã xác minh** | **265/265 (100,0%)** · còn 0 lượt |
 | [4 · Gold Database](phase4_database_report.md) | Đã xác minh | 321/321 (100,0%) · gồm warm-up |
-| [5 · Message Broker](phase5_broker_report.md) | Đang đo | 426/552 (77,2%) · riêng Q1–Q6 đạt 330/456 |
+| [5 · Message Broker](phase5_broker_report.md) | Đã xác minh | 552/552 (100,0%) · riêng Q1–Q6 đạt 456/456 |
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
 | [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [S khóa](phase6_datasets.md), chờ M/L mới |
@@ -45,13 +45,9 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 5 · Message Broker
 
-**Dự kiến hoàn thành Phase 5** · **12:29 ngày 28/12/2026** giờ Việt Nam · còn khoảng 33 phút nếu chạy liên tục.
+**Đã hoàn thành Phase 5** lúc 12:33 ngày 28/12/2026.
 
-redis-baseline ≈ 11,7 phút · redis-durable ≈ 20,6 phút.
-
-Dùng trung vị thời gian toàn lượt theo kịch bản và số reader của Q5, hiệu chỉnh theo Q0 cùng cỡ dữ liệu, cộng thời gian chuyển cấu hình và trừ phần lượt đang chạy. Chưa tính chờ tài nguyên, chạy lại, xuất báo cáo và Phase 6.
-
-Phiên `msg5` · còn 126 lượt · 0 lượt lỗi đã ghi. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).
+Phiên `msg8` · còn 0 lượt · 0 lượt lỗi đã ghi. [Hướng dẫn chạy](../phase5/README.md) · [Ma trận](phase5_benchmark_methodology.md).
 
 | Cấu hình | Smoke | Pilot | Q0 | Q1–Q6 |
 |---|---:|---:|---:|---:|
@@ -59,10 +55,10 @@ Phiên `msg5` · còn 126 lượt · 0 lượt lỗi đã ghi. [Hướng dẫn c
 | kafka-durable | 1/1 | 12/12 | 3/3 | 76/76 |
 | redpanda-durable | 1/1 | 12/12 | 3/3 | 76/76 |
 | rabbitmq-durable | 1/1 | 12/12 | 3/3 | 76/76 |
-| redis-baseline | 1/1 | 12/12 | 3/3 | 26/76 |
-| redis-durable | 1/1 | 12/12 | 3/3 | 0/76 |
-| **Tổng** | 6/6 | 72/72 | 18/18 | 330/456 |
+| redis-baseline | 1/1 | 12/12 | 3/3 | 76/76 |
+| redis-durable | 1/1 | 12/12 | 3/3 | 76/76 |
+| **Tổng** | 6/6 | 72/72 | 18/18 | 456/456 |
 
 ---
 
-Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–5. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session msg5`. Thêm `--watch` để kiểm tra mỗi phút trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.
+Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–5. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session msg8`. Thêm `--watch` để kiểm tra mỗi phút trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.

@@ -19,6 +19,12 @@ def _parse(raw):
     events = dict(line.split() for line in raw["memory.events"].splitlines())
     io = [dict(pair.split("=") for pair in line.split()[1:])
           for line in raw["io.stat"].splitlines() if line.strip()]
+    def io_total(field):
+        # A partial device row is not evidence of zero bytes.
+        if any(field not in row for row in io):
+            return None
+        return sum(int(row[field]) for row in io)
+
     return {
         "cores": int(quota) / int(period),
         "limit": int(raw["memory.max"]),
@@ -28,8 +34,8 @@ def _parse(raw):
         "memory": int(raw["memory.current"]),
         "swap": int(raw["memory.swap.current"]),
         "oom": int(events["oom"]),
-        "read": sum(int(row["rbytes"]) for row in io),
-        "write": sum(int(row["wbytes"]) for row in io),
+        "read": io_total("rbytes"),
+        "write": io_total("wbytes"),
     }
 
 
@@ -88,7 +94,8 @@ def _sample():
     with _LOCK:
         broker = _server()
         client = _parse({name:(CGROUP/name).read_text() for name in COUNTERS})
-        both = {key:value+broker[key] for key,value in client.items()}
+        both = {key:None if value is None or broker[key] is None else value+broker[key]
+                for key,value in client.items()}
         if (both["cores"]!=int(os.environ["PHASE5_CPU"]) or both["swap_limit"] or
                 both["limit"]!=int(os.environ["PHASE5_RAM_BYTES"]) or
                 broker["cores"]!=int(os.environ["PHASE5_BROKER_CPU"])):
@@ -127,7 +134,12 @@ class Monitor:
             raise self.error
         self.samples.append(_sample())
         points = self.samples
-        delta = {k:points[-1][k]-points[0][k] for k in points[0]}
+        # The deliberate Q6 restart already makes disk deltas across cgroups N/A.
+        restarted = points[-1]["restarts"]!=points[0]["restarts"]
+        if not restarted and any(p[k] is None for p in points for k in ("read","write")):
+            raise RuntimeError("Incomplete cgroup I/O counters without a broker restart")
+        delta = {k:points[-1][k]-points[0][k] for k in points[0]
+                 if not (restarted and k in ("read","write"))}
         span = delta["time"]
         samples = list(zip(points,points[1:]))
         stats = dict(resource_samples=len(points),resource_seconds=span,

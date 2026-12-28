@@ -1,7 +1,7 @@
 """Offline guard tests. No Docker requests or process actions."""
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from phase5 import resource_monitor as meter
 
@@ -12,6 +12,28 @@ class MeterTests(unittest.TestCase):
             "memory.max":"4096","memory.current":"1024","memory.swap.current":"0","memory.swap.max":"0",
             "memory.events":"oom 0","io.stat":"8:1 rbytes=5 wbytes=6\n8:2 rbytes=7 wbytes=8"})
         self.assertEqual((point["cores"],point["cpu"],point["read"],point["write"]),(2,.25,12,14))
+
+
+    def test_partial_io_only_allowed_across_confirmed_restart(self):
+        values = meter._parse({"cpu.max":"200000 100000","cpu.stat":"usage_usec 25\nthrottled_usec 0",
+            "memory.max":"4096","memory.current":"1024","memory.swap.current":"0","memory.swap.max":"0",
+            "memory.events":"oom 0","io.stat":"8:1 rbytes=5 wbytes=6\n8:2 wbytes=8"})
+        self.assertIsNone(values["read"])
+        self.assertEqual(values["write"],14)
+        point = dict(values, time=1, restarts=3, rx=1, tx=2, client_cpu=1,
+                     broker_memory=1024, client_memory=1024)
+        for restart in (0,1):
+            with patch.object(meter,"_sample",side_effect=[
+                    dict(point,read=5), dict(point,time=2,restarts=3+restart)]):
+                mon = meter.Monitor(interval=60)
+                if restart:
+                    result=mon.finish()
+                    self.assertEqual(result["broker_restarts"],1)
+                    self.assertIsNone(result["disk_read_bytes"])
+                    self.assertIsNone(result["disk_write_bytes"])
+                else:
+                    with self.assertRaisesRegex(RuntimeError,"Incomplete cgroup"):
+                        mon.finish()
 
 
 class GuardTests(unittest.TestCase):

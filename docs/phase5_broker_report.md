@@ -1,4 +1,10 @@
-# Phase 5 · Báo cáo chuẩn bị benchmark Message Broker
+# Phase 5 · Benchmark Message Broker
+
+**28/12/2026 · Đã xác minh 552/552 lượt lúc 12:33:46 (UTC+7).** Phiên tổng hợp `msg8` có 6 smoke, 72 pilot, 18 Q0 và 456 lượt chính thức kể cả warm-up. Cả sáu cấu hình đều đạt 76/76. Chưa chọn broker thắng.
+
+Ba lần thử Redis Durable Q6 backlog_restart đã nhận đủ 100 tin nhưng thiếu bộ đếm I/O sau restart. Lịch sử lỗi vẫn nằm trong báo cáo cục bộ `phase5/reports/msg8/20261228T053341197434Z/`. Chỉ tính lần hợp lệ sau khi đo lại. Các lượt thành công được giữ nguyên giữa các phiên. Mã đo khi chạy là `226e9f2`. Bản sửa bộ đọc cgroup áp dụng cho phiên mới sau thời điểm hoàn thành.
+
+## Ghi chép trước khi chạy
 
 **27/12/2026 · Chưa có kết quả đo broker thật.** Kafka vẫn chạy theo cấu hình A2 hiện tại. Chưa chọn công nghệ thắng.
 
