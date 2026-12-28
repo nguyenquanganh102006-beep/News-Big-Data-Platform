@@ -54,6 +54,15 @@ def message(raw, ordinal=0):
 
 
 class StreamTests(unittest.TestCase):
+    def test_backfill_never_enters_the_live_queue(self):
+        storage = Medallion(MemoryFiles())
+        storage.publish("bronze", "2026-06-14", "history-v4/archive", [article()])
+        live = storage.publish("bronze", "2026-06-14", "capture", [article()])
+        receipts, sent = Receipts(), []
+        self.assertEqual(relay_once(storage, receipts, sent.append), 1)
+        self.assertEqual(receipts.done, {live})
+        self.assertEqual(relay_once(storage, receipts, sent.append), 0)
+
     def test_collector_publishes_by_utc_publication_day(self):
         storage = Medallion(MemoryFiles())
         captured = datetime(2026, 6, 14, 10, tzinfo=timezone.utc)

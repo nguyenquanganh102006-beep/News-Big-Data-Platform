@@ -72,6 +72,10 @@ def relay_once(storage, receipts, publish):
         if item is None:
             break
         path, manifest = item
+        # Historical imports are consumed directly by the canonical Batch job.
+        # They are not broker deliveries and must never acquire an ACK receipt.
+        if manifest.get("observation", "").startswith("history-v4/"):
+            continue
         identity = {"_id": path, "sha256": manifest["sha256"]}
         with stage("relay_receipt_lookup"):
             seen = receipts.find_one(identity)
