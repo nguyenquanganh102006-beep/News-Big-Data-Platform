@@ -14,6 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from phase5.plans import PROFILES, Job, suite
+from scripts.analytics_progress import phase6_progress
 
 TARGET = ROOT / "docs/benchmark_progress.md"
 P3 = ROOT / "phase3/v2/a2/reports"
@@ -230,7 +231,8 @@ def active_session():
     return read(ROOT/"data_artifacts/phase5_chain/session.txt").strip() or "msg1"
 
 
-def render(session):
+def render(session, analytics=None):
+    state6, counts6, detail6 = analytics or phase6_progress(ROOT)
     stream = read(P3/"progress.md")
     match = re.search(r"\*\*(.*?) · (\d+)/265 lượt · còn (\d+) · (\d+) lần thử lỗi",stream)
     if not match:
@@ -319,8 +321,8 @@ Cập nhật **{now}** · Giờ Việt Nam
 | [5 · Message Broker](phase5_broker_report.md) | {p5_state} | {percent(p5,552)} · riêng Q1–Q6 đạt {totals['official']}/456 |
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
-| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [S khóa](phase6_datasets.md), chờ M/L mới |
-| [6.3 · Benchmark phân tích](phase6_3_benchmark_report.md) | WAITING_FOR_EXECUTION | [V3 · 50 ô, 150 lượt chính thức](../phase6/reports/matrix_v3.csv) · chờ Phase 5, B0, pilot và duyệt |
+| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [Dataset S/M/L](phase6_datasets.md) |
+| [6.3 · Benchmark phân tích](phase6_progress.md) | {state6} | {counts6} |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
@@ -354,9 +356,13 @@ Phiên `{session}` · còn {max(0,552-p5)} lượt · {failed} lượt lỗi đ�
 {chr(10).join(table)}
 | **Tổng** | {totals['smoke']}/6 | {totals['pilot']}/72 | {totals['correctness']}/18 | {totals['official']}/456 |
 
+{detail6}
+
+[Chi tiết Phase 6](phase6_progress.md) · [Phương pháp](phase6_3_benchmark_methodology.md) · [Ma trận](../phase6/reports/matrix_v3.csv)
+
 ---
 
-Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–5. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session {session}`. Thêm `--watch` để kiểm tra mỗi phút trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.
+Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–6. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session {session}`. Thêm `--watch` để kiểm tra mỗi 30 giây trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.
 """
 
 
@@ -366,7 +372,6 @@ def main():
     parser.add_argument("--watch",action="store_true")
     args = parser.parse_args()
     stop = ROOT/"data_artifacts/benchmark_progress.stop"
-    temp = TARGET.with_suffix(f".{os.getpid()}.tmp")
     while True:
         if args.watch and stop.exists():
             break
@@ -374,17 +379,23 @@ def main():
             session = args.session or active_session()
             if not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}",session):
                 parser.error("Invalid session")
-            content = render(session)
-            if read(TARGET).splitlines()[3:] != content.splitlines()[3:]:
-                temp.write_text(content,encoding="utf8")
-                temp.replace(TARGET)
+            analytics = phase6_progress(ROOT)
+            stamp = datetime.now(TZ).strftime("%H:%M:%S · %d/%m/%Y")
+            body = analytics[2].removeprefix("## Phase 6 · Analytics").lstrip()
+            detail = f"# Tiến độ Phase 6 · Analytics\n\nCập nhật **{stamp}** · Giờ Việt Nam\n\n{body}\n\n[Tiến độ tổng thể](benchmark_progress.md) · [Ma trận](../phase6/reports/matrix_v3.csv)\n"
+            for target,content in ((TARGET.with_name("phase6_progress.md"), detail),
+                                   (TARGET, render(session,analytics))):
+                if read(target).splitlines()[3:] != content.splitlines()[3:]:
+                    temp = target.with_suffix(f".{os.getpid()}.tmp")
+                    temp.write_text(content, encoding="utf8")
+                    temp.replace(target)
         except (OSError,ValueError,KeyError) as exc:
             if not args.watch:
                 raise
             print(exc,flush=True)
         if not args.watch:
             break
-        time.sleep(60)
+        time.sleep(30)
 
 
 if __name__=="__main__":

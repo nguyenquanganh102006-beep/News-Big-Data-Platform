@@ -41,7 +41,11 @@ Chạy một lần từ gốc dự án, hoặc dùng lại cùng lệnh để ti
 & $py -u -m phase6.benchmark.chain --session analytics-v3-01
 ~~~
 
-Xem `data_artifacts/phase6_chain/progress.md` và log riêng từng bước trong cùng thư mục. Bộ điều phối kiểm tra mỗi 30 giây, chỉ chuyển bước khi đúng phiên Phase 5 ghi Completed, tiến trình Phase 5 đã thoát, Docker trống và đủ tài nguyên. Tạo rồi kiểm tra lần lượt S, M, L trong tiến trình riêng, kiểm tra adapter cục bộ, chuẩn bị image, chạy correctness, pilot, dự báo và báo cáo. Khi đã có lock.json thì bỏ qua chuẩn bị image. Lỗi thực nghiệm giữ nguyên bằng chứng và dừng để kiểm tra. Tạo tệp `data_artifacts/phase6_chain/STOP` để dừng ở ranh giới bước kế tiếp. Bỏ tệp STOP trước khi tiếp tục. Bộ điều phối không chạy official, stress hay ranking.
+Theo dõi [chi tiết Phase 6](../docs/phase6_progress.md) hoặc [tiến độ chung](../docs/benchmark_progress.md). Khi cần mở lại trình theo dõi, chạy `python scripts/benchmark_progress.py --watch` từ thư mục gốc. Hai file cập nhật mỗi 30 giây khi dữ liệu thay đổi. Tệp `data_artifacts/phase6_chain/progress.md` ghi trạng thái điều phối, log từng bước ở cùng thư mục.
+
+Riêng quá trình tạo L sau khi Phase 5 hoàn tất được phép có RSS tới 2 GiB ở điểm kiểm tra. Tác vụ nhẹ vẫn giới hạn 1 GiB. Giữ dự phòng 6 GiB RAM trước khi khởi chạy và 4 GiB khi đang tạo dữ liệu. Hạn mức stack benchmark giữ nguyên 8 CPU và 5 GiB.
+
+Bộ điều phối kiểm tra mỗi 30 giây, chỉ chuyển bước khi đúng phiên Phase 5 ghi Completed, tiến trình Phase 5 đã thoát, Docker trống và đủ tài nguyên. Tạo rồi kiểm tra lần lượt S, M, L trong tiến trình riêng, kiểm tra adapter cục bộ, chuẩn bị image, chạy correctness, pilot, dự báo và báo cáo. Khi đã có lock.json thì bỏ qua chuẩn bị image. Lỗi thực nghiệm giữ nguyên bằng chứng và dừng để kiểm tra. Tạo tệp `data_artifacts/phase6_chain/STOP` để dừng ở ranh giới bước kế tiếp. Bỏ tệp STOP trước khi tiếp tục. Bộ điều phối không chạy official, stress hay ranking.
 
 ### Sau Phase 5
 

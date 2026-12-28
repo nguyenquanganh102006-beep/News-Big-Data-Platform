@@ -37,9 +37,12 @@ def guard(stage,marker=PHASE5):
         if any(a in ("phase5.chain","phase5.launch","phase5.run_benchmark") for a in args):
             raise SystemExit("Phase 5 still active")
     check()
-    if (psutil.virtual_memory().available<6*2**30 or
-            shutil.disk_usage(".").free < CONFIG["estimate"]["disk_gib"]*2**30):
-        raise SystemExit("WAITING_FOR_EXECUTION: insufficient host reserve")
+    available=psutil.virtual_memory().available/2**30
+    free=shutil.disk_usage(".").free/2**30
+    if available<6:
+        raise SystemExit(f"WAITING_FOR_EXECUTION: RAM free {available:.2f} GiB < 6 GiB")
+    if free<CONFIG["estimate"]["disk_gib"]:
+        raise SystemExit(f"WAITING_FOR_EXECUTION: disk free {free:.1f} GiB < {CONFIG['estimate']['disk_gib']} GiB")
 
 
 def compose(engine,scope):

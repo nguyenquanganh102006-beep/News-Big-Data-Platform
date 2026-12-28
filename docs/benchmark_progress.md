@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **12:33:54 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **12:39:19 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -12,8 +12,8 @@ Cập nhật **12:33:54 · 28/12/2026** · Giờ Việt Nam
 | [5 · Message Broker](phase5_broker_report.md) | Đã xác minh | 552/552 (100,0%) · riêng Q1–Q6 đạt 456/456 |
 | [6.0 · Khả thi phân tích](phase6_0_feasibility_report.md) | Đã kiểm chứng | 28 chức năng · 11 READY · 17 PARTIAL |
 | [6.1 · Thiết kế truy vấn](phase6_1_query_design.md) | Đã kiểm chứng | AQ0–AQ8 · 31 kết quả tham chiếu · 20 kiểm thử đạt |
-| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [S khóa](phase6_datasets.md), chờ M/L mới |
-| [6.3 · Benchmark phân tích](phase6_3_benchmark_report.md) | WAITING_FOR_EXECUTION | [V3 · 50 ô, 150 lượt chính thức](../phase6/reports/matrix_v3.csv) · chờ Phase 5, B0, pilot và duyệt |
+| [6.2 · Chuẩn bị công nghệ](phase6_2_technology_design.md) | IMPLEMENTED | V3 · 5 adapter, ChangeSet · [Dataset S/M/L](phase6_datasets.md) |
+| [6.3 · Benchmark phân tích](phase6_progress.md) | Chuẩn bị Docker | B0 0/5 · pilot 0/15 · chính thức 0/150 |
 | [6.4 · Chuẩn bị tích hợp](phase6_4_integration_design.md) | IMPLEMENTED | V3 · truy vấn qua engine, thử cục bộ AN1/AN2 · chưa tích hợp production |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
 | 8 · Triển khai và giám sát | Chưa chạy | Kiểm thử vận hành và theo dõi hệ thống |
@@ -59,6 +59,62 @@ Phiên `msg8` · còn 0 lượt · 0 lượt lỗi đã ghi. [Hướng dẫn ch�
 | redis-durable | 1/1 | 12/12 | 3/3 | 76/76 |
 | **Tổng** | 6/6 | 72/72 | 18/18 | 456/456 |
 
+## Phase 6 · Analytics
+
+**Chuẩn bị Docker** · phiên `analytics-v3-01` · cập nhật 12:39:16 28/12/2026 (giờ Việt Nam)
+
+Vòng tự động đạt **0/20** lượt, còn 20 lượt trước khi lập dự báo.
+
+**B0 0/5 · pilot 0/15 · chính thức 0/150**. Lỗi và timeout đã ghi nhận **0**.
+
+Log gần nhất · `analytics-v3-01-1798436331763686400-prepare.log`
+
+### Dữ liệu v3
+
+| Tập | Vụ | Bài Gold | Dòng Silver | Trạng thái |
+|---|---:|---:|---:|---|
+| S | 1.496 | 3.228 | 238.106 | Đã kiểm tra |
+| M | 5.000 | 10.788 | 795.808 | Đã kiểm tra |
+| L | 15.000 | 32.365 | 2.387.425 | Đã kiểm tra |
+
+### Từng công nghệ
+
+| Công nghệ | B0 | Pilot | Chính thức | Lỗi / timeout |
+|---|---:|---:|---:|---:|
+| AN0 · MongoDB | 0/1 | 0/3 | 0/30 | 0 |
+| AN1 · Parquet + Polars | 0/1 | 0/3 | 0/30 | 0 |
+| AN2 · DuckDB | 0/1 | 0/3 | 0/30 | 0 |
+| AN3 · ClickHouse | 0/1 | 0/3 | 0/30 | 0 |
+| AN4 · Trino + MongoDB | 0/1 | 0/3 | 0/30 | 0 |
+
+### Tiến độ từng kịch bản
+
+| Kịch bản | Tập | Người dùng | AN0 | AN1 | AN2 | AN3 | AN4 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| B0 · Kiểm tra 31 mục và AQ8 | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| Pilot · B2+B4 · Truy vấn nóng | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| Pilot · B3 · Dashboard đồng thời | S | 4 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| Pilot · B5 · Đồng bộ tăng dần | S | 1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| B1 · Truy vấn đầu tiên | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B2+B4 · Truy vấn nóng | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B3 · Dashboard đồng thời | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B3 · Dashboard đồng thời | S | 4 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B3 · Dashboard đồng thời | S | 8 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B4 · Mở rộng dữ liệu | M | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B4 · Mở rộng dữ liệu | L | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B5 · Đồng bộ tăng dần | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B6 · Đọc và ghi | S | 4 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| B7 · Nạp lại | S | 1 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+
+B2 trên S kiêm mốc B4. B7 của AN0 và AN4 chỉ đo khởi tạo. Không cộng stress XL và các bước làm nóng.
+
+### Dự kiến hoàn thành
+
+Chờ đủ 15 lượt pilot để dự báo thời lượng vòng chính thức.
+Bộ điều phối tự chạy đến hết pilot và lập báo cáo. Vòng chính thức cần chủ dự án duyệt.
+
+[Chi tiết Phase 6](phase6_progress.md) · [Phương pháp](phase6_3_benchmark_methodology.md) · [Ma trận](../phase6/reports/matrix_v3.csv)
+
 ---
 
-Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–5. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session msg8`. Thêm `--watch` để kiểm tra mỗi phút trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.
+Nguồn gồm tiến độ Phase 3, trạng thái điều phối cục bộ và JSON kết quả từng lượt của Phase 4–6. GitHub hiển thị ảnh chụp tại lần push. Làm mới từ thư mục gốc bằng `python scripts/benchmark_progress.py --session msg8`. Thêm `--watch` để kiểm tra mỗi 30 giây trên máy, dừng bằng Ctrl+C hoặc tạo tệp `data_artifacts/benchmark_progress.stop`.

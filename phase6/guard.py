@@ -18,7 +18,7 @@ def protect():
         os.environ[key] = "1"
 
 
-def check():
+def check(*, large_dataset=False):
     marker = Path("data_artifacts/phase5_chain/progress.md")
     stage = marker.read_text(encoding="utf8").splitlines()[2] if marker.exists() else "unknown"
     start, io = time.monotonic(), _disk()
@@ -28,6 +28,19 @@ def check():
     usage = shutil.disk_usage(".")
     rss = psutil.Process().memory_info().rss/GIB
     print(f"Phase5 {stage}, CPU {cpu}%, free {mem:.2f}GiB, disk {disk:.1f}MiB/s, RSS {rss:.2f}GiB", flush=True)
-    if (psutil.cpu_count()*(1-cpu/100)<4 or mem < 4 or disk>40
-            or usage.free < usage.total*.10 or rss>1):
-        raise SystemExit("WAITING_FOR_EXECUTION: insufficient spare resources")
+    # Only the offline L builder needs more than the lightweight 1 GiB ceiling.
+    limit = 2 if large_dataset and stage=="Completed" else 1
+    free_cpu = psutil.cpu_count()*(1-cpu/100)
+    reasons = []
+    if free_cpu<4:
+        reasons.append(f"CPU free {free_cpu:.1f} < 4")
+    if mem<4:
+        reasons.append(f"RAM free {mem:.2f} GiB < 4 GiB")
+    if disk>40:
+        reasons.append(f"disk {disk:.1f} MiB/s > 40 MiB/s")
+    if usage.free < usage.total*.10:
+        reasons.append("disk free < 10%")
+    if rss>limit:
+        reasons.append(f"RSS {rss:.2f} GiB > {limit} GiB")
+    if reasons:
+        raise SystemExit("WAITING_FOR_EXECUTION: "+", ".join(reasons))

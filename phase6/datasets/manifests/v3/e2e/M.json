@@ -1,0 +1,292 @@
+{
+  "bronze": {
+    "checksum": "09c63642ff7da1ec8175a55b63ab4324c8c8498e2ff782450032293285ad66b4",
+    "id": "phase_0_1_20261227_112455_UTC+7",
+    "mode": "independent_preaggregated",
+    "same_cohort": false
+  },
+  "bytes": 91731296,
+  "casualties": {
+    "total_fatalities": [
+      {
+        "count": 3221,
+        "total_fatalities": null
+      },
+      {
+        "count": 49,
+        "total_fatalities": 0
+      },
+      {
+        "count": 1346,
+        "total_fatalities": 1
+      },
+      {
+        "count": 227,
+        "total_fatalities": 2
+      },
+      {
+        "count": 57,
+        "total_fatalities": 3
+      },
+      {
+        "count": 68,
+        "total_fatalities": 4
+      },
+      {
+        "count": 10,
+        "total_fatalities": 5
+      },
+      {
+        "count": 4,
+        "total_fatalities": 7
+      },
+      {
+        "count": 3,
+        "total_fatalities": 8
+      },
+      {
+        "count": 7,
+        "total_fatalities": 13
+      },
+      {
+        "count": 4,
+        "total_fatalities": 21
+      },
+      {
+        "count": 4,
+        "total_fatalities": 22
+      }
+    ],
+    "total_injuries": [
+      {
+        "count": 3820,
+        "total_injuries": null
+      },
+      {
+        "count": 176,
+        "total_injuries": 0
+      },
+      {
+        "count": 481,
+        "total_injuries": 1
+      },
+      {
+        "count": 169,
+        "total_injuries": 2
+      },
+      {
+        "count": 116,
+        "total_injuries": 3
+      },
+      {
+        "count": 78,
+        "total_injuries": 4
+      },
+      {
+        "count": 54,
+        "total_injuries": 5
+      },
+      {
+        "count": 19,
+        "total_injuries": 6
+      },
+      {
+        "count": 20,
+        "total_injuries": 7
+      },
+      {
+        "count": 13,
+        "total_injuries": 8
+      },
+      {
+        "count": 9,
+        "total_injuries": 9
+      },
+      {
+        "count": 14,
+        "total_injuries": 10
+      },
+      {
+        "count": 4,
+        "total_injuries": 11
+      },
+      {
+        "count": 3,
+        "total_injuries": 12
+      },
+      {
+        "count": 3,
+        "total_injuries": 13
+      },
+      {
+        "count": 4,
+        "total_injuries": 14
+      },
+      {
+        "count": 4,
+        "total_injuries": 15
+      },
+      {
+        "count": 3,
+        "total_injuries": 16
+      },
+      {
+        "count": 3,
+        "total_injuries": 19
+      },
+      {
+        "count": 4,
+        "total_injuries": 25
+      },
+      {
+        "count": 3,
+        "total_injuries": 32
+      }
+    ]
+  },
+  "checksum": "6a0ecc7f5ffd1d82dd365d4d2ebd3c76810e34bc371483e37fa5532846fd9beb",
+  "distribution": {
+    "article_count": {
+      "1": 4905,
+      "2": 78,
+      "3": 10,
+      "4": 3,
+      "5": 4
+    },
+    "article_language": {
+      "en": 8346,
+      "vi": 2442
+    },
+    "country": {
+      "Australia": 20,
+      "Canada": 16,
+      "Egypt": 4,
+      "India": 120,
+      "Ireland": 3,
+      "Ukraine": 3,
+      "United Kingdom": 62,
+      "United States": 3730,
+      "Vietnam": 1039,
+      "Zimbabwe": 3
+    },
+    "event_language": {
+      "en": 3961,
+      "vi": 1039
+    },
+    "first_publication_month": {
+      "2022-05": 4,
+      "2025-11": 41,
+      "2025-12": 39,
+      "2026-01": 131,
+      "2026-02": 143,
+      "2026-03": 158,
+      "2026-04": 197,
+      "2026-05": 197,
+      "2026-06": 288,
+      "2026-07": 435,
+      "2026-08": 583,
+      "2026-09": 703,
+      "2026-10": 670,
+      "2026-11": 1396,
+      "2026-12": 15
+    },
+    "missing": {
+      "city": 2096,
+      "country": 0,
+      "incident_date": 4291,
+      "total_fatalities": 3221,
+      "total_injuries": 3820
+    },
+    "multi_article": 95,
+    "silver_labels": {
+      "accident": 11094,
+      "not_accident": 263715,
+      "uncertain": 520999
+    },
+    "source_count": 137,
+    "top_sources": {
+      "6abc.com": 907,
+      "abc13.com": 932,
+      "abc7.com": 741,
+      "baoxaydung": 638,
+      "cbsnews.com": 3476,
+      "dantri": 844,
+      "denverpost.com": 174,
+      "fox13news.com": 174,
+      "tienphong": 247,
+      "vietnamnet_vn": 195
+    }
+  },
+  "files": {
+    "articles": {
+      "bytes": 19309853,
+      "sha256": "2a8a3eae9cbbc009cdba85e3a0d47d31d08d15634ebf7a5859afaecff33630d2"
+    },
+    "catalog": {
+      "bytes": 63234743,
+      "sha256": "43b745160bd0c28427ffea14b41224fd9adc30c931f9b0f9b6141ef89de61db5"
+    },
+    "events": {
+      "bytes": 1810878,
+      "sha256": "84c8ca9175015c6e904c06e3952742c17a4deb9a8c37e995c0e440fe5427cb6f"
+    },
+    "extracted": {
+      "bytes": 5323426,
+      "sha256": "b626a94e586a53777c354eb7dac8f6dd365c4b7882d0106dc752f05bd2801c1d"
+    },
+    "links": {
+      "bytes": 1683933,
+      "sha256": "d8af9244d3cb521a704589a0fe01e23864ed3eb371a3357cb43fb6abf0474126"
+    },
+    "reviews": {
+      "bytes": 368463,
+      "sha256": "8372958da32780d680f9f97050a70c4e325df17df36dcc708253ac35a84fca4f"
+    }
+  },
+  "generator_version": 3,
+  "gold_time_span_utc": [
+    "2022-05-29T03:27:50+00:00",
+    "2026-12-01T09:25:27+00:00"
+  ],
+  "id": "analytics-v3-e2e-M-20261201_101702_b5297a0d",
+  "logical_bytes": {
+    "articles": 70077881,
+    "catalog": 170072654,
+    "events": 7429838,
+    "extracted": 18362309,
+    "links": 4781511,
+    "reviews": 577184
+  },
+  "payload_bytes": {
+    "aggregation_evidence": 5779248,
+    "description": 1585361,
+    "evidence_json": 15046223,
+    "extraction_payload": 62794096,
+    "title": 813586
+  },
+  "production_allowed": false,
+  "random_seed": 60228,
+  "reference_version": "2.0",
+  "rows": {
+    "articles": 10788,
+    "catalog": 795808,
+    "events": 5000,
+    "extracted": 10788,
+    "links": 5123,
+    "reviews": 5665
+  },
+  "scale_axis": "e2e",
+  "silver_background": "scaled by event ratio",
+  "size": "M",
+  "source": "20261201_101702_b5297a0d",
+  "source_checksum": "ae1395a6cdd15922462c0ddcd54a7702bd982179d19a9270bb75ca37fdb30e01",
+  "storage": "pyarrow 25.0.1, Parquet 2.6 Snappy",
+  "synthetic": true,
+  "synthetic_event_fraction": 1,
+  "updates": {
+    "initial_revision": 0,
+    "reference_version": "2.0",
+    "workload": "AQ8"
+  },
+  "watermark": "2026-12-01T10:17:29.756800+00:00"
+}

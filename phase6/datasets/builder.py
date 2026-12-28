@@ -137,7 +137,8 @@ def main():
     if args.size!="S":
         from phase6.benchmark.launch import guard
         guard("datasets")
-    build(("S","M","L") if args.size=="all" else [args.size],check,args.axis)
+    for size in (("S","M","L") if args.size=="all" else [args.size]):
+        build([size],lambda: check(large_dataset=size=="L"),args.axis)
 
 
 if __name__=="__main__":
