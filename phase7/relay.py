@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 import logging
 import os
+import socket
 from pathlib import Path
 import time
 
@@ -144,7 +145,7 @@ def main():
                 count = relay_once(storage, database["relay_receipts"], publish)
                 if count or options.once:
                     print(f"Published {count} article messages", flush=True)
-            except (AutoReconnect, ConnectionError, Timeout, HTTPError,
+            except (AutoReconnect, ConnectionError, socket.gaierror, Timeout, HTTPError,
                     pika.exceptions.AMQPConnectionError) as exc:
                 if options.once or (isinstance(exc, HTTPError) and not transient_hdfs(exc.response)):
                     raise

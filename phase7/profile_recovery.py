@@ -48,7 +48,7 @@ def validate_mounts(service, mounts):
         raise RuntimeError("Writable host mounts are forbidden")
 
 
-def fixture(path, fault):
+def fixture(path, fault, attempt=0):
     """Real reports with isolated URLs and clocks, never a throughput fixture."""
     payload = path.read_bytes()
     if sha256(payload).hexdigest() != S_SHA:
@@ -58,12 +58,13 @@ def fixture(path, fault):
     # at the end of the backlog and after restart under new publisher URLs.
     ordinary = [i for i in range(525, 557) if i not in (541, 550)]
     indexes = [550, 541, *ordinary, 550, 550]
-    day = timedelta(days=FAULTS.index(fault))
+    day = timedelta(days=FAULTS.index(fault) + attempt * 7)
     start = datetime.fromisoformat(source[550]["pub_date"]) + day
     result = []
     for index, original in enumerate(indexes):
         row = dict(source[original])
-        row["link"] = f"https://phase77.invalid/{fault}/{index}.html"
+        suffix = f"-{attempt}" if attempt else ""
+        row["link"] = f"https://phase77.invalid/{fault}{suffix}/{index}.html"
         row["pub_date"] = (start + timedelta(minutes=index)).isoformat()
         row["system_created_at"] = (start + timedelta(hours=2, minutes=index)).isoformat()
         result.append(normalized_bronze(row))
@@ -399,6 +400,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, choices=[PROJECT])
     parser.add_argument("--fault", choices=FAULTS)
+    parser.add_argument("--attempt", type=int, choices=range(20), default=0)
     parser.add_argument("--fixture", type=Path, default=Path("data_artifacts/phase77/S.json"))
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--isolated", action="store_true")
@@ -423,7 +425,7 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf8") as out:
             for fault in ([args.fault] if args.fault else FAULTS):
-                rows = fixture(args.fixture, fault)
+                rows = fixture(args.fixture, fault, args.attempt)
                 incident = dict(fault=fault, run_id=uuid4().hex, fixture_sha256=sha256(encoded(rows)).hexdigest(),
                                 status="running", started_at=now().isoformat(), timeline=[], submissions={})
                 report["incidents"].append(incident)
