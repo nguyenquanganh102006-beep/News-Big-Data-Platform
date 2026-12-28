@@ -2,7 +2,9 @@
 
 **28/12/2026 · Đã xác minh 552/552 lượt lúc 12:33:46 (UTC+7).** Phiên tổng hợp `msg8` có 6 smoke, 72 pilot, 18 Q0 và 456 lượt chính thức kể cả warm-up. Cả sáu cấu hình đều đạt 76/76. Chưa chọn broker thắng.
 
-Ba lần thử Redis Durable Q6 backlog_restart đã nhận đủ 100 tin nhưng thiếu bộ đếm I/O sau restart. Lịch sử lỗi vẫn nằm trong báo cáo cục bộ `phase5/reports/msg8/20261228T053341197434Z/`. Chỉ tính lần hợp lệ sau khi đo lại. Các lượt thành công được giữ nguyên giữa các phiên. Mã đo khi chạy là `226e9f2`. Bản sửa bộ đọc cgroup áp dụng cho phiên mới sau thời điểm hoàn thành.
+Xem [báo cáo và 9 biểu đồ](../phase5/reports/msg8/20261228T053341197434Z/report.md), [6 lượt smoke và 72 lượt pilot](../phase5/reports/msg8/20261228T053341197434Z/smoke_pilot.csv), [lịch sử Q0–Q6](../phase5/reports/msg8/20261228T053341197434Z/attempts.csv) và [bảng tổng hợp](../phase5/reports/msg8/20261228T053341197434Z/summary.csv).
+
+Trong 477 lần chạy Q0–Q6, có 474 lượt đạt. Ba lần thử Redis Durable Q6 backlog_restart đã nhận đủ 100 tin nhưng thiếu bộ đếm I/O sau restart. CSV giữ cả ba lần lỗi để đối chiếu. Chỉ tính lần hợp lệ sau khi đo lại. Các lượt thành công được giữ nguyên giữa các phiên. Mã đo khi chạy là `226e9f2`. Bản sửa bộ đọc cgroup áp dụng cho phiên mới sau thời điểm hoàn thành.
 
 ## Ghi chép trước khi chạy
 
