@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "restored": 13,
+    "total": 79,
+    "in_progress": 0,
+    "completed": 71,
+    "failed": 8
+  },
+  "history": [
+    {
+      "status": "COMPLETED",
+      "id": 949,
+      "trigger_timestamp": 1798458071415
+    },
+    {
+      "status": "COMPLETED",
+      "id": 948,
+      "trigger_timestamp": 1798458068415
+    },
+    {
+      "status": "COMPLETED",
+      "id": 947,
+      "trigger_timestamp": 1798458065416
+    },
+    {
+      "status": "COMPLETED",
+      "id": 946,
+      "trigger_timestamp": 1798458062416
+    },
+    {
+      "status": "COMPLETED",
+      "id": 945,
+      "trigger_timestamp": 1798458059415
+    },
+    {
+      "status": "COMPLETED",
+      "id": 944,
+      "trigger_timestamp": 1798458056415
+    },
+    {
+      "status": "COMPLETED",
+      "id": 943,
+      "trigger_timestamp": 1798458053416
+    },
+    {
+      "status": "COMPLETED",
+      "id": 942,
+      "trigger_timestamp": 1798458051315
+    },
+    {
+      "status": "COMPLETED",
+      "id": 941,
+      "trigger_timestamp": 1798458051199
+    },
+    {
+      "status": "COMPLETED",
+      "id": 940,
+      "trigger_timestamp": 1798458051109
+    }
+  ]
+}

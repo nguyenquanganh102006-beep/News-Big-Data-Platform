@@ -50,3 +50,28 @@ $env:PYTHONPATH='src;tests'
 ```
 
 Chạy lại bộ tạo trên máy đo cho cùng SHA-256 `f2c6e3c663039262089519664d07c445608321f142b9ba20be70a41526d6da07`. Phần [kiểm tra sự cố](phase7_5_recovery.md) có hướng dẫn và kết quả riêng.
+
+## Tải theo đợt và Batch đồng thời
+
+Mỗi lượt phát 6 đợt, mỗi đợt 5 bài giả lập ngoài phạm vi tai nạn, nhịp mục tiêu 8 giây. Độ trễ đo từ đầu từng đợt đến khi bài xuất hiện qua API. Thời gian xả tính từ khi bắt đầu gửi đến khi xác nhận hàng đợi rỗng.
+
+| Lượt | Hiển thị | Xả hàng đợi | P50 | P95 | Thời gian lệnh Batch | Commit stream trong lệnh |
+|---|---:|---:|---:|---:|---:|---:|
+| [B](paced_B.json) | 30/30 | 59,120 s | 19,869 s | 21,343 s | — | — |
+| [C](paced_C.json) | 30/30 | 51,767 s | 10,602 s | 11,451 s | 14,623 s | 10 |
+| [C2](paced_C2.json) | 30/30 | 49,770 s | 6,132 s | 18,422 s | 12,871 s | 10 |
+
+B đưa khóa mới vào catalog. C và C2 phát lại cùng tệp. Vì khác trạng thái ban đầu và chỉ có 30 mẫu mỗi lượt, không xếp hạng tốc độ hoặc báo P99. C2 lấy mẫu theo nhãn dự án để tính cả worker Batch ngắn hạn, bắt được hai mẫu của worker. Đỉnh quan sát của nhóm container là 2,53 lõi và 2,87 GiB. Các lượt trước có thể thiếu worker. AppTest trong C và kiểm thử trên host trong C2 có thể gây tranh chấp CPU và nằm ngoài số đo container. Xem [môi trường](runtime.json).
+
+Tạo tệp một lần rồi dùng lại. Thời điểm tạo mới làm thay đổi checksum.
+
+```powershell
+$env:PYTHONPATH='src;tests'
+.venv/Scripts/python.exe -c "import json,pathlib; from phase7.fault_probe import fixture; pathlib.Path('data_artifacts/steady-new.json').write_text(json.dumps(fixture('phase7steady',30)),encoding='utf8')"
+foreach ($run in 'B','C','C2') {
+    $options = @('--profile','B')
+    if ($run -ne 'B') { $options = @('--profile','C','--concurrent-batch') }
+    .venv/Scripts/python.exe -m phase7.system_benchmark measure --fixture data_artifacts/steady-new.json --burst-size 5 --interval 8 --output "data_artifacts/steady-$run.json" @options
+    if ($LASTEXITCODE) { throw "Failed $run" }
+}
+```

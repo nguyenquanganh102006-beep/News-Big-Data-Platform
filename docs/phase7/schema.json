@@ -1,0 +1,18 @@
+{
+  "articles": [
+    {
+      "late": false,
+      "revision": 1484,
+      "lineages": 1
+    },
+    {
+      "late": true,
+      "revision": 1485,
+      "lineages": 1
+    }
+  ],
+  "unsupported_schema": 999,
+  "archive_sha256": "531554fe5434f47a9b4af04c4a95710a956c9c7abfca4f5dbef1c94ffc8c23f2",
+  "quarantine_verified": true,
+  "initial_revision": 1483
+}

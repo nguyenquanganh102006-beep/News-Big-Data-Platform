@@ -6,6 +6,8 @@ from typing import Callable
 
 from phase7.gold import RevisionConflict
 
+BATCH_CONTRACT = "phase7-batch-v3"
+
 
 def process_window(frame, window, directory, *, enrich=True, annotations=None, cached=None):
     """Process normalized Bronze rows with the A2 batch ordering and L1 context."""
@@ -89,6 +91,31 @@ def validate_inputs(previous, fingerprints, watermark):
             raise RevisionConflict("Bronze inputs changed while batch was running; rescan manifests")
 
 
+def cached_features(medallion, catalog, fingerprints):
+    """A previous batch may have overwritten columns from an enriched stream."""
+    import json
+    from a2.processing import version
+    current = version()
+    for row in catalog.values():
+        path = row.get("silver_manifest")
+        if not path or row.get("feature_manifest") == path or row.get("duplicate_status") == "unchecked":
+            continue
+        if row.get("raw_fingerprint") != fingerprints[row["_id"]]:
+            continue
+        if not path.startswith("silver/stream/") or not path.endswith(".manifest.json"):
+            raise ValueError("Invalid Silver reference")
+        manifest = json.loads(medallion.hdfs.read(path))
+        if manifest["path"] != path.removesuffix(".manifest.json") + ".orc":
+            raise ValueError("Invalid Silver shard path")
+        feature, = medallion.rows(manifest)
+        if feature["article_key"] != row["_id"]:
+            raise ValueError("Silver key mismatch")
+        if feature["processing_version"] == current and feature["input_fingerprint"] == fingerprints[row["_id"]]:
+            row.update(feature)
+            row["feature_manifest"] = path
+    return catalog
+
+
 def reconcile_window(store, medallion, normalized_rows, window, directory, operation_id, *,
                      enrich=True, watermark=None, revisit=False):
     """Run L1, feature processing and A2 L2 for a frozen set of normalized inputs."""
@@ -103,6 +130,7 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
     if watermark is None:
         watermark = store.db.head.find_one({"_id": "gold"})["revision"]
     cached = {row["_id"]: row for row in store.db.catalog.find({"_id": {"$in": list(fingerprints)}})}
+    cached_features(medallion, cached, fingerprints)
     silver = process_window(normalized, window, directory, enrich=enrich,
                             cached=cached, annotations=review_annotations())
     if silver.is_empty():
@@ -118,7 +146,8 @@ def reconcile_window(store, medallion, normalized_rows, window, directory, opera
         upserts, deletes = propose_gold(snapshot, silver, 72, reconcile=True, revisit=revisit)
         rows = [row for partition in rows_by_day.values() for row in partition]
         upserts["catalog"] = [
-            dict(previous.get(row["article_key"], {}), **row, _id=row["article_key"])
+            dict(previous.get(row["article_key"], {}), **row, _id=row["article_key"],
+                 feature_manifest=cached.get(row["article_key"], {}).get("silver_manifest"))
             for row in rows
         ]
         upserts["extracted"] = [dict(row, _id=row["article_key"]) for row in rows
@@ -159,7 +188,7 @@ def run_window(store, medallion, window, *, enrich=True):
     revisit = getattr(medallion, "revisit", False)
     operation = "batch-" + digest(json_bytes([
         revisit, getattr(medallion, "dependencies", []),
-        "phase7-batch-v2", window.context.isoformat(), window.start.isoformat(), window.end.isoformat(), version(), enrich,
+        BATCH_CONTRACT, window.context.isoformat(), window.start.isoformat(), window.end.isoformat(), version(), enrich,
         [(path, manifest["sha256"]) for path, manifest in manifests],
     ]))
     existing = store.db.revisions.find_one({"operation_id": operation}, {"_id": 1})

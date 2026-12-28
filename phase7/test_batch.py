@@ -13,6 +13,24 @@ from phase7.stream import normalize
 
 
 class BatchTests(TestCase):
+    def test_prior_batch_cannot_hide_frozen_stream_evidence(self):
+        from a2.processing import version
+        from phase7.batch import cached_features
+        from phase7.storage import Medallion
+        from phase7.test_stream import MemoryFiles
+        storage = Medallion(MemoryFiles())
+        feature = {"article_key": "a", "input_fingerprint": "raw", "processing_version": version(),
+                   "country_method": "article_dateline", "body_fetch_status": "existing"}
+        path = storage.publish("silver/stream", "2026-12-28/01", "fixture", [feature])
+        old = {"_id": "a", "raw_fingerprint": "raw", "country_method": "text_context",
+               "duplicate_status": "unique", "silver_manifest": path}
+        stale = dict(old)
+        cached_features(storage, {"a": stale}, {"a": "newer"})
+        self.assertEqual(stale["country_method"], "text_context")
+        cached_features(storage, {"a": old}, {"a": "raw"})
+        self.assertEqual(old["country_method"], "article_dateline")
+        self.assertEqual(old["feature_manifest"], path)
+
     def test_frozen_window_rejects_new_content_but_allows_replay(self):
         from phase7.batch import validate_inputs
         observed = {"a": dict(revision=9, input_fingerprint="new")}

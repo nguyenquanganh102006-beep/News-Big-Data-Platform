@@ -40,3 +40,23 @@ Các worker dùng chung volume `models` để tránh tải lại mô hình. Nế
 ```powershell
 docker compose -f infra/phase7/compose.yaml --profile schedule run --rm --no-deps -T -v "$((Resolve-Path data/models/fastembed).Path):/seed:ro" schedule sh -ec 'cp -rn /seed/. /app/data/models/fastembed/'
 ```
+
+## Dựng lại 67 ngày
+
+Phép thử dùng toàn bộ **81 manifest** đang có trong HDFS thử nghiệm, bao gồm dữ liệu RSS và fixture kiểm thử. Số lượng này không đại diện cho toàn bộ kho lịch sử trên máy. Mỗi lần dựng lại dùng cơ sở dữ liệu MongoDB tạm và đường dẫn Silver Batch riêng. Nguồn là Bronze và các file Silver Streaming được tham chiếu từ catalog. Bộ dựng lại kiểm tra SHA-256 của ORC, khóa, fingerprint và phiên bản xử lý. Không nạp sự kiện hoặc liên kết từ Gold cũ vào kho tạm. Kết quả từng lần có trong [rebuild.json](rebuild.json).
+
+| Lần | Đối chiếu |
+|---|---|
+| 1 | Chỉ đọc Bronze, không tải thân bài. Có cùng 12 sự kiện nhưng khác khóa, 23 bài Gold thay vì 22. Có 21 bài khác nội dung và một video khác nhãn do thiếu bằng chứng Silver |
+| 2 | Đọc thêm Silver bất biến. Catalog, liên kết, sự kiện và review khớp. Fingerprint của hai bài thử ngày 28/12 khác nhau |
+| 3 | Đã chạy bù riêng ngày 28/12 nhưng cache của Batch cũ vẫn làm mất trạng thái tải nội dung và thông tin địa danh của bài thử |
+| 4 | Nạp lại bằng chứng từ manifest Silver đúng phiên bản, vô hiệu hóa biên nhận cũ bằng version v3 rồi chạy bù. Cả năm nhóm cùng checksum ở revision 1389. Phát lại toàn bộ 67 ngày lần hai giữ nguyên kết quả và biên nhận |
+
+Các trường đối chiếu gồm khóa trong mỗi bảng, nhãn và fingerprint đầu vào catalog, fingerprint bài Gold, quan hệ bài–sự kiện, bài đại diện, số bài, số tử vong, số bị thương và trạng thái review. Số lượng tương ứng là 1.226 khóa catalog, 22 bài Gold, 14 liên kết, 12 sự kiện và 8 review. Không so sánh đồng hồ ghi hoặc mã phiên của hai kho.
+
+Để kiểm tra, dùng stack thử nghiệm đã đối soát hết các ngày, ngừng nạp bài trong lúc so sánh. Lệnh giữ đầu ra HDFS dưới `/a2/rebuild/` và gỡ cơ sở dữ liệu tạm sau khi đối chiếu. Nếu đã nạp thêm bài ngoài cutoff, chạy bù những ngày còn thiếu trước.
+
+```powershell
+docker compose -f infra/phase7/compose.yaml --profile schedule build schedule
+docker compose -f infra/phase7/compose.yaml --profile schedule run --no-deps --rm -T -e HF_HUB_OFFLINE=1 schedule python -m phase7.check_rebuild --isolated
+```

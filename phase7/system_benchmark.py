@@ -148,7 +148,16 @@ def ready_messages(compose):
 
 
 def containers(compose):
-    return command([*compose, "ps", "-q"]).split()
+    # Compose ps may omit one-off "run --rm" workers. Discover the project
+    # from the running relay and sample every live container in that project.
+    relay = command([*compose, "ps", "-q", "relay"]).strip()
+    if not re.fullmatch(r"[0-9a-f]{12,64}", relay):
+        raise RuntimeError("Expected one live relay")
+    project = command(["docker", "inspect", "--format",
+                       '{{index .Config.Labels "com.docker.compose.project"}}', relay]).strip()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", project):
+        raise RuntimeError("Missing project label")
+    return command(["docker", "ps", "-q", "--filter", f"label=com.docker.compose.project={project}"]).split()
 
 
 def resources(compose, stop, sample_every, records):
@@ -357,18 +366,31 @@ def submit(compose, fixture, run_id, args):
 
 
 def _measure_fixture(pool, compose, db, cursor, fixture, run_id, args, report):
-    published, recovery = submit(compose, fixture, run_id, args)
+    size = args.burst_size or len(fixture)
+    started_mono = time.monotonic()
+    published, recovery = submit(compose, fixture[:size], run_id, args)
     report["submission"] = published
     started = datetime.fromisoformat(published["started"])
     expected = published["messages"]
+    arrivals = dict.fromkeys(expected, started)
+    report["bursts"] = [{"rows": len(expected), "started": published["started"]}]
+    offset = size
     pending = set(expected)
     commits, visible, query_ms = {}, {}, []
-    started_mono = time.monotonic()
     batch = None
     if args.concurrent_batch:
         batch = pool.submit(timed_batch, compose, args.timeout)
     last_queue_empty = None
     while time.monotonic() - started_mono < args.timeout:
+        if offset < len(fixture) and time.monotonic() >= started_mono + len(report["bursts"]) * args.interval:
+            part = publish_fixture(compose, fixture[offset:offset+size], uuid4().hex, args.timeout)
+            arrivals.update(dict.fromkeys(part["messages"], datetime.fromisoformat(part["started"])))
+            expected.update(part["messages"])
+            pending.update(part["messages"])
+            published["manifests"].extend(part["manifests"])
+            published["published"] = part["published"]
+            report["bursts"].append({"rows": len(part["messages"]), "started": part["started"]})
+            offset += size
         cursor = find_expected_revisions(db, cursor, pending, expected, commits)
         try:
             overview, delay_ms = http(args.analytics + "/analytics/overview")
@@ -379,7 +401,7 @@ def _measure_fixture(pool, compose, db, cursor, fixture, run_id, args, report):
                     visible.setdefault(message_id, observed.isoformat())
         except (OSError, ValueError) as error:
             report.setdefault("http_errors", []).append({"time": now().isoformat(), "type": type(error).__name__})
-        if not pending and len(visible) == len(expected):
+        if offset >= len(fixture) and not pending and len(visible) == len(expected):
             queue = ready_messages(compose)
             if not queue["ready"] and not queue["unacked"]:
                 last_queue_empty = now()
@@ -396,13 +418,14 @@ def _measure_fixture(pool, compose, db, cursor, fixture, run_id, args, report):
         seconds = (max(timestamps.values()) - started).total_seconds()
         report["stream"].update(
             committed_per_second=len(commits) / seconds if seconds > 0 else None,
-            bronze_to_gold_ms=summary([(stamp - started).total_seconds() * 1000 for stamp in timestamps.values()]),
+            bronze_to_gold_ms=summary([(stamp - arrivals[mid]).total_seconds() * 1000
+                                       for mid, stamp in timestamps.items()]),
             gold_to_analytics_ms=summary([
                 (datetime.fromisoformat(stamp)-timestamps[mid]).total_seconds() * 1000
                 for mid, stamp in visible.items()]),
             bronze_to_analytics_ms=summary([
-                (datetime.fromisoformat(stamp)-started).total_seconds() * 1000
-                for stamp in visible.values()]),
+                (datetime.fromisoformat(stamp)-arrivals[mid]).total_seconds() * 1000
+                for mid, stamp in visible.items()]),
         )
     if batch is not None:
         report["batch"] = batch.result(timeout=args.timeout)
@@ -449,6 +472,8 @@ def main():
     run.add_argument("--sample-interval", type=float, default=5)
     run.add_argument("--poll-interval", type=float, default=0.5)
     run.add_argument("--concurrent-batch", action="store_true")
+    run.add_argument("--burst-size", type=int, default=0)
+    run.add_argument("--interval", type=float, default=5)
     run.add_argument("--recovery", action="store_true")
     args = parser.parse_args()
     if args.mode == "publish":
@@ -458,6 +483,8 @@ def main():
             parser.error("Intervals must be positive")
         if args.concurrent_batch != (args.profile == "C"):
             parser.error("Profile C requires --concurrent-batch")
+        if args.burst_size < 0 or args.interval <= 0 or (args.recovery and args.burst_size):
+            parser.error("Use positive burst sizes and intervals without recovery mode")
         measure(args)
         print(args.output)
 

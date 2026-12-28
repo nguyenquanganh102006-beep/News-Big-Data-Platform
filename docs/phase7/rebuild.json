@@ -1,0 +1,213 @@
+[
+  {
+    "revision": 1387,
+    "output_namespace": "phase7_rebuild_c3d765453ff74668bf38233a746902c5",
+    "days": 67,
+    "manifests": 81,
+    "replay_equal": true,
+    "rebuilt": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "9268335c18786d3fa056afd63d148fad21245f6a084055b2703b45644b7d4b21"
+      },
+      "articles": {
+        "count": 23,
+        "sha256": "f59896c3e1759896aaed4323ed8639bcec9457c7735d8ac980649c908c463211"
+      },
+      "links": {
+        "count": 12,
+        "sha256": "2b7778572cac071d24dc619d059c7c45157c3734b482884bd33455040d9a9b27"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "1ce42124cdccff510bc829ad086d108c1f10608af696cff98fd77d5e84de4963"
+      },
+      "reviews": {
+        "count": 11,
+        "sha256": "ebc22401208735938583e8f19dc78a5f09e5f1d4b84c5f4e1265b1da08704f58"
+      }
+    },
+    "original": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "0914331ab94d835dcf90ed52346af1001ee1b7be6de2a26e9132d6d889d1bfad"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "equal": false
+  },
+  {
+    "revision": 1387,
+    "output_namespace": "phase7_rebuild_78a88d083eec49aa8cbb11bef1e98ae6",
+    "days": 67,
+    "enriched": 26,
+    "manifests": 81,
+    "replay_equal": true,
+    "rebuilt": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "a4e4e9068e17b8aab91bdeb25c9024ba932b03e884912d9fd3242c98da6212fb"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "original": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "0914331ab94d835dcf90ed52346af1001ee1b7be6de2a26e9132d6d889d1bfad"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "equal": false
+  },
+  {
+    "revision": 1388,
+    "output_namespace": "phase7_rebuild_1b9820693c4c4beea0fb3fe540626aa8",
+    "days": 67,
+    "enriched": 26,
+    "manifests": 81,
+    "replay_equal": true,
+    "rebuilt": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "a4e4e9068e17b8aab91bdeb25c9024ba932b03e884912d9fd3242c98da6212fb"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "original": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "0914331ab94d835dcf90ed52346af1001ee1b7be6de2a26e9132d6d889d1bfad"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "equal": false
+  },
+  {
+    "revision": 1389,
+    "output_namespace": "phase7_rebuild_ca7d492796e44ac988e05f674df631fd",
+    "days": 67,
+    "enriched": 26,
+    "manifests": 81,
+    "replay_equal": true,
+    "rebuilt": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "a4e4e9068e17b8aab91bdeb25c9024ba932b03e884912d9fd3242c98da6212fb"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "original": {
+      "catalog": {
+        "count": 1226,
+        "sha256": "95d011626abff4d649f50519f1d5e338900d0f0198e3298620d061e1f4cda40b"
+      },
+      "articles": {
+        "count": 22,
+        "sha256": "a4e4e9068e17b8aab91bdeb25c9024ba932b03e884912d9fd3242c98da6212fb"
+      },
+      "links": {
+        "count": 14,
+        "sha256": "159171ee057716a9f3c2ae4b9226f041746e0f895f38cfd0a6bddeb577b430c2"
+      },
+      "events": {
+        "count": 12,
+        "sha256": "590f01357bc5ef67f00743f06de53e66427cb12256227ea463196f1a7030cdfc"
+      },
+      "reviews": {
+        "count": 8,
+        "sha256": "64ccad16000cb39f01796a8e18eb41564407f29067c5cc76970d74b5478eba5b"
+      }
+    },
+    "equal": true
+  }
+]

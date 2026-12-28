@@ -11,7 +11,7 @@ from time import sleep
 
 from a2.config import BATCH_SECONDS
 from a2.processing import version
-from phase7.batch import BatchWindow, run_window
+from phase7.batch import BATCH_CONTRACT, BatchWindow, run_window
 from phase7.gold import GoldStore
 from phase7.relay import mongo
 from phase7.storage import Medallion, digest, json_bytes
@@ -30,6 +30,7 @@ class FrozenBronze:
 
     def __init__(self, store, storage, window, *, revisit=False):
         self.watermark = store.db.head.find_one({"_id": "gold"})["revision"]
+        self.hdfs = getattr(storage, "hdfs", None)
         self.rows = storage.rows
         self.publish = storage.publish
         self.by_day = {}
@@ -60,7 +61,7 @@ class FrozenBronze:
     def fingerprints(self, enrich):
         processing = version()
         return {
-            day: digest(json_bytes([processing, enrich, [(path, m["sha256"]) for path, m in entries]]))
+            day: digest(json_bytes([BATCH_CONTRACT, processing, enrich, [(path, m["sha256"]) for path, m in entries]]))
             for day, entries in self.by_day.items()
         }
 

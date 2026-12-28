@@ -1,0 +1,129 @@
+{
+  "docker": {
+    "cpu": 16,
+    "memory": 8172453888,
+    "version": "29.9.3"
+  },
+  "services": [
+    {
+      "name": "/a2phase7-relay-1",
+      "image": "a2phase7-apps",
+      "memory_mib": 256,
+      "cpu": 0.25,
+      "volumes": [],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-stream-1",
+      "image": "a2phase7-apps",
+      "memory_mib": 768,
+      "cpu": 0.75,
+      "volumes": [
+        "a2phase7_models"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-analytics-1",
+      "image": "a2phase7-apps",
+      "memory_mib": 768,
+      "cpu": 0.75,
+      "volumes": [
+        "a2phase7_analytics"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-namenode-1",
+      "image": "apache/hadoop:3.4.1",
+      "memory_mib": 640,
+      "cpu": 0.75,
+      "volumes": [
+        "578bcadf6ae7d01eb27b50e3db1256722bb6ade9af12bafb1248c84153aa71e6",
+        "a2phase7_namenode"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-taskmanager-1",
+      "image": "a2phase7-flink:1.20.3",
+      "memory_mib": 1024,
+      "cpu": 1.5,
+      "volumes": [],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-jobmanager-1",
+      "image": "a2phase7-flink:1.20.3",
+      "memory_mib": 768,
+      "cpu": 0.75,
+      "volumes": [],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-mongo-1",
+      "image": "mongo:8.0",
+      "memory_mib": 1024,
+      "cpu": 1.25,
+      "volumes": [
+        "35d4c57ad64d257f44fd38307576adc2e07958355ab985c011df8992ce289720",
+        "a2phase7_mongo"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-rabbitmq-1",
+      "image": "rabbitmq:4.1",
+      "memory_mib": 768,
+      "cpu": 0.75,
+      "volumes": [
+        "a2phase7_broker"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-datanode1-1",
+      "image": "apache/hadoop:3.4.1",
+      "memory_mib": 640,
+      "cpu": 0.75,
+      "volumes": [
+        "d0c50265476b23de1a70f6e4439eb939914a19315ef024ecf6e0c6de1bbd1050",
+        "a2phase7_datanode1"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-datanode3-1",
+      "image": "apache/hadoop:3.4.1",
+      "memory_mib": 640,
+      "cpu": 0.75,
+      "volumes": [
+        "d0057ee889e19d2faf24f36f120d3f2888bbf3f53ddd38b4750cea2766b3d72c",
+        "a2phase7_datanode3"
+      ],
+      "state": "running",
+      "oom": false
+    },
+    {
+      "name": "/a2phase7-datanode2-1",
+      "image": "apache/hadoop:3.4.1",
+      "memory_mib": 640,
+      "cpu": 0.75,
+      "volumes": [
+        "f3a319ad354f0db81d05f88e161808bfa34fecd288541765b2b5307ae9023ca9",
+        "a2phase7_datanode2"
+      ],
+      "state": "running",
+      "oom": false
+    }
+  ]
+}

@@ -35,3 +35,16 @@ foreach ($target in 'taskmanager','rabbitmq','mongo','namenode','datanode1','str
 powershell -ExecutionPolicy Bypass -File infra/phase7/check-restore.ps1 -Execute
 .venv/Scripts/python.exe -m phase7.check_reports --output data_artifacts/http-new.json
 ```
+
+## Dữ liệu đến muộn và lỗi sát thời điểm commit
+
+Hai lượt [kiểm tra bài đến muộn](late.json) và [schema ngoài hợp đồng](schema.json) đều giữ bài chậm hai giờ, đánh dấu late và chỉ tăng hai revision cho hai bài hợp lệ. Payload phiên bản 999 bị cách ly, đối chiếu SHA-256 với bản lưu HDFS thành công.
+
+[Tiến trình Batch bị ngắt](batch_crash.json) với mã 79 sau ghi Silver nhưng trước commit Gold giữ revision 0. Ngắt sau commit giữ revision 1. Chạy lại mất 0,044 giây và vẫn ở revision 1. Đây là thời gian phát lại một ngày thử nghiệm. [Lịch sử checkpoint](checkpoints.json) ghi nhận cả những lần thất bại trong lúc thử lỗi.
+
+Chỉ chạy trên stack thử nghiệm đã khởi động và có hàng đợi trống.
+
+```powershell
+.venv/Scripts/python.exe -m phase7.check_late --isolated --output data_artifacts/late-new.json
+docker compose -f infra/phase7/compose.yaml --profile schedule run --rm --no-deps -T schedule python -m phase7.check_batch_crash --isolated
+```

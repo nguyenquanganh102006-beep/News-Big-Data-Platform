@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "run_id": "f4aaf5f2afcd426a8101380e8c120e08",
+  "started_at": "2026-12-28T12:00:45.148959+00:00",
+  "fixture": "phase7-steady.json",
+  "fixture_sha256": "c2a127eb3f46b487ad38ca8baa2b7fa73369756b26709175108f6c98ecaa8563",
+  "fixture_rows": 30,
+  "profile": "C",
+  "status": "passed",
+  "recovery": {
+    "status": "not_run"
+  },
+  "batch": {
+    "status": "command_finished",
+    "command_started": "2026-12-28T12:00:55.736844+00:00",
+    "command_finished": "2026-12-28T12:01:10.360196+00:00",
+    "output": "1430",
+    "stream_commits_during_command": 10
+  },
+  "before_revision": 1419,
+  "initial_queue": {
+    "ready": 0,
+    "unacked": 0
+  },
+  "disk_before": {
+    "hdfs_content_summary": {
+      "directoryCount": 847,
+      "ecPolicy": "",
+      "fileCount": 3384,
+      "length": 17187254,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 51561762,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 16913741.0,
+    "mongo_storage_bytes": 6045696.0,
+    "mongo_index_bytes": 1216512.0,
+    "duckdb_file_bytes": 2681361
+  },
+  "bursts": [
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:51.200052+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:59.298111+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:01:07.388289+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:01:15.589983+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:01:23.405680+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:01:31.397793+00:00"
+    }
+  ],
+  "stream": {
+    "expected": 30,
+    "committed": 30,
+    "analytics_visible": 30,
+    "missing_message_ids": [],
+    "dashboard_ms": {
+      "samples": 28,
+      "p50": 18.730049981968477,
+      "p95": 49.89327499934002,
+      "p99": null,
+      "max": 126.53949996456504
+    },
+    "committed_per_second": 0.6674832508427867,
+    "bronze_to_gold_ms": {
+      "samples": 30,
+      "p50": 5185.9185,
+      "p95": 6485.467,
+      "p99": null,
+      "max": 6651.017000000001
+    },
+    "gold_to_analytics_ms": {
+      "samples": 30,
+      "p50": 4387.767,
+      "p95": 6278.177,
+      "p99": null,
+      "max": 8238.832
+    },
+    "bronze_to_analytics_ms": {
+      "samples": 30,
+      "p50": 10602.087,
+      "p95": 11450.575,
+      "p99": null,
+      "max": 12932.543000000001
+    }
+  },
+  "backlog": {
+    "empty_observed_at": "2026-12-28T12:01:42.966767+00:00",
+    "submission_to_empty_seconds": 51.766715
+  },
+  "resources": {
+    "containers": "Docker stats working-set memory and CPU percent, simultaneous per sample",
+    "memory_bytes": {
+      "samples": 12,
+      "p50": 2864678174.0,
+      "p95": 2978481701.6,
+      "p99": null,
+      "max": 3005743105
+    },
+    "cpu_cores": {
+      "samples": 12,
+      "p50": 1.6700499999999998,
+      "p95": 2.393995,
+      "p99": null,
+      "max": 2.6014
+    },
+    "backlog_messages": {
+      "samples": 12,
+      "p50": 0.0,
+      "p95": 5.0,
+      "p99": null,
+      "max": 5
+    }
+  },
+  "disk_after": {
+    "hdfs_content_summary": {
+      "directoryCount": 847,
+      "ecPolicy": "",
+      "fileCount": 3398,
+      "length": 17282839,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 51848517,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 17715168.0,
+    "mongo_storage_bytes": 6172672.0,
+    "mongo_index_bytes": 1245184.0,
+    "duckdb_file_bytes": 2798134
+  },
+  "consistency": {
+    "revision": 1450,
+    "mongo": {
+      "events": 12,
+      "articles": 22
+    },
+    "duckdb": {
+      "events": 12,
+      "articles": 22
+    },
+    "expected_catalog_keys": 30,
+    "seen_catalog_keys": 30,
+    "affected_event_count": 0,
+    "checked_memberships": {},
+    "equal": true,
+    "verification_query_ms": 6.46269996650517
+  },
+  "finished_at": "2026-12-28T12:01:43.282919+00:00",
+  "containers_seen": [
+    "a2phase7-analytics-1",
+    "a2phase7-datanode1-1",
+    "a2phase7-datanode2-1",
+    "a2phase7-datanode3-1",
+    "a2phase7-gold-init-1",
+    "a2phase7-jobmanager-1",
+    "a2phase7-mongo-1",
+    "a2phase7-namenode-1",
+    "a2phase7-rabbitmq-1",
+    "a2phase7-relay-1",
+    "a2phase7-stream-1",
+    "a2phase7-taskmanager-1"
+  ]
+}

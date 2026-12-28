@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "run_id": "52e794bb43014a46b3f7962017045d75",
+  "started_at": "2026-12-28T11:59:36.174801+00:00",
+  "fixture": "phase7-steady.json",
+  "fixture_sha256": "c2a127eb3f46b487ad38ca8baa2b7fa73369756b26709175108f6c98ecaa8563",
+  "fixture_rows": 30,
+  "profile": "B",
+  "status": "passed",
+  "recovery": {
+    "status": "not_run"
+  },
+  "batch": {
+    "status": "not_run"
+  },
+  "before_revision": 1389,
+  "initial_queue": {
+    "ready": 0,
+    "unacked": 0
+  },
+  "disk_before": {
+    "hdfs_content_summary": {
+      "directoryCount": 847,
+      "ecPolicy": "",
+      "fileCount": 3312,
+      "length": 16990875,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 50972625,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 16742271.0,
+    "mongo_storage_bytes": 6045696.0,
+    "mongo_index_bytes": 1216512.0,
+    "duckdb_file_bytes": 2653701
+  },
+  "bursts": [
+    {
+      "rows": 5,
+      "started": "2026-12-28T11:59:44.697413+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T11:59:52.284952+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:01.594669+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:09.087955+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:16.100533+00:00"
+    },
+    {
+      "rows": 5,
+      "started": "2026-12-28T12:00:25.701968+00:00"
+    }
+  ],
+  "stream": {
+    "expected": 30,
+    "committed": 30,
+    "analytics_visible": 30,
+    "missing_message_ids": [],
+    "dashboard_ms": {
+      "samples": 21,
+      "p50": 16.527700005099177,
+      "p95": 35.57900001760572,
+      "p99": null,
+      "max": 35.68490000907332
+    },
+    "committed_per_second": 0.5900913396483728,
+    "bronze_to_gold_ms": {
+      "samples": 30,
+      "p50": 14447.188,
+      "p95": 18158.940549999996,
+      "p99": null,
+      "max": 19800.048
+    },
+    "gold_to_analytics_ms": {
+      "samples": 30,
+      "p50": 3138.125,
+      "p95": 9490.036999999998,
+      "p99": null,
+      "max": 10852.287
+    },
+    "bronze_to_analytics_ms": {
+      "samples": 30,
+      "p50": 19868.57,
+      "p95": 21342.618000000002,
+      "p99": null,
+      "max": 30652.335
+    }
+  },
+  "backlog": {
+    "empty_observed_at": "2026-12-28T12:00:43.817059+00:00",
+    "submission_to_empty_seconds": 59.119646
+  },
+  "resources": {
+    "containers": "Docker stats working-set memory and CPU percent, simultaneous per sample",
+    "memory_bytes": {
+      "samples": 10,
+      "p50": 2876380283.5,
+      "p95": 3005244505.25,
+      "p99": null,
+      "max": 3031947017
+    },
+    "cpu_cores": {
+      "samples": 10,
+      "p50": 1.70635,
+      "p95": 2.685409999999999,
+      "p99": null,
+      "max": 2.933
+    },
+    "backlog_messages": {
+      "samples": 10,
+      "p50": 2.5,
+      "p95": 10.0,
+      "p99": null,
+      "max": 10
+    }
+  },
+  "disk_after": {
+    "hdfs_content_summary": {
+      "directoryCount": 847,
+      "ecPolicy": "",
+      "fileCount": 3384,
+      "length": 17187254,
+      "quota": -1,
+      "snapshotDirectoryCount": 0,
+      "snapshotFileCount": 0,
+      "snapshotLength": 0,
+      "snapshotSpaceConsumed": 0,
+      "spaceConsumed": 51561762,
+      "spaceQuota": -1,
+      "typeQuota": {}
+    },
+    "mongo_data_bytes": 16913741.0,
+    "mongo_storage_bytes": 6045696.0,
+    "mongo_index_bytes": 1216512.0,
+    "duckdb_file_bytes": 2681361
+  },
+  "consistency": {
+    "revision": 1419,
+    "mongo": {
+      "events": 12,
+      "articles": 22
+    },
+    "duckdb": {
+      "events": 12,
+      "articles": 22
+    },
+    "expected_catalog_keys": 30,
+    "seen_catalog_keys": 30,
+    "affected_event_count": 0,
+    "checked_memberships": {},
+    "equal": true,
+    "verification_query_ms": 28.170500008855015
+  },
+  "finished_at": "2026-12-28T12:00:44.251486+00:00",
+  "containers_seen": [
+    "a2phase7-analytics-1",
+    "a2phase7-datanode1-1",
+    "a2phase7-datanode2-1",
+    "a2phase7-datanode3-1",
+    "a2phase7-jobmanager-1",
+    "a2phase7-mongo-1",
+    "a2phase7-namenode-1",
+    "a2phase7-rabbitmq-1",
+    "a2phase7-relay-1",
+    "a2phase7-stream-1",
+    "a2phase7-taskmanager-1"
+  ]
+}
