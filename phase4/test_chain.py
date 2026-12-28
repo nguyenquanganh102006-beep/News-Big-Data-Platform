@@ -10,6 +10,13 @@ from .test_contract import fixture
 
 
 class ChainTests(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        results = patch.object(chain,"RESULTS",Path(tmp.name))
+        results.start()
+        self.addCleanup(results.stop)
+
     def test_exact_phase3_gate(self):
         from phase3.v2.a2.progress import plan
         with TemporaryDirectory() as directory:
@@ -63,10 +70,36 @@ class ChainTests(TestCase):
                 for w,s,n in workloads.matrix("official",size)
                 for i in ([1] if w=="D0" else range(4))]
         self.assertTrue(chain.finished(rows))
+        duck = [r for r in rows if r["database"]=="duckdb"]
+        self.assertTrue(chain.finished(duck,("duckdb",)))
+        self.assertFalse(chain.finished(duck[:-1],("duckdb",)))
+        self.assertFalse(chain.finished(duck,("postgres",)))
         self.assertFalse(chain.finished(rows[:-1]))
         self.assertFalse(chain.finished(rows[1:]+[rows[-1]]))
         rows[0]["correctness"] = False
         self.assertFalse(chain.finished(rows))
+
+    def test_docker_timeout_waits_for_existing_worker(self):
+        from requests.exceptions import ReadTimeout
+        busy = {"phase3_verified":265,"containers":[{"project":chain.launch.PROJECT,"service":"client"}]}
+        idle = dict(busy,containers=[])
+        with patch.object(chain,"boundary"), patch.object(chain,"status"), patch.object(chain.time,"sleep") as sleep, \
+             patch.object(chain,"running_p3",return_value=False), patch.object(chain.docker,"from_env"), \
+             patch.object(chain.launch,"inspect",side_effect=[ReadTimeout(),busy,idle]), \
+             patch.object(chain.launch,"blockers",return_value=[]),patch.object(chain,"release_server") as release:
+            chain.wait_resources(False,"postgres")
+            self.assertEqual(sleep.call_count,2)
+            release.assert_not_called()
+
+    def test_resume_skips_verified_database(self):
+        folder = chain.RESULTS/"official"
+        folder.mkdir()
+        (folder/"duckdb_example.json").write_text(json.dumps(dict(status="passed",correctness=True,error_count=0)))
+        with patch.object(chain,"wait_resources"),patch.object(chain,"run") as run, \
+             patch.object(chain,"finished",return_value=True),patch.object(chain,"status"):
+            chain.measure(("resume",))
+            self.assertEqual([c.args[1] for c in run.call_args_list],
+                             ["resume-postgres","resume-mongodb","report-resume"])
 
     def test_event_before_foreign_key(self):
         state = json.loads(json.dumps(fixture(),sort_keys=True))

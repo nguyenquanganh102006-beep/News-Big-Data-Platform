@@ -1,6 +1,6 @@
 # Tiến độ benchmark kiến trúc A2
 
-Cập nhật **08:38:01 · 28/12/2026** · Giờ Việt Nam
+Cập nhật **08:52:50 · 28/12/2026** · Giờ Việt Nam
 
 | Giai đoạn | Trạng thái | Kết quả hoặc phạm vi |
 |---|---|---|
@@ -8,7 +8,7 @@ Cập nhật **08:38:01 · 28/12/2026** · Giờ Việt Nam
 | 1 · Lưu trữ | Hoàn thành | [HDFS 1 NameNode, 3 DataNode, RF2, ORC Snappy](benchmark/phase_1_final/report.md) · xác nhận 2/2 |
 | 2 · Batch | Hoàn thành | [B0 Python + Polars](benchmark/phase_2/v2/report.md) đạt 8/8 ở 5 GiB. [7 lượt hết RAM](benchmark/phase_2/v2/retries.md) đạt khi chạy lại bỏ trần |
 | [3 · Streaming](../phase3/v2/a2/reports/progress.md) | **Đã xác minh** | **265/265 (100,0%)** · còn 0 lượt |
-| [4 · Gold Database](phase4_database_report.md) | resume-duckdb | 25/321 (7,8%) · gồm warm-up |
+| [4 · Gold Database](phase4_database_report.md) | resume-postgres | 107/321 (33,3%) · gồm warm-up |
 | [5 · Message Broker](phase5_broker_report.md) | Tự động chờ Phase 4 | 0/552 (0,0%) · riêng Q1–Q6 đạt 0/456 |
 | 6 · Analytics & Query | Chưa chốt | Truy vấn thống kê, tìm kiếm và cache |
 | 7 · Tích hợp | Chưa chạy | Kiểm tra toàn luồng với các công nghệ được chọn |
@@ -33,11 +33,11 @@ S0 Python tuần tự · S1 Multiprocessing · S2 Quix · S3 Spark · S4 Flink. 
 
 ## Phase 4 · Gold Database
 
-**Có tín hiệu** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `resume-duckdb`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.
+**Có tín hiệu** từ bộ điều phối Phase 3 → 4. Bước ghi nhận gần nhất là `resume-postgres`. Bộ điều phối chờ xác minh đủ Phase 3 và kiểm tra tài nguyên trước khi chạy Gold.
 
 | Phiên gold1 | DuckDB | PostgreSQL | MongoDB |
 |---|---:|---:|---:|
-| Lượt chính thức đạt | 25/107 | 0/107 | 0/107 |
+| Lượt chính thức đạt | 107/107 | 0/107 | 0/107 |
 
 ## Phase 5 · Message Broker
 

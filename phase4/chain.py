@@ -1,5 +1,5 @@
 """Host supervisor for the existing A2 suite and the isolated Gold benchmark."""
-from contextlib import closing
+from contextlib import closing, ExitStack
 import csv
 from datetime import datetime
 import json
@@ -10,6 +10,7 @@ import sys
 import time
 
 import docker
+from requests.exceptions import Timeout
 import psutil
 
 from . import launch
@@ -81,7 +82,13 @@ def run(cmd,tag):
                 count = len(list((RESULTS/"official").glob("*.json")))
                 status(tag,f"{log.name} · Phase 4 official JSON {count}/321")
     if child.returncode:
-        raise subprocess.CalledProcessError(child.returncode,cmd)
+        code = child.returncode
+        if tag.startswith("resume-") and code==1:
+            tail = log.read_bytes()[-16384:]
+            if b"requests.exceptions.ReadTimeout: NpipeHTTPConnectionPool" in tail:
+                status(tag, "Docker API timeout. Checking for a surviving client.")
+                code = 76
+        raise subprocess.CalledProcessError(code,cmd)
 
 
 def wait_phase3():
@@ -108,29 +115,51 @@ def wait_phase3():
                 status("Phase 3",f"Resume attempt {attempts} stopped. Checking verified results.")
 
 
-def wait_resources(small):
+def release_server(db):
+    # Only a database left behind by our timed-out launcher. Never remove volumes.
+    with ExitStack() as stack:
+        launch.lock_project(stack)
+        client = stack.enter_context(closing(docker.from_env(timeout=30)))
+        project = [c for c in launch._active(client) if c["project"]==launch.PROJECT]
+        if len(project)==1 and project[0]["service"]==db and db in ("postgres","mongodb"):
+            subprocess.run([*launch.COMPOSE,"stop",db],cwd=ROOT,check=True)
+
+
+def wait_resources(small, interrupted_db=None):
     while True:
         boundary()
-        with closing(docker.from_env(timeout=8)) as client:
-            hw = launch.inspect(client)
-        reasons = launch.blockers(hw,small)
-        if hw["phase3_verified"]!=265 or running_p3():
-            reasons.append("Phase 3 not idle and verified")
+        try:
+            with closing(docker.from_env(timeout=30)) as client:
+                hw = launch.inspect(client)
+            reasons = launch.blockers(hw,small)
+            if hw["phase3_verified"]!=265 or running_p3():
+                reasons.append("Phase 3 not idle and verified")
+            if interrupted_db and any(c["project"]==launch.PROJECT for c in hw["containers"]):
+                if not any(c["project"]==launch.PROJECT and c["service"]=="client" for c in hw["containers"]):
+                    release_server(interrupted_db)
+            if any(c["project"]==launch.PROJECT and c["service"]=="client"
+                   for c in hw["containers"]):
+                count = len(list((RESULTS/"official").glob("*.json")))
+                status("Phase 4 active",f"Waiting for existing client - {count}/321 JSON")
+                time.sleep(10)
+                continue
+        except (Timeout, docker.errors.DockerException) as exc:
+            reasons = [f"Docker API unavailable ({type(exc).__name__})"]
         if not reasons:
             return
         status("Waiting for Phase 4", " · ".join(reasons))
         time.sleep(60)
 
 
-def finished(rows):
+def finished(rows, databases=launch.DBS):
     expected = {(db,size,work,scenario,n,rep)
-                for db in launch.DBS for size in ("S","M","L")
+                for db in databases for size in ("S","M","L")
                 for work,scenario,n in matrix("official",size)
                 for rep in ([1] if work=="D0" else range(4))}
     actual = {(r["database"],r["dataset"],r["workload"],r["scenario"],r["concurrency"],r["repetition"])
               for r in rows if r["status"]=="passed" and r["correctness"] and r["error_count"]==0
               and r["mode"]=="official" and r["isolation"]=="OFFICIAL_ISOLATED"}
-    return (len(rows)==len(expected)==321 and actual==expected
+    return (len(rows)==len(expected)==107*len(databases) and actual==expected
             and len({r["config_hash"] for r in rows})==1
             and all(len({r["dataset_hash"] for r in rows if r["dataset"]==s})==1 for s in ("S","M","L")))
 
@@ -148,18 +177,32 @@ def gold(reuse_images=False):
             if attempt==2:
                 raise
             time.sleep(60)
-    for mode in ("init","correctness","smoke","pilot","resume"):
+    measure(("init","correctness","smoke","pilot","resume"))
+
+
+def measure(modes):
+    start = [PY,"-m","phase4.launch"]
+    for mode in modes:
         for db in launch.DBS:
             small = mode in ("init","correctness","smoke")
+            interrupted = None
             while True:
-                wait_resources(small)
+                wait_resources(small,interrupted)
+                if mode=="resume":
+                    rows = [json.loads(p.read_bytes()) for p in (RESULTS/"official").glob(db+"_*.json")]
+                    if any(r["status"]!="passed" or not r["correctness"] or r["error_count"] for r in rows):
+                        raise RuntimeError(f"Inspect failed official evidence for {db}")
+                    if rows and finished(rows,(db,)):
+                        status("Verified",f"{db} 107/107")
+                        break
                 try:
                     run(start+[mode,db,"--session",SESSION],mode+"-"+db)
                     break
                 except subprocess.CalledProcessError as exc:
-                    if exc.returncode!=75:
+                    if exc.returncode not in (75,76):
                         raise
-                    status("Waiting for Phase 4",f"Resource pressure during {mode}-{db}. Retrying in 60s.")
+                    interrupted = db if exc.returncode==76 else None
+                    status("Waiting for Phase 4",f"Launcher interrupted during {mode}-{db}. Retrying in 60s.")
                     time.sleep(60)
         if mode in ("pilot","resume"):
             run([PY,"-m","phase4.report","--results",str(RESULTS)],"report-"+mode)
@@ -176,8 +219,14 @@ def main():
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         try:
-            wait_phase3()
-            gold(reuse_images="--reuse-images" in sys.argv)
+            if "--resume-official" in sys.argv:
+                boundary()
+                if not valid_checks(P3/"reports/checks.csv"):
+                    raise RuntimeError("Phase 3 verification required")
+                measure(("resume",))
+            else:
+                wait_phase3()
+                gold(reuse_images="--reuse-images" in sys.argv)
         except SystemExit:
             status("Stopped","STOP requested at a stage boundary")
             raise

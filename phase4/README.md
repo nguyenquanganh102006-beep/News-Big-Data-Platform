@@ -77,3 +77,9 @@ Cleanup mặc định giữ volume. Tùy chọn `--volumes` xóa cả dữ liệ
 Lệnh `python -m phase4.chain --reuse-images` dành cho máy đã có đủ ba image vừa build và pull cho cùng mã nguồn. Bỏ cờ này khi cần build. Các lệnh init, correctness và smoke dùng tổng 2 CPU và 1 GiB RAM, trong đó máy chủ PostgreSQL hoặc MongoDB dùng 512 MiB. Giữ dự phòng 3 GiB cho máy chủ. Pilot và official vẫn dùng tổng 8 CPU và 5 GiB.
 
 Khi bị chặn bởi tài nguyên, launcher trả mã 75 để bộ điều phối đợi rồi thử lại bước hiện tại. Nếu phát hiện ghi trang mới ra swap hoặc ít nhất 256 trang swap trong một kỳ lấy mẫu, launcher dừng lượt. Container vẫn tắt swap. Các lỗi kiểm chứng và dữ liệu không được bỏ qua. Để chuyển tiếp tới broker, chạy thêm bộ điều phối [Phase 5](../phase5/README.md).
+
+### Nối lại khi đã qua pilot
+
+Dùng `python -m phase4.chain --resume-official` khi phiên gold1 đã qua pilot và vẫn còn các image cùng cấu hình. Lệnh kiểm tra kết quả Phase 3, đợi client còn sống kết thúc, rồi đối chiếu 107 khóa kết quả cho mỗi database. Database thiếu lượt sẽ chạy bằng resume. Bằng chứng lỗi vẫn chặn chuyển bước. Khi Docker trên Windows báo ReadTimeout qua named pipe trong bước resume, bộ điều phối kiểm tra lại trạng thái trước khi thử tiếp.
+
+Ngày 28/12/2026 lúc 08:46 giờ Việt Nam, kết nối tới Docker API hết thời gian chờ khi DuckDB đã ghi 82 lượt. Client tiếp tục trong container. Bộ điều phối được nối lại lúc 08:52. Trong khoảng gián đoạn, không có giám sát tài nguyên từ launcher trên Windows. Số liệu trong container được lưu riêng theo từng lượt. Cần lưu ý khoảng trống này khi phân tích các lượt DuckDB trên tập L.
