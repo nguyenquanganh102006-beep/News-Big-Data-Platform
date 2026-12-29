@@ -35,3 +35,13 @@ Enable the optional RSS collector with `docker compose -f docker-compose.yml --p
 This topology is for local integration. MongoDB uses an unauthenticated loopback port, HDFS uses simple authentication and RabbitMQ defaults to the local fixture account `a2dev`. Keep the endpoints on this isolated network. Set RabbitMQ credentials using `PHASE7_RABBIT_USER` and `PHASE7_RABBIT_PASSWORD` before initializing a durable broker volume. Values used in the AMQP URI must be URL-safe. Production authentication and non-loopback deployment require separate configuration.
 
 The smoke topology runs one 1 GiB TaskManager slot, a 768 MiB JobManager, four 640 MiB HDFS containers, a 768 MiB RabbitMQ broker and 1 GiB MongoDB. The two HDFS replicas use independent Docker volumes on the same host. Recovery from host failure requires an external backup.
+
+### Continuous live processing
+
+Run the preflight from the repository root.
+
+```powershell
+& scripts/maintenance/start_live.ps1
+```
+
+After the preflight passes, add `-Start` to start the live collector, relay, Flink job, stream worker and batch scheduler. For a retained live checkpoint, pass its URI with `-Restore`. Flink job recovery after a JobManager loss requires submission from a retained checkpoint. Docker restart policies cover container restarts.

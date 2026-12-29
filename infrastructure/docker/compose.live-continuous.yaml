@@ -1,0 +1,13 @@
+services:
+  collector:
+    restart: unless-stopped
+  relay:
+    restart: unless-stopped
+  stream:
+    restart: unless-stopped
+  schedule:
+    restart: unless-stopped
+  jobmanager:
+    restart: unless-stopped
+  taskmanager:
+    restart: unless-stopped
