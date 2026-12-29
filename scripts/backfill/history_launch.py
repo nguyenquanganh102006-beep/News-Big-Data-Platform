@@ -32,7 +32,8 @@ def validate(status):
     if not status["replay_verified"] or rev < 1:
         raise ValueError("Missing first-day replay")
     os.environ["PHASE7_ANALYTICS_URL"] = API
-    app = AppTest.from_file(str(Path(__file__).with_name("dashboard.py").resolve())).run(timeout=90)
+    dashboard = Path(__file__).resolve().parents[2] / "src/news_platform/dashboard/analytics.py"
+    app = AppTest.from_file(str(dashboard)).run(timeout=90)
     if app.exception or app.error or app.warning or not app.dataframe:
         raise RuntimeError(str((app.error, app.exception, app.warning))[:500])
     events = int(app.dataframe[0].value.iloc[0]["events"])
