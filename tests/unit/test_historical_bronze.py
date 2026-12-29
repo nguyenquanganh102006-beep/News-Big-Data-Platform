@@ -1,19 +1,19 @@
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-import duckdb
 import polars as pl
 
 from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.preprocessing.historical import preprocess_historical_files
 from news_platform.preprocessing.run import bronze_snapshots
-from news_platform.streaming.repository import ProvisionalRepository
-from news_platform.dashboard.publish import snapshot_streaming
-from news_platform.config import MatchConfig
-from news_platform.streaming.message import normalize_article
-from news_platform.streaming.pipeline import ArticleProcessor
+from news_platform.database.gold import GoldStore
+from news_platform.matching.kernel import propose_gold
+from news_platform.storage.medallion import Medallion, json_bytes
+from news_platform.streaming.worker import StreamProcessor
+from tests.integration.test_stream import MemoryFiles, article, message
 import json
 
 
@@ -107,54 +107,56 @@ class HistoricalBronzeTests(unittest.TestCase):
             ):
                 self.assertEqual(bronze_snapshots()["dantri"], [archive_file])
 
-    def test_streaming_snapshot_includes_receipts_and_is_independent(self):
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            source = root / "gold" / "streaming" / "provisional.duckdb"
-            repo = ProvisionalRepository(source)
-            repo.initialize()
-            repo.connection.execute(
-                "INSERT INTO stream_receipts(article_key,status,raw_payload) VALUES ('test','not_accident','{}')"
-            )
-            repo.close()
-            generation = root / "snapshot"
-            counts = snapshot_streaming(root, generation)
-            self.assertEqual(counts["receipts"], 1)
-            self.assertEqual(counts["articles"], 0)
-            with duckdb.connect(
-                str(generation / "gold" / "streaming" / "provisional.duckdb"), read_only=True
-            ) as connection:
-                self.assertEqual(
-                    connection.execute("SELECT count(*) FROM stream_receipts").fetchone()[0], 1
-                )
-            self.assertTrue(source.is_file())
+    def test_stream_receipt_survives_catalog_replacement(self):
+        db = MagicMock()
+        store = GoldStore(db)
+        db.revisions.find_one.return_value = None
+        db.__getitem__.return_value = db.catalog
+        changes = {"catalog": [{"_id": "key", "accident_label": "not_accident"}]}
+        with patch.object(store, "_transaction", side_effect=lambda action: action("session")):
+            self.assertEqual(store.commit("msg", 0, changes, {}, source="stream"), 1)
+            receipt = db.revisions.insert_one.call_args.args[0]
+            changes["catalog"][0]["accident_label"] = "accident"
+            self.assertEqual(receipt["upserts"]["catalog"][0]["accident_label"], "not_accident")
+            db.revisions.find_one.return_value = receipt
+            self.assertEqual(store.commit("msg", 1, changes, {}, source="stream"), 1)
+            db.catalog.bulk_write.assert_called_once()
+            db.revisions.insert_one.assert_called_once()
 
     def test_streaming_keeps_full_body_in_matching_input(self):
+        raw = article(
+            source="vietnamplus",
+            link="https://www.vietnamplus.vn/test-body.vnp",
+            title="Xe tải va chạm xe máy tại Hà Nội",
+            description="Xe tải va chạm xe máy tại quận Cầu Giấy, Hà Nội khiến 2 người tử vong.",
+            content="Chi tiết toàn bài được giữ cho mô hình ghép sự kiện.",
+        )
+        store = MagicMock()
+        store.db.revisions.find_one.return_value = None
+        store.db.catalog.find_one.return_value = None
+        store.commit.return_value = 3
+        payload = json_bytes(message(raw))
         with TemporaryDirectory() as directory:
-            repo = ProvisionalRepository(Path(directory) / "stream.duckdb")
-            try:
-                repo.initialize()
-                payload = normalize_article(
-                    {
-                        "source": "vietnamplus",
-                        "link": "https://www.vietnamplus.vn/test-body.vnp",
-                        "pub_date": "2026-01-02T08:00:00+07:00",
-                        "title": "Xe tải va chạm xe máy tại Hà Nội",
-                        "description": "Xe tải va chạm xe máy tại quận Cầu Giấy, Hà Nội khiến 2 người tử vong.",
-                        "content": "Chi tiết toàn bài được giữ cho mô hình ghép sự kiện.",
-                    }
-                )
-                processor = ArticleProcessor(
-                    repo, MatchConfig(radius_hours=24, semantic_model=None)
-                )
-                self.assertEqual(processor.process(payload)["status"], "new_event")
-                saved = repo.connection.execute(
-                    "SELECT extraction_payload FROM provisional_articles"
-                ).fetchone()[0]
-                self.assertEqual(json.loads(saved)["content"], payload["content"])
-                self.assertEqual(processor.process(payload)["status"], "already_processed")
-            finally:
-                repo.close()
+            processor = StreamProcessor(store, Medallion(MemoryFiles()), directory, enrich=False)
+            self.addCleanup(processor.pool.shutdown)
+            with (
+                patch(
+                    "news_platform.streaming.worker.stream_snapshot",
+                    return_value=(2, {"catalog": [], "extracted": []}),
+                ),
+                patch(
+                    "news_platform.streaming.worker.propose_gold",
+                    partial(propose_gold, settings={"semantic_model": None}),
+                ),
+            ):
+                self.assertEqual(processor.commit(payload), 3)
+            operation, revision, upserts, _ = store.commit.call_args.args
+            self.assertEqual(revision, 2)
+            [saved] = upserts["articles"]
+            self.assertEqual(json.loads(saved["extraction_payload"])["content"], raw["content"])
+            store.db.revisions.find_one.return_value = {"operation_id": operation, "_id": 3}
+            self.assertEqual(processor.commit(payload), 3)
+            store.commit.assert_called_once()
 
 
 if __name__ == "__main__":

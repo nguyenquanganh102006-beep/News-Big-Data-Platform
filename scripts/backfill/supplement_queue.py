@@ -9,7 +9,8 @@ import time
 
 from news_platform.matching.locking import writer_lock
 from .history_inventory import atomic
-from .history_launch import ROOT, WORKER, DB, PREFIX, docker, get
+from .history_layout import ROOT, WORKER, DB, PREFIX, PROFILE, SUPPLEMENT
+from .history_launch import docker, get, validate_image
 from .supplement_stage import stage
 
 QUEUE = ROOT / "supplement"
@@ -70,7 +71,8 @@ def launch(index, base, parent, status):
         or env["HF_HUB_OFFLINE"] != "1"
     ):
         raise RuntimeError("Wrong history destination")
-    name = f"a2-supplement-{index:06d}"
+    validate_image(base["Image"], parent)
+    name = f"{SUPPLEMENT}-{index:06d}"
     if name in docker("ps", "-a", "--format", "{{.Names}}").splitlines():
         if docker("inspect", "-f", "{{.Image}}", name) != base["Image"]:
             raise RuntimeError("Unexpected worker image")
@@ -98,8 +100,8 @@ def launch(index, base, parent, status):
         str(options["MemorySwap"]),
         "-v",
         str(ROOT.resolve()) + ":/history",
-        "-v",
-        str(Path(__file__).resolve().parent) + ":/fast:ro",
+        "-e",
+        "PHASE7_HISTORY_PROFILE=" + PROFILE,
         "-v",
         "a2phase7_models:/app/data/models/fastembed",
         *(arg for k in keys for arg in ("-e", k)),
@@ -107,7 +109,8 @@ def launch(index, base, parent, status):
         "python",
         "-B",
         "-u",
-        "/fast/supplement_worker.py",
+        "-m",
+        "scripts.backfill.supplement_worker",
         str(index),
     ]
     subprocess.run(cmd, env={**os.environ, **{k: env[k] for k in keys}}, check=True)
@@ -141,8 +144,8 @@ def run():
                 raise RuntimeError("Missing wave in queue")
         delta = read(wave / "delta.json")
         previous = ROOT if index == 1 else QUEUE / f"{index - 1:06d}"
-        predecessor = WORKER if index == 1 else f"a2-supplement-{index - 1:06d}"
-        name = f"a2-supplement-{index:06d}"
+        predecessor = WORKER if index == 1 else f"{SUPPLEMENT}-{index - 1:06d}"
+        name = f"{SUPPLEMENT}-{index:06d}"
         launched = False
         while True:
             parent = read(previous / "status.json")

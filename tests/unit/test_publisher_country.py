@@ -1,13 +1,12 @@
 import unittest
-from pathlib import Path
-from tempfile import TemporaryDirectory
+
 import polars as pl
 
 from news_platform.config import AccidentExtraction
 from news_platform.extraction.accident import extract_accident, extract_frame
 from news_platform.extraction.publisher_country import apply_publisher_country, publisher_info
-from news_platform.matching.aggregation import aggregate_members
 from news_platform.matching.adapter import prepare_article
+from news_platform.matching.aggregation import aggregate_members
 
 
 class PublisherCountryTests(unittest.TestCase):
@@ -134,44 +133,34 @@ class PublisherCountryTests(unittest.TestCase):
         self.assertEqual(r["country"], "United States")
         self.assertIn("country_assumed_from_publisher", r["reasons"])
 
-    def test_provenance_survives_gold_storage_and_dashboard_view(self):
-        from news_platform.batch.run import run_batch
-        from news_platform.batch.repository import CanonicalRepository
-        from news_platform.dashboard.bilingual import enrich_gold
-        from news_platform.dashboard.data import read_database
-        from news_platform.config import MatchConfig
+    def test_provenance_survives_gold_snapshot_and_public_fields(self):
+        from news_platform.matching.kernel import propose_gold
+        from news_platform.matching.snapshot import SnapshotRepository
 
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            input_path = root / "input.parquet"
-            database = root / "canonical.duckdb"
-            f = extract_frame(
-                pl.DataFrame(
-                    [
-                        dict(
-                            article_key="a",
-                            source="cbsnews.com",
-                            language="en",
-                            accident_label="accident",
-                            link="https://cbsnews.com/a",
-                            pub_date="2026-11-20T12:00:00Z",
-                            title="Car crashes in the city of Springfield",
-                        )
-                    ]
-                )
+        f = extract_frame(
+            pl.DataFrame(
+                [
+                    dict(
+                        article_key="a",
+                        source="cbsnews.com",
+                        language="en",
+                        accident_label="accident",
+                        link="https://cbsnews.com/a",
+                        pub_date="2026-11-20T12:00:00Z",
+                        title="Car crashes in the city of Springfield",
+                    )
+                ]
             )
-            f.write_parquet(input_path)
-            run_batch(
-                {"cbsnews.com": input_path}, database, config=MatchConfig(semantic_model=None)
-            )
-            repo = CanonicalRepository(database)
-            try:
-                self.assertEqual(repo.read_articles()["a"]["country_method"], "publisher_default")
-            finally:
-                repo.close()
-            enrich_gold(database, "canonical_")
-            data = read_database(database)
-            self.assertEqual(data["articles"].iloc[0]["country_method"], "publisher_default")
+        )
+        changes, _ = propose_gold(
+            {},
+            f.with_columns(pl.lit(False).alias("is_duplicate")),
+            72,
+            settings={"semantic_model": None},
+        )
+        repo = SnapshotRepository(changes)
+        self.assertEqual(repo.read_articles()["a"]["country_method"], "publisher_default")
+        self.assertEqual(changes["articles"][0]["country_method"], "publisher_default")
 
 
 if __name__ == "__main__":

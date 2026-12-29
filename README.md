@@ -29,6 +29,8 @@ flowchart LR
 
 Các bảng cục bộ trong `data/bronze`, `data/silver` và các bản xuất trong `data/gold` dùng **ORC Snappy**. Dùng `news_platform.common.local_orc.read_frame` để đọc lại đúng kiểu dữ liệu của Polars. HDFS vẫn dùng schema ORC của Medallion. Xem [hướng dẫn chuyển dữ liệu cũ và giữ checkpoint](docs/phase7/historical_backfill.md#chuyển-các-bảng-cục-bộ-sang-orc).
 
+**Trạng thái xử lý.** Streaming và batch ghép vụ trên bản chụp MongoDB trong RAM. Khi ghi Gold, worker kiểm tra phiên bản để tránh ghi đè cập nhật đồng thời. MongoDB lưu trạng thái bền vững của Gold. SQLite vẫn dùng cho sổ theo dõi crawl và hàng đợi nạp lịch sử. Khi đổi phiên bản worker, xem [hướng dẫn tạo lượt lịch sử riêng](docs/phase7/historical_backfill.md) trước khi chạy lại.
+
 **Streaming.** Collector đọc RSS mỗi 5 phút. Relay quét manifest Bronze mỗi 5 giây. Khi có tin, worker xử lý ngay, ghi Silver theo giờ UTC và tìm vụ phù hợp trong 4 giờ trước đó.
 
 **Batch.** Mỗi ngày theo UTC, bộ lập lịch kiểm tra dữ liệu thay đổi và các ngày cần xử lý bù. Batch đối soát trong cửa sổ 72 giờ, ghi Silver theo ngày và cập nhật Gold. Chu kỳ 24 giờ độc lập với phạm vi ghép vụ.

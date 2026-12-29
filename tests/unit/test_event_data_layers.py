@@ -1,17 +1,17 @@
+import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
-import duckdb
 import polars as pl
 
 from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.config import DATA_SILVER_DIR, EVENT_INPUT_DIR, EXTRACT_OUTPUT_DIR, MatchConfig
 from news_platform.extraction import extract_filtered_files
 from news_platform.matching.run import run_events
+from news_platform.matching.snapshot import SnapshotRepository
 
 
 class EventDataLayersTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class EventDataLayersTests(unittest.TestCase):
             original = source.read_bytes()
             silver = root / "silver" / "accidents"
             gold = root / "gold" / "events"
-            database = gold / "accident_events.duckdb"
+            repository = SnapshotRepository({})
             with (
                 patch("news_platform.extraction.accident.FILTERED_DATA_DIR", str(filtered.parent)),
                 patch("news_platform.extraction.accident.EXTRACT_OUTPUT_DIR", str(silver)),
@@ -56,25 +56,23 @@ class EventDataLayersTests(unittest.TestCase):
             with (
                 patch("news_platform.matching.run.EVENT_INPUT_DIR", silver),
                 patch("news_platform.matching.run.EXTRACT_SOURCES", ("test",)),
-                patch("news_platform.matching.run.EVENT_DATABASE_PATH", database),
                 patch("news_platform.matching.run.EVENT_EXPORT_DIR", gold / "exports"),
                 redirect_stdout(StringIO()),
             ):
-                first = run_events(config=MatchConfig(semantic_model=None))
-                second = run_events(config=MatchConfig(semantic_model=None))
+                first = run_events(repository=repository, config=MatchConfig(semantic_model=None))
+                second = run_events(repository=repository, config=MatchConfig(semantic_model=None))
             self.assertEqual(first["new_event"], 1)
             self.assertEqual(second["already_processed"], 1)
             self.assertEqual(first["database"], second["database"])
             self.assertEqual(source.read_bytes(), original)
             self.assertEqual(article_path.read_bytes(), before_events)
             self.assertFalse((root / "gold" / "accidents").exists())
-            with duckdb.connect(str(database), read_only=True) as connection:
-                self.assertEqual(
-                    connection.execute(
-                        "SELECT province,article_count FROM accident_events"
-                    ).fetchall(),
-                    [("Nghệ An", 1)],
-                )
+            self.assertEqual(
+                read_frame(gold / "exports" / "accident_events.orc")
+                .select("province", "article_count")
+                .rows(),
+                [("Nghệ An", 1)],
+            )
             self.assertTrue((gold / "exports" / "accident_events.orc").is_file())
 
     def test_missing_silver_does_not_fall_back_to_legacy_gold_articles(self):
@@ -84,11 +82,10 @@ class EventDataLayersTests(unittest.TestCase):
             old.parent.mkdir(parents=True)
             pl.DataFrame({"title": ["legacy"]}).write_parquet(old)
             before = old.read_bytes()
-            database = root / "gold" / "events" / "accident_events.duckdb"
+            database = root / "gold" / "events"
             with (
                 patch("news_platform.matching.run.EVENT_INPUT_DIR", root / "silver" / "accidents"),
                 patch("news_platform.matching.run.EXTRACT_SOURCES", ("test",)),
-                patch("news_platform.matching.run.EVENT_DATABASE_PATH", database),
             ):
                 with self.assertRaisesRegex(FileNotFoundError, "Silver.*step=4"):
                     run_events()

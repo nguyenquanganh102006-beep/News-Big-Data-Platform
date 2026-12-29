@@ -7,7 +7,7 @@ from uuid import uuid5
 from news_platform.config import AGGREGATION_VERSION
 from news_platform.matching.adapter import fingerprint, json_text
 from news_platform.matching.aggregation import aggregate_members
-from news_platform.matching.repository import EVENT_NAMESPACE
+from news_platform.matching.snapshot import EVENT_NAMESPACE
 from news_platform.extraction.publisher_country import publisher_info
 from scripts.simulation.sim_variants import MONTHS, PAIRS, PLACES, PROVINCES
 from news_platform.preprocessing.utils import dedup_make_article_key

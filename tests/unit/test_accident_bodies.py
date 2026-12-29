@@ -3,13 +3,12 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-import duckdb
-import polars as pl
 from news_platform.ingestion.article_body import parse_body, same_article
 
 import scripts.maintenance.crawl_accident_bodies as collector
+import scripts.maintenance.publish_accident_bodies as publisher
 
 
 class BodyTests(unittest.TestCase):
@@ -110,10 +109,9 @@ class BodyTests(unittest.TestCase):
             root = Path(directory)
             home = root / "data_artifacts/accident_bodies"
             home.mkdir(parents=True)
-            snapshot = root / "data_artifacts/dashboard_snapshots/test"
-            (snapshot / "gold/batch").mkdir(parents=True)
             rows = [
                 dict(
+                    _id=key,
                     article_key=key,
                     source="example.com",
                     link=f"https://example.com/{key}",
@@ -130,19 +128,32 @@ class BodyTests(unittest.TestCase):
                     ("d", "accident", True),
                 ]
             ]
-            pl.DataFrame(rows).write_parquet(snapshot / "articles.parquet")
-            (root / "data_artifacts/dashboard_current.json").write_text(
-                json.dumps(dict(path="dashboard_snapshots/test"))
-            )
-            with duckdb.connect(str(snapshot / "gold/batch/canonical.duckdb")) as gold:
-                gold.execute(
-                    "CREATE TABLE canonical_match_reviews(article_key VARCHAR,status VARCHAR)"
-                )
+            gold = MagicMock()
+            gold.name = "test"
+            gold.head.find_one.return_value = {"revision": 22}
+            gold.reviews.find.return_value = [{"_id": "a"}]
+
+            def find(query, projection, session):
+                self.assertEqual(query, {"accident_label": "accident", "is_duplicate": False})
+                return [r for r in rows if all(r[k] == v for k, v in query.items())]
+
+            gold.catalog.find.side_effect = find
             db = sqlite3.connect(home / "queue.sqlite")
             try:
-                with patch.object(collector, "ROOT", root), patch.object(collector, "HOME", home):
+                with (
+                    patch.object(collector, "HOME", home),
+                    patch.object(collector, "mongo", return_value=(MagicMock(), gold)),
+                ):
+                    first = collector.initialize(db)
+                    self.assertEqual(first["revision"], 22)
+                    self.assertEqual(
+                        db.execute("SELECT article_key,priority FROM queue").fetchall(), [("a", 0)]
+                    )
+                    rows[0]["accident_label"] = "not_accident"
                     collector.initialize(db)
-                self.assertEqual(db.execute("SELECT article_key FROM queue").fetchall(), [("a",)])
+                    self.assertEqual(
+                        db.execute("SELECT status FROM queue").fetchall(), [("out_of_scope",)]
+                    )
             finally:
                 db.close()
 
@@ -189,22 +200,72 @@ class BodyTests(unittest.TestCase):
         self.assertFalse(result["content"])
 
     def test_publication_does_not_resurrect_old_photo_rows(self):
-        from news_platform.dashboard.bilingual import missing_valid_history
+        old = dict(
+            source="vnexpress",
+            article_key="photo",
+            title="image",
+            accident_label="accident",
+            link="https://timesofindia.indiatimes.com/city/road-crash/photo/123.cms?imgsize=100",
+        )
+        records = [
+            dict(
+                article=old,
+                result=dict(status="ok", content="new", checked_at="2026-01-02T00:00:00Z"),
+            )
+        ]
+        db = MagicMock()
+        db.catalog.find.return_value = []
+        self.assertFalse(publisher.updates(records, db))
+        self.assertEqual(db.catalog.find.call_args.args[0]["_id"], {"$in": []})
 
-        old = pl.DataFrame(
-            [
-                dict(
-                    article_key="photo",
-                    link="https://timesofindia.indiatimes.com/city/road-crash/photo/123.cms?imgsize=100",
-                ),
-                dict(article_key="valid", link="https://example.com/news/story"),
-            ]
+    def test_verified_body_updates_use_batch_and_resume_the_following_days(self):
+        raw = dict(
+            source="vnexpress",
+            title="Title",
+            content="",
+            link="https://vnexpress.net/new-1.html",
+            pub_date="2026-01-03T01:00:00+07:00",
+            accident_label="accident",
+            is_duplicate=False,
         )
-        result = missing_valid_history(old, pl.Series("article_key", [], dtype=pl.String))
-        self.assertEqual(result["article_key"].to_list(), ["valid"])
-        self.assertTrue(
-            missing_valid_history(old, pl.Series("article_key", ["photo", "valid"])).is_empty()
-        )
+        key = publisher.normalized_bronze(raw)["article_key"]
+        old = dict(raw, article_key=key, _id=key)
+        result = dict(status="ok", content="new", checked_at="2026-01-03T03:00:00Z")
+        records = [dict(article=old, result=result)]
+        store = MagicMock()
+        store.db.name = "test"
+        store.db.catalog.find.return_value = [old]
+        storage = MagicMock()
+        with TemporaryDirectory() as directory:
+            progress = Path(directory) / "report.json"
+            with patch.object(
+                publisher,
+                "backfill",
+                side_effect=[[{"day": "2026-01-02", "revision": 5}], RuntimeError("interrupted")],
+            ):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    publisher.publish(records, store, storage, progress)
+            query = store.db.catalog.find.call_args.args[0]
+            self.assertEqual(
+                query, {"accident_label": "accident", "is_duplicate": False, "_id": {"$in": [key]}}
+            )
+            layer, day, observation, rows = storage.publish.call_args.args
+            self.assertEqual((layer, day), ("bronze", "2026-01-02"))
+            self.assertTrue(observation.startswith("history-v4/"))
+            self.assertEqual(rows[0]["content"], "new")
+            self.assertEqual(
+                json.loads(progress.read_bytes())["pending_days"],
+                ["2026-01-03", "2026-01-04", "2026-01-05"],
+            )
+            store.db.catalog.find.return_value = []
+            with patch.object(publisher, "backfill", return_value=[]) as batch:
+                publisher.publish(records, store, storage, progress)
+                self.assertEqual(batch.call_count, 3)
+                self.assertEqual(storage.publish.call_count, 1)
+            outcome = json.loads(progress.read_bytes())
+            self.assertEqual(outcome["pending_days"], [])
+            self.assertEqual(outcome["updated_articles"], 1)
+            self.assertEqual(outcome["receipts"], [{"day": "2026-01-02", "revision": 5}])
 
 
 if __name__ == "__main__":

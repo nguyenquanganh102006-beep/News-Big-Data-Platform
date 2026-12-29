@@ -11,20 +11,18 @@ import logging
 import os
 from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 
 import polars as pl
 
 from news_platform.common import processing
 from news_platform.common.metrics import observe_stages
 from news_platform.common.telemetry import ENABLED, stage
-from news_platform.common.state import State
+from news_platform.common.state import merge_capture, normalize_capture, signature
 from news_platform.preprocessing.content_dedup import RESULT_COLUMNS
 from news_platform.matching.kernel import TABLES, portable, propose_gold
 from news_platform.database.scoped import no_match_needed, stream_snapshot
 from news_platform.database.gold import GoldStore, RevisionConflict
-from news_platform.streaming.relay import DEAD_LETTER, connect_broker, mongo, normalized_bronze
+from news_platform.streaming.relay import DEAD_LETTER, connect_broker, mongo
 from news_platform.storage.medallion import Medallion, WebHDFS, digest, json_bytes
 
 
@@ -59,39 +57,22 @@ def decode(payload):
 
 
 def normalize(message, previous):
-    """Reuse the A2 stale capture, URL identity and RSS body rules."""
+    """Merge one delivery against the catalog revision used for the eventual commit."""
     try:
-        key = normalized_bronze(message["article"])["article_key"]
+        reference = message["bronze_reference"]
+        row = normalize_capture(message["article"], reference)
+        if message.get("article_key") != row["article_key"]:
+            raise InvalidArticle("Article key does not match Bronze")
+        prior = previous.get("raw_observation") if previous else None
+        raw = merge_capture(row, prior)
+        fingerprint = signature(raw)
+        if prior and fingerprint == previous["raw_fingerprint"]:
+            reference = previous["bronze_reference"]
+        return raw, fingerprint, reference
+    except InvalidArticle:
+        raise
     except (ValueError, KeyError, TypeError) as error:
         raise InvalidArticle("Cannot normalize article") from error
-    if message.get("article_key") != key:
-        raise InvalidArticle("Article key does not match Bronze")
-    with TemporaryDirectory() as directory:
-        state = State(Path(directory) / "state.duckdb")
-        try:
-            if previous and previous.get("raw_observation"):
-                state.db.execute(
-                    "INSERT INTO raw_articles(article_key,payload,fingerprint,bronze_reference) VALUES (?,?,?,?)",
-                    [
-                        key,
-                        json_bytes(previous["raw_observation"]).decode(),
-                        previous["raw_fingerprint"],
-                        previous["bronze_reference"],
-                    ],
-                )
-            state.ingest(
-                [SimpleNamespace(topic="phase7", partition=0, offset=0, value=json_bytes(message))]
-            )
-            result = state.db.execute("SELECT status,error FROM kafka_messages").fetchone()
-            if result[0] == "quarantined":
-                raise InvalidArticle(result[1])
-            raw, fingerprint, bronze = state.db.execute(
-                "SELECT payload,fingerprint,bronze_reference FROM raw_articles WHERE article_key=?",
-                [key],
-            ).fetchone()
-            return json.loads(raw), fingerprint, bronze
-        finally:
-            state.close()
 
 
 def features(raw, fingerprint, annotations, workdir, enrich):

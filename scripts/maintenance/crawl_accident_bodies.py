@@ -18,11 +18,11 @@ from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-import duckdb
 import polars as pl
 import requests
 from urllib3.exceptions import HTTPError
 from news_platform.common.local_orc import write_frame
+from news_platform.streaming.relay import mongo
 from news_platform.common.config import atomic_json
 from news_platform.ingestion.article_body import parse_body, VERSION, title_score
 from news_platform.matching.locking import writer_lock
@@ -188,53 +188,80 @@ def collect(row):
     return dict(response, **parsed, page_sha256=hashlib.sha256(html).hexdigest())
 
 
+SCOPE = {"accident_label": "accident", "is_duplicate": False}
+BODY_FIELDS = {
+    key: 1
+    for key in (
+        "article_key",
+        "accident_label",
+        "is_duplicate",
+        "source",
+        "language",
+        "link",
+        "title",
+        "description",
+        "content",
+        "pub_date",
+        "published_at",
+    )
+}
+
+
 def initialize(db):
+    """Select only current MongoDB accidents. SQLite holds the crawler's resumable work list."""
     db.executescript("""CREATE TABLE IF NOT EXISTS queue(article_key TEXT PRIMARY KEY,host TEXT,priority INTEGER,payload TEXT,
         status TEXT DEFAULT 'pending',attempts INTEGER DEFAULT 0);
         CREATE TABLE IF NOT EXISTS results(id INTEGER PRIMARY KEY AUTOINCREMENT,article_key TEXT UNIQUE,payload TEXT NOT NULL);
-        CREATE INDEX IF NOT EXISTS pending_priority ON queue(status,priority);
-        UPDATE queue SET status='pending' WHERE status='working';""")
-    pointer = HOME / "input_manifest.json"
-    if pointer.exists():
-        return json.loads(pointer.read_text())
-    manifest = json.loads((ROOT / "data_artifacts/dashboard_current.json").read_text())
-    from news_platform.common.serving import published_accidents
-
-    catalog, database = published_accidents(ROOT / "data_artifacts" / manifest["path"])
-    selected = catalog.filter((pl.col("accident_label") == "accident") & ~pl.col("is_duplicate"))
-    with duckdb.connect(str(database), read_only=True) as gold:
-        pending = {
-            r[0]
-            for r in gold.execute(
-                "SELECT article_key FROM canonical_match_reviews WHERE status='pending'"
-            ).fetchall()
-        }
-    for row in selected.iter_rows(named=True):
-        if invalid_history_url(row["link"]):
-            continue
-        row["pub_date"] = str(row["pub_date"]) if row.get("pub_date") else None
-        priority = 0 if row["article_key"] in pending else 1
-        existing = len((row.get("content") or "").strip()) >= 300 and priority != 0
-        db.execute(
-            "INSERT OR IGNORE INTO queue(article_key,host,priority,payload,status) VALUES (?,?,?,?,?)",
-            [
-                row["article_key"],
-                hostname(row["link"]),
-                priority,
-                json.dumps(row, ensure_ascii=False, default=str),
-                "existing" if existing else "pending",
-            ],
-        )
-    db.commit()
+        CREATE INDEX IF NOT EXISTS pending_priority ON queue(status,priority);""")
+    client, gold = mongo()
+    try:
+        with client.start_session(snapshot=True) as snap, db:
+            head = gold.head.find_one({"_id": "gold"}, session=snap)
+            if not head:
+                raise RuntimeError("MongoDB Gold is not initialized")
+            pending = {
+                r["_id"] for r in gold.reviews.find({"status": "pending"}, {"_id": 1}, session=snap)
+            }
+            # Inactive entries remain recoverable. A prior snapshot cannot authorize a new request.
+            db.execute(
+                "UPDATE queue SET status='out_of_scope' WHERE status IN ('pending','working')"
+            )
+            selected = 0
+            for row in gold.catalog.find(SCOPE, BODY_FIELDS, session=snap):
+                if invalid_history_url(row.get("link")):
+                    continue
+                key = row["article_key"]
+                if key != row["_id"]:
+                    raise ValueError("Unexpected Gold catalog key")
+                row["pub_date"] = row.get("pub_date") or row.get("published_at")
+                priority = 0 if key in pending else 1
+                existing = len((row.get("content") or "").strip()) >= 300 and priority != 0
+                db.execute(
+                    """INSERT INTO queue(article_key,host,priority,payload,status) VALUES (?,?,?,?,?)
+                       ON CONFLICT(article_key) DO UPDATE SET host=excluded.host,priority=excluded.priority,
+                       payload=excluded.payload,status=excluded.status
+                       WHERE queue.status IN ('out_of_scope','existing')""",
+                    (
+                        key,
+                        hostname(row["link"]),
+                        priority,
+                        json.dumps(row, ensure_ascii=False, default=str),
+                        "existing" if existing else "pending",
+                    ),
+                )
+                selected += 1
+    finally:
+        client.close()
     value = dict(
-        snapshot=manifest["path"],
-        selected=selected.height,
+        database=gold.name,
+        revision=head["revision"],
+        selected=selected,
         matching_pending=len(pending),
         scope="accident and not content-duplicate only; uncertain/not_accident never requested",
         started_at=now(),
         parser_version=VERSION,
     )
-    atomic_json(pointer, value)
+    atomic_json(HOME / "input_manifest.json", value)
     return value
 
 
@@ -400,13 +427,13 @@ def main():
     with writer_lock(HOME / "collector"):
         db = sqlite3.connect(HOME / "queue.sqlite")
         db.execute("PRAGMA journal_mode=WAL")
-        manifest = initialize(db)
         queues = defaultdict(deque)
         for status in args.retry_status:
-            if status in ("ok", "existing", "working", "pending"):
+            if status in ("ok", "existing", "working", "pending", "out_of_scope"):
                 raise ValueError("Only failed statuses can be retried")
             db.execute("UPDATE queue SET status='pending' WHERE status=? AND attempts<3", (status,))
         db.commit()
+        manifest = initialize(db)
         for key, host, priority in db.execute(
             "SELECT article_key,host,priority FROM queue WHERE status='pending' ORDER BY priority,article_key"
         ):

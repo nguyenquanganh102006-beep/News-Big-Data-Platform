@@ -1,13 +1,13 @@
 """Embedding defaults and explicit offline mode, without network downloads."""
 
 import argparse
+import sys
+import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import unittest
 from unittest.mock import patch
 
 import numpy as np
@@ -92,6 +92,6 @@ class EmbeddingDefaultsTests(unittest.TestCase):
                 redirect_stdout(StringIO()),
             ):
                 factory.return_value.fingerprint = "test-model-fingerprint"
-                result = run_events({"test": path}, root / "events.duckdb", root / "exports")
+                result = run_events({"test": path}, export_dir=root / "exports")
             self.assertEqual(factory.call_args.kwargs["semantic_model"], DEFAULT_SEMANTIC_MODEL)
             self.assertEqual(result["new_event"], 1)

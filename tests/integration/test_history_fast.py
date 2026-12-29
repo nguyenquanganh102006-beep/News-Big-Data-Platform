@@ -1,78 +1,62 @@
-"""Offline parity checks for history-only staging."""
+"""Exercise MongoDB history entrypoints without any live services."""
 
+from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import Mock, patch
 
-import duckdb
-
-from news_platform.common.state import State
-from news_platform.matching import kernel
-from news_platform.storage.medallion import json_bytes
-from scripts.backfill.history_fast import bulk_seed
-from scripts.backfill.history_scratch import scratch_class
-from tests.integration.test_stream import article, message
+from scripts.backfill import history_launch, history_runner
 
 
-class HistoryFastTests(TestCase):
-    def test_scratch_matches_updates_stale_observations_and_replay(self):
-        items = [article(), article(title="Updated"), article(crawled_at="2026-06-14T09:01:00Z")]
-        records = [
-            SimpleNamespace(
-                topic="bronze", partition=0, offset=i, value=json_bytes(message(row, i))
+class HistoryWorkerTests(TestCase):
+    def test_preflight_validates_exact_worker_image_and_checkpoint(self):
+        checkpoint = dict(
+            processing="known", database=history_launch.DB, root=history_launch.PREFIX
+        )
+        with patch.object(history_launch, "docker", return_value="known") as docker:
+            history_launch.validate_image("sha256:abc", checkpoint)
+            self.assertIn("sha256:abc", docker.call_args.args)
+            for change in (dict(processing="other"), dict(database="other"), dict(root="/other")):
+                with self.assertRaisesRegex(RuntimeError, "Incompatible checkpoint"):
+                    history_launch.validate_image("sha256:abc", dict(checkpoint, **change))
+
+    def test_changed_processing_never_opens_mongo_or_writes_checkpoint(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            inventory = dict(unique_articles=1, daily={"2026-02-01": 1})
+            (folder / "inventory.json").write_text(json.dumps(inventory))
+            checkpoint = dict(
+                processing="old",
+                database="db",
+                root="/live",
+                contract=history_runner.BATCH_CONTRACT,
+                inventory_sha256=sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest(),
+                enrich=False,
             )
-            for i, row in enumerate(items)
-        ]
+            original = json.dumps(checkpoint).encode()
+            path = folder / "status.json"
+            path.write_bytes(original)
+            with (
+                patch.object(history_runner, "version", return_value="new"),
+                patch.object(history_runner, "mongo") as connect,
+                self.assertRaisesRegex(RuntimeError, "Changed history input"),
+            ):
+                history_runner.main(["--database", "db", "--root", "/live", "--folder", tmp])
+            connect.assert_not_called()
+            self.assertEqual(path.read_bytes(), original)
 
-        def run(state):
-            try:
-                stats = state.ingest(records), state.ingest(records)
-                return stats, state.db.execute(
-                    "SELECT payload, fingerprint FROM raw_articles ORDER BY article_key"
-                ).fetchall()
-            finally:
-                state.db.close()
-
-        with TemporaryDirectory() as folder:
-            expected = run(State(Path(folder) / "test.duckdb"))
-        fast = scratch_class(State)
-        self.assertEqual(expected, run(fast("/tmp/fixture/articles.duckdb")))
-        with self.assertRaises(RuntimeError):
-            fast("/history/state.duckdb")
-
-    def test_bulk_preserves_values_and_order(self):
-        snapshot = {
-            "articles": [
-                dict(
-                    article_key=str(i),
-                    source="source",
-                    title="Title",
-                    description="",
-                    vehicles=[],
-                    flags={},
-                    extraction_payload={"test": i},
-                    input_fingerprint=str(i),
-                    field_timestamps="{}",
-                )
-                for i in range(513)
-            ]
-        }
-
-        # Compare business values, excluding database-generated insertion clocks.
-        def read(path):
-            with duckdb.connect(str(path), read_only=True) as db:
-                return (
-                    db.execute(
-                        "SELECT * EXCLUDE(ingested_at) FROM canonical_articles ORDER BY rowid"
-                    ).fetchall(),
-                    db.execute(
-                        "SELECT article_key, field_timestamps FROM canonical_article_updates ORDER BY rowid"
-                    ).fetchall(),
-                )
-
-        with TemporaryDirectory() as folder:
-            old, new = Path(folder) / "old.db", Path(folder) / "new.db"
-            kernel._seed(old, snapshot)
-            bulk_seed(kernel, new, snapshot)
-            self.assertEqual(read(old), read(new))
+    def test_previous_pilot_must_finish_before_grouping(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "inventory.json").write_text("{}")
+            inv = dict(daily={"2026-03-02": 2, "2026-03-01": 1})
+            state = dict(completed={}, verified=["pilot/2026-03-02"], replay_verified=True)
+            with (
+                patch.object(history_runner, "GoldStore"),
+                patch.object(history_runner, "grouped_execute") as grouped,
+            ):
+                history_runner.execute(folder, state, Mock(), Mock(), inv, Mock())
+            grouped.assert_called_once()
+            self.assertIs(grouped.call_args.args[0], history_runner)

@@ -117,8 +117,8 @@ def prepare(folder, previous, delta, runner):
 
 
 def main():
-    import history_fast
-    from phase7 import history_runner as runner
+    from . import history_runner as runner
+    from .history_layout import DB, PREFIX
 
     root = Path("/history")
     index = int(sys.argv[1])
@@ -126,19 +126,27 @@ def main():
     parent = root if index == 1 else folder.parent / f"{index - 1:06d}"
     delta = json.loads((folder / "delta.json").read_bytes())
     previous = json.loads((parent / "status.json").read_bytes())
+    if (
+        previous["processing"] != runner.version()
+        or previous["database"] != DB
+        or previous["root"] != PREFIX
+        or previous["contract"] != runner.BATCH_CONTRACT
+        or previous["enrich"]
+    ):
+        raise RuntimeError("Previous checkpoint belongs to a different build or destination")
     prepare(folder, previous, delta, runner)
     runner.plan = partial(plan, delta["daily"])
     runner.publish = partial(publish, runner, delta)
-    sys.argv = [
-        sys.argv[0],
-        "--folder",
-        str(folder),
-        "--database",
-        "phase7_live",
-        "--root",
-        "/a2_live",
-    ]
-    history_fast.main()
+    runner.main(
+        [
+            "--folder",
+            str(folder),
+            "--database",
+            DB,
+            "--root",
+            PREFIX,
+        ]
+    )
 
 
 if __name__ == "__main__":

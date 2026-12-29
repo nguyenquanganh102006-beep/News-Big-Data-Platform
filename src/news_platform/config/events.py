@@ -14,8 +14,7 @@ from .extractors import EXTRACT_OUTPUT_DIR
 RETRIEVAL_RADIUS_HOURS = 48
 RETRIEVAL_EVENT_COLUMNS = ("event_id", "province", "anchor_published_at")
 EVENT_INPUT_DIR = Path(EXTRACT_OUTPUT_DIR)
-EVENT_DATABASE_PATH = Path(DATA_GOLD_DIR) / "events" / "accident_events.duckdb"
-EVENT_EXPORT_DIR = EVENT_DATABASE_PATH.parent / "exports"
+EVENT_EXPORT_DIR = Path(DATA_GOLD_DIR) / "events" / "exports"
 MATCH_VERSION = "hybrid-evidence-v5-independent-identity-evidence"
 AGGREGATION_VERSION = "latest-field-v3-country-evidence-priority"
 MATCH_WEIGHTS = {"text": 0.35, "location": 0.20, "identity": 0.25, "vehicles": 0.10, "time": 0.10}

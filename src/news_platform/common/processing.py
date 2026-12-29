@@ -60,14 +60,14 @@ def version():
     ]
     digest = hashlib.sha256(b"".join(path.read_bytes() for path in paths))
     for name in (
-        "common/windows.py",
+        "matching/kernel.py",
         "common/gold.py",
         "common/config.py",
         "extraction/english.py",
         "extraction/temporal.py",
         "matching/location.py",
         "matching/adapter.py",
-        "matching/repository.py",
+        "matching/snapshot.py",
         "matching/similarity.py",
         "extraction/geography.py",
         "config/geonames_admin1.json",

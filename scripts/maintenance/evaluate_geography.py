@@ -11,22 +11,34 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
 from news_platform.common.config import atomic_json
+from news_platform.common.local_orc import write_frame
 from news_platform.extraction.accident import extract_accident
 from news_platform.matching.adapter import prepare_article
 
 
-def main():
-    pointer = json.loads(
-        (ROOT / "data_artifacts/dashboard_current.json").read_text(encoding="utf-8")
-    )
-    from news_platform.common.serving import published_accidents
+def english_reports(db):
+    """Read only confirmed English extraction documents from the same Gold revision."""
+    with db.client.start_session(snapshot=True) as session:
+        head = db.head.find_one({"_id": "gold"}, {"revision": 1}, session=session)
+        if head is None:
+            raise RuntimeError("Gold is not initialized")
+        rows = list(
+            db.extracted.find(
+                {"language": "en", "accident_label": "accident", "is_duplicate": False},
+                {"_id": 0, "revision": 0},
+                session=session,
+            )
+        )
+    if not rows:
+        raise ValueError("No confirmed English accident reports in this Gold revision")
+    return head["revision"], rows
 
-    catalog, database = published_accidents(ROOT / "data_artifacts" / pointer["path"])
-    scope = catalog.filter(
-        (pl.col("language") == "en")
-        & (pl.col("accident_label") == "accident")
-        & ~pl.col("is_duplicate")
-    )
+
+def main():
+    from news_platform.dashboard.merged import database
+
+    db = database()
+    revision, scope = english_reports(db)
     home = (
         ROOT
         / "data_artifacts/geography_review"
@@ -39,13 +51,13 @@ def main():
     changes = []
     counts = Counter()
     decisions = Counter()
-    for index, row in enumerate(scope.iter_rows(named=True), 1):
+    for index, row in enumerate(scope, 1):
         result = extract_accident(
             row["title"],
             row.get("description"),
             row.get("content"),
             language="en",
-            published_at=row.get("pub_date"),
+            published_at=row.get("pub_date") or row.get("published_at"),
             source=row.get("source"),
         )
         extracted = asdict(result)
@@ -77,15 +89,15 @@ def main():
                 )
             )
         if index % 100 == 0:
-            print(f"[Geography trial] {index}/{scope.height}", flush=True)
-    pl.DataFrame(outputs, infer_schema_length=None).write_parquet(home / "extracted.parquet")
+            print(f"[Geography trial] {index}/{len(scope)}", flush=True)
+    write_frame(pl.DataFrame(outputs, infer_schema_length=None), home / "extracted.orc")
     (home / "changes.jsonl").write_text(
         "".join(json.dumps(v, ensure_ascii=False, default=str) + "\n" for v in changes),
         encoding="utf-8",
     )
     summary = dict(
-        input_snapshot=pointer["path"],
-        reports=scope.height,
+        input_snapshot={"database": db.name, "revision": revision},
+        reports=len(scope),
         counts=dict(counts),
         matching_blockers=dict(decisions),
         changed_geography=len(changes),

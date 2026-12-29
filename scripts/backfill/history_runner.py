@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sys
 import time
 
 import polars as pl
@@ -22,6 +23,9 @@ from news_platform.database.gold import GoldStore, read_outbox
 from news_platform.streaming.relay import mongo, normalized_bronze
 from news_platform.batch.schedule import DAY, backfill
 from news_platform.storage.medallion import Medallion, digest
+from .history_groups import HistoryRequests, grouped_execute, install_sparse
+
+MONGO_SNAPSHOT_WORKER = True
 
 
 def plan(days):
@@ -136,7 +140,7 @@ def check_api(db, expected):
     health = response.json()
     if health.get("backend") != "mongodb" or health["revision"] != revision:
         raise ValueError("Wrong Analytics backend or revision")
-    response = requests.get(api + "/analytics/pipeline", timeout=120)
+    response = HistoryRequests(requests).get(api + "/analytics/pipeline")
     response.raise_for_status()
     view = response.json()
     metrics = view["result"]
@@ -159,6 +163,15 @@ def execute(folder, state, db, storage, inventory, save):
         task = stage + "/" + key
         if task in state["verified"]:
             continue
+        # The pilot must pass replay and dashboard validation before grouping.
+        if (
+            stage != "pilot"
+            and state.get("replay_verified")
+            and (folder / "inventory.json").is_file()
+        ):
+            return grouped_execute(
+                sys.modules[__name__], folder, state, db, storage, inventory, save
+            )
         if (
             shutil.disk_usage(folder).free < 2 * 1024**3
             or shutil.disk_usage("/tmp").free < 2 * 1024**3
@@ -206,12 +219,12 @@ def execute(folder, state, db, storage, inventory, save):
     save(state="complete")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True)
     parser.add_argument("--root", required=True)
     parser.add_argument("--folder", type=Path, default=Path("/history"))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     folder = args.folder
     # Allow the newest completed partition to start while older files are exported.
     source = folder / "inventory.json"
@@ -282,6 +295,9 @@ def main():
             raise RuntimeError("Refusing to mix a new historical run with unrelated existing data")
         if state.get("state") == "error":
             save(state="retrying", retries=state["retries"] + 1)
+        from news_platform.batch import pipeline
+
+        install_sparse(pipeline, GoldStore)
         for attempt in range(3):
             try:
                 execute(folder, state, db, storage, inventory, save)

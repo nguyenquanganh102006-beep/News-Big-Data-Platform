@@ -1,6 +1,5 @@
-"""Read Merged Gold for the original event dashboard without modifying DuckDB snapshots."""
+"""Read Canonical and published Merged collections from MongoDB at a single revision."""
 
-import json
 import os
 import pandas as pd
 import streamlit as st
@@ -15,33 +14,46 @@ def client():
     return MongoClient(
         os.getenv(
             "PHASE7_DASHBOARD_MONGO_URI",
-            "mongodb://127.0.0.1:27027/?directConnection=true&replicaSet=a2",
+            os.getenv(
+                "PHASE7_MONGO_URI", "mongodb://127.0.0.1:27027/?directConnection=true&replicaSet=a2"
+            ),
         ),
         serverSelectionTimeoutMS=3500,
         socketTimeoutMS=90000,
     )
 
 
+def database():
+    return client()[os.getenv("PHASE7_MONGO_DB", os.getenv("PHASE7_GOLD_DB", "phase7_live"))]
+
+
 def revisions(session=None):
     heads = {
         r["_id"]: r["revision"]
-        for r in client().phase7_live.head.find(
+        for r in database().head.find(
             {"_id": {"$in": ["gold", "merged"]}}, {"revision": 1}, session=session
         )
     }
-    return heads["gold"], heads["merged"]
+    if "gold" not in heads:
+        raise RuntimeError("Gold is not initialized")
+    return heads["gold"], heads.get("merged", 0)
 
 
 @st.cache_resource(max_entries=1, show_spinner=False)
-def snapshot(revision):
+def snapshot(revision, kind="Merged"):
     """Return shared read-only frames. The renderer copies before filtering/editing."""
-    db = client().phase7_live
+    if kind not in ("Canonical", "Merged"):
+        raise ValueError("Unknown Gold view")
+    db = database()
+    prefix = "merged_" if kind == "Merged" else ""
     with db.client.start_session(snapshot=True) as session:
         actual = revisions(session)
+        if kind == "Merged" and not actual[1]:
+            raise RuntimeError("Merged Gold has not been published")
 
         def read(table, fields):
             columns = fields.split()
-            rows = db["merged_" + table].find(
+            rows = db[prefix + table].find(
                 {}, dict.fromkeys(columns, 1) | {"_id": 0}, session=session
             )
             return pd.DataFrame.from_records(rows, columns=columns)
@@ -68,7 +80,9 @@ def snapshot(revision):
         .fillna("Chưa rõ")
     )
     events["area_label"] = events["locality_label"]
-    articles.loc[articles.url.str.startswith("https://simulation.invalid/", na=False), "url"] = None
+    articles.loc[
+        articles.url.astype("string").str.startswith("https://simulation.invalid/", na=False), "url"
+    ] = None
     reviews = reviews.merge(
         articles[["article_key", "title", "source", "language", "url"]],
         on="article_key",
@@ -76,7 +90,7 @@ def snapshot(revision):
     )
     reviews["review_category"] = reviews.reasons.map(review_category)
     return dict(
-        kind="Merged",
+        kind=kind,
         events=events,
         articles=articles,
         links=links,
@@ -85,23 +99,44 @@ def snapshot(revision):
     )
 
 
-def counts(data, folder):
-    result = {}
-    path = folder / "historical_backfill/status.json"
-    if path.exists():
-        job = json.loads(path.read_bytes())
-        if job.get("revision") == data["revision"][0] and job.get("metrics"):
-            m = job["metrics"]
-            result.update(
-                silver={"records": m["silver"]},
-                content_dedup={
-                    "input": m["silver"],
-                    "duplicates": m["duplicates"],
-                    "retained": m["retained"],
-                },
-                filter={"records": m["retained"], **m["labels"]},
-                extraction={"input_matching": m["labels"]["accident"]},
+@st.cache_data(max_entries=2, show_spinner=False)
+def pipeline_counts(gold_revision):
+    db = database()
+    with db.client.start_session(snapshot=True) as session:
+        if revisions(session)[0] != gold_revision:
+            raise RuntimeError("Gold changed since loading the event list")
+        bins = list(
+            db.catalog.aggregate(
+                [
+                    {
+                        "$group": {
+                            "_id": {"label": "$accident_label", "duplicate": "$is_duplicate"},
+                            "n": {"$sum": 1},
+                        }
+                    }
+                ],
+                session=session,
+                hint={"is_duplicate": 1, "accident_label": 1},
             )
+        )
+    labels = {}
+    total = 0
+    for row in bins:
+        total += row["n"]
+        if not row["_id"].get("duplicate"):
+            label = row["_id"].get("label") or "unclassified"
+            labels[label] = labels.get(label, 0) + row["n"]
+    retained = sum(labels.values())
+    return dict(
+        silver={"records": total},
+        content_dedup={"input": total, "duplicates": total - retained, "retained": retained},
+        filter={"records": retained, **labels},
+        extraction={"input_matching": labels.get("accident", 0)},
+    )
+
+
+def counts(data):
+    result = pipeline_counts(data["revision"][0])
     result["gold"] = dict(
         articles=len(data["articles"]),
         events=len(data["events"]),
@@ -111,13 +146,13 @@ def counts(data, folder):
     return result
 
 
-def uncertain():
+def uncertain(gold_revision):
     fields = ["title", "source", "filter_reason", "link"]
-    rows = (
-        client()
-        .phase7_live.catalog.find(
-            {"accident_label": "uncertain"}, dict.fromkeys(fields, 1) | {"_id": 0}
-        )
-        .limit(500)
-    )
-    return pd.DataFrame.from_records(rows, columns=fields)
+    db = database()
+    with db.client.start_session(snapshot=True) as session:
+        if revisions(session)[0] != gold_revision:
+            raise RuntimeError("Gold changed since loading the event list")
+        rows = db.catalog.find(
+            {"accident_label": "uncertain"}, dict.fromkeys(fields, 1) | {"_id": 0}, session=session
+        ).limit(500)
+        return pd.DataFrame.from_records(rows, columns=fields)

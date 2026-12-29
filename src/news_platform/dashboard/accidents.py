@@ -3,20 +3,10 @@
 import pandas as pd
 import altair as alt
 import streamlit as st
-import json
-from pathlib import Path
-from datetime import datetime, timezone
+from pymongo.errors import PyMongoError
 
-from news_platform.common.local_files import input_path_for
-from news_platform.common.local_orc import read_frame
-from news_platform import config
 from news_platform.dashboard.article_links import representative_urls
-from news_platform.dashboard.data import (
-    discover_datasets,
-    discover_databases,
-    read_dashboard_database,
-    load_pipeline_counts,
-)
+from news_platform.dashboard.data import locality_label
 from news_platform.dashboard.statistics import local_times, event_periods, recent_year_events
 
 
@@ -99,111 +89,31 @@ def metrics(heading, events):
 def render(table):
     from news_platform.dashboard import merged
 
-    phase7 = Path(config.DATA_DIR).resolve().parent / "data_artifacts/phase7"
-    has_merged = (phase7 / "sim124/merged.ready").is_file()
-
     @st.fragment(run_every=10)
-    def watch_snapshot():
-        pointer = Path(config.DATA_DIR).resolve().parent / "data_artifacts/dashboard_current.json"
-        if not pointer.exists():
-            pointer = Path(config.DATA_DIR) / "dashboard_current.json"
-        stamp = pointer.stat().st_mtime_ns if pointer.exists() else None
-        if has_merged and st.session_state.get("active_merged"):
-            try:
-                stamp = (stamp, merged.revisions())
-            except Exception:
-                return
-        key = "snapshot_stamp_" + str(pointer)
-        previous = st.session_state.get(key)
-        st.session_state[key] = stamp
-        if previous is not None and previous != stamp:
-            st.rerun()
+    def watch_snapshot(shown):
+        try:
+            if merged.revisions() != shown:
+                st.rerun()
+        except (PyMongoError, RuntimeError):
+            st.warning("Không thể kiểm tra bản cập nhật MongoDB. Đang hiển thị dữ liệu đã tải.")
 
-    root = next(iter(discover_datasets(config.DATA_DIR).values()))
-    manifest_path = root / "manifest.json"
-    manifest = (
-        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    )
-    databases = discover_databases(root)
-    with st.sidebar:
-        st.markdown("### Theo dõi tai nạn")
-        st.caption("Toàn bộ lịch sử trong bản dữ liệu hiện hành")
-        # Prefer the reconciled batch view. Never concatenate overlapping stores.
-        batch_lagging = manifest.get("architecture") == "A2" and manifest.get(
-            "batch_revision", -1
-        ) < manifest.get("revision", 0)
-        preferred = manifest.get("serving") or ("streaming" if batch_lagging else "batch")
-        names = sorted(databases, key=lambda name: (preferred not in name, name))
-        if has_merged:
-            names.insert(0, "Merged")
-        selected = (
-            st.selectbox("Kho tai nạn", names, key="event_store_" + root.name) if names else None
-        )
-        use_merged = selected == "Merged"
-        st.session_state["active_merged"] = use_merged
-        if preferred == "merged" or use_merged:
-            st.caption("Kết quả Batch và các bài mới đang chờ đối soát.")
-        else:
-            st.caption(
-                "Batch là kết quả tổng hợp; Streaming là kết quả tạm thời. Hai kho được xem riêng để tránh đếm trùng."
-            )
-        if st.button("Đọc lại dashboard", width="stretch"):
-            st.rerun()
-    watch_snapshot()
     st.title("Theo dõi tai nạn giao thông")
     st.markdown("Số vụ, thương vong và địa phương — từ các sự kiện đã được hệ thống tổng hợp.")
-    if not use_merged and manifest.get("architecture") == "A2":
-        st.caption(
-            f"A2 · Kafka → Python/Polars → DuckDB · snapshot {manifest.get('published_at', '')} · tự kiểm tra bản mới mỗi 10 giây."
-        )
-        if batch_lagging and preferred == "merged":
-            st.info("Đã bổ sung bài mới vào lịch sử. Batch sẽ đối soát theo lịch.")
-        elif batch_lagging:
-            st.info(
-                "Streaming đã có dữ liệu mới hơn kỳ batch gần nhất. Dashboard ưu tiên kho tạm thời; batch sẽ đối soát theo lịch."
-            )
-        status_path = Path(config.DATA_DIR).resolve().parent / "data_artifacts/a2/live_status.json"
-        if status_path.exists():
-            live = json.loads(status_path.read_text(encoding="utf-8"))
-            beat = datetime.fromisoformat(live["heartbeat_at"])
-            fresh = (datetime.now(timezone.utc) - beat).total_seconds() < 90
-            state = live.get("phase", "unknown")
-            text = (
-                "đang hoạt động"
-                if fresh and state not in ("stopped", "retrying")
-                else "đang chờ/đã dừng hoặc cần kiểm tra"
-            )
-            st.caption(
-                f"Dịch vụ: {text} · bước {state} · Kafka đã lưu {live.get('counts', {}).get('messages', 0):,} message."
-            )
-            if live.get("error"):
-                st.warning(f"A2 đang thử lại, chưa bỏ qua dữ liệu lỗi: {live['error']}")
-        crawl_path = status_path.with_name("last_crawl.json")
-        if crawl_path.exists():
-            crawl = json.loads(crawl_path.read_text(encoding="utf-8"))
-            st.caption(
-                f"Đợt crawl gần nhất: {len(crawl.get('sources', {}))}/{len(config.RSS_SOURCES)} nguồn thành công · {crawl.get('records', 0):,} bản ghi."
-            )
-            if crawl.get("errors"):
-                st.warning("Nguồn đang chờ thử lại: " + ", ".join(crawl["errors"]))
-    elif not use_merged and manifest.get("architecture") == "bilingual-reviewed-silver":
-        st.caption(
-            f"Dữ liệu Anh–Việt đã đối soát · cập nhật {manifest.get('published_at', '')} · xem toàn bộ lịch sử."
-        )
-    if not selected:
-        st.info(
-            "Chưa có kho sự kiện. Chạy luồng xử lý và xuất bản dữ liệu để xem thống kê tai nạn."
-        )
-        return
     try:
-        snapshot = (
-            merged.snapshot(merged.revisions())
-            if use_merged
-            else read_dashboard_database(databases[selected])
-        )
-    except Exception as error:
-        st.error(f"Chưa đọc được kho tai nạn: {error}")
+        heads = merged.revisions()
+        with st.sidebar:
+            st.markdown("### Theo dõi tai nạn")
+            st.caption("Toàn bộ lịch sử trong bản dữ liệu hiện hành")
+            choices = ["Merged", "Canonical"] if heads[1] else ["Canonical"]
+            selected = st.selectbox("Kho tai nạn", choices, key="event_store_mongo")
+            if st.button("Đọc lại dashboard", width="stretch"):
+                merged.snapshot.clear()
+                st.rerun()
+        snapshot = merged.snapshot(heads, selected)
+    except (PyMongoError, RuntimeError):
+        st.error("Chưa đọc được dữ liệu MongoDB. Kiểm tra kết nối và trạng thái kho Gold.")
         return
+    watch_snapshot(snapshot["revision"])
     events = snapshot["events"].drop_duplicates("event_id")
     with st.sidebar:
         countries = st.multiselect("Quốc gia", sorted(events["country"].fillna("Chưa rõ").unique()))
@@ -444,7 +354,6 @@ def render(table):
             event_id = visible.iloc[selected]["event_id"]
             keys = snapshot["links"].loc[snapshot["links"]["event_id"] == event_id, "article_key"]
             members = snapshot["articles"][snapshot["articles"]["article_key"].isin(keys)].copy()
-            from news_platform.dashboard.data import locality_label
 
             if not members.empty:
                 members["locality_label"] = members.apply(locality_label, axis=1)
@@ -495,35 +404,26 @@ def render(table):
             )
         with st.expander("Tin chưa xác định thuộc phạm vi tai nạn"):
             if st.checkbox("Tải danh sách tin chưa rõ phạm vi"):
-                import polars as pl
-
-                path = input_path_for(root / "articles.orc")
-                if use_merged or path.exists():
-                    uncertain = (
-                        merged.uncertain()
-                        if use_merged
-                        else read_frame(
-                            path,
-                            columns=["accident_label", "title", "source", "filter_reason", "link"],
-                        )
-                        .filter(pl.col("accident_label") == "uncertain")
-                        .select("title", "source", "filter_reason", "link")
-                        .head(500)
-                        .to_pandas()
-                    )
-                    st.caption("Hiển thị tối đa 500 bài; các bản ghi khác vẫn giữ trong kho.")
-                    table(
-                        uncertain,
-                        ["title", "source", "filter_reason", "link"],
-                        "uncertain_evidence",
-                    )
+                try:
+                    uncertain = merged.uncertain(snapshot["revision"][0])
+                except (PyMongoError, RuntimeError):
+                    st.warning("Chưa đọc được danh sách tin. Hãy tải lại dashboard.")
+                    return
+                st.caption("Hiển thị tối đa 500 bài. Các bản ghi khác vẫn giữ trong kho.")
+                table(uncertain, ["title", "source", "filter_reason", "link"], "uncertain_evidence")
     if section == "Luồng dữ liệu":
         st.subheader("Theo dõi xử lý dữ liệu nguồn")
         st.caption(
             "Các con số đầu luồng đếm bài/bản ghi; chỉ bước ghép sự kiện mới tạo số vụ. "
             "Số liệu toàn snapshot, không áp dụng bộ lọc vụ tai nạn."
         )
-        counts = merged.counts(snapshot, phase7) if use_merged else load_pipeline_counts(root)
+        try:
+            counts = merged.counts(snapshot)
+        except (PyMongoError, RuntimeError):
+            st.warning(
+                "Chưa đối chiếu được các bước xử lý với phiên bản Gold hiện tại. Hãy tải lại dashboard."
+            )
+            return
         if counts:
             stages = {
                 "bronze": "Bronze · dữ liệu crawl",

@@ -1,4 +1,4 @@
-"""Exercise the real Mongo writer in a disposable database against A2 DuckDB."""
+"""Exercise the real Mongo writer in a disposable database against the A2 matching snapshot."""
 
 from datetime import date
 from pathlib import Path
@@ -9,9 +9,9 @@ import json
 
 from pymongo import MongoClient
 
-from news_platform.common.gold import apply_gold
-from news_platform.batch.repository import CanonicalRepository
-from news_platform.matching.kernel import TABLES, public
+from news_platform.common.gold import apply_snapshot
+from news_platform.matching.snapshot import SnapshotRepository
+from news_platform.matching.kernel import public
 from news_platform.database.gold import GoldStore
 from news_platform.streaming.relay import envelope
 from news_platform.batch.schedule import backfill
@@ -41,29 +41,18 @@ def fixtures():
     ]
 
 
-def compare(path, store):
+def compare(reference, store):
     revision, snapshot = store.snapshot()
-    repo = CanonicalRepository(path)
     counts = {}
-    try:
-        for name, (table, key) in TABLES.items():
-            cursor = repo.connection.execute("SELECT * FROM " + table)
-            columns = [column[0] for column in cursor.description]
-            expected = {}
-            for values in cursor.fetchall():
-                row = public(dict(zip(columns, values)))
-                if name != "reviews" or row["status"] == "pending":
-                    expected[row[key]] = row
-            actual = {row["_id"]: public(row) for row in snapshot[name]}
-            if actual.keys() != expected.keys():
-                raise AssertionError(f"{name} identities disagree at {revision}")
-            for identity, row in expected.items():
-                errors = [col for col, value in row.items() if value != actual[identity].get(col)]
-                if errors:
-                    raise AssertionError(f"{name} at {revision}: {errors}")
-            counts[name] = len(expected)
-    finally:
-        repo.close()
+    for name, records in reference.rows.items():
+        actual = {row["_id"]: public(row) for row in snapshot[name]}
+        if actual.keys() != records.keys():
+            raise AssertionError(f"{name} identities disagree at {revision}")
+        for key, row in records.items():
+            errors = [col for col, value in public(row).items() if value != actual[key].get(col)]
+            if errors:
+                raise AssertionError(f"{name} at {revision}: {errors}")
+        counts[name] = len(records)
     return counts
 
 
@@ -71,7 +60,7 @@ def verify(uri):
     with MongoClient(uri, serverSelectionTimeoutMS=5000) as client, TemporaryDirectory() as folder:
         database = "phase7_parity_" + uuid4().hex
         store = GoldStore(client[database])
-        path = Path(folder) / "reference.duckdb"
+        reference = SnapshotRepository({})
         storage = Medallion(MemoryFiles())
         processor = StreamProcessor(store, storage, folder, enrich=False)
         try:
@@ -85,9 +74,9 @@ def verify(uri):
                 payload = json_bytes(msg)
                 raw, fingerprint, _ = normalize(msg, None)
                 frame = features(raw, fingerprint, processor.annotations, Path(folder), False)
-                apply_gold(path, frame, 4, {})
+                apply_snapshot(reference, frame, 4, {})
                 assert processor.commit(payload) == processor.commit(payload) == i + 1
-                report.append(compare(path, store))
+                report.append(compare(reference, store))
             assert report[-1]["events"] > 0
             start, end = date(2026, 6, 14), date(2026, 6, 15)
             receipts = list(backfill(store, storage, start, end, enrich=False))
@@ -98,10 +87,10 @@ def verify(uri):
             frame = pl.DataFrame(storage.rows(manifest), infer_schema_length=None).with_columns(
                 pl.col("published_at").str.to_datetime(time_zone="UTC")
             )
-            apply_gold(path, frame, 72, {}, reconcile=True)
+            apply_snapshot(reference, frame, 72, {}, reconcile=True)
             return {
                 "stream": report,
-                "batch": compare(path, store),
+                "batch": compare(reference, store),
                 "backfill": receipts,
                 "duplicates": frame["is_duplicate"].sum(),
             }

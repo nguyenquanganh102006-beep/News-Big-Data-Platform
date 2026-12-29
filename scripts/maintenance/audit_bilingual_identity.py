@@ -1,11 +1,11 @@
 """Offline audit of saved extraction: dedup + shared batch/stream matching.
 
-Writes isolated audit databases, never live Gold or dashboard pointers.
+Writes isolated ORC and JSON evidence, never live Gold or dashboard pointers.
 Use --baseline to reconstruct the HEAD versions of only identity modules.
 """
 
 import argparse
-from dataclasses import replace
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
@@ -16,6 +16,41 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def audit_decisions(retained, hours, semantic_model, *, streaming=False):
+    """Audit all retained extraction rows, including upstream holds sent to review."""
+    from news_platform.common.gold import match
+    from news_platform.matching.adapter import prepare_article
+    from news_platform.matching.snapshot import SnapshotRepository
+
+    repo = SnapshotRepository({})
+    prepared = [prepare_article(row, row["article_key"]) for row in retained.iter_rows(named=True)]
+    settings = {"semantic_model": semantic_model}
+    if streaming:
+        for article in sorted(
+            prepared, key=lambda item: (item["published_at"], item["article_key"])
+        ):
+            match(repo, [article], hours, settings)
+    else:
+        match(repo, prepared, hours, settings)
+    decisions = {
+        key: dict(
+            decision=link["decision"],
+            members=sorted(repo.by_event[link["event_id"]]),
+            details=json.loads(link["score_details"]),
+        )
+        for key, link in repo.links.items()
+    }
+    for key, review in repo.reviews.items():
+        if review["status"] == "pending":
+            decisions[key] = dict(
+                decision="needs_review",
+                reasons=json.loads(review["reasons"]),
+                details=json.loads(review["decision_details"]),
+            )
+    counts = Counter(row["decision"] for row in decisions.values())
+    return {name: counts[name] for name in ("new_event", "matched", "needs_review")}, decisions
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -24,7 +59,7 @@ def main():
     parser.add_argument(
         "--production-stream",
         action="store_true",
-        help="Also validate streaming radius=24 against batch radius=48",
+        help="Also validate streaming with the production radius against the batch radius",
     )
     args = parser.parse_args()
     out = args.output.resolve()
@@ -42,19 +77,16 @@ def main():
                 "adapter",
                 "profile",
                 "matching",
-                "repository",
+                "snapshot",
+                "location",
+                "identity_evidence",
                 "retrieval",
                 "aggregation",
                 "service",
                 "similarity",
-                "run",
-                "locking",
-                "cli",
             ],
             "preprocessing": ["__init__", "content_dedup", "utils"],
-            "batch": ["__init__", "run", "repository"],
-            "common": ["__init__", "projection"],
-            "streaming": ["__init__", "repository"],
+            "common": ["__init__", "gold"],
         }.items():
             for name in names:
                 rel = f"src/news_platform/{package}/{name}.py"
@@ -71,13 +103,11 @@ def main():
                 dest.write_bytes(content)
         sys.path.insert(0, str(baseline.parent))
     import polars as pl
-    from news_platform.common.local_orc import read_frame
+    from news_platform.common.local_orc import read_frame, write_frame
+    from news_platform.common.config import BATCH_HOURS, STREAM_HOURS
     from news_platform.config import MatchConfig
     from news_platform.matching.adapter import json_text
     from news_platform.preprocessing.content_dedup import detect_duplicate_articles
-    from news_platform.batch.run import run_batch
-    from news_platform.common.projection import stream_projection
-    import duckdb
 
     frames = []
     for language in ("en", "vi"):
@@ -111,19 +141,12 @@ def main():
         side_effect=RuntimeError("No article page requests during audit"),
     ):
         tagged = detect_duplicate_articles(frame)
-    tagged.write_parquet(out / "deduplicated.parquet")
+    write_frame(tagged, out / "deduplicated.orc")
     duplicates = tagged.filter(pl.col("is_duplicate"))
     duplicates.select(
         "article_key", "title", "duplicate_of_article_key", "duplicate_similarity"
     ).write_csv(out / "duplicates.csv")
     retained = tagged.filter(~pl.col("is_duplicate"))
-    paths = {}
-    input_dir = out / "inputs"
-    input_dir.mkdir()
-    for source in sorted(retained["source"].unique().to_list()):
-        path = input_dir / (str(len(paths)) + ".parquet")
-        retained.filter(pl.col("source") == source).write_parquet(path)
-        paths[source] = path
     config = MatchConfig(semantic_model=None) if args.no_embedding else MatchConfig()
     print(
         json.dumps(
@@ -139,57 +162,16 @@ def main():
     with patch(
         "requests.sessions.Session.request", side_effect=RuntimeError("Offline saved-corpus audit")
     ):
-        batch = run_batch(paths, out / "batch.duckdb", config=config)
-        stream = stream_projection(
-            paths,
-            retained,
-            out / "stream.duckdb",
-            config=replace(config, radius_hours=24) if args.production_stream else config,
+        stream_hours = STREAM_HOURS if args.production_stream else BATCH_HOURS
+        batch, batch_decisions = audit_decisions(retained, BATCH_HOURS, config.semantic_model)
+        stream, stream_decisions = audit_decisions(
+            retained, stream_hours, config.semantic_model, streaming=True
         )
-        shared_stream = (
-            stream_projection(paths, retained, out / "stream_shared.duckdb", config=config)
+        shared_stream, shared_decisions = (
+            audit_decisions(retained, BATCH_HOURS, config.semantic_model, streaming=True)
             if args.production_stream
-            else stream
+            else (stream, stream_decisions)
         )
-
-    def read(db, prefix):
-        with duckdb.connect(str(db), read_only=True) as connection:
-            links = connection.execute(
-                f"SELECT article_key,event_id,decision,score_details FROM {prefix}_event_articles ORDER BY article_key"
-            ).fetchall()
-            reviews = connection.execute(
-                f"SELECT article_key,reasons,decision_details FROM {prefix}_match_reviews WHERE status='pending' ORDER BY article_key"
-            ).fetchall()
-            groups = {}
-            for key, event, decision, details in links:
-                groups.setdefault(event, []).append(key)
-            assignments = {
-                key: {
-                    "decision": decision,
-                    "members": sorted(groups[event]),
-                    "details": json.loads(details),
-                }
-                for key, event, decision, details in links
-            }
-            assignments.update(
-                {
-                    key: {
-                        "decision": "needs_review",
-                        "reasons": json.loads(reasons),
-                        "details": json.loads(details),
-                    }
-                    for key, reasons, details in reviews
-                }
-            )
-            return assignments
-
-    batch_decisions = read(out / "batch.duckdb", "canonical")
-    stream_decisions = read(out / "stream.duckdb", "provisional")
-    shared_decisions = (
-        read(out / "stream_shared.duckdb", "provisional")
-        if args.production_stream
-        else stream_decisions
-    )
     (out / "batch_decisions.json").write_text(json_text(batch_decisions), encoding="utf-8")
     (out / "stream_decisions.json").write_text(json_text(stream_decisions), encoding="utf-8")
     (out / "stream_shared_decisions.json").write_text(json_text(shared_decisions), encoding="utf-8")
@@ -214,8 +196,8 @@ def main():
         "stream": stream,
         "batch_stream_same_decisions_and_groups": sum(parity.values()),
         "compared": len(parity),
-        "stream_radius_hours": 24 if args.production_stream else config.radius_hours,
-        "batch_radius_hours": config.radius_hours,
+        "stream_radius_hours": stream_hours,
+        "batch_radius_hours": BATCH_HOURS,
         "shared_stream": shared_stream,
         "shared_config_equal": sum(
             batch_decisions[k].get("members") == shared_decisions[k].get("members")

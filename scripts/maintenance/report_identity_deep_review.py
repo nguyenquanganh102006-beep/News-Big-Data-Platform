@@ -11,7 +11,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
-import duckdb
 from news_platform.common.local_orc import read_frame
 from news_platform.preprocessing.content_dedup import _plain, _utc
 from news_platform.preprocessing.duplicate_evidence import (
@@ -140,13 +139,8 @@ def report():
             ROOT / f"data/silver/extraction_full_review_20261129_release/{lang}/extracted.orc"
         ).to_dicts()
     }
-    # Read-only export keeps review scores available even if an earlier audit
-    # runner was loaded before score-details export was added.
-    with duckdb.connect(str(OUT / "events_release/batch.duckdb"), read_only=True) as db:
-        for key, detail in db.execute(
-            "SELECT article_key,decision_details FROM canonical_match_reviews WHERE status='pending'"
-        ).fetchall():
-            current[key]["details"] = json.loads(detail)
+    if any("details" not in decision for decision in current.values()):
+        raise ValueError("Re-run audit_bilingual_identity to export complete decision details")
     dump("complete_batch_decisions.json", current)
     changes = []
     groups = []
@@ -212,9 +206,9 @@ def report():
         "events_after_dedup": new["retained"],
         "batch_before": {k: old["batch"][k] for k in ("new_event", "matched", "needs_review")},
         "batch_after": {k: new["batch"][k] for k in ("new_event", "matched", "needs_review")},
-        "stream_24h": new["stream"],
-        "batch_48h_stream_24h_equal": new["batch_stream_same_decisions_and_groups"],
-        "same_48h_config_equal": new["shared_config_equal"],
+        "stream": new["stream"],
+        "batch_stream_equal": new["batch_stream_same_decisions_and_groups"],
+        "shared_config_equal": new["shared_config_equal"],
         "multi_article_groups": len(groups),
         "changed_decisions_or_groups": len(changes),
         "development_same_pairs_still_unlinked": sum(
@@ -241,7 +235,7 @@ def report():
         "src/news_platform/matching/identity_evidence.py",
         "src/news_platform/matching/adapter.py",
         "src/news_platform/matching/matching.py",
-        "src/news_platform/matching/repository.py",
+        "src/news_platform/matching/snapshot.py",
         "src/news_platform/config/events.py",
         "src/news_platform/config/filters.py",
         "src/news_platform/common/processing.py",
@@ -296,9 +290,9 @@ Batch sau: {summary["batch_after"]["new_event"]} tạo sự kiện / {summary["b
 phần cần xác minh được giữ trong JSON/CSV. Việc tăng/giảm số nhóm không
 tự chứng minh tăng độ chính xác và không phải thống kê tai nạn thực tế.
 
-Batch radius 48 giờ và streaming radius 24 giờ cho cùng quyết định/nhóm ở
-{summary["batch_48h_stream_24h_equal"]}/{summary["events_after_dedup"]} bài. Các cấu hình này có thể khác kết quả vì cửa sổ khác nhau.
-Khi dùng cùng radius 48 giờ: {summary["same_48h_config_equal"]}/{summary["events_after_dedup"]} bài cho cùng kết quả.
+Batch radius {new["batch_radius_hours"]} giờ và streaming radius {new["stream_radius_hours"]} giờ cho cùng quyết định/nhóm ở
+{summary["batch_stream_equal"]}/{summary["events_after_dedup"]} bài. Các cấu hình này có thể khác kết quả vì cửa sổ khác nhau.
+Khi dùng cùng radius {new["batch_radius_hours"]} giờ: {summary["shared_config_equal"]}/{summary["events_after_dedup"]} bài cho cùng kết quả.
 Đây là hai projection thử riêng trên dữ liệu đã lưu; không phải chạy lại
 crawl hay broker realtime đang dùng. Không đổi lịch/cửa sổ production.
 
@@ -326,11 +320,7 @@ tests_release.log: kết quả kiểm thử toàn dự án.
     (OUT / "report.txt").write_text(text, encoding="utf-8")
     print(
         json.dumps(
-            {
-                k: v
-                for k, v in summary.items()
-                if k not in ("code_sha256", "stream_24h", "limitations")
-            },
+            {k: v for k, v in summary.items() if k not in ("code_sha256", "stream", "limitations")},
             ensure_ascii=False,
             indent=2,
         )

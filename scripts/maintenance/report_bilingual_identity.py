@@ -31,8 +31,8 @@ def main():
         "event_after_dedup": after["retained"],
         "before": {k: before["batch"][k] for k in ("new_event", "matched", "needs_review")},
         "after": {k: after["batch"][k] for k in ("new_event", "matched", "needs_review")},
-        "shared_config_batch_stream_equal": after["batch_stream_same_decisions_and_groups"],
-        "audit_radius_hours": 48,
+        "shared_config_batch_stream_equal": after["shared_config_equal"],
+        "audit_radius_hours": after["batch_radius_hours"],
         "production_stream_radius_unchanged": True,
         "review_reason_counts": dict(
             Counter(
@@ -56,7 +56,7 @@ def main():
         "limitations": [
             "RSS duplicate checks cannot establish equality of unseen bodies.",
             "Event pair references are selected development cases, not held-out accuracy labels.",
-            "Production window settings were not changed; parity uses a common 48-hour audit radius.",
+            "Production window settings were not changed; parity uses the same matching window.",
             "Source-conflict flag for VI324 is injected from manual audit findings equally into both test inputs; no production article-ID rule.",
             "Timing measurements are single audit runs with background processes, not a controlled speed benchmark.",
         ],
@@ -68,7 +68,7 @@ def main():
         "src/news_platform/matching/location.py",
         "src/news_platform/matching/adapter.py",
         "src/news_platform/matching/matching.py",
-        "src/news_platform/matching/repository.py",
+        "src/news_platform/matching/snapshot.py",
         "src/news_platform/matching/aggregation.py",
         "src/news_platform/config/events.py",
         "src/news_platform/common/processing.py",
@@ -105,7 +105,7 @@ chưa chứng minh thân bài chưa tải giống nhau. Xem CSV đối chiếu t
 
 2. EVENT MATCHING
 Địa điểm quốc tế dùng quốc gia + vùng/thành phố; không gán tỉnh Việt Nam giả.
-Phục hồi các trường này từ payload khi đọc lại DuckDB. Chuẩn hóa tên đường
+Phục hồi các trường này từ dữ liệu trích xuất khi đọc lại Gold. Chuẩn hóa tên đường
 giữa trường trích xuất và nội dung (đường Lê Quang Đạo/Lê Quang Đạo), mã
 Interstate/I. Khác quốc gia, vùng, thành phố, đường hoặc ngày là bằng chứng
 chặn ghép. Giữ nguyên nguyên tắc không cộng số thương vong giữa các bài.
@@ -113,9 +113,6 @@ Không dùng mẫu xe như VF3 làm mã định danh độc nhất của vụ ta
 Không lấy ngày xuất bản ở múi giờ Việt Nam làm ngày xảy ra cho tin quốc tế.
 Giữ các trường hợp thiếu/mâu thuẫn ở review; hiểu flag thay đổi thương vong
 để xóa số cũ khi chưa rõ, nhưng vẫn giữ số người sống bị thương đã xác nhận.
-Migration DuckDB cho phép province=null, giữ nguyên liên kết cũ; đã thử cả
-schema cũ có index và foreign key. Batch/stream đều dùng cơ chế này.
-
 Đã thử model multilingual MiniLM đã lưu trên đủ 563 bài: 206 Anh, 357 Việt.
 Sau khử trùng còn 560 bài. Các hàng ngoài phạm vi/nhiều vụ vẫn được đếm
 trong đầu vào kiểm thử để xác nhận chúng chuyển review, không tạo sự kiện.
@@ -125,7 +122,7 @@ Trong đó 16 tin Anh đủ dữ kiện nay tạo được sự kiện; 187 tin 
 Một bài thân tin nghi lẫn vụ khác được gắn cờ thủ công trong dữ liệu thử và
 giữ review; không có quy tắc production dựa vào ID bài này.
 Hai luồng cho cùng quyết định/nhóm ở {summary["shared_config_batch_stream_equal"]}/560 bài
-với cấu hình kiểm tra chung radius=48 giờ. Không đổi lịch hay cửa sổ của
+với cấu hình kiểm tra chung radius={summary["audit_radius_hours"]} giờ. Không đổi lịch hay cửa sổ của
 streaming đang dùng; đây không phải cam kết mọi cấu hình sẽ cho cùng kết quả.
 
 3. KIỂM CHỨNG VÀ GIỚI HẠN
@@ -141,7 +138,7 @@ cùng, không dùng để tuyên bố nhanh hơn bao nhiêu lần.
 
 TỆP ĐỐI CHIẾU
 rss_corpus/summary.json, *_duplicates.csv, previously_suppressed_now_retained.csv
-verified/batch_decisions.json, stream_decisions.json, batch.duckdb, stream.duckdb
+verified/batch_decisions.json, stream_decisions.json, stream_shared_decisions.json
 manual_event_pair_checks.json, tests.log, summary.json
 """
     (OUT / "report.txt").write_text(report, encoding="utf-8")

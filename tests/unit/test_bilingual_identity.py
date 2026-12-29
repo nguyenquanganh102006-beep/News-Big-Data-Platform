@@ -1,5 +1,3 @@
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
 
 import polars as pl
@@ -7,7 +5,7 @@ from news_platform.config import MatchConfig
 from news_platform.matching.adapter import prepare_article
 from news_platform.matching.matching import decide_match
 from news_platform.matching.profile import compare_profiles
-from news_platform.matching.repository import EventRepository, DDL
+from news_platform.matching.snapshot import SnapshotRepository
 from news_platform.matching.similarity import TextModel
 from news_platform.preprocessing.content_dedup import detect_duplicate_articles
 
@@ -215,54 +213,32 @@ class BilingualIdentityTests(unittest.TestCase):
         self.assertIn("road:xuân thủy", evidence["shared_places"])
 
     def test_repository_roundtrip_and_foreign_candidate_blocking(self):
-        with TemporaryDirectory() as tmp:
-            repo = EventRepository(Path(tmp) / "events.duckdb")
-            repo.initialize()
-            try:
-                a = prepare_article(row("a"))
-                repo.insert_article(a)
-                repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
-                stored = repo.read_articles()
-                self.assertEqual(stored["a"]["country"], "United States")
-                config = MatchConfig(semantic_model=None)
-                self.assertEqual(
-                    len(repo.find_candidates(prepare_article(row("b")), config, stored)), 1
-                )
-                self.assertEqual(
-                    len(
-                        repo.find_candidates(
-                            prepare_article(row("c", country="Canada")), config, stored
-                        )
-                    ),
-                    0,
-                )
-            finally:
-                repo.close()
+        repo = SnapshotRepository({})
+        a = prepare_article(row("a"))
+        repo.insert_article(a)
+        repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
+        stored = repo.read_articles()
+        self.assertEqual(stored["a"]["country"], "United States")
+        config = MatchConfig(semantic_model=None)
+        self.assertEqual(len(repo.find_candidates(prepare_article(row("b")), config, stored)), 1)
+        self.assertEqual(
+            len(repo.find_candidates(prepare_article(row("c", country="Canada")), config, stored)),
+            0,
+        )
 
-    def test_legacy_not_null_migration_preserves_links(self):
-        with TemporaryDirectory() as tmp:
-            repo = EventRepository(Path(tmp) / "events.duckdb")
-            repo.connection.execute(
-                DDL.replace(
-                    "province VARCHAR, anchor_published_at",
-                    "province VARCHAR NOT NULL, anchor_published_at",
-                )
-            )
-            a = prepare_article(row("a", province="Hà Nội", country="Vietnam", region="Hà Nội"))
-            repo.insert_article(a)
-            repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
-            repo.connection.execute(
-                "CREATE INDEX event_province_time ON accident_events(province,anchor_published_at)"
-            )
-            repo.initialize()
-            self.assertEqual(
-                repo.connection.execute("select count(*) from event_articles").fetchone()[0], 1
-            )
-            b = prepare_article(row("b"))
-            repo.insert_article(b)
-            repo.save_assignment(b, {"decision": "new_event"}, "config", "model")
-            self.assertEqual(repo.counts()["accident_events"], 2)
-            repo.close()
+    def test_snapshot_preserves_links_when_adding_a_foreign_event_without_province(self):
+        repo = SnapshotRepository({})
+        a = prepare_article(row("a", province="Hà Nội", country="Vietnam", region="Hà Nội"))
+        repo.insert_article(a)
+        original = repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
+        repo = SnapshotRepository({name: list(rows.values()) for name, rows in repo.rows.items()})
+        self.assertEqual(repo.links["a"]["event_id"], original)
+        b = prepare_article(row("b"))
+        repo.insert_article(b)
+        foreign = repo.save_assignment(b, {"decision": "new_event"}, "config", "model")
+        self.assertIsNone(repo.events[foreign]["province"])
+        self.assertEqual(repo.counts()["accident_events"], 2)
+        self.assertEqual(repo.links["a"]["event_id"], original)
 
 
 if __name__ == "__main__":

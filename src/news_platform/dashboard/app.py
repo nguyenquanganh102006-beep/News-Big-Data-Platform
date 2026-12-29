@@ -1,4 +1,4 @@
-"""Run: python -m streamlit run src/news_platform/dashboard/app.py"""
+"""MongoDB Gold dashboard. Run with streamlit run src/news_platform/dashboard/app.py."""
 
 import streamlit as st
 

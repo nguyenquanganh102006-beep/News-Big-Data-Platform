@@ -11,7 +11,7 @@ from news_platform.matching.adapter import prepare_article
 from news_platform.matching.identity_evidence import clock_minutes
 from news_platform.matching.matching import decide_match
 from news_platform.matching.profile import compare_profiles, incident_profile, road_token
-from news_platform.matching.repository import EventRepository
+from news_platform.matching.snapshot import SnapshotRepository
 from news_platform.preprocessing.content_dedup import detect_duplicate_articles
 
 
@@ -358,20 +358,15 @@ class DeepIdentityTests(unittest.TestCase):
         self.assertNotIn("province_missing", a["reasons"])
 
     def test_country_alias_and_city_retrieval_with_missing_region(self):
-        with TemporaryDirectory() as temp:
-            repo = EventRepository(Path(temp) / "events.duckdb")
-            repo.initialize()
-            try:
-                a = prepare_article(article("a"))
-                repo.insert_article(a)
-                repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
-                stored = repo.read_articles()
-                b = prepare_article(article("b", region=None, country="USA"))
-                candidates = repo.find_candidates(b, MatchConfig(semantic_model=None), stored)
-                self.assertEqual(len(candidates), 1)
-                self.assertNotIn("conflicting_country", compare_profiles(a, b)["conflicts"])
-            finally:
-                repo.close()
+        repo = SnapshotRepository({})
+        a = prepare_article(article("a"))
+        repo.insert_article(a)
+        repo.save_assignment(a, {"decision": "new_event"}, "config", "model")
+        stored = repo.read_articles()
+        b = prepare_article(article("b", region=None, country="USA"))
+        candidates = repo.find_candidates(b, MatchConfig(semantic_model=None), stored)
+        self.assertEqual(len(candidates), 1)
+        self.assertNotIn("conflicting_country", compare_profiles(a, b)["conflicts"])
 
 
 if __name__ == "__main__":

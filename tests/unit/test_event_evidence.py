@@ -1,10 +1,10 @@
 """Regression cases for event identity, not a substitute for real-news evaluation."""
 
+import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
 import polars as pl
 
@@ -12,9 +12,9 @@ from news_platform.config import MatchConfig
 from news_platform.matching.adapter import prepare_article
 from news_platform.matching.matching import decide_match
 from news_platform.matching.profile import incident_profile
-from news_platform.matching.repository import EventRepository
 from news_platform.matching.run import run_events
 from news_platform.matching.similarity import TextModel, split_for_encoder
+from news_platform.matching.snapshot import SnapshotRepository
 
 
 def report(key, **changes):
@@ -220,24 +220,17 @@ class EventEvidenceTests(unittest.TestCase):
             with redirect_stdout(StringIO()):
                 result = run_events(
                     {"test": path},
-                    root / "events.duckdb",
-                    root / "exports",
+                    export_dir=root / "exports",
                     config=MatchConfig(semantic_model=None),
                 )
             self.assertEqual((result["new_event"], result["matched"]), (1, 1))
 
-    def test_body_is_available_after_database_reload(self):
-        with TemporaryDirectory() as tmp:
-            repository = EventRepository(Path(tmp) / "events.duckdb")
-            try:
-                repository.initialize()
-                a = prepare_article(
-                    report("a", content="Thông tin trong thân bài: biển số 29A-12345.")
-                )
-                repository.insert_article(a)
-                self.assertEqual(repository.read_articles()["a"]["text"], a["text"])
-            finally:
-                repository.close()
+    def test_body_is_available_after_snapshot_reload(self):
+        repository = SnapshotRepository({})
+        a = prepare_article(report("a", content="Thông tin trong thân bài: biển số 29A-12345."))
+        repository.insert_article(a)
+        reloaded = SnapshotRepository({"articles": list(repository.articles.values())})
+        self.assertEqual(reloaded.read_articles()["a"]["text"], a["text"])
 
     def test_invalid_semantic_configuration_rejected(self):
         for values in (

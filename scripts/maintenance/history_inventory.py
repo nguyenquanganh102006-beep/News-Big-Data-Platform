@@ -1,7 +1,6 @@
 """Build an exact set of normalized URL fingerprints for the historical backfill."""
 
 from hashlib import sha256
-import json
 from pathlib import Path
 import sys
 
@@ -28,16 +27,8 @@ def inventory():
     HOME.mkdir(exist_ok=True, parents=True)
     with writer_lock(HOME / "inventory"):
         hashes = set()
-        art = ROOT / "data_artifacts"
-        # Bronze is authoritative. A2 merged Gold contains only accidents,
-        # so using its links as the catalog would miss most of the corpus.
+        # Bronze is the authoritative crawl history, including non-accident records.
         files = sorted(table_paths(BRONZE, "**/*"))
-        pointer = art / "dashboard_current.json"
-        if pointer.is_file():
-            current = json.loads(pointer.read_bytes())
-            legacy = art / current["path"] / "articles.parquet"
-            if legacy.is_file():
-                files.append(legacy)
         for i, file in enumerate(files):
             if file.name.startswith("backfill500k_") or file.stem == "discovered":
                 continue

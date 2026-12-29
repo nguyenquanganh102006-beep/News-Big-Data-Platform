@@ -8,11 +8,9 @@ import subprocess
 import time
 from urllib.request import urlopen
 
-ROOT = Path("data_artifacts/phase7/historical_backfill")
-WORKER = "a2-history-v4"
+from .history_layout import ROOT, WORKER, DB, PREFIX
+
 PROJECT = "a2phase7"
-DB = "phase7_live"
-PREFIX = "/a2_live"
 API = "http://127.0.0.1:18084"
 
 
@@ -74,15 +72,37 @@ def prepare_history_cache():
     )
 
 
-def start():
-    active = docker(
-        "ps", "--filter", "label=com.docker.compose.project=" + PROJECT, "--format", "{{.Names}}"
-    ).splitlines()
-    if any(
-        name.startswith("a2phase7-" + service + "-")
-        for name in active
-        for service in ("relay", "stream", "collector", "schedule", "batch")
+def validate_image(image, checkpoint):
+    """Check the exact worker image before modifying MongoDB or starting any writer."""
+    digest = docker(
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "python",
+        image,
+        "-c",
+        "from scripts.backfill.history_runner import version, MONGO_SNAPSHOT_WORKER; "
+        "print(version() if MONGO_SNAPSHOT_WORKER else '')",
+    )
+    if not digest:
+        raise RuntimeError("Expected the MongoDB history worker")
+    if checkpoint and (
+        checkpoint.get("processing") != digest
+        or checkpoint.get("database") != DB
+        or checkpoint.get("root") != PREFIX
     ):
+        raise RuntimeError("Incompatible checkpoint. Preserve it and use a clean history profile.")
+
+
+def start():
+    active = docker("ps", "--format", "{{.Names}}").splitlines()
+    prefixes = ("a2-history-", "a2-supplement-") + tuple(
+        "a2phase7-" + service + "-"
+        for service in ("relay", "stream", "collector", "schedule", "batch")
+    )
+    if any(name != WORKER and name.startswith(prefixes) for name in active):
         raise RuntimeError("Stop the live writers before starting history")
     health = get("/health")
     analytics = json.loads(docker("inspect", "a2phase7-analytics-1"))[0]
@@ -95,9 +115,19 @@ def start():
         raise RuntimeError("Analytics not attached to the live namespace")
     if shutil.disk_usage(ROOT).free < 10 * 1024**3:
         raise RuntimeError("Under 10 GiB available on host")
+    checkpoint = ROOT / "status.json"
+    image = analytics["Image"]
+    validate_image(image, json.loads(checkpoint.read_bytes()) if checkpoint.exists() else {})
     if docker("ps", "-a", "--filter", "name=^/" + WORKER + "$", "--format", "{{.Names}}"):
-        if docker("inspect", "-f", "{{.State.Running}}", WORKER) != "true":
-            raise RuntimeError("Inspect and rename stopped worker before resuming")
+        existing = json.loads(docker("inspect", WORKER))[0]
+        if (
+            existing["Image"] != image
+            or "scripts.backfill.history_runner" not in existing["Config"]["Cmd"]
+        ):
+            raise RuntimeError("Worker belongs to a different image. Do not reuse it.")
+        if not existing["State"]["Running"]:
+            prepare_history_cache()
+            docker("start", WORKER)
     else:
         prepare_history_cache()
         print(
@@ -129,7 +159,7 @@ def start():
                 "POLARS_MAX_THREADS=8",
                 "-e",
                 "HF_HUB_OFFLINE=1",
-                analytics["Config"]["Image"],
+                image,
                 "python",
                 "-u",
                 "-m",

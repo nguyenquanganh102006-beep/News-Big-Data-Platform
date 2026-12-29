@@ -1,19 +1,11 @@
-"""Dashboard contract over two distinct private native Gold generations."""
+"""Dashboard contract over distinct canonical and merged MongoDB publications."""
 
+from copy import deepcopy
 from datetime import datetime, timezone, timedelta
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import patch
 
-import polars as pl
-from streamlit.testing.v1 import AppTest
-
-from news_platform.common.projection import stream_projection
-from news_platform.batch.run import run_batch
-from news_platform.config import MatchConfig
 from news_platform.extraction.accident import extract_accident
-from tests.unit.test_event_database import row
+from tests.unit.dashboard_mongo_fixture import dashboard, gold, publication, row
 
 
 class DashboardGenerations(TestCase):
@@ -44,22 +36,10 @@ class DashboardGenerations(TestCase):
             city="Hà Nội",
             language="vi",
         )
-        with TemporaryDirectory() as tmp, patch("news_platform.config.DATA_DIR", tmp):
-            root = Path(tmp)
-            batch = root / "gold/batch/canonical.duckdb"
-            live = root / "gold/streaming/provisional.duckdb"
-            batch.parent.mkdir(parents=True)
-            paths = {"test": root / "test.parquet"}
-            config = MatchConfig(semantic_model=None)
-            pl.DataFrame([march, local]).write_parquet(paths["test"])
-            run_batch(paths, batch, config=config)
-            frame = pl.DataFrame([local]).with_columns(pl.lit("accident").alias("accident_label"))
-            frame.write_parquet(paths["test"])
-            stream_projection(paths, frame, live, config=config)
-            before = [path.read_bytes() for path in (batch, live)]
-            app = AppTest.from_file(
-                str(Path("src/news_platform/dashboard/app.py").resolve()), default_timeout=60
-            )
+        canonical, combined = gold(local), gold(march, local)
+        before = deepcopy((canonical, combined))
+        with publication(canonical, combined):
+            app = dashboard()
 
             def check(total, deaths, new):
                 app.run()
@@ -83,12 +63,8 @@ class DashboardGenerations(TestCase):
             self.assertTrue(any(c.value.startswith("1/1 vụ") for c in app.caption))
             app.multiselect[0].set_value([])
             app.multiselect[2].set_value([])
-            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value(
-                "streaming/provisional.duckdb"
-            )
+            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value("Canonical")
             check(1, 2, 1)
-            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value(
-                "batch/canonical.duckdb"
-            )
+            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value("Merged")
             check(2, 3, 1)
-            self.assertEqual(before, [path.read_bytes() for path in (batch, live)])
+            self.assertEqual(before, (canonical, combined))

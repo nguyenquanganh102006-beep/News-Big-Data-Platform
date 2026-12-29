@@ -1,4 +1,4 @@
-"""Replay real extracted Silver into a fresh database, with external pair labels.
+"""Replay real extracted Silver into an isolated in-memory snapshot, with external pair labels.
 
 Labels are supplied by an annotator, never derived from matcher predictions.
 Abstentions on positive pairs count as misses so recall cannot be inflated by
@@ -6,18 +6,18 @@ sending difficult reports to review.
 """
 
 import argparse
-from dataclasses import asdict
 import hashlib
 import json
+from dataclasses import asdict
 from pathlib import Path
-
-import duckdb
 
 from news_platform.common.local_files import table_paths
 from news_platform.config import MatchConfig
+
 from .adapter import json_text
-from .run import load_silver_articles, run_events
 from .cli import add_matching_arguments, matching_config
+from .run import load_silver_articles, run_events
+from .snapshot import SnapshotRepository
 
 
 def evaluate(input_dir, output_dir, labels_path=None, config=None):
@@ -29,7 +29,7 @@ def evaluate(input_dir, output_dir, labels_path=None, config=None):
         raise ValueError("No extracted Silver ORC inputs found")
     articles = load_silver_articles(paths)
     keys = {a["article_key"] for a in articles}
-    labels = json.loads(Path(labels_path).read_text()) if labels_path else None
+    labels = json.loads(Path(labels_path).read_text(encoding="utf-8")) if labels_path else None
     if labels is not None:
         if not isinstance(labels.get("provenance"), str) or not labels["provenance"].strip():
             raise ValueError("Pair labels must identify their annotation provenance")
@@ -44,21 +44,22 @@ def evaluate(input_dir, output_dir, labels_path=None, config=None):
                 raise ValueError("Duplicate pair annotation")
             seen.add(key)
     checks = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths.values()}
-    # Never reclassify or overwrite a production/previously evaluated database.
+    # Never overwrite a previously evaluated directory.
     output_dir.mkdir(parents=True, exist_ok=False)
     config = config or MatchConfig()
-    first = run_events(paths, output_dir / "events.duckdb", output_dir / "exports", config)
-    replay = run_events(paths, output_dir / "events.duckdb", output_dir / "exports", config)
-    if first["database"] != replay["database"]:
-        raise AssertionError("Replay changed event/review counts")
-    with duckdb.connect(str(output_dir / "events.duckdb"), read_only=True) as connection:
-        assignments = dict(
-            connection.execute("SELECT article_key,event_id FROM event_articles").fetchall()
-        )
-        groups = connection.execute(
-            "SELECT l.event_id,list(a.title ORDER BY a.title),count(*) FROM event_articles l "
-            "JOIN articles a USING(article_key) GROUP BY l.event_id HAVING count(*)>1 ORDER BY l.event_id"
-        ).fetchall()
+    repo = SnapshotRepository({})
+    first = run_events(paths, repository=repo, export_dir=output_dir / "exports", config=config)
+    assignments = {key: row["event_id"] for key, row in repo.links.items()}
+    replay = run_events(paths, repository=repo, export_dir=output_dir / "exports", config=config)
+    if first["database"] != replay["database"] or assignments != {
+        k: row["event_id"] for k, row in repo.links.items()
+    }:
+        raise AssertionError("Replay changed event assignments or review counts")
+    groups = [
+        (event_id, sorted(repo.articles[k]["title"] for k in keys), len(keys))
+        for event_id, keys in sorted(repo.by_event.items())
+        if len(keys) > 1
+    ]
     metrics, pairs = None, []
     if labels:
         tp = fp = fn = tn = abstained = 0
@@ -103,7 +104,7 @@ def evaluate(input_dir, output_dir, labels_path=None, config=None):
         "metrics": metrics,
         "pairs": pairs,
     }
-    (output_dir / "results.json").write_text(json_text(result) + "\n")
+    (output_dir / "results.json").write_text(json_text(result) + "\n", encoding="utf-8")
     lines = [
         "# Đánh giá gom sự kiện trên Silver thật",
         "",
@@ -123,7 +124,7 @@ def evaluate(input_dir, output_dir, labels_path=None, config=None):
         ]
     for event, titles, count in groups:
         lines += [f"## {event} — {count} bài", ""] + [f"- {title}" for title in titles] + [""]
-    (output_dir / "report.md").write_text("\n".join(lines))
+    (output_dir / "report.md").write_text("\n".join(lines), encoding="utf-8")
     return result
 
 

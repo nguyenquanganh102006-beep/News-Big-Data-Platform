@@ -19,8 +19,8 @@ from news_platform.preprocessing.history_urls import invalid_history_url
 from news_platform.preprocessing.rss_generic import parse_rss_date
 from news_platform.preprocessing.utils import dedup_make_article_key, dedup_normalize_article_url
 
+from .history_layout import ROOT as OUT
 
-OUT = Path("data_artifacts/phase7/historical_backfill")
 MIGRATION = Path("data_artifacts/orc_migration/manifest.jsonl")
 ROOTS = [
     Path("data/bronze"),

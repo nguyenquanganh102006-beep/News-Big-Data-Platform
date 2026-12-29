@@ -1,17 +1,35 @@
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import json
-import unittest
-from unittest.mock import patch
+"""Gold outbox chunking and publication integrity without a live MongoDB instance."""
 
-import duckdb
+from datetime import datetime
+from unittest import TestCase
+from unittest.mock import MagicMock, patch
+
+from bson.codec_options import CodecOptions
 import polars as pl
-from news_platform.common.projection import stream_projection
-from news_platform.config import MatchConfig
+
+from news_platform.database.gold import read_outbox, write_outbox
+from news_platform.matching.kernel import propose_gold
 
 
-class ReceiptChunkTests(unittest.TestCase):
-    def test_matching_chunks_preserve_all_reviews_and_failed_rebuild_keeps_old_database(self):
+class ReceiptChunkTests(TestCase):
+    def setUp(self):
+        self.db = MagicMock()
+        self.db.codec_options = CodecOptions()
+        self.parts = {}
+        self.db.revision_chunks.insert_one.side_effect = lambda part, session: self.parts.update(
+            {part["_id"]: part}
+        )
+        self.db.revision_chunks.find_one.side_effect = lambda query: self.parts.get(query["_id"])
+        self.session = object()
+        self.change = dict(
+            _id=12,
+            source="stream",
+            operation_id="stream-12",
+            committed_at=datetime(2026, 9, 1),
+            deletes={},
+        )
+
+    def test_matching_chunks_preserve_all_reviews_and_failed_write_has_no_receipt(self):
         rows = [
             dict(
                 article_key=f"key-{index}",
@@ -26,59 +44,47 @@ class ReceiptChunkTests(unittest.TestCase):
                 region=None,
                 city=None,
                 accident_label="accident",
+                is_duplicate=False,
                 review_reasons=[],
             )
             for index in range(205)
         ]
-        catalog = pl.DataFrame(rows)
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            source = root / "input.parquet"
-            catalog.write_parquet(source)
-            database = root / "stream.duckdb"
-            config = MatchConfig(semantic_model=None)
-            result = stream_projection({"test": source}, catalog, database, config)
-            self.assertEqual(result["counts"]["pending_reviews"], 205)
-            self.assertEqual(result["receipts"], 205)
-            original = database.read_bytes()
-            from news_platform.streaming.repository import ProvisionalRepository
+        upserts, _ = propose_gold({}, pl.DataFrame(rows), 4, settings={"semantic_model": None})
+        self.assertEqual(len(upserts["reviews"]), 205)
+        self.change["upserts"] = upserts
+        with patch("news_platform.database.gold.CHUNK_BYTES", 8192):
+            with patch.object(
+                self.db.revision_chunks,
+                "insert_one",
+                side_effect=[None, RuntimeError("interrupted")],
+            ):
+                with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                    write_outbox(self.db, self.change, self.session)
+                self.db.revisions.insert_one.assert_not_called()
+            write_outbox(self.db, self.change, self.session)
+        header = self.db.revisions.insert_one.call_args.args[0]
+        self.assertGreater(header["chunks"], 1)
+        self.assertEqual(read_outbox(self.db, header)["upserts"]["reviews"], upserts["reviews"])
 
-            save = ProvisionalRepository.save_review
-            calls = 0
-
-            def fail_after_committed_chunk(repo, article, decision):
-                nonlocal calls
-                calls += 1
-                if calls == 102:
-                    raise RuntimeError("simulated failure after private checkpoint")
-                return save(repo, article, decision)
-
-            with patch.object(ProvisionalRepository, "save_review", fail_after_committed_chunk):
-                with self.assertRaisesRegex(RuntimeError, "private checkpoint"):
-                    stream_projection({"test": source}, catalog, database, config)
-            self.assertEqual(database.read_bytes(), original)
-
-    def test_multiple_chunks_and_remainder_are_published(self):
-        catalog = pl.DataFrame(
-            [
-                dict(article_key=str(index), accident_label="not_accident", title=f"News {index}")
+    def test_multiple_chunks_remainder_and_damaged_receipts(self):
+        self.change["upserts"] = {
+            "catalog": [
+                dict(_id=str(index), accident_label="not_accident", title=f"News {index}")
                 for index in range(2305)
             ]
-        )
-        with TemporaryDirectory() as directory:
-            database = Path(directory) / "stream.duckdb"
-            result = stream_projection({}, catalog, database, MatchConfig(semantic_model=None))
-            self.assertEqual(result["receipts"], 2305)
-            with duckdb.connect(str(database), read_only=True) as db:
-                self.assertEqual(
-                    db.execute("SELECT count(*) FROM stream_receipts").fetchone()[0], 2305
-                )
-                raw = db.execute(
-                    "SELECT raw_payload,status FROM stream_receipts WHERE article_key='2304'"
-                ).fetchone()
-                self.assertEqual(json.loads(raw[0])["title"], "News 2304")
-                self.assertEqual(raw[1], "not_accident")
-
-
-if __name__ == "__main__":
-    unittest.main()
+        }
+        with patch("news_platform.database.gold.CHUNK_BYTES", 4096):
+            write_outbox(self.db, self.change, self.session)
+        header = self.db.revisions.insert_one.call_args.args[0]
+        self.assertEqual(len(self.parts), header["chunks"])
+        self.assertGreater(header["chunks"], 2)
+        self.assertLess(len(self.parts[f"12:{header['chunks'] - 1}"]["payload"]), 4096)
+        self.assertEqual(read_outbox(self.db, header), self.change)
+        for call in self.db.revision_chunks.insert_one.call_args_list:
+            self.assertIs(call.kwargs["session"], self.session)
+        self.parts["12:1"]["payload"] = b"bad"
+        with self.assertRaisesRegex(ValueError, "Damaged"):
+            read_outbox(self.db, header)
+        del self.parts["12:1"]
+        with self.assertRaisesRegex(ValueError, "Missing chunk"):
+            read_outbox(self.db, header)

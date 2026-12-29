@@ -234,14 +234,11 @@ def reconcile_window(
 
 
 def run_window(store, medallion, window, *, enrich=True):
-    """Normalize a frozen list of Bronze manifests with the existing A2 journal."""
-    import json
+    """Validate and reduce the complete frozen Bronze window before any publication."""
     from pathlib import Path
     from tempfile import TemporaryDirectory
-    from types import SimpleNamespace
     from news_platform.common.processing import version
-    from news_platform.common.state import State
-    from news_platform.streaming.relay import envelope
+    from news_platform.common.state import window_rows
     from news_platform.storage.medallion import digest, json_bytes
 
     watermark = getattr(medallion, "watermark", None)
@@ -272,40 +269,9 @@ def run_window(store, medallion, window, *, enrich=True):
     existing = store.db.revisions.find_one({"operation_id": operation}, {"_id": 1})
     if existing:
         return existing["_id"]
+    normalized = window_rows(medallion, manifests)
     with TemporaryDirectory() as temp:
         directory = Path(temp)
-        state = State(directory / "articles.duckdb")
-        try:
-            # Bound the private staging journal. Gold is still committed once
-            # per complete window, after every shard passes validation.
-            state.db.execute("SET threads=1")
-            state.db.execute("SET memory_limit='768MB'")
-            offset = 0
-            for path, manifest in manifests:
-                records = []
-                for ordinal, article in enumerate(medallion.rows(manifest)):
-                    value = json_bytes(envelope(article, path, manifest, ordinal))
-                    records.append(
-                        SimpleNamespace(
-                            topic="phase7-bronze", partition=0, offset=offset, value=value
-                        )
-                    )
-                    offset += 1
-                    if len(records) == 256:
-                        if state.ingest(records)["quarantined"]:
-                            raise ValueError(f"Malformed Bronze observations: {path}")
-                        records.clear()
-                if records and state.ingest(records)["quarantined"]:
-                    raise ValueError(f"Malformed Bronze observations: {path}")
-            raw = state.db.execute(
-                "SELECT payload, fingerprint FROM raw_articles ORDER BY article_key"
-            ).fetchall()
-            normalized = [
-                dict(json.loads(payload), input_fingerprint=fingerprint)
-                for payload, fingerprint in raw
-            ]
-        finally:
-            state.db.close()
         return reconcile_window(
             store,
             medallion,

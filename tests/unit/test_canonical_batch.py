@@ -1,180 +1,134 @@
+from copy import deepcopy
 from datetime import timedelta
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-import duckdb
 import polars as pl
 
-from news_platform.batch.run import run_batch
+from news_platform.batch.pipeline import BatchProposal, publish_partition
 from news_platform.config import MatchConfig
+from news_platform.database.gold import GoldStore, RevisionConflict
 from news_platform.matching.adapter import prepare_article
+from news_platform.matching.kernel import propose_gold
 from news_platform.matching.matching import decide_match
 from news_platform.matching.service import MatchingService
 from news_platform.matching.similarity import TextModel
-from news_platform.matching.locking import writer_lock
-from news_platform.streaming.pipeline import ArticleProcessor
-from tests.unit.test_event_database import SCHEMA, row
+from news_platform.matching.snapshot import Members, SnapshotRepository
+
+
+def row(key, **changes):
+    article = dict(
+        article_key=key,
+        source="test",
+        link=f"https://example.com/{key}",
+        title="Xe tải va chạm xe máy tại Hà Nội",
+        description="Tai nạn ở quận Cầu Giấy.",
+        pub_date="2026-11-04T12:00:00+07:00",
+        province="Hà Nội",
+        district="Cầu Giấy",
+        vehicles=["xe tải", "xe máy"],
+        fatalities=2,
+        review_reasons=[],
+        accident_label="accident",
+        is_duplicate=False,
+    )
+    return {**article, **changes}
+
+
+def build(snapshot, *articles):
+    return propose_gold(
+        snapshot, pl.DataFrame(articles), 72, settings={"semantic_model": None}, reconcile=True
+    )
 
 
 class CanonicalBatchTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
-        self.path = self.root / "test.parquet"
-        self.db = self.root / "canonical.duckdb"
+    def test_replay_correction_and_review(self):
+        records = [row("a"), row("b"), row("c", province=None), row("a")]
+        snapshot, _ = build({}, *records)
+        self.assertEqual(len(snapshot["articles"]), 3)
+        self.assertEqual(len(snapshot["events"]), 1)
+        self.assertEqual(len(snapshot["links"]), 2)
+        self.assertEqual([r["_id"] for r in snapshot["reviews"]], ["c"])
+        before = deepcopy(snapshot)
+        changes, removed = build(snapshot, *records)
+        self.assertFalse(any(changes.values()) or any(removed.values()))
+        changes, removed = build(snapshot, row("b", district="Ba Đình"))
+        [link] = changes["links"]
+        self.assertEqual(link["_id"], "b")
+        self.assertNotEqual(link["event_id"], snapshot["events"][0]["event_id"])
+        self.assertFalse(any(removed.values()))
+        self.assertEqual(snapshot, before)
 
-    def write(self, rows):
-        pl.DataFrame(rows, schema=SCHEMA).write_parquet(self.path)
-        return {"test": self.path}
+    def test_anchor_retraction_reassigns_survivor(self):
+        snapshot, _ = build({}, row("a"), row("b"))
+        changes, removed = build(snapshot, row("a", is_duplicate=True))
+        self.assertEqual(removed["articles"], ["a"])
+        self.assertEqual(removed["links"], ["a"])
+        self.assertEqual(removed["events"], [snapshot["events"][0]["_id"]])
+        [event] = changes["events"]
+        self.assertEqual(event["anchor_article_key"], "b")
+        self.assertEqual(event["article_count"], 1)
+        self.assertEqual(changes["links"][0]["event_id"], event["_id"])
 
-    def query(self, sql):
-        with duckdb.connect(str(self.db), read_only=True) as c:
-            return c.execute(sql).fetchall()
+    def test_matching_failure_preserves_snapshot_and_prevents_publication(self):
+        snapshot, _ = build({}, row("a"))
+        before = deepcopy(snapshot)
+        store, save = Mock(), Mock()
+        store.snapshot.return_value = 7, snapshot
 
-    def test_full_rebuild_repeat_and_correction(self):
-        paths = self.write([row("a"), row("b"), row("c", province=None), row("a")])
-        before = self.path.read_bytes()
-        stats = run_batch(paths, self.db)
-        self.assertEqual(
-            (stats["input"], stats["new_event"], stats["matched"], stats["needs_review"]),
-            (3, 1, 1, 1),
-        )
-        snapshot = self.query(
-            "SELECT article_key,event_id FROM canonical_event_articles ORDER BY article_key"
-        )
-        run_batch(paths, self.db)
-        self.assertEqual(
-            snapshot,
-            self.query(
-                "SELECT article_key,event_id FROM canonical_event_articles ORDER BY article_key"
-            ),
-        )
-        self.assertEqual(self.path.read_bytes(), before)
-        self.assertFalse(any("provisional" in t[0] for t in self.query("SHOW TABLES")))
-        self.write([row("a"), row("b", district="Ba Đình"), row("c", province=None)])
-        stats = run_batch(paths, self.db)
-        self.assertEqual(stats["new_event"], 2)
-        self.assertEqual(stats["matched"], 0)
+        def proposal(window, revision, state):
+            return BatchProposal(*build(state, row("a", fatalities=9)), save)
 
-    def test_failure_preserves_previous_database(self):
-        paths = self.write([row("a")])
-        run_batch(paths, self.db)
-        before = self.db.read_bytes()
-        with patch(
-            "news_platform.batch.run.MatchingService.decide",
-            side_effect=RuntimeError("injected failure"),
-        ):
-            with self.assertRaises(RuntimeError):
-                run_batch(paths, self.db)
-        self.assertEqual(self.db.read_bytes(), before)
-        with patch.object(Path, "replace", side_effect=PermissionError("reader holding file")):
-            with self.assertRaises(PermissionError):
-                run_batch(paths, self.db)
-        self.assertEqual(self.db.read_bytes(), before)
-        self.assertEqual(self.query("SELECT count(*) FROM canonical_events"), [(1,)])
-        self.assertFalse(list(self.root.glob("canonical-stage-*")))
+        with patch.object(MatchingService, "decide", side_effect=RuntimeError("matching failed")):
+            with self.assertRaisesRegex(RuntimeError, "matching failed"):
+                publish_partition(store, "batch-test", None, proposal)
+        save.assert_not_called()
+        store.commit.assert_not_called()
+        self.assertEqual(snapshot, before)
 
-    def test_missing_empty_conflicting_and_invalid_inputs_preserve_database(self):
-        paths = self.write([row("a")])
-        run_batch(paths, self.db)
-        before = self.db.read_bytes()
-        with self.assertRaises(FileNotFoundError):
-            run_batch({"missing": self.root / "missing.parquet"}, self.db)
-        for rows in ([], [row("a"), row("a", fatalities=9)]):
-            self.write(rows)
-            with self.assertRaises(ValueError):
-                run_batch(paths, self.db)
-        pl.DataFrame({"invalid": [1]}).write_parquet(self.path)
-        with self.assertRaises(ValueError):
-            run_batch(paths, self.db)
-        self.assertEqual(self.db.read_bytes(), before)
+    def test_invalid_keys_and_unrelated_collections_rejected_before_transaction(self):
+        store = GoldStore(Mock())
+        with patch.object(store, "_transaction") as transaction:
+            for name, keys in (("articles", [None]), ("catalog", ["a", "a"]), ("unrelated", ["a"])):
+                with self.subTest(name=name, keys=keys), self.assertRaises(ValueError):
+                    store.commit(
+                        "batch-test", 1, {name: [{"_id": k} for k in keys]}, {}, source="batch"
+                    )
+            transaction.assert_not_called()
 
-    def test_unkeyed_input_is_retained_in_review(self):
-        stats = run_batch(self.write([row(None), row(None)]), self.db)
-        self.assertEqual(stats["needs_review"], 1)
-        self.assertEqual(self.query("SELECT article_key FROM canonical_match_reviews"), [(None,)])
-
-    def test_refuses_to_overwrite_unrelated_database(self):
-        paths = self.write([row("a")])
-        with duckdb.connect(str(self.db)) as c:
-            c.execute("CREATE TABLE provisional_events (event_id VARCHAR)")
-        before = self.db.read_bytes()
-        with self.assertRaises(ValueError):
-            run_batch(paths, self.db)
-        self.assertEqual(self.db.read_bytes(), before)
-
-    def test_writer_lock_prevents_second_batch(self):
-        paths = self.write([row("a")])
-        with writer_lock(self.db):
-            with self.assertRaises(OSError):
-                run_batch(paths, self.db)
-        self.assertFalse(self.db.exists())
+    def test_revision_fence_blocks_concurrent_batch(self):
+        db = Mock()
+        db.revisions.find_one.return_value = None
+        db.head.update_one.return_value.matched_count = 0
+        store = GoldStore(db)
+        with patch.object(store, "_transaction", side_effect=lambda action: action("session")):
+            with self.assertRaises(RevisionConflict):
+                store.commit("batch-test", 7, {"articles": [{"_id": "a"}]}, {}, source="batch")
+        db.revisions.insert_one.assert_not_called()
 
 
 class MatchingContractTests(unittest.TestCase):
     def test_shared_service_preserves_phase_three_decision(self):
         article = prepare_article(row("a"))
-        model = TextModel([article["text"]])
-
-        class Repository:
-            def find_candidates(self, *args):
-                return []
-
+        model = TextModel([article["text"]], semantic_model=None)
         service = MatchingService()
-        actual = service.decide(article, Repository(), {}, model)
+        actual = service.decide(article, SnapshotRepository({}), {}, model)
         expected = decide_match(article, [], model, MatchConfig())
         self.assertEqual({k: actual[k] for k in expected}, expected)
         self.assertEqual(actual["model_fingerprint"], model.fingerprint)
 
-    def test_streaming_inclusive_24h_and_no_future_candidates(self):
-        article = prepare_article(row("a"))
-        model = TextModel([article["text"]])
-        seen = []
-
-        class Repository:
-            def find_candidates(self, article, config, articles):
-                seen.append(config.radius_hours)
-                return [
-                    dict(
-                        event_id=str(hours),
-                        anchor_published_at=article["published_at"] + timedelta(hours=hours),
+    def test_stream_and_batch_inclusive_past_only_radii(self):
+        snapshot, _ = build({}, row("a"))
+        repo = SnapshotRepository(snapshot)
+        repo.past_only = True
+        anchor = prepare_article(row("a"))
+        for hours in (4, 72):
+            config = MatchConfig(radius_hours=hours, followup_radius_hours=hours)
+            for delta, count in ((-1, 0), (0, 1), (hours, 1), (hours + 0.001, 0)):
+                with self.subTest(hours=hours, delta=delta):
+                    probe = dict(
+                        anchor,
+                        article_key="probe",
+                        published_at=anchor["published_at"] + timedelta(hours=delta),
                     )
-                    for hours in (-24, -23.999, 0, 1)
-                ]
-
-        service = ArticleProcessor(None).matching
-        with patch(
-            "news_platform.matching.service.decide_match", return_value={"decision": "new_event"}
-        ) as decide:
-            service.decide(article, Repository(), {}, model)
-            candidates = decide.call_args.args[1]
-            self.assertEqual([c["event_id"] for c in candidates], ["-24", "-23.999", "0"])
-        self.assertEqual(seen, [24])
-
-    def test_real_retrieval_boundary_and_batch_radius(self):
-        from news_platform.matching.repository import EventRepository
-
-        with TemporaryDirectory() as tmp:
-            repo = EventRepository(Path(tmp) / "events.duckdb")
-            try:
-                repo.initialize()
-                anchor = prepare_article(row("a"))
-                repo.insert_article(anchor)
-                decision = {"decision": "new_event"}
-                repo.save_assignment(anchor, decision, "config", "model")
-                stored = {"a": anchor}
-                for delta, count in ((24, 1), (24.001, 0)):
-                    article = {
-                        **anchor,
-                        "published_at": anchor["published_at"] + timedelta(hours=delta),
-                    }
-                    self.assertEqual(
-                        len(repo.find_candidates(article, MatchConfig(radius_hours=24), stored)),
-                        count,
-                    )
-                    self.assertEqual(len(repo.find_candidates(article, MatchConfig(), stored)), 1)
-            finally:
-                repo.close()
+                    self.assertEqual(len(repo.find_candidates(probe, config, Members(repo))), count)

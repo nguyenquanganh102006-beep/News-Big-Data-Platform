@@ -1,16 +1,15 @@
 """Compare isolated Phase 7 proposals with a persistent A2 reference at every step."""
 
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from hashlib import sha256
+import json
 from unittest import TestCase
 from uuid import uuid5
 
 import polars as pl
 
-from news_platform.common.gold import apply_gold
-from news_platform.matching.repository import EVENT_NAMESPACE
-from news_platform.matching.kernel import TABLES, propose_gold
-from tests.integration.check_parity import compare
+from news_platform.matching.snapshot import EVENT_NAMESPACE
+from news_platform.matching.kernel import TABLES, propose_gold, public
 
 
 def silver(key, hour, **changes):
@@ -40,9 +39,7 @@ def event(key):
 
 class LineageParityTests(TestCase):
     def setUp(self):
-        folder = TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.reference = Path(folder.name) / "canonical.duckdb"
+        self.reference = json.loads(Path(__file__).with_name("lineage_reference.json").read_bytes())
         self.docs = {name: {} for name in TABLES}
         self.revision = 0
 
@@ -53,7 +50,6 @@ class LineageParityTests(TestCase):
         frame = pl.DataFrame(rows, infer_schema_length=None)
         hours = 72 if batch else 4
         settings = {"semantic_model": None}
-        apply_gold(self.reference, frame, hours, settings, reconcile=batch, revisit=revisit)
         _, snapshot = self.snapshot()
         upserts, deletes = propose_gold(
             snapshot, frame, hours, settings=settings, reconcile=batch, revisit=revisit
@@ -64,7 +60,14 @@ class LineageParityTests(TestCase):
                 del docs[identity]
             for row in upserts[name]:
                 docs[row["_id"]] = dict(row, revision=self.revision)
-        compare(self.reference, self)
+        # Compare every public reference column, excluding volatile clocks.
+        observed = {}
+        for name, docs in self.docs.items():
+            if docs:
+                columns = self.reference["columns"][name]
+                values = [{c: public(docs[key])[c] for c in columns} for key in sorted(docs)]
+                observed[name] = sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
+        self.assertEqual(observed, self.reference["cases"][self._testMethodName][self.revision - 1])
         self.assertEqual({k: v["event_id"] for k, v in self.docs["links"].items()}, expected)
         self.assertEqual(set(self.docs["reviews"]), set(reviews))
         self.assertEqual(set(self.docs["articles"]), set(expected) | set(reviews))

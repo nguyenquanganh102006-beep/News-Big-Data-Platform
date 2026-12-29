@@ -18,9 +18,9 @@ from urllib.request import urlopen
 
 from pymongo import MongoClient
 
+from .history_layout import ROOT, DB, WORKER, REBUILD, PREFIX
 
-ROOT = Path("data_artifacts/phase7/historical_backfill")
-REPORT = Path("docs/phase7/historical_backfill_progress.md")
+REPORT = ROOT / "progress.md" if REBUILD else Path("docs/phase7/historical_backfill_progress.md")
 # One-time source audit for this migration. Do not count imported rows in
 # /a2_live again when calculating the physical input inventory.
 LEGACY = {
@@ -217,7 +217,7 @@ def markdown(data):
         f"| Ngày đăng UTC | {inv.get('earliest') or '—'} → {inv.get('latest') or '—'} |",
         "",
         "Đã kiểm tra 103 manifest HDFS tại `/a2`. Loại 1.410 dòng gồm 1.000 dòng benchmark RSS, "
-        "120 dòng pilot C03 lặp lại và 290 dòng thử nghiệm. Namespace `/a2_live` ban đầu trống. "
+        f"120 dòng pilot C03 lặp lại và 290 dòng thử nghiệm. Namespace `{PREFIX}` ban đầu trống. "
         "Không cộng lại dữ liệu local đã nhập vào HDFS.",
         "",
         "| Tiến độ | Số lượng |",
@@ -279,7 +279,7 @@ def markdown(data):
         [
             "",
             "Dữ liệu theo ngày và số liệu máy đọc được lưu cục bộ tại "
-            "`data_artifacts/phase7/historical_backfill/`.",
+            f"`{ROOT.as_posix()}/`.",
             "",
         ]
     )
@@ -380,8 +380,8 @@ def main():
         help="Use the last verified group instead of scanning the full catalog",
     )
     parser.add_argument("--interval", type=int, default=30)
-    parser.add_argument("--database", default="phase7_live")
-    parser.add_argument("--worker", default="a2-history-v4")
+    parser.add_argument("--database", default=DB)
+    parser.add_argument("--worker", default=WORKER)
     parser.add_argument("--project", default="a2phase7")
     parser.add_argument("--api", default="http://127.0.0.1:18084")
     parser.add_argument(

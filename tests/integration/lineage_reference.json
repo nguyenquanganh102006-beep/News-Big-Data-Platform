@@ -1,0 +1,142 @@
+{
+  "baseline": "15ec864",
+  "columns": {
+    "articles": [
+      "article_key",
+      "description",
+      "district",
+      "extraction_payload",
+      "fatalities",
+      "flags",
+      "injuries",
+      "input_fingerprint",
+      "province",
+      "published_at",
+      "source",
+      "title",
+      "url",
+      "vehicles",
+      "ward"
+    ],
+    "events": [
+      "aggregation_evidence",
+      "aggregation_version",
+      "anchor_article_key",
+      "anchor_published_at",
+      "article_count",
+      "district",
+      "event_id",
+      "first_published_at",
+      "last_published_at",
+      "location_full",
+      "province",
+      "review_reasons",
+      "time_occurred",
+      "total_fatalities",
+      "total_injuries",
+      "vehicles_involved",
+      "ward"
+    ],
+    "links": [
+      "article_key",
+      "config_fingerprint",
+      "decision",
+      "event_id",
+      "match_score",
+      "match_version",
+      "model_fingerprint",
+      "score_details"
+    ],
+    "reviews": [
+      "article_key",
+      "decision_details",
+      "input_fingerprint",
+      "input_payload",
+      "match_version",
+      "reasons",
+      "review_id",
+      "source_reference",
+      "status"
+    ]
+  },
+  "cases": {
+    "test_late_anchor_requires_revisiting_unchanged_next_day": [
+      {
+        "articles": "13edf470e73395d01c5c1e8b8fa6d68cb14d22a32d45e11fe505a34b374862e4",
+        "events": "1dd45b4b132e7a8feccb7de51bbf11948273c524f1cc7245b3aa6879e31e91ef",
+        "links": "f4daf57f5afa23c44a25b70e0546d30c4ea3e1bd0a6ab93d426e0372b8165f7f"
+      },
+      {
+        "articles": "1cf0bbe3dac6a7877865e989880eeb09ab6e7c4d569e44309ec60110d0b88bcf",
+        "events": "9fd86e32dd79a6db2d172ee4e4518941c6b99dfbc53b71e15964b96e1c225f44",
+        "links": "568a7c46f8505e21ee8eb4c6e2435212847e82f8656a09035b3a9ea6897bf2eb"
+      },
+      {
+        "articles": "1cf0bbe3dac6a7877865e989880eeb09ab6e7c4d569e44309ec60110d0b88bcf",
+        "events": "6185f26f4b8f6ac3769353d99423cfe2abf56d148d244c67fc633b8530a9c15f",
+        "links": "ab3171f3966e9536de59a953f44ee3201156550d324c45ebc66956f48d558318"
+      }
+    ],
+    "test_merge_split_manual_correction_and_replay": [
+      {
+        "articles": "9693a46b7aaeb97529f9efc1b6f397990e976e67e2577ef2011aacb54b06be14",
+        "events": "84ae99d13848988b53c5f20629d6ed9e736c62fadfd1cc61b9b00851a9b7228f",
+        "links": "794e41151488a92b71c0fa93c7695c62426279c2d7556f5c69fbcab0108f3346"
+      },
+      {
+        "articles": "4b3ebf4fbb64c07ebeb12505729139b55c029766495a22481a335fcaefc0fed4",
+        "events": "41353fc759c0097c83dfbd92e02ef680dbe9df326aa2af844af87be156c8691e",
+        "links": "3b8e3dd2cabd35abd99558ecef0c066d7fd8c854270b994a0e89eba9b0944cf7"
+      },
+      {
+        "articles": "68d47c7326803c5716dad9006106cb58ba0131c27de7d240df002d50c42322ee",
+        "events": "659905ba8a60b6596417987a650afe96faa8c1397e725c8f49d6360557014676",
+        "links": "7031f0256a77e95ea0b7258ddf062e35788f191a5085e988b1049f8eefccac8e"
+      },
+      {
+        "articles": "1c0960bcb69eaa7c2b06c8d721633706e78ac2be0f5375aa506004e4530e334a",
+        "events": "59a9b63f09316d3b8308c9014d499ee724a544c4154d9a2a66790f3e4f24ed3e",
+        "links": "f777d9933d797dc660ede0eea24da183f65f00aaa536b9ebd5ecd54994f3bd4c"
+      },
+      {
+        "articles": "68d47c7326803c5716dad9006106cb58ba0131c27de7d240df002d50c42322ee",
+        "events": "659905ba8a60b6596417987a650afe96faa8c1397e725c8f49d6360557014676",
+        "links": "7031f0256a77e95ea0b7258ddf062e35788f191a5085e988b1049f8eefccac8e"
+      },
+      {
+        "articles": "68d47c7326803c5716dad9006106cb58ba0131c27de7d240df002d50c42322ee",
+        "events": "659905ba8a60b6596417987a650afe96faa8c1397e725c8f49d6360557014676",
+        "links": "7031f0256a77e95ea0b7258ddf062e35788f191a5085e988b1049f8eefccac8e"
+      }
+    ],
+    "test_review_to_link_and_back_then_reanchor": [
+      {
+        "articles": "124b1dd34c6503335618e6631a5a04c8e2cca74eb37c36087fffb24fd96da5fb",
+        "events": "84ae99d13848988b53c5f20629d6ed9e736c62fadfd1cc61b9b00851a9b7228f",
+        "links": "794e41151488a92b71c0fa93c7695c62426279c2d7556f5c69fbcab0108f3346",
+        "reviews": "cec81a543e815eb2bc8605f83698509b09a35524955689928a293385636f6194"
+      },
+      {
+        "articles": "580af1140d315a0ee2cd632b7c8b30c179b2a61c8de1dae796c6d9c848f92536",
+        "events": "ffdb3117005cb5eff09b02f143ca3e245014f9b150f2acef6531f56c1c07b252",
+        "links": "0d0869c53020c8c4b84efa93f0f4e443cc8437704dc6c45797ea691fe9bb5d57"
+      },
+      {
+        "articles": "124b1dd34c6503335618e6631a5a04c8e2cca74eb37c36087fffb24fd96da5fb",
+        "events": "84ae99d13848988b53c5f20629d6ed9e736c62fadfd1cc61b9b00851a9b7228f",
+        "links": "794e41151488a92b71c0fa93c7695c62426279c2d7556f5c69fbcab0108f3346",
+        "reviews": "d24b452e8f8cb687a71537404e0cdaba9668ade38bc4733d329940bd98e02dfc"
+      },
+      {
+        "articles": "580af1140d315a0ee2cd632b7c8b30c179b2a61c8de1dae796c6d9c848f92536",
+        "events": "ffdb3117005cb5eff09b02f143ca3e245014f9b150f2acef6531f56c1c07b252",
+        "links": "0d0869c53020c8c4b84efa93f0f4e443cc8437704dc6c45797ea691fe9bb5d57"
+      },
+      {
+        "articles": "f321a8667b02c15a4c29b2493f9ec3b6e2e0526de6784c94b39fcabf270c8ecc",
+        "events": "0588111067e59699f85d142d1855d1acf53845391ed7f0514c33bd9e6b530dab",
+        "links": "f4daf57f5afa23c44a25b70e0546d30c4ea3e1bd0a6ab93d426e0372b8165f7f"
+      }
+    ]
+  }
+}

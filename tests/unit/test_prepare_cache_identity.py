@@ -3,10 +3,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-import json
-from types import SimpleNamespace
 import polars as pl
-from news_platform.common.state import State
+from news_platform.common.state import normalize_capture, signature
 from news_platform.common.processing import prepare
 from news_platform.matching.adapter import fingerprint, json_text
 
@@ -21,19 +19,11 @@ class PrepareCacheIdentityTests(unittest.TestCase):
             link="https://vnexpress.net/cache-contract-123.html",
             pub_date="2026-11-30T03:05:06+00:00",
         )
-        envelope = dict(article=article, bronze_reference="isolated-cache-regression")
-        record = SimpleNamespace(
-            topic="test", partition=0, offset=0, value=json.dumps(envelope).encode()
-        )
+        raw = normalize_capture(article, "isolated-cache-regression")
+        frame = pl.DataFrame([dict(raw, input_fingerprint=signature(raw))])
         with TemporaryDirectory() as directory:
-            state = State(Path(directory) / "journal.duckdb")
-            try:
-                self.assertEqual(state.ingest([record])["inserted"], 1)
-                frame = state.frame()
-            finally:
-                state.close()
             fresh, _ = prepare(frame, Path(directory), enrich=False)
-            # prepare reads Parquet/version from disk on each call; this is the
+            # prepare reads ORC/version from disk on each call; this is the
             # same cache-reopening path used after the owner process restarts.
             cached, _ = prepare(frame, Path(directory), enrich=False)
             self.assertEqual(fresh.schema, cached.schema)

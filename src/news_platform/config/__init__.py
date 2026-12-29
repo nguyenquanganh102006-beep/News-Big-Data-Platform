@@ -174,7 +174,6 @@ from .events import (
     RETRIEVAL_EVENT_COLUMNS,
     RetrievalResult,
     EVENT_INPUT_DIR,
-    EVENT_DATABASE_PATH,
     EVENT_EXPORT_DIR,
     MATCH_VERSION,
     AGGREGATION_VERSION,
@@ -186,7 +185,6 @@ from .events import (
 __all__ += ["RETRIEVAL_RADIUS_HOURS", "RETRIEVAL_EVENT_COLUMNS", "RetrievalResult"]
 __all__ += [
     "EVENT_INPUT_DIR",
-    "EVENT_DATABASE_PATH",
     "EVENT_EXPORT_DIR",
     "MATCH_VERSION",
     "AGGREGATION_VERSION",
