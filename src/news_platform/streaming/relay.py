@@ -9,6 +9,7 @@ import socket
 from pathlib import Path
 import time
 
+from news_platform.common.local_orc import read_frame
 from news_platform.storage.medallion import Medallion, digest, json_bytes
 from news_platform.common.telemetry import stage
 
@@ -102,13 +103,12 @@ def relay_once(storage, receipts, publish):
     return count
 
 
-def import_parquet(storage, filename):
+def import_snapshot(storage, filename):
     """Import an immutable crawler shard and preserve the original raw rows."""
-    import polars as pl
     from news_platform.preprocessing.rss_generic import parse_rss_date
 
     data = filename.read_bytes()
-    documents = json.loads(pl.read_parquet(data).write_json())
+    documents = json.loads(read_frame(data).write_json())
     partitions = {}
     for article in documents:
         try:
@@ -128,12 +128,12 @@ def main():
     from requests.exceptions import ConnectionError, HTTPError, Timeout
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--import-parquet", type=Path)
+    parser.add_argument("--import-orc", "--import-parquet", dest="snapshot", type=Path)
     parser.add_argument("--once", action="store_true")
     options = parser.parse_args()
     storage = Medallion()
-    if options.import_parquet:
-        print(f"Imported {import_parquet(storage, options.import_parquet)} Bronze rows", flush=True)
+    if options.snapshot:
+        print(f"Imported {import_snapshot(storage, options.snapshot)} Bronze rows", flush=True)
     client, database = mongo()
     try:
         while True:

@@ -15,6 +15,8 @@ from uuid import uuid4
 import duckdb
 import polars as pl
 
+from news_platform.common.local_files import input_path_for, write_snapshot
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.common.config import atomic_json
 from news_platform.config import DATA_DIR, DATA_ARTIFACTS_DIR
 from news_platform.matching.locking import writer_lock
@@ -150,7 +152,9 @@ def stage(
     sources = []
     for language, value in pointer["datasets"].items():
         path = Path(value)
-        path = path if path.is_file() else path / "classified.parquet"
+        path = input_path_for(
+            path if path.suffix in (".parquet", ".orc") else path / "classified.orc"
+        )
         sources.append(({"english": "en", "vietnamese": "vi"}.get(language, language), path))
     sources.append(
         (
@@ -164,7 +168,7 @@ def stage(
     frames = []
     inputs = []
     for language, path in sources:
-        frame = pl.read_parquet(path)
+        frame = read_frame(path)
         if "pub_date" not in frame.columns:
             frame = frame.with_columns(
                 (
@@ -191,10 +195,10 @@ def stage(
     from news_platform.config.crawlers import RSS_SOURCES
 
     previous_root = next(iter(discover_datasets(data, archive).values()))
-    previous_catalog = previous_root / "articles.parquet"
+    previous_catalog = input_path_for(previous_root / "articles.orc")
     extra = pl.DataFrame()
     if previous_catalog.is_file():
-        old = pl.read_parquet(previous_catalog)
+        old = read_frame(previous_catalog)
         extra = missing_valid_history(old, catalog["article_key"])
         if extra.height:
             extra_rows = []
@@ -330,7 +334,7 @@ def stage(
             .alias("duplicate_similarity"),
         )
     extracted = (
-        pl.read_parquet(audit / "events_release/deduplicated.parquet")
+        read_frame(audit / "events_release/deduplicated.parquet")
         if catalog_path is None
         else catalog.filter(
             (pl.col("accident_label") == "accident") & pl.col("extraction_version").is_not_null()
@@ -359,9 +363,9 @@ def stage(
     generation = archive / "dashboard_snapshots" / ("bilingual_" + run)
     for path in (gold, silver, generation):
         path.mkdir(parents=True, exist_ok=False)
-    catalog.write_parquet(silver / "catalog.parquet")
-    catalog.write_parquet(generation / "articles.parquet")
-    extracted.write_parquet(silver / "extracted.parquet")
+    write_frame(catalog, silver / "catalog.orc")
+    snapshot_catalog = write_snapshot(catalog, generation / "articles", data)
+    write_frame(extracted, silver / "extracted.orc")
     # Gold receives confirmed scope only. Scope questions remain in the full
     # catalog; matching reviews keep confirmed reports with incomplete identity.
     eligible = catalog.filter(pl.col("article_key").is_in(list(confirmed)))
@@ -369,8 +373,8 @@ def stage(
     input_dir = silver / "matching_inputs"
     input_dir.mkdir()
     for source in sorted(eligible["source"].unique().to_list()):
-        path = input_dir / (str(len(paths)) + ".parquet")
-        eligible.filter(pl.col("source") == source).write_parquet(path)
+        path = input_dir / (str(len(paths)) + ".orc")
+        write_frame(eligible.filter(pl.col("source") == source), path)
         paths[source] = path
     from news_platform.batch.run import run_batch
     from news_platform.common.projection import stream_projection
@@ -467,8 +471,8 @@ def stage(
         "pipeline_counts": counts,
         "inputs": inputs,
         "gold_files": gold_files,
-        "silver_catalog": str(silver / "catalog.parquet"),
-        "catalog_sha256": digest(generation / "articles.parquet"),
+        "silver_catalog": str(silver / "catalog.orc"),
+        "catalog_sha256": digest(snapshot_catalog),
         "identity_report": str(audit / "summary.json"),
         "gold_input_provenance": "Rebuilt from all confirmed saved VI/EN Silver; reviewed extraction reused, new historical-source reports extracted offline",
         "historical_rows_replayed": extra.height,
@@ -488,7 +492,7 @@ def activate(stage_file, artifacts_root=DATA_ARTIFACTS_DIR):
     generation = (archive / manifest["path"]).resolve()
     if not generation.is_relative_to(archive) or not manifest.get("validation", {}).get("ready"):
         raise ValueError("Snapshot needs validation before activation")
-    if digest(generation / "articles.parquet") != manifest["catalog_sha256"]:
+    if digest(input_path_for(generation / "articles.orc")) != manifest["catalog_sha256"]:
         raise ValueError("Catalog changed")
     for mode, meta in manifest["gold_files"].items():
         filename = "canonical.duckdb" if mode == "batch" else "provisional.duckdb"

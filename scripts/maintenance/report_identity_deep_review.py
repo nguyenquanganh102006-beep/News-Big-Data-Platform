@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
 import duckdb
+from news_platform.common.local_orc import read_frame
 from news_platform.preprocessing.content_dedup import _plain, _utc
 from news_platform.preprocessing.duplicate_evidence import (
     content_key,
@@ -135,8 +136,8 @@ def report():
     extracted = {
         r["article_key"]: r
         for lang in ("en", "vi")
-        for r in pl.read_parquet(
-            ROOT / f"data/silver/extraction_full_review_20261129_release/{lang}/extracted.parquet"
+        for r in read_frame(
+            ROOT / f"data/silver/extraction_full_review_20261129_release/{lang}/extracted.orc"
         ).to_dicts()
     }
     # Read-only export keeps review scores available even if an earlier audit

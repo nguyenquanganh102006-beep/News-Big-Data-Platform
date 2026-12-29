@@ -19,6 +19,8 @@ from bs4 import BeautifulSoup
 import polars as pl
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config import (
     DEDUPLICATED_DATA_DIR,
     DUPLICATE_ALGORITHM_VERSION,
@@ -326,18 +328,6 @@ def detect_duplicate_articles(
     )
 
 
-def _write_parquet_atomic(frame, path):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=path.parent, suffix=".parquet", delete=False) as temporary:
-        staged = Path(temporary.name)
-    try:
-        frame.write_parquet(staged)
-        staged.replace(path)
-    finally:
-        staged.unlink(missing_ok=True)
-
-
 def _write_json_atomic(value, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -359,7 +349,7 @@ def run_content_dedup():
         path = Path(RSS_SOURCES[source]["silver_save_path"])
         if not path.is_file():
             raise FileNotFoundError(f"Missing Silver input for content dedup: {path}")
-        frame = pl.read_parquet(path)
+        frame = read_frame(path)
         if "source" not in frame.columns:
             frame = dedup_add_article_identity(frame, source)
         elif frame.filter(pl.col("source") != source).height:
@@ -374,14 +364,14 @@ def run_content_dedup():
     per_source = {}
     for source in FILTER_SOURCES:
         part = tagged.filter(pl.col("source") == source)
-        _write_parquet_atomic(part, output_dir / f"{source}.parquet")
+        write_orc_atomic(part, output_dir / f"{source}.orc")
         per_source[source] = {
             "input": part.height,
             "duplicates": part.filter(pl.col("is_duplicate")).height,
             "retained": part.filter(~pl.col("is_duplicate")).height,
         }
     duplicates = tagged.filter(pl.col("is_duplicate"))
-    _write_parquet_atomic(duplicates, output_dir / "duplicates.parquet")
+    write_orc_atomic(duplicates, output_dir / "duplicates.orc")
     result = {
         "algorithm": DUPLICATE_ALGORITHM_VERSION,
         "threshold": DUPLICATE_SIMILARITY_THRESHOLD,

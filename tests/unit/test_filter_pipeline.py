@@ -6,8 +6,9 @@ from unittest.mock import patch
 import polars as pl
 from polars.testing import assert_frame_equal
 
+from news_platform.common.local_orc import read_frame
 from news_platform.classification.run import filter_frame, filter_silver_file
-from main import run_pipeline
+from scripts.maintenance.local_pipeline import run_pipeline
 
 
 class FilterPipelineTests(unittest.TestCase):
@@ -34,10 +35,8 @@ class FilterPipelineTests(unittest.TestCase):
             self.assertEqual(filter_silver_file(path, output), expected)
             self.assertEqual(filter_silver_file(path, output), expected)
             self.assertEqual(path.read_bytes(), contents)
-            self.assertEqual(
-                pl.read_parquet(output / "accident.parquet")["article_key"].to_list(), ["a"]
-            )
-            self.assertEqual(pl.read_parquet(output / "classified.parquet").height, 3)
+            self.assertEqual(read_frame(output / "accident.orc")["article_key"].to_list(), ["a"])
+            self.assertEqual(read_frame(output / "classified.orc").height, 3)
             assert_frame_equal(pl.read_parquet(path), original)
 
     def test_empty_input_and_missing_description(self):
@@ -52,12 +51,12 @@ class FilterPipelineTests(unittest.TestCase):
 
     def test_steps_run_only_requested_stage_and_reject_invalid_step(self):
         with (
-            patch("main.os.makedirs") as mkdir,
-            patch("main.run_crawlers") as crawl,
-            patch("main.run_preprocessors") as preprocess,
-            patch("main.run_filters") as filtering,
-            patch("main.run_extractors") as extracting,
-            patch("main.run_events") as events,
+            patch("scripts.maintenance.local_pipeline.os.makedirs") as mkdir,
+            patch("scripts.maintenance.local_pipeline.run_crawlers") as crawl,
+            patch("scripts.maintenance.local_pipeline.run_preprocessors") as preprocess,
+            patch("scripts.maintenance.local_pipeline.run_filters") as filtering,
+            patch("scripts.maintenance.local_pipeline.run_extractors") as extracting,
+            patch("scripts.maintenance.local_pipeline.run_events") as events,
         ):
             for step, expected in (
                 (0, (1, 1, 1, 1, 1)),
@@ -91,11 +90,26 @@ class FilterPipelineTests(unittest.TestCase):
     def test_pipeline_order_and_failure(self):
         order = []
         with (
-            patch("main.run_crawlers", side_effect=lambda: order.append("crawl")),
-            patch("main.run_preprocessors", side_effect=lambda: order.append("preprocess")),
-            patch("main.run_filters", side_effect=lambda: order.append("filter")),
-            patch("main.run_extractors", side_effect=lambda: order.append("extract")),
-            patch("main.run_events", side_effect=lambda: order.append("events")),
+            patch(
+                "scripts.maintenance.local_pipeline.run_crawlers",
+                side_effect=lambda: order.append("crawl"),
+            ),
+            patch(
+                "scripts.maintenance.local_pipeline.run_preprocessors",
+                side_effect=lambda: order.append("preprocess"),
+            ),
+            patch(
+                "scripts.maintenance.local_pipeline.run_filters",
+                side_effect=lambda: order.append("filter"),
+            ),
+            patch(
+                "scripts.maintenance.local_pipeline.run_extractors",
+                side_effect=lambda: order.append("extract"),
+            ),
+            patch(
+                "scripts.maintenance.local_pipeline.run_events",
+                side_effect=lambda: order.append("events"),
+            ),
         ):
             run_pipeline()
             self.assertEqual(order, ["crawl", "preprocess", "filter", "extract", "events"])
@@ -103,10 +117,13 @@ class FilterPipelineTests(unittest.TestCase):
             run_pipeline(step=2)
             self.assertEqual(order, ["preprocess"])
         with (
-            patch("main.run_crawlers", side_effect=RuntimeError("failed")),
-            patch("main.run_filters") as filtering,
-            patch("main.run_extractors") as extracting,
-            patch("main.run_events") as events,
+            patch(
+                "scripts.maintenance.local_pipeline.run_crawlers",
+                side_effect=RuntimeError("failed"),
+            ),
+            patch("scripts.maintenance.local_pipeline.run_filters") as filtering,
+            patch("scripts.maintenance.local_pipeline.run_extractors") as extracting,
+            patch("scripts.maintenance.local_pipeline.run_events") as events,
         ):
             with self.assertRaises(RuntimeError):
                 run_pipeline()
@@ -116,11 +133,14 @@ class FilterPipelineTests(unittest.TestCase):
 
     def test_extraction_failure_does_not_write_events(self):
         with (
-            patch("main.run_crawlers"),
-            patch("main.run_preprocessors"),
-            patch("main.run_filters"),
-            patch("main.run_extractors", side_effect=RuntimeError("extract failed")),
-            patch("main.run_events") as events,
+            patch("scripts.maintenance.local_pipeline.run_crawlers"),
+            patch("scripts.maintenance.local_pipeline.run_preprocessors"),
+            patch("scripts.maintenance.local_pipeline.run_filters"),
+            patch(
+                "scripts.maintenance.local_pipeline.run_extractors",
+                side_effect=RuntimeError("extract failed"),
+            ),
+            patch("scripts.maintenance.local_pipeline.run_events") as events,
         ):
             with self.assertRaisesRegex(RuntimeError, "extract failed"):
                 run_pipeline()

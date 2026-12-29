@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 import re
 
+from news_platform.common.local_files import register_snapshot, table_paths
 from .rss_vnexpress import rss_vnexpress_preprocessor
 from .rss_vietnamplus import rss_vietnamplus_preprocessor
 from .rss_tuoitre import rss_tuoitre_preprocessor
@@ -31,14 +32,11 @@ def bronze_snapshots(crawled_date: str | None = None, fingerprint_cache=None):
     discovered = {}
     for base in bases:
         for source in RSS_SOURCES:
-            for path in (base / "bronze" / source).glob("*.parquet"):
-                if not re.fullmatch(
-                    r"(?:\d{8}_\d{6}(?:_\d{6})?|history_\d+_\d+)\.parquet", path.name
-                ):
+            for path in table_paths(base / "bronze" / source, "*"):
+                if not re.fullmatch(r"(?:\d{8}_\d{6}(?:_\d{6})?|history_\d+_\d+)", path.stem):
                     continue
                 if prefix and not path.stem.startswith(prefix):
                     continue
-                identity = (source, path.name)
                 stamp = (path.stat().st_size, path.stat().st_mtime_ns)
                 cache_key = str(path.resolve())
                 previous = (
@@ -51,9 +49,7 @@ def bronze_snapshots(crawled_date: str | None = None, fingerprint_cache=None):
                 )
                 if fingerprint_cache is not None:
                     fingerprint_cache[cache_key] = (stamp, digest)
-                if identity in discovered and discovered[identity][1] != digest:
-                    raise ValueError(f"Conflicting Bronze snapshots for {source}: {path.name}")
-                discovered[identity] = (path, digest)
+                register_snapshot(discovered, source, path, digest)
     return {
         source: [path for (name, _), (path, _) in sorted(discovered.items()) if name == source]
         for source in RSS_SOURCES

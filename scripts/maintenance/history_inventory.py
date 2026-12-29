@@ -21,7 +21,8 @@ def key(link):
 
 
 def inventory():
-    import pyarrow.parquet as pq
+    from pyarrow import orc, parquet
+    from news_platform.common.local_files import table_paths
     from news_platform.matching.locking import writer_lock
 
     HOME.mkdir(exist_ok=True, parents=True)
@@ -30,7 +31,7 @@ def inventory():
         art = ROOT / "data_artifacts"
         # Bronze is authoritative. A2 merged Gold contains only accidents,
         # so using its links as the catalog would miss most of the corpus.
-        files = sorted(BRONZE.rglob("*.parquet"))
+        files = sorted(table_paths(BRONZE, "**/*"))
         pointer = art / "dashboard_current.json"
         if pointer.is_file():
             current = json.loads(pointer.read_bytes())
@@ -38,23 +39,23 @@ def inventory():
             if legacy.is_file():
                 files.append(legacy)
         for i, file in enumerate(files):
-            if file.name.startswith("backfill500k_") or file.name == "discovered.parquet":
+            if file.name.startswith("backfill500k_") or file.stem == "discovered":
                 continue
-            with pq.ParquetFile(file) as reader:
-                names = reader.schema_arrow.names
-                if "title" not in names:
+            with file.open("rb") as stream:
+                if file.suffix == ".orc":
+                    reader = orc.ORCFile(stream)
+                    names = reader.schema.names
+                else:
+                    reader = parquet.ParquetFile(stream)
+                    names = reader.schema_arrow.names
+                field = next((name for name in ("link", "url") if name in names), None)
+                if not field or "title" not in names:
                     continue
-                for field in ("link", "url"):
-                    if field in names:
-                        for link, title in zip(
-                            *[c.to_pylist() for c in reader.read(columns=[field, "title"]).columns]
-                        ):
-                            if not title:
-                                continue
-                            value = key(link)
-                            if value:
-                                hashes.add(value)
-                        break
+                # ORC projects columns in file order. Select by name, never by position.
+                table = reader.read(columns=[field, "title"])
+                for link, title in zip(table[field].to_pylist(), table["title"].to_pylist()):
+                    if title and (value := key(link)):
+                        hashes.add(value)
             if i % 1000 == 0:
                 print(i, len(files), len(hashes), flush=True)
         temp = HOME / "existing.tmp"

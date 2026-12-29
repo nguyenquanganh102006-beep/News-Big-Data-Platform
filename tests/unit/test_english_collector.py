@@ -33,7 +33,7 @@ class EnglishCollectorTests(unittest.TestCase):
         self.assertIsNone(collector.parse_feed(xml, "example.org"))
 
     def test_polling_uses_configured_language_without_detection(self):
-        import polars as pl
+        from news_platform.common.local_orc import read_frame
 
         xml = b"""<rss version="2.0"><channel><title>News</title><item><title>Crash</title>
         <link>https://example.org/story</link><pubDate>Sat, 28 Nov 2026 07:00:00 GMT</pubDate>
@@ -64,12 +64,10 @@ class EnglishCollectorTests(unittest.TestCase):
                 ),
             ):
                 collector.collect_rss()
-            files = list((root / "bronze").rglob("*.parquet"))
+            files = list((root / "bronze").rglob("*.orc"))
             self.assertEqual(len(files), 1)
-            self.assertEqual(pl.read_parquet(files[0])["language"].to_list(), ["en"])
-            self.assertEqual(
-                pl.read_parquet(files[0])["categories"].to_list(), [["Road accidents"]]
-            )
+            self.assertEqual(read_frame(files[0])["language"].to_list(), ["en"])
+            self.assertEqual(read_frame(files[0])["categories"].to_list(), [["Road accidents"]])
 
     def test_seed_urls_are_unique_and_not_vietnamese_sources(self):
         urls = collector.SEEDS.read_text().splitlines()

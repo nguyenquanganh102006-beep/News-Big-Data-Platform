@@ -7,7 +7,8 @@ from uuid import uuid4
 
 import polars as pl
 
-from news_platform.config import DATA_ARTIFACTS_DIR
+from news_platform.config import DATA_ARTIFACTS_DIR, DATA_DIR
+from .local_files import write_snapshot
 from news_platform.matching.locking import writer_lock
 from .config import atomic_json
 
@@ -21,7 +22,7 @@ def publish(settings, catalog, state_counts, stats, revision, batch_revision):
             / ("a2_" + datetime.now().strftime("%Y%m%d_%H%M%S_") + uuid4().hex[:8])
         )
         generation.mkdir(parents=True)
-        catalog.write_parquet(generation / "articles.parquet")
+        write_snapshot(catalog, generation / "articles", DATA_DIR)
         for key, name in (
             ("stream", "streaming/provisional.duckdb"),
             ("canonical", "batch/canonical.duckdb"),

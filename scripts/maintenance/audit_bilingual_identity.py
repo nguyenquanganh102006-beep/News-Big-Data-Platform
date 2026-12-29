@@ -71,6 +71,7 @@ def main():
                 dest.write_bytes(content)
         sys.path.insert(0, str(baseline.parent))
     import polars as pl
+    from news_platform.common.local_orc import read_frame
     from news_platform.config import MatchConfig
     from news_platform.matching.adapter import json_text
     from news_platform.preprocessing.content_dedup import detect_duplicate_articles
@@ -80,9 +81,8 @@ def main():
 
     frames = []
     for language in ("en", "vi"):
-        f = pl.read_parquet(
-            ROOT
-            / f"data/silver/extraction_full_review_20261129_release/{language}/extracted.parquet"
+        f = read_frame(
+            ROOT / f"data/silver/extraction_full_review_20261129_release/{language}/extracted.orc"
         )
         if "pub_date" not in f.columns:
             f = f.with_columns(pl.col("published_at").alias("pub_date"))

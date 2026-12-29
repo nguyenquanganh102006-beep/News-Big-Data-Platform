@@ -8,6 +8,7 @@ from uuid import UUID, uuid5
 
 import duckdb
 
+from news_platform.common.local_orc import write_table
 from news_platform.config import AGGREGATION_VERSION, MATCH_VERSION
 from .adapter import fingerprint, json_text
 from .aggregation import aggregate_members
@@ -454,8 +455,8 @@ class EventRepository:
         # source of truth if export is interrupted; rerunning regenerates files.
         with TemporaryDirectory(dir=output_dir) as tmp:
             for filename, table in tables.items():
-                path = Path(tmp, f"{filename}.parquet")
-                self.connection.table(table).write_parquet(str(path))
+                path = Path(tmp, f"{filename}.orc")
+                write_table(self.connection.table(table).to_arrow_table(), path)
                 path.replace(output_dir / path.name)
             manifest = Path(tmp, "manifest.json")
             manifest.write_text(json_text(self.counts()) + "\n")

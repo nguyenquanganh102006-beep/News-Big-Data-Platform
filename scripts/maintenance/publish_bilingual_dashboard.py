@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
 from streamlit.testing.v1 import AppTest
+from news_platform.common.local_files import input_path_for
+from news_platform.common.local_orc import num_rows
 from news_platform.dashboard.bilingual import stage, activate
 from news_platform.dashboard.data import read_database, discover_datasets
 from news_platform.dashboard.accidents import filter_events
@@ -54,7 +56,7 @@ def validate(stage_file):
     assert set(stream["articles"]["article_key"]) == known
     # Earlier build processes may have loaded the old metadata label. Correct
     # accounting only: archived out-of-scope references are not extraction input.
-    stored = pl.read_parquet(Path(manifest["silver_catalog"]).with_name("extracted.parquet")).height
+    stored = num_rows(input_path_for(Path(manifest["silver_catalog"]).with_name("extracted.orc")))
     counts["extraction"].update(
         records=len(known), input_matching=len(known), stored_reference_rows=stored - len(known)
     )

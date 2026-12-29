@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 
+from news_platform.common.local_files import input_path_for
+from news_platform.common.local_orc import read_frame
 from news_platform import config
 from news_platform.dashboard.article_links import representative_urls
 from news_platform.dashboard.data import (
@@ -495,16 +497,18 @@ def render(table):
             if st.checkbox("Tải danh sách tin chưa rõ phạm vi"):
                 import polars as pl
 
-                path = root / "articles.parquet"
+                path = input_path_for(root / "articles.orc")
                 if use_merged or path.exists():
                     uncertain = (
                         merged.uncertain()
                         if use_merged
-                        else pl.scan_parquet(path)
+                        else read_frame(
+                            path,
+                            columns=["accident_label", "title", "source", "filter_reason", "link"],
+                        )
                         .filter(pl.col("accident_label") == "uncertain")
                         .select("title", "source", "filter_reason", "link")
                         .head(500)
-                        .collect()
                         .to_pandas()
                     )
                     st.caption("Hiển thị tối đa 500 bài; các bản ghi khác vẫn giữ trong kho.")

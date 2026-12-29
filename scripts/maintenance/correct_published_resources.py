@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import duckdb
 import polars as pl
+from news_platform.common.local_files import input_path_for
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.common.config import atomic_json
 from news_platform.dashboard.bilingual import copy_immutable, digest, activate
 from news_platform.preprocessing.history_urls import invalid_history_url
@@ -40,12 +42,11 @@ def main():
     gold = ROOT / "data/gold/bilingual" / run
     for folder in (generation, silver, gold):
         folder.mkdir(parents=True)
-    invalid.write_parquet(silver / "invalid_resources_archived.parquet")
+    write_frame(invalid, silver / "invalid_resources_archived.orc")
     catalog.write_parquet(generation / "articles.parquet")
-    catalog.write_parquet(silver / "catalog.parquet")
-    shutil.copy2(
-        Path(old["silver_catalog"]).with_name("extracted.parquet"), silver / "extracted.parquet"
-    )
+    write_frame(catalog, silver / "catalog.orc")
+    extracted = input_path_for(Path(old["silver_catalog"]).with_name("extracted.orc"))
+    write_frame(read_frame(extracted), silver / "extracted.orc")
     manifest = json.loads(json.dumps(old))
     files = {}
     for mode, name in [("batch", "canonical.duckdb"), ("streaming", "provisional.duckdb")]:
@@ -91,14 +92,14 @@ def main():
         run_id=run,
         articles=catalog.height,
         published_at=datetime.now(timezone.utc).isoformat(),
-        silver_catalog=str(silver / "catalog.parquet"),
+        silver_catalog=str(silver / "catalog.orc"),
         catalog_sha256=digest(generation / "articles.parquet"),
         gold_files=files,
         validation=dict(ready=False),
         resource_correction=dict(
             rows=invalid.height,
             previous_snapshot=old["path"],
-            archive=str(silver / "invalid_resources_archived.parquet"),
+            archive=str(silver / "invalid_resources_archived.orc"),
             event_inputs_unchanged=True,
         ),
     )

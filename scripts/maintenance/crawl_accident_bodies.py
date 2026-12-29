@@ -22,6 +22,7 @@ import duckdb
 import polars as pl
 import requests
 from urllib3.exceptions import HTTPError
+from news_platform.common.local_orc import write_frame
 from news_platform.common.config import atomic_json
 from news_platform.ingestion.article_body import parse_body, VERSION, title_score
 from news_platform.matching.locking import writer_lock
@@ -367,9 +368,9 @@ def export(db):
     for domain, rows in groups.items():
         folder = BRONZE / domain
         folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f"body_accidents_{records[0][0]:08d}_{records[-1][0]:08d}.parquet"
+        path = folder / f"body_accidents_{records[0][0]:08d}_{records[-1][0]:08d}.orc"
         temporary = path.with_suffix(".tmp")
-        pl.DataFrame(rows, infer_schema_length=None).write_parquet(temporary)
+        write_frame(pl.DataFrame(rows, infer_schema_length=None), temporary)
         temporary.replace(path)
     atomic_json(checkpoint, dict(id=records[-1][0], updated_at=now()))
 

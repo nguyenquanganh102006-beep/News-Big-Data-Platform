@@ -16,7 +16,7 @@ Lượt đầu journal tạm vượt bộ nhớ, lượt tiếp theo MongoDB t�
 
 ## Quy trình
 
-- Đọc Parquet trong data/bronze, kho news_history_50k bên cạnh repo và RSS tiếng Anh đã thu. Loại URL khám phá, nguồn không nhận diện, bản ghi thiếu tiêu đề, tài nguyên media và thời gian không hợp lệ. Gộp cùng nguồn và URL chuẩn hóa, ưu tiên có thân bài, mô tả rồi thời điểm ghi nhận mới nhất. Giữ đường dẫn, SHA-256 và vị trí dòng của bản được chọn. Không chỉnh Parquet gốc.
+- Đọc ORC Snappy trong `data/bronze`, kho `news_history_50k` bên cạnh repo và RSS tiếng Anh đã thu. Các kho lưu trữ cũ vẫn đọc được Parquet. Loại URL khám phá, nguồn không nhận diện, bản ghi thiếu tiêu đề, tài nguyên media và thời gian không hợp lệ. Gộp cùng nguồn và URL chuẩn hóa, ưu tiên có thân bài, mô tả rồi thời điểm ghi nhận mới nhất. Giữ đường dẫn, SHA-256 và vị trí dòng của bản được chọn.
 - `inventory.json` ghi số bài duy nhất theo ngày UTC. Có thân bài nghĩa là trường content không rỗng, chưa xác nhận đủ toàn văn. Chạy không tải HTML bổ sung, nên tin ngắn có thể bị bỏ sót hoặc thiếu địa điểm và thương vong.
 - Chỉ ghi Bronze ORC Snappy của ngày sắp xử lý. Gọi trực tiếp `schedule.backfill(..., enrich=False)` dùng Batch v4 chính. Quá trình nạp không cần broker. Relay bỏ qua observation có tiền tố `history-v4/` mà không ghi receipt.
 - Ngày có dữ liệu mới nhất phải qua kiểm tra Silver, Gold, API, replay và Streamlit AppTest. Sau đó mở rộng 7, 30, 90, 180 ngày có dữ liệu rồi toàn bộ. Mỗi đoạn chạy tăng dần và xét lại ba ngày kế tiếp chịu ảnh hưởng của L1 24 giờ và L2 72 giờ. Không cộng lại số bài của ngày được xét lại.
@@ -71,8 +71,24 @@ $env:PYTHONPATH='src;.'
 .\.venv\Scripts\python.exe -B -u -m scripts.backfill.supplement_queue
 ```
 
-- Bộ điều phối đọc các tệp Parquet đã đóng trong `data/bronze/supplement/history_2026/`. Nó dùng quy tắc chuẩn hóa cũ, loại khóa đã có trong `local.sqlite` và các đợt trước. Mỗi đợt có Parquet theo ngày UTC và checksum riêng.
+- Bộ điều phối đọc các tệp ORC Snappy đã đóng trong `data/bronze/supplement/history_2026/`. Nó dùng quy tắc chuẩn hóa cũ, loại khóa đã có trong `local.sqlite` và các đợt trước. Tệp trung gian theo ngày UTC và checksum của đợt đã đóng vẫn được giữ nguyên trong `data_artifacts/`.
 - Theo dõi `data_artifacts/phase7/historical_backfill/supplement/`. Tệp `staging.json` ghi tiến độ quét và xuất. Tệp `queue.json` cho biết trạng thái chờ hoặc chạy. Mỗi thư mục đánh số có `delta.json` ghi số bài mới, số trùng, lý do loại. Khi bắt đầu xử lý sẽ có `status.json` riêng, với tổng catalog bao gồm cả lịch sử đã nhập.
 - Worker chỉ bắt đầu sau khi đợt trước xác nhận hoàn tất, thoát thành công và không có writer khác. Worker dùng lại image, tài nguyên và đích của `a2-history-v4`. Giữ container này sau khi hoàn thành. Từng ngày có manifest bổ sung thuộc tiền tố `history-v4/` để relay bỏ qua. Batch xử lý lại ngày có thêm dữ liệu và tối đa ba ngày kế tiếp có dữ liệu. Đối soát tính cả khóa cũ và mới.
 - Sau đợt đầu, trong khi crawler còn chạy, gom thêm ít nhất 100.000 dòng đã lưu cho đợt kế tiếp để tránh xử lý lại cả năm cho từng nhóm nhỏ. Khi crawler kết thúc, lấy cả phần còn lại. Dữ liệu mới chưa được tính vào Gold tới khi Batch ghi thành công.
 - Khi bị ngắt, kiểm tra `queue.json`, checkpoint và log container tương ứng, ví dụ `docker logs --tail 20 a2-supplement-000001`. Sau khi khắc phục, chạy lại lệnh trên. Giữ nguyên sổ khóa `queue.sqlite`, các thư mục đợt và checkpoint lịch sử.
+
+## Chuyển các bảng cục bộ sang ORC
+
+Dừng các tác vụ đọc và ghi dữ liệu cục bộ trước khi chuyển. Chạy từ thư mục gốc bằng PowerShell với môi trường Python đã cài các phụ thuộc của dự án.
+
+```powershell
+$env:PYTHONPATH='src;.'
+.\.venv\Scripts\python.exe -B -m scripts.maintenance.migrate_local_orc
+Get-ChildItem data -Recurse -File -Filter *.parquet | Measure-Object
+```
+
+Trình chuyển đổi giữ nguyên tên và đường dẫn tương đối, đổi phần mở rộng sang `.orc`. Mỗi bảng được đọc lại, kiểm tra Snappy, kiểu và giá trị trước khi chuyển bản gốc vào `data_artifacts/orc_migration/originals/`. Tệp `data_artifacts/orc_migration/manifest.jsonl` lưu đường dẫn nguồn, đích, bản sao, số dòng và SHA-256 hai định dạng. Giữ manifest cùng các sổ SQLite để Batch nhận ra khóa đã xử lý. Khi tiếp tục sau lỗi, kiểm tra log và các tệp tạm trước khi chạy lại. Không khởi động crawler hay Batch khi có hai định dạng của cùng bảng trong `data/`.
+
+Trong bảng cục bộ, các kiểu Arrow mà ORC không biểu diễn trực tiếp được ánh xạ sang kiểu tương thích. Metadata của cột giữ kiểu ban đầu để `read_table` và `read_frame` phục hồi khi đọc. Không đưa trực tiếp tệp cục bộ vào thư mục HDFS. Worker vẫn xuất theo schema của Medallion và ghi manifest HDFS riêng.
+
+Tệp cơ sở dữ liệu DuckDB, checkpoint, báo cáo, model và dữ liệu benchmark có vòng đời riêng. Tệp Parquet trung gian trong `data_artifacts/` của lượt Batch đã đóng được giữ nguyên để khớp checksum. Khi phục hồi một bản cũ, lấy đúng tệp theo trường `backup` và kiểm tra `source_sha256` trước khi dùng.

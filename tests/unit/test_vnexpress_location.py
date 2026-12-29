@@ -8,6 +8,7 @@ import polars as pl
 from polars.testing import assert_frame_equal
 import requests
 
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.config import ArticleLocation, VNEXPRESS_EXTRACT_VERSION
 from news_platform.extraction import extract_frame, extract_filtered_files
 from news_platform.extraction.vnexpress import (
@@ -166,8 +167,8 @@ class VnexpressLocationTests(unittest.TestCase):
             for source in ("vnexpress", "other"):
                 directory = root / "filtered" / source
                 directory.mkdir(parents=True)
-                original.write_parquet(directory / "accident.parquet")
-            input_path = root / "filtered/vnexpress/accident.parquet"
+                write_frame(original, directory / "accident.orc")
+            input_path = root / "filtered/vnexpress/accident.orc"
             before = input_path.read_bytes()
             with (
                 patch(
@@ -186,11 +187,11 @@ class VnexpressLocationTests(unittest.TestCase):
                 extract_filtered_files()
                 extract_filtered_files()
             self.assertEqual(fetch.call_count, 2)
-            enriched = pl.read_parquet(root / "silver/accidents/vnexpress.parquet")
+            enriched = read_frame(root / "silver/accidents/vnexpress.orc")
             self.assertEqual(enriched["province"].to_list(), ["Hà Nội"])
             self.assertEqual(enriched.height, 1)
             self.assertNotIn(
                 "article_location_status",
-                pl.read_parquet(root / "silver/accidents/other.parquet").columns,
+                read_frame(root / "silver/accidents/other.orc").columns,
             )
             self.assertEqual(input_path.read_bytes(), before)

@@ -81,6 +81,7 @@ CHECKS = {
         354: {"injuries": 1},
     },
 }
+from news_platform.common.local_orc import read_frame
 
 
 def main():
@@ -89,7 +90,7 @@ def main():
     for language in ("en", "vi"):
         summaries[language] = run(AUDIT / f"{language}_queue.parquet", OUTPUT / language)
         before = pl.read_parquet(AUDIT / f"{language}_queue.parquet").to_dicts()
-        after = pl.read_parquet(OUTPUT / language / "extracted.parquet").to_dicts()
+        after = read_frame(OUTPUT / language / "extracted.orc").to_dicts()
         sources = json.loads((AUDIT / f"{language}_queue.json").read_text(encoding="utf-8"))
         notes = json.loads(
             (AUDIT / f"{language}_manual_review_notes.json").read_text(encoding="utf-8")
@@ -176,8 +177,7 @@ def main():
             )
         )
     english = {
-        row["article_key"]: row
-        for row in pl.read_parquet(OUTPUT / "en/extracted.parquet").to_dicts()
+        row["article_key"]: row for row in read_frame(OUTPUT / "en/extracted.orc").to_dicts()
     }
     huntley = next(
         row["article_key"] for row in ledger if row["language"] == "en" and row["audit_id"] == 69

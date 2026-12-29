@@ -4,13 +4,14 @@ from datetime import datetime, timedelta, timezone
 from html import unescape
 import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 import time
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 import polars as pl
 import requests
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config.crawlers import RSS_SOURCES
 
 
@@ -233,7 +234,7 @@ def enrich_candidate_bodies(frame: pl.DataFrame, cache_path: Path) -> pl.DataFra
     urls = [None] * frame.height
     cache = {}
     if cache_path.is_file():
-        cached = pl.read_parquet(cache_path)
+        cached = read_frame(cache_path)
         cache = {
             row["link"]: (
                 row["content"],
@@ -293,10 +294,7 @@ def enrich_candidate_bodies(frame: pl.DataFrame, cache_path: Path) -> pl.DataFra
                 cache_changed = True
 
     if cache_changed:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        with NamedTemporaryFile(dir=cache_path.parent, suffix=".parquet", delete=False) as tmp:
-            temporary = Path(tmp.name)
-        try:
+        write_orc_atomic(
             pl.DataFrame(
                 {
                     "link": list(cache),
@@ -305,10 +303,9 @@ def enrich_candidate_bodies(frame: pl.DataFrame, cache_path: Path) -> pl.DataFra
                     "checked_at": [entry[2] for entry in cache.values()],
                     "missing_version": [entry[3] for entry in cache.values()],
                 }
-            ).write_parquet(temporary)
-            temporary.replace(cache_path)
-        finally:
-            temporary.unlink(missing_ok=True)
+            ),
+            cache_path,
+        )
     result = frame.with_columns(
         pl.Series("content", bodies, dtype=pl.String),
         pl.Series("body_fetch_status", statuses, dtype=pl.String),

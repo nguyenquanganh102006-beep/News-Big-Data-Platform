@@ -1,4 +1,5 @@
 import polars as pl
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DEBUG, RSS_SOURCES
 from news_platform.config import latest_bronze_path
 from .utils import dedup_add_article_identity
@@ -225,12 +226,12 @@ def rss_vietnamplus_preprocessor(
     )
     save_path = RSS_SOURCES["vietnamplus"]["silver_save_path"]
 
-    if not str(raw_path).endswith(".parquet"):
+    if not str(raw_path).endswith((".orc", ".parquet")):
         if DEBUG:
-            print(f"[ERROR] File '{raw_path}' is not .parquet file")
+            print(f"[ERROR] File '{raw_path}' is not an ORC or Parquet file")
         return
 
-    df = pl.read_parquet(raw_path)
+    df = read_frame(raw_path)
 
     df = _process_col_title(df)
     df = _process_col_description(df)

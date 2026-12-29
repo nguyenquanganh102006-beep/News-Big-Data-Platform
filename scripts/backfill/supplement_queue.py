@@ -132,8 +132,8 @@ def run():
             result = stage(ROOT, SOURCE)
             atomic(QUEUE / "watermark.json", dict(saved=crawl["saved"]))
             if result is None:
-                if crawl.get("status") == "accessible_sources_exhausted":
-                    report("complete", waves=index - 1)
+                if crawl.get("status") in ("accessible_sources_exhausted", "paused"):
+                    report("paused" if crawl["status"] == "paused" else "complete", waves=index - 1)
                     return
                 time.sleep(60)
                 continue

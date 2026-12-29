@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 import polars as pl
 
+from news_platform.common.local_orc import read_frame
 from news_platform.classification.prefilter import screen_article, screen_frame, classify_screened
 from news_platform.classification.run import filter_frame, filter_silver_file
 
@@ -218,9 +219,9 @@ class PrefilterTests(unittest.TestCase):
                 counts = filter_silver_file(path, root / "output")
             self.assertEqual(counts["not_accident"], 1)
             self.assertEqual(counts["uncertain"], 0)
-            row = pl.read_parquet(root / "output/classified.parquet").row(0, named=True)
+            row = read_frame(root / "output/classified.orc").row(0, named=True)
             self.assertNotIn("prefilter_keep", row)
-            self.assertFalse((root / "output/prefilter_candidates.parquet").exists())
+            self.assertFalse((root / "output/prefilter_candidates.orc").exists())
             self.assertEqual(row["article_key"], "low-priority")
             self.assertEqual(path.read_bytes(), before)
 
@@ -287,7 +288,7 @@ class PrefilterTests(unittest.TestCase):
             self.assertEqual(counts["accident"], 1)
             self.assertEqual(counts["uncertain"], 0)
             self.assertEqual(counts["not_accident"], 1)
-            candidates = pl.read_parquet(root / "output/classified.parquet")
+            candidates = read_frame(root / "output/classified.orc")
             self.assertEqual(candidates.height, 2)
             self.assertEqual(path.read_bytes(), before)
 

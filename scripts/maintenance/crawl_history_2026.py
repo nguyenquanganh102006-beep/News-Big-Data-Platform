@@ -32,6 +32,7 @@ from scripts.maintenance.crawl_english_sources import (
     extract_body,
 )
 from scripts.maintenance.expand_english_corpus import normalize_url, plausible_article
+from news_platform.common.local_orc import write_frame
 from news_platform.preprocessing.history_urls import invalid_history_url
 
 HOME = ROOT / "data_artifacts/history_2026"
@@ -445,11 +446,12 @@ def export(db, output):
         "SELECT rowid,payload FROM articles WHERE rowid>?" + valid + " ORDER BY rowid", (last,)
     ).fetchall()
     if rows:
-        target = output / f"articles_{rows[0][0]:010d}_{rows[-1][0]:010d}.parquet"
+        target = output / f"articles_{rows[0][0]:010d}_{rows[-1][0]:010d}.orc"
         temporary = target.with_suffix(".tmp")
-        pl.DataFrame(
-            [json.loads(payload) for _, payload in rows], infer_schema_length=None
-        ).write_parquet(temporary)
+        write_frame(
+            pl.DataFrame([json.loads(payload) for _, payload in rows], infer_schema_length=None),
+            temporary,
+        )
         temporary.replace(target)
         atomic_json(marker, {"rowid": rows[-1][0]})
 

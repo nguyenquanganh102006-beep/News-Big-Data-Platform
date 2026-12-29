@@ -16,6 +16,8 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.config.crawlers import RSS_SOURCES
 from news_platform.classification.prefilter import VERSION, screen_article
 from news_platform.preprocessing.utils import dedup_normalize_article_url, dedup_make_article_key
@@ -26,15 +28,14 @@ REVIEW = ROOT / "data_artifacts/filter_review_20261117/full_review/reviewed_clas
 def input_files():
     pointer = ROOT / "data_artifacts/a2/current.json"
     if pointer.exists():
-        catalog = (
-            Path(json.loads(pointer.read_text(encoding="utf-8"))["silver"]) / "catalog.parquet"
-        )
+        catalog = Path(json.loads(pointer.read_text(encoding="utf-8"))["silver"]) / "catalog.orc"
+        catalog = input_path_for(catalog)
         if catalog.exists():
             yield catalog, None, "vi"
     for source, config in RSS_SOURCES.items():
-        for path in sorted(Path(config["bronze_dir"]).glob("*.parquet")):
+        for path in sorted(table_paths(Path(config["bronze_dir"]), "*")):
             yield path, source, config["language"]
-    for path in sorted((ROOT / "data/bronze/english/rss").glob("*/*.parquet")):
+    for path in sorted(table_paths((ROOT / "data/bronze/english/rss"), "*/*")):
         yield path, path.stem, "en"
 
 
@@ -84,7 +85,7 @@ def main():
     manifest = []
     snapshots = 0
     for path, source, language in input_files():
-        frame = pl.read_parquet(path)
+        frame = read_frame(path)
         manifest.append(
             {
                 "path": str(path),
@@ -122,11 +123,11 @@ def main():
                 flush=True,
             )
     frame = pl.DataFrame(list(records.values()), infer_schema_length=None)
-    frame.write_parquet(out / "screened.parquet")
+    write_frame(frame, out / "screened.orc")
     kept = frame.filter(pl.col("prefilter_keep"))
     negatives = frame.filter(~pl.col("prefilter_keep"))
-    kept.write_parquet(out / "candidates.parquet")
-    negatives.write_parquet(out / "no_signal.parquet")
+    write_frame(kept, out / "candidates.orc")
+    write_frame(negatives, out / "no_signal.orc")
     brief = [
         "language",
         "source",
@@ -163,8 +164,8 @@ def main():
             }
             misses.extend(rejected)
         if misses:
-            pl.DataFrame(misses, infer_schema_length=None).write_parquet(
-                out / "reference_misses.parquet"
+            write_frame(
+                pl.DataFrame(misses, infer_schema_length=None), out / "reference_misses.orc"
             )
     report = {
         "version": VERSION,

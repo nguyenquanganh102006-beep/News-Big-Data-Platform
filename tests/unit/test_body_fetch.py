@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 
 import polars as pl
 
+from news_platform.common.local_orc import read_frame
 from news_platform.classification.body_fetch import (
     fetch_article_body,
     is_video_page,
@@ -117,14 +118,14 @@ class BodyFetchTests(unittest.TestCase):
                 counts,
                 {"input": 3, "accident": 2, "not_accident": 1, "uncertain": 0, "skipped_video": 0},
             )
-            classified = pl.read_parquet(output / "classified.parquet")
+            classified = read_frame(output / "classified.orc")
             self.assertEqual(classified["body_fetch_status"].to_list(), ["ok", "ok", "skipped"])
             self.assertEqual(classified["content"].to_list(), [BODY, BODY, None])
             with patch("news_platform.classification.body_fetch.fetch_article_body") as fetch:
                 filter_silver_file(path, output)
                 fetch.assert_not_called()
             self.assertEqual(
-                pl.read_parquet(output / "classified.parquet")["body_fetch_status"].to_list(),
+                read_frame(output / "classified.orc")["body_fetch_status"].to_list(),
                 ["cached", "cached", "skipped"],
             )
 
@@ -146,7 +147,7 @@ class BodyFetchTests(unittest.TestCase):
             ):
                 counts = filter_silver_file(path, output)
             self.assertEqual(counts["accident"], 1)
-            row = pl.read_parquet(output / "classified.parquet").row(0, named=True)
+            row = read_frame(output / "classified.orc").row(0, named=True)
             self.assertEqual(row["body_fetch_status"], "fetch_error")
             self.assertIsNone(row["content"])
 
@@ -169,7 +170,7 @@ class BodyFetchTests(unittest.TestCase):
                 filter_silver_file(path, output)
                 filter_silver_file(path, output)
                 self.assertEqual(fetch.call_count, 1)
-            row = pl.read_parquet(output / "classified.parquet").row(0, named=True)
+            row = read_frame(output / "classified.orc").row(0, named=True)
             self.assertEqual(row["body_fetch_status"], "cached_missing")
 
     def test_empty_video_is_skipped_and_cached(self):
@@ -193,7 +194,7 @@ class BodyFetchTests(unittest.TestCase):
             self.assertEqual(fetch.call_count, 1)
             self.assertEqual(first["skipped_video"], 1)
             self.assertEqual(second["accident"], 0)
-            row = pl.read_parquet(output / "classified.parquet").row(0, named=True)
+            row = read_frame(output / "classified.orc").row(0, named=True)
             self.assertEqual(row["body_fetch_status"], "cached_video_without_body")
             self.assertEqual(row["filter_reason"], "video_without_body")
 

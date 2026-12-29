@@ -22,6 +22,7 @@ from scripts.maintenance.crawl_english_sources import (
     atomic_json,
     REGISTRY,
 )
+from news_platform.common.local_orc import read_frame
 from news_platform.classification.prefilter import screen_article
 from news_platform.preprocessing.utils import dedup_normalize_article_url
 
@@ -112,7 +113,7 @@ def main():
                     ),
                 )
             metadata[key] = entry
-    frame = pl.read_parquet(args.input)
+    frame = read_frame(args.input)
     rows = []
     matched = 0
     new_signals = 0

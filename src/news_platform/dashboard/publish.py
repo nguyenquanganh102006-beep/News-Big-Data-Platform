@@ -13,6 +13,13 @@ from bs4 import BeautifulSoup
 import polars as pl
 import duckdb
 
+from news_platform.common.local_files import (
+    input_path_for,
+    register_snapshot,
+    table_paths,
+    write_snapshot,
+)
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DATA_DIR, EXTRACT_SOURCES
 from news_platform.classification.accident import classify_accident
 from news_platform.preprocessing.content_dedup import detect_duplicate_articles
@@ -96,18 +103,15 @@ def publish(data_root=DATA_DIR, artifacts_root=None):
         # Same crawl filenames in copied runs refer to one snapshot, not new articles.
         files = {}
         for base in inputs:
-            for path in (base / "bronze").glob("*/*.parquet"):
-                identity = (path.parent.name, path.name)
+            for path in table_paths(base / "bronze", "*/*"):
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
-                if identity in files and files[identity][1] != digest:
-                    raise ValueError(f"Conflicting Bronze snapshot: {identity}")
-                files[identity] = (path, digest)
+                register_snapshot(files, path.parent.name, path, digest)
         rows = {}
         bronze_records = 0
         for (source, filename), (path, _) in sorted(
             files.items(), key=lambda item: (item[0][1], item[0][0])
         ):
-            snapshot = pl.read_parquet(path)
+            snapshot = read_frame(path)
             bronze_records += snapshot.height
             for row in snapshot.iter_rows(named=True):
                 url = dedup_normalize_article_url(row.get("link"))
@@ -142,7 +146,7 @@ def publish(data_root=DATA_DIR, artifacts_root=None):
         )
         catalog = detect_duplicate_articles(catalog)
         rows = {row["article_key"]: row for row in catalog.iter_rows(named=True)}
-        catalog.write_parquet(generation / "articles.parquet")
+        write_snapshot(catalog, generation / "articles", root)
         unique_catalog = catalog.filter(~pl.col("is_duplicate").fill_null(False))
         filter_counts = {
             label: int(unique_catalog.filter(pl.col("accident_label") == label).height)
@@ -155,11 +159,11 @@ def publish(data_root=DATA_DIR, artifacts_root=None):
         for source in EXTRACT_SOURCES:
             frames, seen = [], set()
             for base in inputs:
-                path = base / "silver" / "accidents" / f"{source}.parquet"
+                path = input_path_for(base / "silver" / "accidents" / f"{source}.orc")
                 if path.exists():
                     digest = hashlib.sha256(path.read_bytes()).hexdigest()
                     if digest not in seen:
-                        frames.append(pl.read_parquet(path))
+                        frames.append(read_frame(path))
                         seen.add(digest)
             if not frames:
                 raise FileNotFoundError(f"Missing extraction history for {source}")
@@ -175,10 +179,9 @@ def publish(data_root=DATA_DIR, artifacts_root=None):
             ]
             frame = frame.filter(pl.col("article_key").is_in(allowed))
             extracted_records += frame.height
-            path = generation / "silver" / "accidents" / f"{source}.parquet"
+            path = generation / "silver" / "accidents" / f"{source}.orc"
             path.parent.mkdir(parents=True, exist_ok=True)
-            frame.write_parquet(path)
-            paths[source] = path
+            paths[source] = write_snapshot(frame, path, root)
         stats = run_batch(paths, generation / "gold" / "batch" / "canonical.duckdb")
         streaming_counts = snapshot_streaming(root, generation)
         duplicate_articles = int(catalog.filter(pl.col("is_duplicate")).height)

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import duckdb
 
+from news_platform.common.local_files import table_paths
 from news_platform.config import MatchConfig
 from .adapter import json_text
 from .run import load_silver_articles, run_events
@@ -21,11 +22,11 @@ from .cli import add_matching_arguments, matching_config
 
 def evaluate(input_dir, output_dir, labels_path=None, config=None):
     input_dir, output_dir = Path(input_dir), Path(output_dir)
-    paths = {p.stem: p for p in sorted(input_dir.glob("*.parquet"))}
+    paths = {p.stem: p for p in sorted(table_paths(input_dir, "*"))}
     if not paths:
-        paths = {p.parent.name: p for p in sorted(input_dir.glob("*/extracted.parquet"))}
+        paths = {p.parent.name: p for p in sorted(table_paths(input_dir, "*/extracted"))}
     if not paths:
-        raise ValueError("No extracted Silver Parquet inputs found")
+        raise ValueError("No extracted Silver ORC inputs found")
     articles = load_silver_articles(paths)
     keys = {a["article_key"] for a in articles}
     labels = json.loads(Path(labels_path).read_text()) if labels_path else None

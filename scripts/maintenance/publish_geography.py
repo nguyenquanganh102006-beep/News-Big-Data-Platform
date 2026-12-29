@@ -10,6 +10,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import write_frame
 from news_platform.common.config import atomic_json
 from news_platform.config import ArticleLocation
 from news_platform.config.extractors import EXTRACT_SCHEMA
@@ -76,7 +77,7 @@ def main():
         run = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_") + uuid4().hex[:8]
         silver = ROOT / "data/silver/geography" / run
         silver.mkdir(parents=True)
-        extracted.write_parquet(silver / "extracted.parquet")
+        write_frame(extracted, silver / "extracted.orc")
         fresh = (
             extracted.select("article_key", *EXTRACT_SCHEMA)
             .rename({f: f + "__geo" for f in EXTRACT_SCHEMA})
@@ -99,8 +100,8 @@ def main():
         for column in catalog.columns:
             if column not in EXTRACT_SCHEMA and not merged[column].equals(catalog[column]):
                 raise ValueError(f"Extraction refresh changed immutable input column: {column}")
-        input_path = silver / "catalog.parquet"
-        merged.write_parquet(input_path)
+        input_path = silver / "catalog.orc"
+        write_frame(merged, input_path)
         methods = (
             extracted.filter(~pl.col("is_duplicate")).group_by("country_method").len().to_dicts()
         )

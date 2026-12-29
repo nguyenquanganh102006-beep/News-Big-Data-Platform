@@ -4,11 +4,12 @@ import re
 
 import hashlib
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 
 import polars as pl
 
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DEBUG, TRACKING_QUERY_PARAMS
 
 
@@ -218,7 +219,7 @@ def dedup_update_silver_history(
     batch_duplicates = input_count - batch.height
     path = Path(save_path)
     if path.exists():
-        history = pl.read_parquet(path)
+        history = read_frame(path)
         # Also support Silver produced before article keys were introduced.
         history = dedup_batch(dedup_add_article_identity(history, source))
     else:
@@ -226,15 +227,7 @@ def dedup_update_silver_history(
     new = dedup_new_articles_only(batch, history)
     if save_file:
         accumulated = pl.concat([history, new], how="diagonal_relaxed")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        # Replace only after a complete write, preserving history on failure.
-        with NamedTemporaryFile(dir=path.parent, suffix=".parquet", delete=False) as tmp:
-            temporary = Path(tmp.name)
-        try:
-            accumulated.write_parquet(temporary)
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        write_orc_atomic(accumulated, path)
     action = "saved" if save_file else "dry_run"
     if DEBUG:
         print(

@@ -28,6 +28,7 @@ DetectorFactory.seed = 0
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+from news_platform.common.local_orc import write_frame
 from news_platform.preprocessing.article_normalization import configured_language
 
 SEEDS = ROOT / "src/news_platform/config/english_crawl_seeds.txt"
@@ -214,7 +215,7 @@ def collect_seeds():
             results.append(job.result())
             if len(results) % 50 == 0:
                 print("English seeds", len(results), "/", len(urls), flush=True)
-    pl.DataFrame(results, infer_schema_length=None).write_parquet(path / "articles.parquet")
+    write_frame(pl.DataFrame(results, infer_schema_length=None), path / "articles.orc")
     from collections import Counter
 
     summary = {
@@ -488,8 +489,9 @@ def collect_rss(retry_failed=False):
                     "content": (entry.get("content") or [{}])[0].get("value", ""),
                 }
         if articles:
-            pl.DataFrame(list(articles.values()), infer_schema_length=None).write_parquet(
-                destination / (row["domain"] + ".parquet")
+            write_frame(
+                pl.DataFrame(list(articles.values()), infer_schema_length=None),
+                destination / (row["domain"] + ".orc"),
             )
         return {"domain": row["domain"], "articles": len(articles), "feed_errors": errors}
 

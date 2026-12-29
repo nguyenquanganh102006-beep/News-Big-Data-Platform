@@ -37,6 +37,8 @@ from scripts.maintenance.crawl_english_sources import (
 )
 
 DetectorFactory.seed = 0
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.local_orc import read_frame, write_frame
 
 
 def normalize_url(url):
@@ -345,13 +347,12 @@ def survey(row, destination, args, archived):
                 },
             )
     if candidates:
-        pl.DataFrame(list(candidates.values()), infer_schema_length=None).write_parquet(
-            directory / "discovered.parquet"
+        write_frame(
+            pl.DataFrame(list(candidates.values()), infer_schema_length=None),
+            directory / "discovered.orc",
         )
     if body_results:
-        pl.DataFrame(body_results, infer_schema_length=None).write_parquet(
-            directory / "bodies.parquet"
-        )
+        write_frame(pl.DataFrame(body_results, infer_schema_length=None), directory / "bodies.orc")
     from collections import Counter
 
     result = {
@@ -401,12 +402,14 @@ def previous_records():
     for u in SEEDS.read_text().splitlines():
         add(u, "original_seed")
     seed_summary = json.loads((ARTIFACTS / "seed_summary.json").read_text())
-    for r in pl.read_parquet(Path(seed_summary["path"]) / "articles.parquet").iter_rows(named=True):
+    for r in read_frame(input_path_for(Path(seed_summary["path"]) / "articles.orc")).iter_rows(
+        named=True
+    ):
         if r["status"] == "extracted":
             add(r["url"], "prior_verified_body", r.get("title", ""), has_body=True)
     rss = json.loads((ARTIFACTS / "rss_collection.json").read_text())
-    for f in Path(rss["path"]).glob("*.parquet"):
-        for r in pl.read_parquet(f).iter_rows(named=True):
+    for f in table_paths(Path(rss["path"]), "*"):
+        for r in read_frame(f).iter_rows(named=True):
             add(r["url"], "prior_rss", r.get("title", ""), r.get("published_at"))
     return grouped
 

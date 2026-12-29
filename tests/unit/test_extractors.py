@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import polars as pl
 
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.extraction import extract_accident, extract_frame, extract_filtered_files
 
 
@@ -227,10 +228,13 @@ class ExtractionTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             source = Path(tmp, "filtered", "test")
             source.mkdir(parents=True)
-            input_path = source / "accident.parquet"
-            pl.DataFrame(
-                {"title": ["Hai xe máy va chạm, bốn người tử vong"], "article_key": ["a"]}
-            ).write_parquet(input_path)
+            input_path = source / "accident.orc"
+            write_frame(
+                pl.DataFrame(
+                    {"title": ["Hai xe máy va chạm, bốn người tử vong"], "article_key": ["a"]}
+                ),
+                input_path,
+            )
             original = input_path.read_bytes()
             output = Path(tmp, "silver", "accidents")
             with (
@@ -240,7 +244,7 @@ class ExtractionTests(unittest.TestCase):
             ):
                 extract_filtered_files()
                 extract_filtered_files()
-                result = pl.read_parquet(output / "test.parquet")
+                result = read_frame(output / "test.orc")
                 self.assertEqual(result.height, 1)
                 self.assertEqual(result["article_key"][0], "a")
                 self.assertEqual(result["fatalities"][0], 4)

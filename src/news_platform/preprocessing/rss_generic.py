@@ -7,6 +7,7 @@ import re
 
 import polars as pl
 
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DEBUG, RSS_SOURCES, latest_bronze_path
 from .utils import dedup_add_article_identity, dedup_update_silver_history
 
@@ -60,7 +61,7 @@ def preprocess_rss_source(
     )
     if not raw_path.is_file():
         raise FileNotFoundError(f"Missing Bronze snapshot for {source}: {raw_path}")
-    frame = pl.read_parquet(raw_path)
+    frame = read_frame(raw_path)
     required = {"title", "description", "pub_date", "link"}
     missing = required - set(frame.columns)
     if missing:

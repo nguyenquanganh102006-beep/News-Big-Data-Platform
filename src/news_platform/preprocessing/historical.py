@@ -3,6 +3,7 @@
 import polars as pl
 from bs4 import BeautifulSoup
 
+from news_platform.common.local_orc import read_frame
 from news_platform.config import RSS_SOURCES
 from .rss_generic import parse_rss_date
 from .utils import dedup_add_article_identity, dedup_update_silver_history
@@ -11,7 +12,7 @@ from .utils import dedup_add_article_identity, dedup_update_silver_history
 def preprocess_historical_files(source, paths):
     rows = []
     for path in paths:
-        for row in pl.read_parquet(path).iter_rows(named=True):
+        for row in read_frame(path).iter_rows(named=True):
             if row.get("source", source) != source:
                 raise ValueError(f"Unexpected source in {path}")
             date = parse_rss_date(row.get("pub_date"))

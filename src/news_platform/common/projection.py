@@ -6,6 +6,7 @@ from uuid import uuid4
 
 import polars as pl
 
+from news_platform.common.local_orc import num_rows
 from news_platform.config import MatchConfig
 from news_platform.matching.adapter import json_text
 from news_platform.matching.run import load_silver_articles
@@ -128,7 +129,7 @@ def stream_projection(paths, catalog, destination, config=None):
 
 
 def canonical_projection(paths, destination, config=None):
-    if any(pl.scan_parquet(path).select(pl.len()).collect().item() for path in paths.values()):
+    if any(num_rows(path) for path in paths.values()):
         return run_batch(paths, destination, config=config)
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)

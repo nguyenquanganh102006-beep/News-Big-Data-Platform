@@ -3,6 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import polars as pl
+from news_platform.common.local_orc import read_frame, write_frame
 
 import scripts.maintenance.clean_english_rss_snapshot as module
 
@@ -13,8 +14,8 @@ class EnglishSnapshotTests(unittest.TestCase):
             root = Path(tmp)
             rss = root / "rss/run"
             rss.mkdir(parents=True)
-            source = rss / "example.org.parquet"
-            pl.DataFrame(
+            source = rss / "example.org.orc"
+            frame = pl.DataFrame(
                 [
                     {
                         "url": "https://example.org/incident/",
@@ -44,14 +45,15 @@ class EnglishSnapshotTests(unittest.TestCase):
                         "published_at": "2026-11-29T02:00:00Z",
                     },
                 ]
-            ).write_parquet(source)
+            )
+            write_frame(frame, source)
             before = source.read_bytes()
             clean, summary = module.build_snapshot(root / "rss", root / "out")
             self.assertEqual(clean.height, 2)
             self.assertEqual(clean["title"][0], "Bus collided with a car")
             self.assertTrue(clean["prefilter_keep"][0])
             self.assertEqual(summary["comment_snapshot_rows"], 1)
-            self.assertEqual(pl.read_parquet(root / "out/comment_quarantine.parquet").height, 1)
+            self.assertEqual(read_frame(root / "out/comment_quarantine.orc").height, 1)
             self.assertEqual(source.read_bytes(), before)
 
 

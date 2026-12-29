@@ -11,12 +11,12 @@ class BronzeSelectionTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             names = [
-                "20261024_090000.parquet",
-                "20261024_153000.parquet",
-                "20261024_153000_000001.parquet",
-                "20261025_080000.parquet",
-                "unrelated.parquet",
-                "20261024_1530009.parquet",
+                "20261024_090000.orc",
+                "20261024_153000.orc",
+                "20261024_153000_000001.orc",
+                "20261025_080000.orc",
+                "unrelated.orc",
+                "20261024_1530009.orc",
             ]
             for name in names:
                 directory.joinpath(name).touch()

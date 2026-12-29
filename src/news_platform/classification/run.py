@@ -1,8 +1,9 @@
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import polars as pl
 
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config import (
     DEBUG,
     RSS_SOURCES,
@@ -51,25 +52,14 @@ def filter_frame(df: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def write_parquet_atomic(df: pl.DataFrame, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=path.parent, suffix=".parquet", delete=False) as tmp:
-        temporary = Path(tmp.name)
-    try:
-        df.write_parquet(temporary)
-        temporary.replace(path)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
 def filter_silver_file(input_path: Path, output_dir: Path) -> dict[str, int]:
-    frame = pl.read_parquet(input_path)
+    frame = read_frame(input_path)
     if "is_duplicate" in frame.columns:
         frame = frame.filter(~pl.col("is_duplicate").fill_null(False))
     # The RSS lead gives a cheap first pass. Fetch full text only for articles
     # that may be accidents, then make the final decision with that text.
     preliminary = filter_frame(frame)
-    enriched = enrich_candidate_bodies(preliminary, output_dir / "body_cache.parquet")
+    enriched = enrich_candidate_bodies(preliminary, output_dir / "body_cache.orc")
     classified = filter_frame(enriched)
     # A video page with no article text cannot supply evidence for event matching.
     # Keep it separate from news that is actually unrelated to accidents.
@@ -90,9 +80,9 @@ def filter_silver_file(input_path: Path, output_dir: Path) -> dict[str, int]:
     partitions = {
         label: classified.filter(pl.col("accident_label") == label) for label in FILTER_LABELS
     }
-    write_parquet_atomic(classified, output_dir / "classified.parquet")
+    write_orc_atomic(classified, output_dir / "classified.orc")
     for label, frame in partitions.items():
-        write_parquet_atomic(frame, output_dir / f"{label}.parquet")
+        write_orc_atomic(frame, output_dir / f"{label}.orc")
     return {"input": classified.height, **{label: df.height for label, df in partitions.items()}}
 
 
@@ -110,7 +100,7 @@ def run_filters() -> None:
         )
     for source in FILTER_SOURCES:
         counts = filter_silver_file(
-            Path(DEDUPLICATED_DATA_DIR) / f"{source}.parquet", Path(FILTERED_DATA_DIR) / source
+            Path(DEDUPLICATED_DATA_DIR) / f"{source}.orc", Path(FILTERED_DATA_DIR) / source
         )
         if DEBUG:
             print(

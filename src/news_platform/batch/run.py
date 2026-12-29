@@ -26,7 +26,7 @@ def run_batch(input_paths=None, database_path=DEFAULT_DATABASE, config=None):
         for source, path in (
             input_paths
             if input_paths is not None
-            else {source: Path(EVENT_INPUT_DIR) / f"{source}.parquet" for source in EXTRACT_SOURCES}
+            else {source: Path(EVENT_INPUT_DIR) / f"{source}.orc" for source in EXTRACT_SOURCES}
         ).items()
     }
     if not paths:
@@ -140,14 +140,14 @@ def main():
         "--sources",
         nargs="+",
         default=list(EXTRACT_SOURCES),
-        help="Explicit subset of source filenames without .parquet",
+        help="Explicit subset of source filenames without .orc",
     )
     add_matching_arguments(parser)
     args = parser.parse_args()
     if any(Path(s).name != s or s in (".", "..") for s in args.sources):
         parser.error("sources must be simple filenames")
     result = run_batch(
-        {s: args.input_dir / f"{s}.parquet" for s in args.sources},
+        {s: args.input_dir / f"{s}.orc" for s in args.sources},
         args.database,
         config=matching_config(args),
     )

@@ -3,12 +3,13 @@ import html
 import json
 from pathlib import Path
 import re
-from tempfile import NamedTemporaryFile
 import unicodedata
 
 from bs4 import BeautifulSoup
 import polars as pl
 
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config import (
     DEBUG,
     FILTERED_DATA_DIR,
@@ -1004,24 +1005,16 @@ def extract_frame(
 
 
 def extract_filtered_files() -> None:
-    inputs = {
-        source: Path(FILTERED_DATA_DIR, source, "accident.parquet") for source in EXTRACT_SOURCES
-    }
+    inputs = {source: Path(FILTERED_DATA_DIR, source, "accident.orc") for source in EXTRACT_SOURCES}
     for path in inputs.values():
         if not path.is_file():
             raise FileNotFoundError(f"Missing filtered input: {path}. Run filters first.")
     output_dir = Path(EXTRACT_OUTPUT_DIR)
     output_dir.mkdir(parents=True, exist_ok=True)
     for source, path in inputs.items():
-        frame = pl.read_parquet(path)
+        frame = read_frame(path)
         locations = fetch_vnexpress_locations(frame) if source == "vnexpress" else None
         result = extract_frame(frame, article_locations=locations)
-        with NamedTemporaryFile(dir=output_dir, suffix=".parquet", delete=False) as temporary:
-            temporary_path = Path(temporary.name)
-        try:
-            result.write_parquet(temporary_path)
-            temporary_path.replace(output_dir / f"{source}.parquet")
-        finally:
-            temporary_path.unlink(missing_ok=True)
+        write_orc_atomic(result, output_dir / f"{source}.orc")
         if DEBUG:
             print(f"[Extract] source={source}, articles={result.height}")

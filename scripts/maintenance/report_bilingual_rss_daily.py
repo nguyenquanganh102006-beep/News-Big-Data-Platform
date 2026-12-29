@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-import polars as pl
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.local_orc import read_frame
 from news_platform.config import RSS_SOURCES
 from news_platform.preprocessing.rss_generic import parse_rss_date
 from scripts.maintenance.expand_english_corpus import normalize_url
@@ -19,7 +20,7 @@ def main():
     today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
     out = ROOT / "data_artifacts" / ("rss_daily_" + today.strftime("%Y%m%d"))
     crawl = json.loads((out / "vn_crawl.json").read_text(encoding="utf-8"))
-    current = {Path(v["path"]).resolve() for v in crawl["sources"].values()}
+    current = {input_path_for(v["path"]).resolve() for v in crawl["sources"].values()}
     vi = {}
     en = {}
     old_vi = set()
@@ -43,15 +44,15 @@ def main():
         return url
 
     for name, settings in RSS_SOURCES.items():
-        for path in Path(settings["bronze_dir"]).glob("*.parquet"):
+        for path in table_paths(Path(settings["bronze_dir"]), "*"):
             if path.name.startswith("history_"):
                 continue
-            for row in pl.read_parquet(path).iter_rows(named=True):
+            for row in read_frame(path).iter_rows(named=True):
                 url = add(vi, row, name)
                 if url:
                     (current_vi if path.resolve() in current else old_vi).add(url)
-    for path in (ROOT / "data/bronze/english/rss").glob("*/*.parquet"):
-        for row in pl.read_parquet(path).iter_rows(named=True):
+    for path in table_paths((ROOT / "data/bronze/english/rss"), "*/*"):
+        for row in read_frame(path).iter_rows(named=True):
             add(en, row, row["source_domain"])
     both = dict(vi)
     for url, value in en.items():

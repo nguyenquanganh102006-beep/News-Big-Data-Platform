@@ -8,6 +8,7 @@ from unittest.mock import patch
 import duckdb
 import polars as pl
 
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.config import DATA_SILVER_DIR, EVENT_INPUT_DIR, EXTRACT_OUTPUT_DIR, MatchConfig
 from news_platform.extraction import extract_filtered_files
 from news_platform.matching.run import run_events
@@ -24,17 +25,20 @@ class EventDataLayersTests(unittest.TestCase):
             root = Path(tmp) / "data"
             filtered = root / "filtered" / "test"
             filtered.mkdir(parents=True)
-            source = filtered / "accident.parquet"
-            pl.DataFrame(
-                {
-                    "article_key": ["article-a"],
-                    "source": ["test"],
-                    "title": ["Xe tải va chạm xe máy tại tỉnh Nghệ An"],
-                    "description": ["Hai người tử vong sau vụ va chạm."],
-                    "link": ["https://example.com/accident-a"],
-                    "pub_date": ["2026-11-04T12:00:00+07:00"],
-                }
-            ).write_parquet(source)
+            source = filtered / "accident.orc"
+            write_frame(
+                pl.DataFrame(
+                    {
+                        "article_key": ["article-a"],
+                        "source": ["test"],
+                        "title": ["Xe tải va chạm xe máy tại tỉnh Nghệ An"],
+                        "description": ["Hai người tử vong sau vụ va chạm."],
+                        "link": ["https://example.com/accident-a"],
+                        "pub_date": ["2026-11-04T12:00:00+07:00"],
+                    }
+                ),
+                source,
+            )
             original = source.read_bytes()
             silver = root / "silver" / "accidents"
             gold = root / "gold" / "events"
@@ -45,9 +49,9 @@ class EventDataLayersTests(unittest.TestCase):
                 patch("news_platform.extraction.accident.EXTRACT_SOURCES", ("test",)),
             ):
                 extract_filtered_files()
-            article_path = silver / "test.parquet"
+            article_path = silver / "test.orc"
             self.assertTrue(article_path.is_file())
-            self.assertEqual(pl.read_parquet(article_path)["province"].to_list(), ["Nghệ An"])
+            self.assertEqual(read_frame(article_path)["province"].to_list(), ["Nghệ An"])
             before_events = article_path.read_bytes()
             with (
                 patch("news_platform.matching.run.EVENT_INPUT_DIR", silver),
@@ -71,7 +75,7 @@ class EventDataLayersTests(unittest.TestCase):
                     ).fetchall(),
                     [("Nghệ An", 1)],
                 )
-            self.assertTrue((gold / "exports" / "accident_events.parquet").is_file())
+            self.assertTrue((gold / "exports" / "accident_events.orc").is_file())
 
     def test_missing_silver_does_not_fall_back_to_legacy_gold_articles(self):
         with TemporaryDirectory() as tmp:

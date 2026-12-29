@@ -20,6 +20,7 @@ import polars as pl
 from sklearn.pipeline import FeatureUnion
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from news_platform.common.local_orc import read_frame
 from news_platform.classification.prefilter import screen_frame
 from news_platform.preprocessing.article_normalization import clean_text
 
@@ -76,7 +77,7 @@ def main():
     )
     out.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
-    frame = screen_frame(pl.read_parquet(args.input))
+    frame = screen_frame(read_frame(args.input))
     rows = frame.to_dicts()
     texts = []
     pairs = []

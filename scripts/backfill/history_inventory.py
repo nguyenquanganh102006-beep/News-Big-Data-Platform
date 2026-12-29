@@ -4,7 +4,6 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from hashlib import sha256
-from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -14,6 +13,7 @@ from urllib.parse import urlsplit
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from news_platform.common.local_orc import num_rows, read_table
 from news_platform.config.article_sources import ARTICLE_LANGUAGES
 from news_platform.preprocessing.history_urls import invalid_history_url
 from news_platform.preprocessing.rss_generic import parse_rss_date
@@ -21,6 +21,7 @@ from news_platform.preprocessing.utils import dedup_make_article_key, dedup_norm
 
 
 OUT = Path("data_artifacts/phase7/historical_backfill")
+MIGRATION = Path("data_artifacts/orc_migration/manifest.jsonl")
 ROOTS = [
     Path("data/bronze"),
     Path("../news_history_50k/data/bronze"),
@@ -42,9 +43,53 @@ FIELDS = "source title description content link pub_date language article_key cr
 
 def read(path):
     raw = path.read_bytes()
-    with pq.ParquetFile(BytesIO(raw)) as reader:
-        table = None if path.name == "discovered.parquet" else reader.read(use_threads=False)
-        return path, sha256(raw).hexdigest(), reader.metadata.num_rows, table
+    table = None if path.stem == "discovered" else read_table(raw)
+    rows = num_rows(raw) if table is None else table.num_rows
+    return path, sha256(raw).hexdigest(), rows, table
+
+
+def bronze_paths(root, pattern="**/*"):
+    """The supplement has its own queue. Keep legacy external archives readable."""
+    for path in root.glob(pattern):
+        if path.suffix.lower() not in (".orc", ".parquet"):
+            continue
+        if root == ROOTS[0] and path.relative_to(root).parts[0] == "supplement":
+            continue
+        yield path
+
+
+def current_sources(ledger, paths):
+    """Resolve migrated files without changing a frozen ledger's original provenance."""
+    present = {path.as_posix() for path in paths}
+    for name in present:
+        if name.endswith(".orc") and name.removesuffix(".orc") + ".parquet" in present:
+            raise ValueError(f"Ambiguous Bronze source during migration: {name}")
+    aliases = {
+        name: name.removesuffix(".parquet") + ".orc"
+        for name in ledger
+        if name.endswith(".parquet") and name not in present
+    }
+    if not aliases:
+        return ledger
+    resolved = ledger.copy()
+    if MIGRATION.is_file():
+        with MIGRATION.open(encoding="utf8") as stream:
+            for line in stream:
+                entry = json.loads(line)
+                source = entry["source"]
+                if source not in aliases:
+                    continue
+                target = aliases[source]
+                if entry["target"] != target or entry["source_sha256"] != ledger[source]:
+                    raise ValueError(f"Migration does not match source ledger: {source}")
+                if target not in present or target in ledger:
+                    raise ValueError(f"Missing or ambiguous migrated file: {target}")
+                resolved.pop(source)
+                resolved[target] = entry["target_sha256"]
+                del aliases[source]
+    if aliases:
+        raise ValueError(f"Missing source or unverified ORC migration: {next(iter(aliases))}")
+    return resolved
 
 
 def prepare(row, fallback, now):
@@ -90,6 +135,17 @@ def atomic(path, data):
 
 
 def main():
+    checkpoint = OUT / "status.json"
+    inventory_path = OUT / "inventory.json"
+    if checkpoint.is_file() and inventory_path.is_file():
+        # Daily Parquet shards are part of the pinned worker's operation IDs.
+        # Re-exporting them under new paths would invalidate existing receipts.
+        frozen = json.loads(inventory_path.read_bytes())
+        checksum = sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest()
+        if checksum != json.loads(checkpoint.read_bytes())["inventory_sha256"]:
+            raise ValueError("Inventory does not match the active checkpoint")
+        print("Using frozen history inventory. Queue new crawl files via supplement_queue.")
+        return
     (OUT / "input").mkdir(exist_ok=True, parents=True)
     db = sqlite3.connect(OUT / "local.sqlite", timeout=120)
     db.executescript("""
@@ -102,10 +158,10 @@ def main():
           crawled_at,input_path,input_sha256,input_ordinal,day,has_body,has_description);
         CREATE TABLE IF NOT EXISTS inputs(path TEXT PRIMARY KEY, sha, n, valid, reasons);
     """)
-    known = dict(db.execute("SELECT path,sha FROM inputs"))
     files = [
-        (p, p.relative_to(root).parts[0]) for root in ROOTS for p in sorted(root.rglob("*.parquet"))
+        (p, p.relative_to(root).parts[0]) for root in ROOTS for p in sorted(bronze_paths(root))
     ]
+    known = current_sources(dict(db.execute("SELECT path,sha FROM inputs")), (p for p, _ in files))
     if known.keys() - {p.as_posix() for p, _ in files}:
         raise ValueError("Previously inventoried file missing")
     now = datetime.now(timezone.utc)

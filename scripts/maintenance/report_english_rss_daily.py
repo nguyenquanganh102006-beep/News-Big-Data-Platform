@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import argparse
-import polars as pl
 from scripts.maintenance.crawl_english_sources import ARTIFACTS, BRONZE, atomic_json
 from scripts.maintenance.expand_english_corpus import normalize_url
+from news_platform.common.local_files import table_paths
+from news_platform.common.local_orc import read_frame
 
 
 def main():
@@ -30,8 +31,8 @@ def main():
         if not run.is_dir():
             continue
         target = new if run.resolve() == current else old
-        for f in run.glob("*.parquet"):
-            for row in pl.read_parquet(f).iter_rows(named=True):
+        for f in table_paths(run, "*"):
+            for row in read_frame(f).iter_rows(named=True):
                 url = normalize_url(row["url"])
                 try:
                     published = datetime.fromisoformat(row["published_at"]).astimezone(tz)

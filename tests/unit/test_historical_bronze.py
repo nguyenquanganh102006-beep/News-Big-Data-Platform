@@ -6,6 +6,7 @@ from unittest.mock import patch
 import duckdb
 import polars as pl
 
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.preprocessing.historical import preprocess_historical_files
 from news_platform.preprocessing.run import bronze_snapshots
 from news_platform.streaming.repository import ProvisionalRepository
@@ -17,23 +18,45 @@ import json
 
 
 class HistoricalBronzeTests(unittest.TestCase):
+    def test_migrated_bronze_does_not_double_count_archived_copy(self):
+        from news_platform.common.local_files import register_snapshot, write_snapshot
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "data"
+            frame = pl.DataFrame({"title": ["Tin tức"]})
+            old = write_snapshot(frame, root / "20260101_000000", data)
+            current = write_snapshot(frame, data / "20260101_000000", data)
+            self.assertEqual(old.suffix, ".parquet")
+            self.assertEqual(current.suffix, ".orc")
+            files = {}
+            register_snapshot(files, "dantri", old, "first")
+            register_snapshot(files, "dantri", current, "second")
+            self.assertEqual(list(files.values()), [(current, "second")])
+            pl.DataFrame({"title": ["Different"]}).write_parquet(old)
+            with self.assertRaisesRegex(ValueError, "Conflicting Bronze"):
+                register_snapshot(files, "dantri", old, "third")
+
     def test_html_history_preserves_body_dates_and_is_idempotent(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            raw = root / "history_1_2.parquet"
-            output = root / "silver.parquet"
-            pl.DataFrame(
-                [
-                    {
-                        "source": "dantri",
-                        "title": "<b>Tin &amp; tin</b>",
-                        "description": "<p>Nội dung mô tả</p>",
-                        "content": "Nội dung toàn bài",
-                        "link": "https://dantri.com.vn/test.htm",
-                        "pub_date": "2026-01-02T03:00:00+07:00",
-                    }
-                ]
-            ).write_parquet(raw)
+            raw = root / "history_1_2.orc"
+            output = root / "silver.orc"
+            write_frame(
+                pl.DataFrame(
+                    [
+                        {
+                            "source": "dantri",
+                            "title": "<b>Tin &amp; tin</b>",
+                            "description": "<p>Nội dung mô tả</p>",
+                            "content": "Nội dung toàn bài",
+                            "link": "https://dantri.com.vn/test.htm",
+                            "pub_date": "2026-01-02T03:00:00+07:00",
+                        }
+                    ]
+                ),
+                raw,
+            )
             before = raw.read_bytes()
             with patch(
                 "news_platform.preprocessing.historical.RSS_SOURCES",
@@ -41,7 +64,7 @@ class HistoricalBronzeTests(unittest.TestCase):
             ):
                 preprocess_historical_files("dantri", [raw])
                 preprocess_historical_files("dantri", [raw])
-            result = pl.read_parquet(output)
+            result = read_frame(output)
             self.assertEqual(result.height, 1)
             self.assertEqual(result["title"][0], "Tin & tin")
             self.assertEqual(result["content"][0], "Nội dung toàn bài")
@@ -54,11 +77,11 @@ class HistoricalBronzeTests(unittest.TestCase):
             folder = root / "bronze" / "dantri"
             folder.mkdir(parents=True)
             for name in (
-                "history_00000001_00000100.parquet",
-                "20261116_080000.parquet",
-                "other.parquet",
+                "history_00000001_00000100.orc",
+                "20261116_080000.orc",
+                "other.orc",
             ):
-                pl.DataFrame({"title": ["fixture"]}).write_parquet(folder / name)
+                write_frame(pl.DataFrame({"title": ["fixture"]}), folder / name)
             with (
                 patch("news_platform.preprocessing.run.DATA_DIR", root),
                 patch("news_platform.preprocessing.run.DATA_ARTIFACTS_DIR", root / "artifacts"),
@@ -67,7 +90,7 @@ class HistoricalBronzeTests(unittest.TestCase):
                 self.assertEqual(len(bronze_snapshots()["dantri"]), 2)
                 self.assertEqual(
                     [p.name for p in bronze_snapshots("2026-11-16")["dantri"]],
-                    ["20261116_080000.parquet"],
+                    ["20261116_080000.orc"],
                 )
 
     def test_discovery_finds_unpacked_bronze_archive(self):
@@ -75,8 +98,8 @@ class HistoricalBronzeTests(unittest.TestCase):
             root = Path(directory)
             nested = root / "bronze" / "bronze" / "dantri"
             nested.mkdir(parents=True)
-            archive_file = nested / "history_00000001_00000100.parquet"
-            pl.DataFrame({"title": ["fixture"]}).write_parquet(archive_file)
+            archive_file = nested / "history_00000001_00000100.orc"
+            write_frame(pl.DataFrame({"title": ["fixture"]}), archive_file)
             with (
                 patch("news_platform.preprocessing.run.DATA_DIR", root),
                 patch("news_platform.preprocessing.run.DATA_ARTIFACTS_DIR", root / "artifacts"),

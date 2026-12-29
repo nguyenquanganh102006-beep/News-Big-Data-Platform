@@ -6,6 +6,8 @@ from pathlib import Path
 
 import polars as pl
 
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DATA_ARTIFACTS_DIR
 from news_platform.config.article_sources import ARTICLE_LANGUAGES, source_language
 from news_platform.config.extractors import EXTRACT_SCHEMA
@@ -13,7 +15,6 @@ from news_platform.extraction.accident import extract_frame
 from news_platform.extraction.vnexpress import fetch_vnexpress_locations
 from news_platform.classification.classifier import classify_article
 from news_platform.classification.body_fetch import enrich_candidate_bodies
-from news_platform.classification.run import write_parquet_atomic
 from news_platform.preprocessing.history_dedup import history_duplicates
 from news_platform.streaming.pipeline import clean_article
 from news_platform.streaming.message import normalize_article
@@ -95,7 +96,7 @@ def review_annotations():
     result = {}
     if not REVIEW.exists():
         return result
-    for raw in pl.read_parquet(REVIEW).iter_rows(named=True):
+    for raw in read_frame(REVIEW).iter_rows(named=True):
         try:
             raw["pub_date"] = str(raw.get("pub_date") or "")
             raw["description"] = raw.get("description") or ""
@@ -115,14 +116,14 @@ def prepare(frame, directory, annotations=None, enrich=True):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     stamp = version()
-    cache_path, stamp_path = directory / "catalog.parquet", directory / "processing_version.json"
+    cache_path, stamp_path = directory / "catalog.orc", directory / "processing_version.json"
     cached = {}
     if (
         cache_path.exists()
         and stamp_path.exists()
         and json.loads(stamp_path.read_text())["version"] == stamp
     ):
-        cached = {r["article_key"]: r for r in pl.read_parquet(cache_path).iter_rows(named=True)}
+        cached = {r["article_key"]: r for r in read_frame(cache_path).iter_rows(named=True)}
     annotations = annotations or {}
     frame = frame.drop(
         [
@@ -135,20 +136,20 @@ def prepare(frame, directory, annotations=None, enrich=True):
     )
     tagged = history_duplicates(frame)
     catalog = process_rows(tagged, directory, annotations, enrich, cached)
-    write_parquet_atomic(catalog, cache_path)
+    write_orc_atomic(catalog, cache_path)
     atomic_json(
         stamp_path, {"version": stamp, "review_reference": str(REVIEW) if REVIEW.exists() else None}
     )
     paths = {}
     for source in sorted(catalog["source"].unique().to_list()):
         part = catalog.filter(pl.col("source") == source)
-        write_parquet_atomic(part, directory / "deduplicated" / f"{source}.parquet")
-        write_parquet_atomic(
+        write_orc_atomic(part, directory / "deduplicated" / f"{source}.orc")
+        write_orc_atomic(
             part.filter(~pl.col("is_duplicate")),
-            directory / "filtered" / source / "classified.parquet",
+            directory / "filtered" / source / "classified.orc",
         )
-        path = directory / "accidents" / f"{source}.parquet"
-        write_parquet_atomic(
+        path = directory / "accidents" / f"{source}.orc"
+        write_orc_atomic(
             part.filter((~pl.col("is_duplicate")) & (pl.col("accident_label") == "accident")), path
         )
         paths[source] = path
@@ -205,7 +206,7 @@ def classify_rows(frame, directory, annotations, enrich, cached):
             if enrich and row["accident_label"] in ("accident", "uncertain"):
                 row = enrich_candidate_bodies(
                     pl.DataFrame([row], infer_schema_length=None),
-                    directory / "body_cache" / f"{row['source']}.parquet",
+                    directory / "body_cache" / f"{row['source']}.orc",
                 ).row(0, named=True)
                 if not row["review_override_applied"]:
                     decision = measured(

@@ -11,11 +11,12 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.extraction.accident import extract_frame
 
 
 def run(input_path, output):
-    frame = pl.read_parquet(input_path)
+    frame = read_frame(input_path)
     if "language" not in frame.columns or frame["language"].null_count():
         raise ValueError("Each input must have its configured language")
     with patch(
@@ -25,7 +26,7 @@ def run(input_path, output):
         result = extract_frame(frame)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    result.write_parquet(output / "extracted.parquet")
+    write_frame(result, output / "extracted.orc")
     fields = [
         "country",
         "region",

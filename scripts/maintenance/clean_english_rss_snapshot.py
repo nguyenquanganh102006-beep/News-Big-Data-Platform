@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
 from scripts.maintenance.crawl_english_sources import is_comment_entry
+from news_platform.common.local_files import table_paths
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.classification.prefilter import screen_article
 from news_platform.preprocessing.utils import dedup_normalize_article_url, dedup_make_article_key
 
@@ -24,8 +26,8 @@ def build_snapshot(rss_dir, output):
     comments = []
     raw_rows = 0
     files = []
-    for path in sorted(rss_dir.glob("*/*.parquet")):
-        frame = pl.read_parquet(path)
+    for path in sorted(table_paths(rss_dir, "*/*")):
+        frame = read_frame(path)
         files.append(str(path))
         for raw in frame.iter_rows(named=True):
             raw_rows += 1
@@ -75,13 +77,13 @@ def build_snapshot(rss_dir, output):
                     continue
             records[key] = row
     clean = pl.DataFrame(list(records.values()), infer_schema_length=None)
-    clean.write_parquet(output / "english_articles.parquet")
+    write_frame(clean, output / "english_articles.orc")
     if comments:
-        pl.DataFrame(comments, infer_schema_length=None).write_parquet(
-            output / "comment_quarantine.parquet"
+        write_frame(
+            pl.DataFrame(comments, infer_schema_length=None), output / "comment_quarantine.orc"
         )
-    clean.filter(pl.col("prefilter_keep")).write_parquet(output / "english_candidates.parquet")
-    clean.filter(~pl.col("prefilter_keep")).write_parquet(output / "english_no_signal.parquet")
+    write_frame(clean.filter(pl.col("prefilter_keep")), output / "english_candidates.orc")
+    write_frame(clean.filter(~pl.col("prefilter_keep")), output / "english_no_signal.orc")
     summary = {
         "raw_snapshot_rows": raw_rows,
         "comment_snapshot_rows": len(comments),

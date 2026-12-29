@@ -133,7 +133,7 @@ class HistoryTests(unittest.TestCase):
             )
             history.export(db, Path(directory))
             history.export(db, Path(directory))
-            self.assertEqual(len(list(Path(directory).glob("*.parquet"))), 1)
+            self.assertEqual(len(list(Path(directory).glob("*.orc"))), 1)
             self.assertEqual(
                 json.loads((Path(directory) / "export_checkpoint.json").read_text())["rowid"], 1
             )
@@ -174,9 +174,9 @@ class HistoryTests(unittest.TestCase):
             out = folder / "bronze"
             out.mkdir()
             history.export(db, out)
-            import polars as pl
+            from news_platform.common.local_orc import read_frame
 
-            self.assertEqual(pl.read_parquet(next(out.glob("*.parquet"))).height, 1)
+            self.assertEqual(read_frame(next(out.glob("*.orc"))).height, 1)
             db.close()
 
 

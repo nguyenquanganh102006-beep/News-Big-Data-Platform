@@ -26,7 +26,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "link", "guid"],
         "schema": RssVnexpressBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "vnexpress"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "vnexpress.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "vnexpress.orc"),
     },
     "vietnamplus": {
         "url": "https://www.vietnamplus.vn/rss/xahoi/giaothong-358.rss",
@@ -47,7 +47,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "updated", "link", "atom:link", "guid"],
         "schema": RssVietnamplusBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "vietnamplus"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "vietnamplus.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "vietnamplus.orc"),
     },
     "tuoitre": {
         "url": "https://tuoitre.vn/thoi-su.rss",
@@ -65,7 +65,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "link", "author"],
         "schema": RssTuoitreBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "tuoitre"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "tuoitre.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "tuoitre.orc"),
     },
     "dantri": {
         "url": "https://dantri.com.vn/rss/thoi-su.rss",
@@ -85,7 +85,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "link", "guid", "dc:creator", "category"],
         "schema": RssDantriBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "dantri"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "dantri.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "dantri.orc"),
     },
     "thanhnien": {
         "url": "https://thanhnien.vn/rss/xe/xe-giao-thong.rss",
@@ -105,7 +105,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "link", "guid"],
         "schema": RssThanhnienBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "thanhnien"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "thanhnien.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "thanhnien.orc"),
     },
     "baoxaydung": {
         "url": "https://baoxaydung.vn/rss/an-toan-giao-thong/giao-thong-24h.rss",
@@ -125,7 +125,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "link", "guid"],
         "schema": RssBaoxaydungBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "baoxaydung"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "baoxaydung.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "baoxaydung.orc"),
     },
     "tienphong": {
         "url": "https://tienphong.vn/rss/nstd-giao-thong-do-thi-244.rss",
@@ -146,7 +146,7 @@ RSS_SOURCES = {
         "entry_keys": ["title", "description", "pubDate", "updated", "link", "atom:link", "guid"],
         "schema": RssTienphongBronzeModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, "tienphong"),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, "tienphong.parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, "tienphong.orc"),
     },
 }
 
@@ -177,7 +177,7 @@ for publisher in PUBLISHER_REGISTRY:
         "entry_keys": ["title", "description", "pubDate", "link"],
         "schema": RssBronzeBaseModel,
         "bronze_dir": os.path.join(DATA_BRONZE_DIR, name),
-        "silver_save_path": os.path.join(DATA_SILVER_DIR, name + ".parquet"),
+        "silver_save_path": os.path.join(DATA_SILVER_DIR, name + ".orc"),
     }
 
 for _source in RSS_SOURCES.values():

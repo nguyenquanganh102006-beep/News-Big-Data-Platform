@@ -1,11 +1,12 @@
 """Read the single published historical dataset and its event database."""
 
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.local_orc import read_frame
 import json
 from pathlib import Path
 
 import duckdb
 import pandas as pd
-import polars as pl
 import streamlit as st
 
 
@@ -29,16 +30,16 @@ def discover_datasets(data_root, artifacts_root=None):
 
 
 def load_articles(root):
-    catalog = Path(root) / "articles.parquet"
+    catalog = input_path_for(Path(root) / "articles.orc")
     if catalog.exists():
         try:
-            return pl.read_parquet(catalog).to_pandas(), []
+            return read_frame(catalog).to_pandas(), []
         except Exception as error:
             return pd.DataFrame(), [str(error)]
     frames, errors = [], []
-    for path in sorted((Path(root) / "silver" / "filtered").glob("*/classified.parquet")):
+    for path in sorted(table_paths(Path(root) / "silver" / "filtered", "*/classified")):
         try:
-            frame = pl.read_parquet(path).to_pandas()
+            frame = read_frame(path).to_pandas()
             frame["source"] = path.parent.name
             frames.append(frame)
         except Exception as error:

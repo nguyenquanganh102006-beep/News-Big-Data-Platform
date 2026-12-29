@@ -16,6 +16,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import read_frame
 from news_platform.preprocessing.content_dedup import detect_duplicate_articles
 
 
@@ -29,9 +30,7 @@ def main():
     args = parser.parse_args()
     out = args.output or ROOT / "data_artifacts/bilingual_identity_20261129/rss_corpus"
     out.mkdir(parents=True, exist_ok=args.resume_optimized)
-    en = pl.read_parquet(
-        ROOT / "data/silver/english_scope_recall_20261129_final_checked/classified.parquet"
-    )
+    en = read_frame(ROOT / "data/silver/english_scope_recall_20261129_final_checked/classified.orc")
     vi = pl.read_parquet(
         ROOT / "data_artifacts/filter_review_20261117/full_review/reviewed_classified.parquet"
     )

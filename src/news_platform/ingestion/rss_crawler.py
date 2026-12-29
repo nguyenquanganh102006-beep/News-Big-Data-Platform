@@ -4,6 +4,7 @@ import feedparser
 import polars as pl
 import requests
 from urllib.parse import urlsplit
+from news_platform.common.local_orc import write_frame
 from news_platform.preprocessing.rss_generic import parse_rss_date
 
 from news_platform.config import (
@@ -117,7 +118,7 @@ def crawl_rss(
     df = pl.DataFrame(articles)
 
     if save_path:
-        df.write_parquet(save_path)
+        write_frame(df, Path(save_path).with_suffix(".orc"))
 
     return df
 
@@ -162,14 +163,18 @@ def crawl_rss_sources(only_sources=None):
         suffix = 0
         while True:
             filename = timestamp if suffix == 0 else f"{timestamp}_{suffix:06d}"
-            save_path = directory / f"{filename}.parquet"
+            save_path = directory / f"{filename}.orc"
             try:
                 output = save_path.open("xb")
             except FileExistsError:
                 suffix += 1
                 continue
-            with output:
-                df.write_parquet(output)
+            try:
+                with output:
+                    write_frame(df, output)
+            except Exception:
+                save_path.unlink(missing_ok=True)
+                raise
             break
         saved[name] = {"path": str(save_path), "records": df.height, "feed_errors": errors}
 

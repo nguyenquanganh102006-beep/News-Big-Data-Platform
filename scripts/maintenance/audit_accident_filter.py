@@ -7,6 +7,8 @@ import re
 
 import polars as pl
 
+from news_platform.common.local_files import table_paths
+from news_platform.common.local_orc import read_frame
 from news_platform.config import DATA_ARTIFACTS_DIR, FILTERED_DATA_DIR
 from news_platform.classification.accident import normalize, description_lead
 
@@ -27,10 +29,7 @@ def main():
         frame = pl.read_parquet(baseline)
     else:
         frame = pl.concat(
-            [
-                pl.read_parquet(p)
-                for p in sorted(Path(FILTERED_DATA_DIR).glob("*/classified.parquet"))
-            ],
+            [read_frame(p) for p in sorted(table_paths(Path(FILTERED_DATA_DIR), "*/classified"))],
             how="diagonal_relaxed",
         )
         frame.write_parquet(baseline)

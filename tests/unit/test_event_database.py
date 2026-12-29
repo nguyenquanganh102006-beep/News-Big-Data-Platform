@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import duckdb
 import polars as pl
+from news_platform.common.local_orc import read_frame
 from news_platform.config import MatchConfig
 
 from news_platform.matching.run import run_events
@@ -90,7 +91,7 @@ class EventDatabaseTests(unittest.TestCase):
         urls = self.query("SELECT list_article_urls FROM accident_event_summary")[0][0]
         self.assertEqual(len(urls), 2)
         self.assertEqual({p: p.read_bytes() for p in paths.values()}, before)
-        exported = pl.read_parquet(self.exports / "articles.parquet")
+        exported = read_frame(self.exports / "articles.orc")
         self.assertEqual(exported["event_id"].n_unique(), 1)
         self.assertEqual(exported.height, 2)
 
@@ -176,7 +177,7 @@ class EventDatabaseTests(unittest.TestCase):
         self.assertEqual(self.query("SELECT count(*) FROM accident_events"), [(1,)])
         stats = self.run_import(paths)
         self.assertEqual(stats["already_processed"], 1)
-        self.assertEqual(pl.read_parquet(self.exports / "accident_events.parquet").height, 1)
+        self.assertEqual(read_frame(self.exports / "accident_events.orc").height, 1)
 
     def test_different_locations_and_ambiguous_article(self):
         paths = self.inputs({"test": [row("a", ward="A"), row("b", ward="B"), row("c")]})
@@ -448,7 +449,7 @@ class EventDatabaseTests(unittest.TestCase):
         stats = self.run_import(self.inputs({"test": []}))
         self.assertEqual(stats["input"], 0)
         self.assertEqual(stats["database"]["accident_events"], 0)
-        frame = pl.read_parquet(self.exports / "accident_events.parquet")
+        frame = read_frame(self.exports / "accident_events.orc")
         self.assertEqual(frame.height, 0)
         self.assertIn("list_article_urls", frame.columns)
 

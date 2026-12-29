@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import write_frame
 from news_platform.common.config import atomic_json
 from news_platform.common.processing import prepare
 from news_platform.common.state import signature
@@ -156,8 +157,8 @@ def main(resume_batch=None):
             combined["article_key"]
         ):
             raise ValueError("Body update lost a valid published article")
-        catalog = ROOT / "data/silver/accident_bodies/merged_catalog.parquet"
-        combined.write_parquet(catalog)
+        catalog = ROOT / "data/silver/accident_bodies/merged_catalog.orc"
+        write_frame(combined, catalog)
         atomic_json(
             HOME / "publication.json",
             dict(
@@ -177,7 +178,7 @@ def main(resume_batch=None):
             classification_after=dict(after),
             recovered_article_aliases=aliases,
             invalid_resources_archived=invalid.height,
-            bronze="data/bronze/history_2026/<domain>/body_accidents_*.parquet",
+            bronze="data/bronze/history_2026/<domain>/body_accidents_*.orc",
             transport="Verified Bronze body cache applied to matching Silver by stable article key",
         )
         atomic_json(stage_file, published)

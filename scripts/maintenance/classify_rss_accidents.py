@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.classification.classifier import VERSION
 from news_platform.classification.run import filter_frame
 
@@ -32,9 +33,9 @@ def export_classification(frame, output):
     assert sum(counts.values()) == frame.height
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    result.write_parquet(output / "classified.parquet")
+    write_frame(result, output / "classified.orc")
     for label in labels:
-        result.filter(pl.col("accident_label") == label).write_parquet(output / f"{label}.parquet")
+        write_frame(result.filter(pl.col("accident_label") == label), output / f"{label}.orc")
     report = {
         "version": VERSION,
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -53,9 +54,12 @@ def export_classification(frame, output):
             .sort("review_label", "accident_label")
             .to_dicts()
         )
-        result.filter(
-            (pl.col("review_label") == "road_report") & (pl.col("accident_label") != "accident")
-        ).write_parquet(output / "reviewed_positive_disagreements.parquet")
+        write_frame(
+            result.filter(
+                (pl.col("review_label") == "road_report") & (pl.col("accident_label") != "accident")
+            ),
+            output / "reviewed_positive_disagreements.orc",
+        )
     (output / "summary.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -69,7 +73,7 @@ def main():
     args = parser.parse_args()
     print(
         json.dumps(
-            export_classification(pl.read_parquet(args.input), args.output),
+            export_classification(read_frame(args.input), args.output),
             ensure_ascii=False,
             indent=2,
         )

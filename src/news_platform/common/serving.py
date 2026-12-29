@@ -10,6 +10,8 @@ from uuid import uuid4
 
 import polars as pl
 
+from news_platform.common.local_files import input_path_for
+from news_platform.common.local_orc import read_frame
 from news_platform.batch.repository import CanonicalRepository
 from news_platform.matching.locking import writer_lock
 from news_platform.streaming.repository import ProvisionalRepository
@@ -39,7 +41,7 @@ def reset_overlay(runtime, serving):
     for key, day in pending:
         days.setdefault(day, []).append(key)
     for day, keys in days.items():
-        rows = pl.read_parquet(Path(runtime.settings["silver"]) / "stream" / f"{day}.parquet")
+        rows = read_frame(Path(runtime.settings["silver"]) / "stream" / f"{day}.orc")
         apply_gold(
             serving,
             rows.filter(pl.col("article_key").is_in(keys)),
@@ -147,8 +149,8 @@ def published_accidents(snapshot):
     snapshot = Path(snapshot)
     database = snapshot / "gold" / "merged.duckdb"
     if not database.exists():
-        return pl.read_parquet(
-            snapshot / "articles.parquet"
+        return read_frame(
+            input_path_for(snapshot / "articles.orc")
         ), snapshot / "gold/batch/canonical.duckdb"
     with duckdb.connect(str(database), read_only=True) as db:
         rows = [

@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.classification.prefilter import VERSION, screen_frame
 
 
@@ -19,7 +20,7 @@ def main():
     parser.add_argument("--clean", type=Path, required=True)
     args = parser.parse_args()
     p = args.reviews
-    clean = screen_frame(pl.read_parquet(args.clean))
+    clean = screen_frame(read_frame(args.clean))
     evidence = []
     groups = [
         ("strong", "strong_queue", "strong_id"),
@@ -85,7 +86,7 @@ def main():
         pl.DataFrame(list(selected.values())), on="article_key", how="left"
     ).with_columns(pl.col("review_label").fill_null("not_manually_reviewed"))
     classified.write_parquet(p / "english_reviewed.parquet")
-    classified.write_parquet(args.clean.parent / "english_reviewed.parquet")
+    write_frame(classified, args.clean.parent / "english_reviewed.orc")
     columns = [
         "article_key",
         "source",
@@ -127,7 +128,7 @@ def main():
             ~pl.col("prefilter_keep")
         ).height,
         "remaining_rejected_in_manual_pending": pending.filter(~pl.col("prefilter_keep")).height,
-        "reviewed_silver_snapshot": str(args.clean.parent / "english_reviewed.parquet"),
+        "reviewed_silver_snapshot": str(args.clean.parent / "english_reviewed.orc"),
         "vietnamese_reference": regression,
         "rss_quality": {
             "original_source_url_records": old.height,

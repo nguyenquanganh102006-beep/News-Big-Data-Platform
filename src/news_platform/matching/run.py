@@ -4,8 +4,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-import polars as pl
 
+from news_platform.common.local_orc import read_frame
 from news_platform.config import (
     EVENT_INPUT_DIR,
     EXTRACT_SOURCES,
@@ -29,7 +29,7 @@ def load_silver_articles(input_paths):
             )
     articles, seen = [], {}
     for source, path in sorted(input_paths.items()):
-        frame = pl.read_parquet(path)
+        frame = read_frame(path)
         missing = REQUIRED_ARTICLE_COLUMNS - set(frame.columns)
         if missing:
             raise ValueError(
@@ -58,7 +58,7 @@ def run_events(input_paths=None, database_path=None, export_dir=None, config=Non
     paths = (
         input_paths
         if input_paths is not None
-        else {source: EVENT_INPUT_DIR / f"{source}.parquet" for source in EXTRACT_SOURCES}
+        else {source: EVENT_INPUT_DIR / f"{source}.orc" for source in EXTRACT_SOURCES}
     )
     incoming = load_silver_articles(paths)
     config = config or MatchConfig()

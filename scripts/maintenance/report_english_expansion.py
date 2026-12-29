@@ -12,6 +12,8 @@ from langdetect import detect_langs, DetectorFactory
 import polars as pl
 from scripts.maintenance.crawl_english_sources import ARTIFACTS, ROOT, hostname, atomic_json
 from scripts.maintenance.expand_english_corpus import normalize_url, parse_time
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.local_orc import read_frame
 
 
 def main():
@@ -21,16 +23,16 @@ def main():
     directory = Path(report["path"])
     out = ARTIFACTS / "expanded_consolidated"
     out.mkdir(parents=True, exist_ok=True)
-    files = list(directory.glob("*/discovered.parquet"))
+    files = list(table_paths(directory, "*/discovered"))
     candidates = (
-        pl.concat([pl.scan_parquet(p) for p in files], how="diagonal_relaxed")
+        pl.concat([read_frame(p).lazy() for p in files], how="diagonal_relaxed")
         .unique("url")
         .collect()
     )
     latest_rss = json.loads((ARTIFACTS / "rss_collection.json").read_text())
     rss_rows = []
-    for f in Path(latest_rss["path"]).glob("*.parquet"):
-        for row in pl.read_parquet(f).iter_rows(named=True):
+    for f in table_paths(Path(latest_rss["path"]), "*"):
+        for row in read_frame(f).iter_rows(named=True):
             normalized = normalize_url(row["url"])
             if not normalized:
                 continue
@@ -73,13 +75,15 @@ def main():
             "collection_method": method,
         }
 
-    for row in pl.read_parquet(Path(seed["path"]) / "articles.parquet").iter_rows(named=True):
+    for row in read_frame(input_path_for(Path(seed["path"]) / "articles.orc")).iter_rows(
+        named=True
+    ):
         if row["url"] in verified:
             add(row, row["url"], hostname(row["url"]), "prior_seed")
     rss_run = json.loads((ARTIFACTS / "rss_collection.json").read_text())
     inline_verified = set()
-    for f in Path(rss_run["path"]).glob("*.parquet"):
-        for row in pl.read_parquet(f).iter_rows(named=True):
+    for f in table_paths(Path(rss_run["path"]), "*"):
+        for row in read_frame(f).iter_rows(named=True):
             raw = row.get("content") or ""
             if len(raw) < 300:
                 continue
@@ -102,8 +106,8 @@ def main():
                 )
                 inline_verified.add(normalize_url(row["url"]))
     fresh_verified = set()
-    for f in directory.glob("*/bodies.parquet"):
-        for row in pl.read_parquet(f).iter_rows(named=True):
+    for f in table_paths(directory, "*/bodies"):
+        for row in read_frame(f).iter_rows(named=True):
             if row["status"] == "english_body":
                 add(row, row["url"], row["source_domain"], "expanded_body", row.get("published_at"))
                 fresh_verified.add(normalize_url(row["url"]))
@@ -145,8 +149,8 @@ def main():
     old_report = ARTIFACTS / "final_report.json"
     if old_report.exists():
         old = json.loads(old_report.read_text(encoding="utf-8"))
-        for f in Path(old["rss_bronze"]).glob("*.parquet"):
-            baseline.update(normalize_url(u) for u in pl.read_parquet(f)["url"].to_list())
+        for f in table_paths(Path(old["rss_bronze"]), "*"):
+            baseline.update(normalize_url(u) for u in read_frame(f)["url"].to_list())
         from scripts.maintenance.crawl_english_sources import SEEDS
 
         baseline.update(normalize_url(u) for u in SEEDS.read_text().splitlines())

@@ -6,7 +6,8 @@ from pathlib import Path
 
 import polars as pl
 
-from news_platform.classification.run import write_parquet_atomic
+from news_platform.common.local_files import write_orc_atomic
+from news_platform.common.local_orc import read_frame
 from news_platform.preprocessing.content_dedup import RESULT_COLUMNS
 from news_platform.preprocessing.history_dedup import history_duplicates
 
@@ -47,10 +48,10 @@ def silver_rows(runtime, start, end, branch, *, context=None):
         # Use only Silver versions proven to belong to these Bronze inputs.
         # Dedup sees enriched bodies, while stale/missing rows are processed afresh.
         for day in frame["published_at"].dt.date().unique():
-            path = directory / "stream" / f"{day}.parquet"
+            path = directory / "stream" / f"{day}.orc"
             if path.exists():
                 valid = (
-                    pl.read_parquet(path)
+                    read_frame(path)
                     .filter(pl.col("processing_version") == runtime.version)
                     .join(
                         frame.select("article_key", "input_fingerprint"),
@@ -110,16 +111,16 @@ def silver_rows(runtime, start, end, branch, *, context=None):
     days = {value.date() for key in result["article_key"] if (value := previous[key])}
     days.update(result["published_at"].dt.date().unique().to_list())
     for day in sorted(days):
-        path = directory / branch / f"{day}.parquet"
+        path = directory / branch / f"{day}.orc"
         part = result.filter(pl.col("published_at").dt.date() == day)
         if path.exists():
-            original = pl.read_parquet(path)
+            original = read_frame(path)
             kept = original.join(result.select("article_key"), on="article_key", how="anti")
             part = pl.concat([kept, part], how="diagonal_relaxed")
             if not stream and original.sort("article_key").equals(part.sort("article_key")):
                 continue
         with stage("silver_write", part.height):
-            write_parquet_atomic(part, path)
+            write_orc_atomic(part, path)
     return result
 
 

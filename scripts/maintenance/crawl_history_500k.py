@@ -31,6 +31,8 @@ from scripts.maintenance.crawl_history_2026 import (
     atomic_json,
     now,
 )
+from news_platform.common.local_files import table_paths
+from news_platform.common.local_orc import read_frame, read_table, write_frame
 from news_platform.matching.locking import writer_lock
 
 # Keep the old directory and shard prefix so previous captures count on restart.
@@ -156,14 +158,13 @@ def legacy(domain, year, dated):
 
 def supplement_index():
     """Load only URLs, never article bodies or the live MongoDB collections."""
-    import pyarrow.parquet as pq
-
     folder = OLD.parent / "phase7/historical_backfill"
     expected = json.loads((folder / "inventory.json").read_bytes())["unique_articles"]
     index = set()
     rows = 0
-    for f in sorted((folder / "input").glob("*.parquet")):
-        links = pq.read_table(f, columns=["link"], use_threads=False)["link"]
+    # Frozen backfill inputs can predate the ORC migration.
+    for f in table_paths(folder / "input", "*"):
+        links = read_table(f, columns=["link"])["link"]
         rows += len(links)
         index.update(key(link) for link in links.to_pylist())
     if rows != expected:
@@ -418,8 +419,9 @@ def run(supplement=False):
     by_domain, by_year, by_lang = Counter(), Counter(), Counter()
     registry = sources()
     for y in years:
-        for f in (BRONZE / f"history_{y}").glob(f"*/{prefix}*.parquet"):
-            for link, lang in pl.read_parquet(f, columns=["link", "language"]).iter_rows():
+        for f in table_paths(BRONZE / f"history_{y}", f"*/{prefix}*"):
+            frame = read_frame(f, columns=["link", "language"])
+            for link, lang in frame.select("link", "language").iter_rows():
                 known.add(key(link))
                 by_domain[f.parent.name] += 1
                 by_year[y] += 1
@@ -439,9 +441,9 @@ def run(supplement=False):
                 continue
             folder = BRONZE / f"history_{year}" / domain
             folder.mkdir(parents=True, exist_ok=True)
-            target = folder / (prefix + uuid4().hex + ".parquet")
+            target = folder / (prefix + uuid4().hex + ".orc")
             tmp = target.with_suffix(".tmp")
-            pl.DataFrame(rows, infer_schema_length=None).write_parquet(tmp, compression="zstd")
+            write_frame(pl.DataFrame(rows, infer_schema_length=None), tmp)
             tmp.rename(target)
             saved += len(rows)
             rows.clear()

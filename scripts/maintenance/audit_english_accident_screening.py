@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 import polars as pl
 from fastembed import TextEmbedding
+from news_platform.common.local_orc import read_frame
 from news_platform.config.events import DEFAULT_SEMANTIC_MODEL
 from news_platform.preprocessing.article_normalization import clean_text
 
@@ -44,7 +45,7 @@ def main():
     parser.add_argument(
         "--input",
         type=Path,
-        default=ROOT / "data/silver/prefilter/20261129T090040Z/screened.parquet",
+        default=ROOT / "data/silver/prefilter/20261129T090040Z/screened.orc",
     )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -53,7 +54,7 @@ def main():
     ).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
-    frame = pl.read_parquet(args.input).filter(pl.col("language") == "en")
+    frame = read_frame(args.input).filter(pl.col("language") == "en")
     rows = []
     for r in frame.iter_rows(named=True):
         r["review_description"] = clean_text(r["description"])

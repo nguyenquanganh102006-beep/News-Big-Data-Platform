@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import polars as pl
+from news_platform.common.local_orc import read_frame
 from news_platform.config import MatchConfig
 from news_platform.matching.adapter import prepare_article
 from news_platform.matching.identity_evidence import clock_minutes
@@ -145,7 +146,7 @@ class DeepIdentityTests(unittest.TestCase):
             catalog, paths = prepare(pl.DataFrame([a, b]), Path(temp), enrich=False)
             self.assertEqual(catalog["accident_label"].to_list(), ["accident", "accident"])
             self.assertEqual(catalog["duplicate_status"].to_list(), ["unique", "candidate"])
-            self.assertEqual(pl.read_parquet(paths[source]).height, 2)
+            self.assertEqual(read_frame(paths[source]).height, 2)
 
     def test_same_set_of_numbers_with_swapped_outcomes_is_update(self):
         common = "The highway was closed while police investigated the collision."

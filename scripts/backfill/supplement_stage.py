@@ -13,14 +13,21 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from news_platform.matching.locking import writer_lock
-from scripts.backfill.history_inventory import FIELDS, atomic, prepare, read
+from scripts.backfill.history_inventory import (
+    FIELDS,
+    atomic,
+    bronze_paths,
+    current_sources,
+    prepare,
+    read,
+)
 
 
 SCHEMA = pa.schema([(k, pa.int64() if k == "input_ordinal" else pa.string()) for k in FIELDS])
 
 
 def _scan(db, paths, wave, report):
-    known = set(row[0] for row in db.execute("SELECT path FROM files"))
+    known = current_sources(dict(db.execute("SELECT path,sha FROM files")), paths)
     pending = [p for p in paths if p.as_posix() not in known]
     now = datetime.now(timezone.utc)
     report("scanning", remaining_files=len(pending))
@@ -131,7 +138,7 @@ def stage(root: Path, source: Path) -> Path | None:
             and not db.execute("SELECT 1 FROM articles WHERE wave=?", (wave - 1,)).fetchone()
         ):
             raise ValueError("Missing queue ledger for published wave")
-        paths = sorted(source.glob("*/supplement_*.parquet"))
+        paths = sorted(bronze_paths(source, "*/supplement_*"))
 
         def report(state, **details):
             atomic(

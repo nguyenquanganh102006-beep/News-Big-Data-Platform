@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import polars as pl
 
+from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.preprocessing.utils import dedup_new_articles_only, dedup_update_silver_history
 from news_platform.preprocessing.utils import dedup_add_article_identity
 
@@ -26,13 +27,13 @@ def batch(ids):
 class SilverHistoryTests(unittest.TestCase):
     def test_summary_counts_both_duplicate_stages_and_persists_new(self):
         with TemporaryDirectory() as tmp:
-            path = Path(tmp, "silver.parquet")
+            path = Path(tmp, "silver.orc")
             dedup_update_silver_history(batch([1]), str(path), "vnexpress")
             output = StringIO()
             with redirect_stdout(output), patch("news_platform.preprocessing.utils.DEBUG", True):
                 new = dedup_update_silver_history(batch([1, 2, 2, 3]), str(path), "vnexpress")
             self.assertEqual(new.height, 2)
-            self.assertEqual(pl.read_parquet(path).height, 3)
+            self.assertEqual(read_frame(path).height, 3)
             self.assertIn(
                 "input=4, batch_duplicates=1, history_duplicates=1, new=2, silver_total=3, status=saved",
                 output.getvalue(),
@@ -42,14 +43,12 @@ class SilverHistoryTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch("news_platform.preprocessing.utils.DEBUG", False):
             output = StringIO()
             with redirect_stdout(output):
-                dedup_update_silver_history(
-                    batch([1]), str(Path(tmp, "silver.parquet")), "vnexpress"
-                )
+                dedup_update_silver_history(batch([1]), str(Path(tmp, "silver.orc")), "vnexpress")
             self.assertEqual(output.getvalue(), "")
 
     def test_append_then_repeat_and_dry_run(self):
         with TemporaryDirectory() as tmp:
-            path = Path(tmp, "nested", "silver.parquet")
+            path = Path(tmp, "nested", "silver.orc")
             self.assertEqual(
                 dedup_update_silver_history(batch([1, 2]), str(path), "vnexpress").height, 2
             )
@@ -62,11 +61,11 @@ class SilverHistoryTests(unittest.TestCase):
             self.assertEqual(
                 dedup_update_silver_history(batch([2, 3]), str(path), "vnexpress").height, 1
             )
-            self.assertEqual(pl.read_parquet(path).height, 3)
+            self.assertEqual(read_frame(path).height, 3)
             self.assertEqual(
                 dedup_update_silver_history(batch([2, 3]), str(path), "vnexpress").height, 0
             )
-            self.assertEqual(pl.read_parquet(path).height, 3)
+            self.assertEqual(read_frame(path).height, 3)
 
     def test_null_keys_do_not_match_history(self):
         history = pl.DataFrame({"article_key": ["a", None]})
@@ -77,13 +76,13 @@ class SilverHistoryTests(unittest.TestCase):
 
     def test_legacy_silver_gets_keys(self):
         with TemporaryDirectory() as tmp:
-            path = Path(tmp, "silver.parquet")
-            batch([1]).select("link", "title").write_parquet(path)
+            path = Path(tmp, "silver.orc")
+            write_frame(batch([1]).select("link", "title"), path)
             self.assertEqual(
                 dedup_update_silver_history(batch([1, 2]), str(path), "vnexpress").height, 1
             )
-            self.assertEqual(pl.read_parquet(path)["article_key"].null_count(), 0)
-            self.assertEqual(pl.read_parquet(path).height, 2)
+            self.assertEqual(read_frame(path)["article_key"].null_count(), 0)
+            self.assertEqual(read_frame(path).height, 2)
 
 
 if __name__ == "__main__":

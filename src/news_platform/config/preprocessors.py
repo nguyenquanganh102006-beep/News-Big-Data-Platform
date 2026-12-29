@@ -2,6 +2,7 @@ from datetime import datetime
 from pathlib import Path
 import re
 
+from news_platform.common.local_files import table_paths
 from .crawlers import RSS_SOURCES
 
 
@@ -25,21 +26,21 @@ TRACKING_QUERY_PARAMS = frozenset(
 def latest_bronze_path(source: str, crawled_date: str | None = None) -> Path:
     """Select the latest file, latest file on a date, or exact crawl time."""
     directory = Path(RSS_SOURCES[source]["bronze_dir"])
-    pattern = "*.parquet"
+    pattern = "*"
     if crawled_date is not None:
         date_format = "%Y-%m-%d" if len(crawled_date) == 10 else "%Y-%m-%d %H:%M:%S"
         parsed = datetime.strptime(crawled_date, date_format)
         if parsed.strftime(date_format) != crawled_date:
             raise ValueError("crawled_date must be YYYY-MM-DD or YYYY-MM-DD hh:mm:ss")
         pattern = (
-            parsed.strftime("%Y%m%d") + "_*.parquet"
+            parsed.strftime("%Y%m%d") + "_*"
             if len(crawled_date) == 10
-            else parsed.strftime("%Y%m%d_%H%M%S") + "*.parquet"
+            else parsed.strftime("%Y%m%d_%H%M%S") + "*"
         )
     files = sorted(
         path
-        for path in directory.glob(pattern)
-        if re.fullmatch(r"\d{8}_\d{6}(?:_\d{6})?\.parquet", path.name)
+        for path in table_paths(directory, pattern)
+        if re.fullmatch(r"\d{8}_\d{6}(?:_\d{6})?", path.stem)
     )
     if not files:
         raise FileNotFoundError(
