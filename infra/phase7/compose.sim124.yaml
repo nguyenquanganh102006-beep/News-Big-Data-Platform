@@ -2,4 +2,4 @@
 services:
   dashboard:
     environment:
-      PHASE7_ANALYTICS_URL: http://a2-sim124-api:8084
+      PHASE7_ANALYTICS_URL: http://a2-merged-api:8084

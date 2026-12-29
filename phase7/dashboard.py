@@ -42,7 +42,7 @@ class AnalyticsClient:
 
     def get(self, path, **params):
         query = "?" + urlencode(params) if params else ""
-        with urlopen(self.endpoint + path + query, timeout=90 if path.endswith("/I2") else 12) as response:
+        with urlopen(self.endpoint + path + query, timeout=120 if path.endswith(("/I2", "/pipeline", "/I1")) else 12) as response:
             return json.load(response)
 
 
@@ -99,7 +99,9 @@ def main():
     st.set_page_config(page_title="Phân tích tai nạn", layout="wide")
     st.title("Phân tích tai nạn giao thông")
     selected = st.sidebar.radio("Trang", [*PAGES, REPORTS])
-    client = AnalyticsClient(os.getenv("PHASE7_ANALYTICS_URL", "http://127.0.0.1:18084"))
+    merged = Path("data_artifacts/phase7/sim124/merged.ready").exists()
+    endpoint = "http://127.0.0.1:18086" if merged else "http://127.0.0.1:18084"
+    client = AnalyticsClient(os.getenv("PHASE7_ANALYTICS_URL", endpoint))
     try:
         health = client.get("/health")
     except HTTPError as exc:

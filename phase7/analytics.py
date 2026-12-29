@@ -126,9 +126,19 @@ def frame(name, rows):
 class MongoAnalytics:
     """All nested reads on an HTTP thread share the revision fence and snapshot."""
 
-    def __init__(self, db):
+    def __init__(self, db, *, merged=False):
         self.db = db
+        self.merged = merged
         self._thread = local()
+
+    def collection_name(self, name):
+        # Catalog and extracted are immutable Silver lineage, even on the merged API.
+        if self.merged and name in {"events", "articles", "links", "reviews"}:
+            return "merged_" + name
+        return name
+
+    def collection(self, name):
+        return self.db[self.collection_name(name)]
 
     @property
     def session(self):
@@ -152,6 +162,17 @@ class MongoAnalytics:
                 stamp = marker["committed_at"]
                 if stamp.tzinfo is None:
                     stamp = stamp.replace(tzinfo=timezone.utc)
+            if self.merged:
+                publication = self.db.head.find_one(
+                    {"_id": "merged"}, {"revision": 1, "committed_at": 1}, session=session)
+                if not publication or not 0 < publication["revision"] < 2**21 or not 0 <= revision < 2**32:
+                    raise RuntimeError("Missing or invalid merged Gold publication")
+                # Unique for each pair and exactly representable by JavaScript.
+                revision = (publication["revision"] << 32) | revision
+                published = publication["committed_at"]
+                if published.tzinfo is None:
+                    published = published.replace(tzinfo=timezone.utc)
+                stamp = max(stamp, published)
             self._thread.snapshot = Snapshot("gold", stamp.isoformat(), SCHEMAS, revision)
             self._thread.session = session
             try:
@@ -166,7 +187,7 @@ class MongoAnalytics:
     def read_table(self, name):
         fields = dict.fromkeys(SCHEMAS[name], 1)
         with self.pin():
-            return frame(name, self.db[name].find({}, fields, session=self.session))
+            return frame(name, self.collection(name).find({}, fields, session=self.session))
 
     def execute_query(self, qid, params=None):
         with self.pin() as snap:
@@ -192,12 +213,12 @@ def dashboard_event_fields(engine, rows):
     ids = [row["event_id"] for row in rows]
     if not ids:
         return
-    db, session = engine.db, engine.session
-    events = {e["_id"]: e for e in db.events.find(
+    session = engine.session
+    events = {e["_id"]: e for e in engine.collection("events").find(
         {"_id": {"$in": ids}}, {"anchor_article_key": 1, "province": 1, "region": 1}, session=session)}
-    links = [(r["event_id"], r["_id"]) for r in db.links.find(
+    links = [(r["event_id"], r["_id"]) for r in engine.collection("links").find(
         {"event_id": {"$in": ids}}, {"event_id": 1}, session=session)]
-    articles = db.articles.find({"_id": {"$in": [key for _, key in links]}}, {"url": 1}, session=session)
+    articles = engine.collection("articles").find({"_id": {"$in": [key for _, key in links]}}, {"url": 1}, session=session)
     urls = representative_urls({key: e.get("anchor_article_key") for key, e in events.items()},
                                links, ((r["_id"], r.get("url")) for r in articles))
     for row in rows:
@@ -376,8 +397,8 @@ def capture_metrics(medallion):
             "limitations": ["Lần thu có thể lặp bài. Bronze độc lập với revision Gold."]}
 
 
-def serve(db, address):
-    engine = MongoAnalytics(db)
+def serve(db, address, *, merged=False):
+    engine = MongoAnalytics(db, merged=merged)
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status_code, data):
@@ -473,11 +494,12 @@ def main():
     ))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8084)
+    parser.add_argument("--merged", action="store_true", help="Read published merged Gold views")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     with MongoClient(os.environ.get("PHASE7_MONGO_URI", "mongodb://127.0.0.1:27017"),
                      serverSelectionTimeoutMS=5000, tz_aware=True) as mongo:
-        serve(mongo[args.db], (args.host, args.port))
+        serve(mongo[args.db], (args.host, args.port), merged=args.merged)
 
 
 if __name__ == "__main__":

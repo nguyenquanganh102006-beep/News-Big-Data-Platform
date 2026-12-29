@@ -42,6 +42,7 @@ def report(client):
     history_state = ("Hoàn tất" if history["state"] == "complete" else
                      "Đang chạy" if WORKER in running else "Tạm dừng")
     gold = {}
+    merged_note = "Chưa đọc được số liệu hợp nhất."
     try:
         db = client.phase7_sim124
         with client.start_session(snapshot=True) as session:
@@ -49,6 +50,13 @@ def report(client):
             gold = {k: db[k].count_documents({}, hint="_id_", session=session)
                     for k in ("events", "links", "reviews", "catalog")}
             gold_note = f"Gold revision {rev} · {number(gold['catalog'])} bài trong MongoDB."
+            live = client.phase7_live
+            marker = live.head.find_one({"_id":"merged"}, session=session)
+            if marker:
+                real = live.events.count_documents({}, hint="_id_", session=session)
+                extra = live.canonical_sim_events.count_documents({}, hint="_id_", session=session)
+                merged_note = (f"**Merged Gold · {number(real+extra)} vụ** gồm {number(real)} vụ thật "
+                               f"và {number(extra)} vụ mô phỏng đã công bố đến revision {marker['revision']}.")
     except Exception as exc:
         gold_note = f"Không đọc được MongoDB ({type(exc).__name__})."
     rows = [
@@ -61,7 +69,7 @@ def report(client):
         "", f"- Tốc độ trung bình đến checkpoint gần nhất · {speed}",
         f"- Dự kiến xong mô phỏng · {eta if active and not complete else '—'}",
         "- Ước tính thay đổi theo số bài mỗi ngày và thời gian ghép vụ.",
-        "", "## Kết quả xử lý", "", "| Chỉ số | Số lượng |", "|---|---:|",
+        "", merged_note, "", "## Kết quả xử lý trong kho mô phỏng", "", "| Chỉ số | Số lượng |", "|---|---:|",
         "| Bài gốc tại revision 124 | 10.449 |", "| Bài giả lập đã tạo | 94.041 |",
         *[f"| {label} | {number(sum(x[k] for x in done.values()))} |"
           for k, label in (("accidents","Bài tai nạn"), ("duplicates","Trùng nội dung"),

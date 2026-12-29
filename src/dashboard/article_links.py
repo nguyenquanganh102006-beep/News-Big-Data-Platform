@@ -10,7 +10,7 @@ def representative_urls(anchors, memberships, articles):
         url = value.strip()
         try:
             parts = urlsplit(url)
-            if (parts.scheme in ("https", "http") and parts.hostname
+            if (parts.scheme in ("https", "http") and parts.hostname and parts.hostname != "simulation.invalid"
                     and not any(c.isspace() for c in url)):
                 urls[key] = url
         except ValueError:

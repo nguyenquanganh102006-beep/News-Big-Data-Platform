@@ -83,7 +83,7 @@ def conditions(engine, table, tests):
                     text = (row.get("title") or "") + " " + (row.get("description") or "")
                     return value in normalize(text, field == "p_fold")
                 columns = {"title": 1, "description": 1}
-            rows = engine.db[table].find({}, columns, session=engine.session)
+            rows = engine.collection(table).find({}, columns, session=engine.session)
             yield {"_id": {"$in": [row["_id"] for row in rows if matches(row)]}}
         else:
             operator = {"=": "$eq", "!=": "$ne", ">=": "$gte", "<": "$lt"}[op]
@@ -101,13 +101,13 @@ def scan(engine, table, tests, fields):
     if key(table) in fields:
         yield {"$set": {key(table): "$_id"}}
     if "p_member" in fields:
-        yield join("links", "_id", "_id", ["event_id"])
+        yield join(engine.collection_name("links"), "_id", "_id", ["event_id"])
         yield {"$set": {"p_member": {"$first": "$_rows.event_id"}}}
     if "p_source" in fields:
-        yield join("articles", "_id", "_id", ["source"])
+        yield join(engine.collection_name("articles"), "_id", "_id", ["source"])
         yield {"$set": {"p_source": {"$first": "$_rows.source"}}}
     if "p_flag" in fields:
-        yield join("extracted", "_id", "_id", ["review_reasons"])
+        yield join(engine.collection_name("extracted"), "_id", "_id", ["review_reasons"])
         yield {"$set": {"p_flag": {"$not": [{"$in": [
             {"$ifNull": [{"$first": "$_rows.review_reasons"}, None]}, [None, [], "[]", ""]]}]}}}
     yield from derived(fields)
@@ -126,9 +126,9 @@ def run(engine, snap, plan):
         left, other, right, tests = plan.semi
         # Link documents are authoritative. Article documents have no denormalized event ID.
         if other == "articles" and right == "p_member":
-            pipe.append(join("links", left, "event_id", ["_id"], "_members"))
+            pipe.append(join(engine.collection_name("links"), left, "event_id", ["_id"], "_members"))
             left = "_members._id"
-        pipe.extend([{"$lookup": {"from": other, "localField": left, "foreignField": "_id",
+        pipe.extend([{"$lookup": {"from": engine.collection_name(other), "localField": left, "foreignField": "_id",
                                   "pipeline": [*scan(engine, other, tests, ()), {"$limit": 1},
                                                {"$project": {"_id": 1}}], "as": "_matches"}},
                      {"$match": {"_matches.0": {"$exists": True}}}])
@@ -161,7 +161,7 @@ def run(engine, snap, plan):
         pipe.append({"$limit": limit})
     if not measures:
         pipe.append({"$project": {"_id": 0, **{k: {"$ifNull": ["$" + k, None]} for k in plan.fields}}})
-    rows = list(engine.db[plan.table].aggregate(pipe, allowDiskUse=True, session=engine.session))
+    rows = list(engine.collection(plan.table).aggregate(pipe, allowDiskUse=True, session=engine.session))
     if not measures:
         # Detail contracts use JSON text even when a writer supplied a BSON
         # object or array. Keep the existing shape for Phase 6 detail parsing.
