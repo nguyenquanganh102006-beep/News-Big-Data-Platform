@@ -1,0 +1,18 @@
+{
+  "articles": {
+    "rows": 94041,
+    "sha256": "f2c68a11f8cdd0da738325f4f99bc3cf810367a0b4d7c93721b9f773eed64360"
+  },
+  "events": {
+    "rows": 39909,
+    "sha256": "5a9d224d2320a6b869acbf7aca752a1b6767b817679cf07c3b9c7e5644757e8f"
+  },
+  "links": {
+    "rows": 39920,
+    "sha256": "7eab5a6ccb7e473b9964ef2d523d722d9e5ec800ab1684b8ff8174d708927535"
+  },
+  "reviews": {
+    "rows": 54121,
+    "sha256": "b1c8dfd1abaadf624e33d08f1ea1b0ecadd46caddad0243c5c8fb6d072efcb92"
+  }
+}
