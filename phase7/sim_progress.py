@@ -14,6 +14,8 @@ VN = timezone(timedelta(hours=7))
 
 
 def report(client):
+    if (FOLDER / "direct.lock").exists():
+        return True  # sim_direct owns the progress report after the handoff
     daily = read(FOLDER / "daily.json")
     job = read(FOLDER / "status.json")
     history = read(HISTORY)

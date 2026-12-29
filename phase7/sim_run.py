@@ -73,6 +73,8 @@ class ForwardStore(GoldStore):
 
 
 def run(folder):
+    if (folder / "direct.lock").exists():
+        raise RuntimeError("Simulation switched to direct Gold publication")
     client, db = mongo()
     storage = Medallion()
     if db.name != DB or storage.hdfs.root != ROOT or storage.hdfs.replication != 2:

@@ -40,6 +40,8 @@ def running(name):
 
 
 def launch():
+    if (FOLDER / "direct.lock").exists():
+        raise RuntimeError("Direct Gold publication selected. Use phase7.sim_direct to resume.")
     freeze_parents()
     config = json.loads(docker("inspect", WORKER))[0]
     env = dict(s.split("=", 1) for s in config["Config"]["Env"])
