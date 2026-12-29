@@ -10,11 +10,72 @@ import polars as pl
 from pyarrow import orc
 
 from news_platform.common.local_orc import read_frame, write_frame
+from news_platform.common.bronze_layout import original_path, publish
+from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.config.preprocessors import latest_bronze_path
+from news_platform.preprocessing.run import bronze_snapshots
 from news_platform.ingestion import rss_crawler
 from scripts.maintenance import crawl_history_500k as crawler, history_inventory
 
 
 class LocalBronzeOrcTests(TestCase):
+    def test_partitioned_rss_retains_selection_and_archive_identity(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "data"
+            folder = data / "bronze/news"
+            sources = {
+                "news": dict(
+                    url="unused",
+                    bronze_dir=folder,
+                    meta_keys=[],
+                    entry_keys=[],
+                    schema=None,
+                    language="vi",
+                )
+            }
+            frame = pl.DataFrame(
+                dict(
+                    title=["Traffic"],
+                    link=["https://example.org/a"],
+                    collected_at=["2026-12-28T00:30:00+07:00"],
+                )
+            )
+            with (
+                patch.object(rss_crawler, "DEBUG", False),
+                patch.object(rss_crawler, "RSS_SOURCES", sources),
+                patch.object(rss_crawler, "crawl_rss", return_value=frame),
+                patch("news_platform.config.preprocessors.RSS_SOURCES", sources),
+                patch("news_platform.preprocessing.run.RSS_SOURCES", sources),
+                patch("news_platform.preprocessing.run.DATA_DIR", data),
+                patch(
+                    "news_platform.preprocessing.run.DATA_ARTIFACTS_DIR", root / "data_artifacts"
+                ),
+            ):
+                captured = Path(rss_crawler.crawl_rss_sources()["news"]["path"])
+                self.assertEqual(captured.parent, data / "bronze/2026-12-27")
+                self.assertRegex(captured.name, r"^[a-f0-9]{64}\.orc$")
+                self.assertTrue(captured.with_suffix(".manifest.json").is_file())
+                self.assertEqual(original_path(captured).parent, folder)
+                self.assertEqual(latest_bronze_path("news"), captured)
+                archive = data / "bronze/bronze/news"
+                archive.mkdir(parents=True)
+                (archive / original_path(captured).name).write_bytes(captured.read_bytes())
+                self.assertEqual(bronze_snapshots()["news"], [captured])
+
+    def test_english_summary_paths_resolve_after_capture_moves(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "data/bronze/english"
+            frame = pl.DataFrame({"title": ["Test"]})
+            for name in ["seeds/run/articles", "rss/run/example.org", "expanded/run/site/bodies"]:
+                path = root / (name + ".orc")
+                path.parent.mkdir(parents=True)
+                write_frame(frame, path)
+                target = publish(path)
+                self.assertEqual(input_path_for(path), target)
+                self.assertEqual(list(table_paths(path.parent, "*")), [target])
+            self.assertEqual(list(table_paths(root / "expanded/run", "*/bodies")), [target])
+
     def test_rss_writes_snappy_and_preserves_exclusive_names(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -19,9 +19,9 @@ function Get-IntegrationJobs {
 
 function Get-RetainedCheckpoint([string] $JobId) {
     $checkpoint = (Invoke-RestMethod "$base/$JobId/checkpoints" -TimeoutSec 10).latest.completed
-    $expected = "hdfs://namenode:8020/a2/flink/checkpoints/$JobId/chk-$($checkpoint.id)"
+    $expected = "hdfs://namenode:8020$hdfsRoot/flink/checkpoints/$JobId/chk-$($checkpoint.id)"
     if ($checkpoint.status -ne "COMPLETED" -or $checkpoint.discarded -or $checkpoint.external_path -cne $expected) {
-        throw "No retained /a2 checkpoint for job $JobId"
+        throw "No retained $hdfsRoot checkpoint for job $JobId"
     }
     $checkpoint
 }
@@ -31,6 +31,11 @@ if ($env:COMPOSE_PROJECT_NAME -and $env:COMPOSE_PROJECT_NAME -ne "a2phase7") {
 }
 $endpoint = docker compose -f $compose port jobmanager 8081
 if ($LASTEXITCODE -ne 0 -or "$endpoint" -ne "127.0.0.1:18081") { throw "Unexpected Flink endpoint" }
+# Read the running namespace, even when the stack was started with --env-file.
+$hdfsRoot = docker compose -f $compose exec -T jobmanager printenv PHASE7_HDFS_ROOT
+if ($LASTEXITCODE -ne 0 -or "$hdfsRoot" -notmatch '^(/[a-zA-Z0-9_-]+)+$') {
+    throw "Missing or invalid HDFS root on JobManager"
+}
 $remote = docker compose -f $compose exec -T jobmanager sha256sum /tmp/phase7-stream.jar
 $sha = (Get-FileHash $jar -Algorithm SHA256).Hash
 $previousSha = if ($PreviousJar) { (Get-FileHash -LiteralPath $PreviousJar -Algorithm SHA256).Hash } else { $sha }

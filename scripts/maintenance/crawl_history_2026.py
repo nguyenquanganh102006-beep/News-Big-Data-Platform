@@ -33,6 +33,7 @@ from scripts.maintenance.crawl_english_sources import (
 )
 from scripts.maintenance.expand_english_corpus import normalize_url, plausible_article
 from news_platform.common.local_orc import write_frame
+from news_platform.common.bronze_layout import metadata_path, publish
 from news_platform.preprocessing.history_urls import invalid_history_url
 
 HOME = ROOT / "data_artifacts/history_2026"
@@ -435,7 +436,10 @@ def crawl(source):
 
 def export(db, output):
     # Shards are append-only; the SQLite primary key is the durable ingestion boundary.
-    marker = output / "export_checkpoint.json"
+    marker = metadata_path(output / "export_checkpoint.json")
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    if not marker.exists() and (output / "export_checkpoint.json").is_file():
+        (output / "export_checkpoint.json").rename(marker)
     last = json.loads(marker.read_text())["rowid"] if marker.exists() else 0
     valid = (
         " AND valid_article=1"
@@ -453,6 +457,7 @@ def export(db, output):
             temporary,
         )
         temporary.replace(target)
+        publish(target)
         atomic_json(marker, {"rowid": rows[-1][0]})
 
 

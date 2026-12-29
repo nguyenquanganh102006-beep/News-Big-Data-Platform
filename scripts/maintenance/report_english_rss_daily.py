@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import argparse
 from scripts.maintenance.crawl_english_sources import ARTIFACTS, BRONZE, atomic_json
 from scripts.maintenance.expand_english_corpus import normalize_url
-from news_platform.common.local_files import table_paths
+from news_platform.common.bronze_layout import original_path, source_files
 from news_platform.common.local_orc import read_frame
 
 
@@ -27,11 +27,12 @@ def main():
     new = {}
     invalid = []
     tz = ZoneInfo("Asia/Ho_Chi_Minh")
-    for run in sorted((BRONZE / "rss").iterdir()):
-        if not run.is_dir():
-            continue
+    runs = {}
+    for path in source_files(BRONZE.parent, "english/rss"):
+        runs.setdefault(original_path(path).parent, []).append(path)
+    for run, files in runs.items():
         target = new if run.resolve() == current else old
-        for f in table_paths(run, "*"):
+        for f in files:
             for row in read_frame(f).iter_rows(named=True):
                 url = normalize_url(row["url"])
                 try:
@@ -78,7 +79,7 @@ def main():
         "timezone": str(tz),
         "completed_at_utc": latest["completed_at"],
         "latest_run_path": str(current),
-        "archive_runs_included": [str(p) for p in sorted((BRONZE / "rss").iterdir()) if p.is_dir()],
+        "archive_runs_included": [str(p) for p in sorted(runs)],
         "rss_sources_attempted": len(latest["sources"]),
         "rss_sources_succeeded": sum(r["articles"] > 0 for r in latest["sources"]),
         "sources_with_feed_errors": [r for r in latest["sources"] if r["feed_errors"]],

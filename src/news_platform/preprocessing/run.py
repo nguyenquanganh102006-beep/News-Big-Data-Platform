@@ -3,7 +3,8 @@ from datetime import datetime
 from pathlib import Path
 import re
 
-from news_platform.common.local_files import register_snapshot, table_paths
+from news_platform.common.bronze_layout import original_path, source_files
+from news_platform.common.local_files import register_snapshot
 from .rss_vnexpress import rss_vnexpress_preprocessor
 from .rss_vietnamplus import rss_vietnamplus_preprocessor
 from .rss_tuoitre import rss_tuoitre_preprocessor
@@ -32,10 +33,11 @@ def bronze_snapshots(crawled_date: str | None = None, fingerprint_cache=None):
     discovered = {}
     for base in bases:
         for source in RSS_SOURCES:
-            for path in table_paths(base / "bronze" / source, "*"):
-                if not re.fullmatch(r"(?:\d{8}_\d{6}(?:_\d{6})?|history_\d+_\d+)", path.stem):
+            for path in source_files(base / "bronze", source):
+                stem = original_path(path).stem
+                if not re.fullmatch(r"(?:\d{8}_\d{6}(?:_\d{6})?|history_\d+_\d+)", stem):
                     continue
-                if prefix and not path.stem.startswith(prefix):
+                if prefix and not stem.startswith(prefix):
                     continue
                 stamp = (path.stat().st_size, path.stat().st_mtime_ns)
                 cache_key = str(path.resolve())
@@ -49,7 +51,7 @@ def bronze_snapshots(crawled_date: str | None = None, fingerprint_cache=None):
                 )
                 if fingerprint_cache is not None:
                     fingerprint_cache[cache_key] = (stamp, digest)
-                register_snapshot(discovered, source, path, digest)
+                register_snapshot(discovered, source, path, digest, original_stem=stem)
     return {
         source: [path for (name, _), (path, _) in sorted(discovered.items()) if name == source]
         for source in RSS_SOURCES
@@ -66,7 +68,7 @@ def run_preprocessors(crawled_date: str | None = None):
     for source, paths in snapshots.items():
         if not paths:
             raise FileNotFoundError(f"No Bronze snapshot found for {source}")
-        historical = [path for path in paths if path.name.startswith("history_")]
+        historical = [path for path in paths if original_path(path).name.startswith("history_")]
         for path in paths:
             if path in historical:
                 continue

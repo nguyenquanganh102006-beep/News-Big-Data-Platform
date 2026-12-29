@@ -176,7 +176,7 @@ class HistoryTests(unittest.TestCase):
             history.export(db, out)
             from news_platform.common.local_orc import read_frame
 
-            self.assertEqual(read_frame(next(out.glob("*.orc"))).height, 1)
+            self.assertEqual(read_frame(next(out.rglob("*.orc"))).height, 1)
             db.close()
 
 

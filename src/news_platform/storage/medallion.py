@@ -29,7 +29,7 @@ class WebHDFS:
         if url.scheme not in ("http", "https") or not url.hostname or url.path not in ("", "/"):
             raise ValueError("WebHDFS endpoint must identify a NameNode")
         self.endpoint = url.geturl().rstrip("/")
-        self.root = (root or os.environ.get("PHASE7_HDFS_ROOT", "/phase7")).rstrip("/")
+        self.root = (root or os.environ.get("PHASE7_HDFS_ROOT") or "/a2").rstrip("/")
         self.user = user or os.environ.get("PHASE7_HDFS_USER", "root")
         self.replication = replication or int(os.environ.get("PHASE7_HDFS_REPLICATION", "2"))
         self.session = requests.Session()

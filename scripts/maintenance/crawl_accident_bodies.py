@@ -22,6 +22,7 @@ import polars as pl
 import requests
 from urllib3.exceptions import HTTPError
 from news_platform.common.local_orc import write_frame
+from news_platform.common.bronze_layout import publish
 from news_platform.streaming.relay import mongo
 from news_platform.common.config import atomic_json
 from news_platform.ingestion.article_body import parse_body, VERSION, title_score
@@ -399,6 +400,7 @@ def export(db):
         temporary = path.with_suffix(".tmp")
         write_frame(pl.DataFrame(rows, infer_schema_length=None), temporary)
         temporary.replace(path)
+        publish(path)
     atomic_json(checkpoint, dict(id=records[-1][0], updated_at=now()))
 
 

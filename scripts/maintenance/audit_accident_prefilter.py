@@ -16,7 +16,8 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
-from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.bronze_layout import original_path, source_files
+from news_platform.common.local_files import input_path_for
 from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.config.crawlers import RSS_SOURCES
 from news_platform.classification.prefilter import VERSION, screen_article
@@ -33,10 +34,10 @@ def input_files():
         if catalog.exists():
             yield catalog, None, "vi"
     for source, config in RSS_SOURCES.items():
-        for path in sorted(table_paths(Path(config["bronze_dir"]), "*")):
+        for path in source_files(Path(config["bronze_dir"]).parent, source):
             yield path, source, config["language"]
-    for path in sorted(table_paths((ROOT / "data/bronze/english/rss"), "*/*")):
-        yield path, path.stem, "en"
+    for path in source_files(ROOT / "data/bronze", "english/rss"):
+        yield path, original_path(path).stem, "en"
 
 
 def normalized_row(row, source, language):

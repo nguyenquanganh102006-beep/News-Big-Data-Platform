@@ -32,6 +32,7 @@ from scripts.maintenance.crawl_history_2026 import (
     now,
 )
 from news_platform.common.local_files import table_paths
+from news_platform.common.bronze_layout import publish,entries
 from news_platform.common.local_orc import read_frame, read_table, write_frame
 from news_platform.matching.locking import writer_lock
 
@@ -418,12 +419,18 @@ def run(supplement=False):
         del raw
     by_domain, by_year, by_lang = Counter(), Counter(), Counter()
     registry = sources()
+    root=BRONZE.parent if BRONZE.name=="supplement" else BRONZE
     for y in years:
-        for f in table_paths(BRONZE / f"history_{y}", f"*/{prefix}*"):
+        folder=(BRONZE / f"history_{y}").absolute()
+        files={p:p for p in table_paths(folder, f"*/{prefix}*")}
+        for original,physical,_ in entries(root):
+            if original.parent.parent==folder and original.name.startswith(prefix):
+                files[original]=physical
+        for logical,f in files.items():
             frame = read_frame(f, columns=["link", "language"])
             for link, lang in frame.select("link", "language").iter_rows():
                 known.add(key(link))
-                by_domain[f.parent.name] += 1
+                by_domain[logical.parent.name] += 1
                 by_year[y] += 1
                 by_lang[lang] += 1
     totals = Counter()
@@ -445,6 +452,7 @@ def run(supplement=False):
             tmp = target.with_suffix(".tmp")
             write_frame(pl.DataFrame(rows, infer_schema_length=None), tmp)
             tmp.rename(target)
+            publish(target)
             saved += len(rows)
             rows.clear()
 

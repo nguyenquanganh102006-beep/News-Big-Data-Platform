@@ -4,6 +4,7 @@ import feedparser
 import polars as pl
 import requests
 from urllib.parse import urlsplit
+from news_platform.common.bronze_layout import publish
 from news_platform.common.local_orc import write_frame
 from news_platform.preprocessing.rss_generic import parse_rss_date
 
@@ -118,20 +119,22 @@ def crawl_rss(
     df = pl.DataFrame(articles)
 
     if save_path:
-        write_frame(df, Path(save_path).with_suffix(".orc"))
+        target = Path(save_path).with_suffix(".orc")
+        write_frame(df, target)
+        publish(target)
 
     return df
 
 
 def crawl_rss_sources(only_sources=None):
     # Use Vietnam time consistently, independently of the host timezone.
-    timestamp = datetime.now(timezone(timedelta(hours=7))).strftime("%Y%m%d_%H%M%S")
+    captured_at = datetime.now(timezone(timedelta(hours=7)))
+    timestamp = captured_at.strftime("%Y%m%d_%H%M%S")
     saved = {}
     for name, source in RSS_SOURCES.items():
         if only_sources is not None and name not in only_sources:
             continue
         directory = Path(source["bronze_dir"])
-        directory.mkdir(parents=True, exist_ok=True)
         frames, errors = [], {}
         for url in source.get("urls", [source["url"]]):
             try:
@@ -159,15 +162,24 @@ def crawl_rss_sources(only_sources=None):
             raise ValueError(f"All feeds failed for {name}: {errors}")
         df = pl.concat(frames, how="diagonal_relaxed").unique(subset=["link"], maintain_order=True)
 
-        # Exclusive creation prevents overwriting even for simultaneous runs.
-        suffix = 0
-        while True:
+        # Published files move out of the source directory. Preserve sub-second
+        # capture time in their logical name even if the old name is free.
+        partitioned = directory.parent.name == "bronze" and directory.name == name
+        directory.mkdir(parents=True, exist_ok=True)
+        suffix = captured_at.microsecond if partitioned else 0
+        for _ in range(1_000_000):
             filename = timestamp if suffix == 0 else f"{timestamp}_{suffix:06d}"
             save_path = directory / f"{filename}.orc"
             try:
                 output = save_path.open("xb")
+            except FileNotFoundError:
+                # A concurrent publisher may have just removed its empty staging folder.
+                if directory.exists():
+                    raise
+                directory.mkdir(parents=True, exist_ok=True)
+                continue
             except FileExistsError:
-                suffix += 1
+                suffix = (suffix + 1) % 1_000_000
                 continue
             try:
                 with output:
@@ -176,6 +188,14 @@ def crawl_rss_sources(only_sources=None):
                 save_path.unlink(missing_ok=True)
                 raise
             break
+        else:
+            raise FileExistsError(f"No available capture name under {directory} for {timestamp}")
+        if partitioned:
+            save_path = publish(save_path)
+            try:
+                directory.rmdir()
+            except OSError:
+                pass  # Another collector or a legacy archive still uses it.
         saved[name] = {"path": str(save_path), "records": df.height, "feed_errors": errors}
 
         if DEBUG:

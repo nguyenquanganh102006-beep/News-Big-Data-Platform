@@ -1,6 +1,7 @@
 """Faults are confined to temporary databases and in-memory storage."""
 
 import errno
+import os
 import unittest
 from unittest.mock import Mock, patch
 import requests
@@ -10,6 +11,14 @@ from tests.integration.test_stream import MemoryFiles, article
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_storage_root_matches_compose_but_preserves_custom_namespaces(self):
+        with patch.dict(os.environ):
+            os.environ.pop("PHASE7_HDFS_ROOT", None)
+            self.assertEqual(WebHDFS().absolute("bronze/unknown-date"), "/a2/bronze/unknown-date")
+            os.environ["PHASE7_HDFS_ROOT"] = "/a2_live/"
+            self.assertEqual(WebHDFS().absolute("silver/batch"), "/a2_live/silver/batch")
+            self.assertEqual(WebHDFS(root="/phase7").absolute("gold"), "/phase7/gold")
+
     def test_exclude_failed_datanode_on_read(self):
         client = WebHDFS()
         client.redirect_hosts = {"datanode1", "datanode2", "datanode3"}

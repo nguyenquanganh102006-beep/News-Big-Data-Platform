@@ -32,11 +32,13 @@ from scripts.maintenance.crawl_english_sources import (
     english_feed,
     extract_body,
     atomic_json,
+    remove_empty_staging,
     now,
     stamp,
 )
 
 DetectorFactory.seed = 0
+from news_platform.common.bronze_layout import metadata_path, publish
 from news_platform.common.local_files import input_path_for, table_paths
 from news_platform.common.local_orc import read_frame, write_frame
 
@@ -144,6 +146,7 @@ def publication_time(soup):
 def survey(row, destination, args, archived):
     domain = row["domain"]
     directory = destination / domain
+    journal = metadata_path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     candidates = {}
     errors = []
@@ -338,7 +341,7 @@ def survey(row, destination, args, archived):
         body_results.append(result)
         if len(body_results) % 10 == 0:
             atomic_json(
-                directory / "progress.json",
+                journal / "progress.json",
                 {
                     "domain": domain,
                     "body_attempts": len(body_results),
@@ -351,8 +354,10 @@ def survey(row, destination, args, archived):
             pl.DataFrame(list(candidates.values()), infer_schema_length=None),
             directory / "discovered.orc",
         )
+        publish(directory / "discovered.orc")
     if body_results:
         write_frame(pl.DataFrame(body_results, infer_schema_length=None), directory / "bodies.orc")
+        publish(directory / "bodies.orc")
     from collections import Counter
 
     result = {
@@ -370,7 +375,8 @@ def survey(row, destination, args, archived):
         "errors": errors,
         "completed_at": now(),
     }
-    atomic_json(directory / "summary.json", result)
+    atomic_json(journal / "summary.json", result)
+    remove_empty_staging(directory, destination)
     print(
         domain,
         "URLs",
@@ -442,14 +448,17 @@ def main():
     archived = previous_records()
     destination = args.resume or BRONZE / "expanded" / stamp()
     destination.mkdir(parents=True, exist_ok=True)
+    journal = metadata_path(destination)
     atomic_json(
-        destination / "run_config.json",
+        journal / "run_config.json",
         {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
     )
     results = []
     pending = []
     for row in registry:
-        summary = destination / row["domain"] / "summary.json"
+        summary = journal / row["domain"] / "summary.json"
+        if not summary.exists():
+            summary = destination / row["domain"] / "summary.json"
         cached = json.loads(summary.read_text(encoding="utf-8")) if summary.exists() else None
         if cached and "fatal_error" not in cached:
             results.append(cached)
@@ -469,7 +478,7 @@ def main():
                     "unique_url_candidates": 0,
                     "body_statuses": {},
                 }
-                atomic_json(destination / jobs[job] / "summary.json", result)
+                atomic_json(journal / jobs[job] / "summary.json", result)
                 results.append(result)
             atomic_json(
                 ARTIFACTS / "expanded_progress.json",
@@ -502,10 +511,11 @@ def main():
         "sitemap_capped_sources": sum(r.get("sitemap_cap_reached", False) for r in results),
         "body_capped_sources": sum(r.get("body_cap_reached", False) for r in results),
         "fatal_errors": sum("fatal_error" in r for r in results),
-        "limits": json.loads((destination / "run_config.json").read_text()),
+        "limits": json.loads((journal / "run_config.json").read_text()),
         "sources": sorted(results, key=lambda r: r["domain"]),
     }
     atomic_json(ARTIFACTS / "expanded_report.json", report)
+    remove_empty_staging(destination, BRONZE)
     print(json.dumps({k: v for k, v in report.items() if k != "sources"}), flush=True)
 
 

@@ -6,12 +6,28 @@ from tempfile import NamedTemporaryFile
 from .local_orc import read_table, write_frame
 
 
+def _migrated_captures(directory):
+    """Resolve logical subfolders kept in the English crawl run summaries."""
+    from .bronze_layout import entries
+
+    directory = directory.absolute()
+    for root in directory.parents:
+        if root.name == "bronze" and directory.is_relative_to(root / "english"):
+            for logical, physical, _ in entries(root, "english"):
+                if logical.is_relative_to(directory):
+                    yield logical, physical
+            break
+
+
 def input_path_for(path):
     """Resolve a snapshot by stem, preferring the migrated copy if both exist."""
     path = Path(path)
     current = path.with_suffix(".orc")
     if current.is_file():
         return current
+    for logical, physical in _migrated_captures(current.parent):
+        if logical == current.absolute():
+            return physical
     archived = path.with_suffix(".parquet")
     return archived if archived.is_file() else current
 
@@ -23,12 +39,16 @@ def table_paths(directory, pattern):
         for path in directory.glob(pattern + suffix):
             if path.is_file():
                 files[path.with_suffix("")] = path
+    for logical, physical in _migrated_captures(directory):
+        relative = logical.relative_to(directory.absolute())
+        if len(relative.parts) == len(Path(pattern).parts) and relative.match(pattern + ".orc"):
+            files[(directory / relative).with_suffix("")] = physical
     return files.values()
 
 
-def register_snapshot(files, source, path, digest):
+def register_snapshot(files, source, path, digest, *, original_stem=None):
     """Count a local ORC and its archived Parquet copy as a single crawl."""
-    identity = (source, path.stem)
+    identity = (source, original_stem or path.stem)
     if identity in files:
         previous, checksum = files[identity]
         if checksum != digest and (

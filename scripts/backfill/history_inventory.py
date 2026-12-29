@@ -2,6 +2,7 @@
 
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -13,6 +14,7 @@ from urllib.parse import urlsplit
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from news_platform.common.bronze_layout import entries
 from news_platform.common.local_orc import num_rows, read_table
 from news_platform.config.article_sources import ARTICLE_LANGUAGES
 from news_platform.preprocessing.history_urls import invalid_history_url
@@ -41,29 +43,74 @@ MEDIA = re.compile(
 FIELDS = "source title description content link pub_date language article_key crawled_at input_path input_sha256 input_ordinal".split()
 
 
-def read(path):
-    raw = path.read_bytes()
-    table = None if path.stem == "discovered" else read_table(raw)
+@dataclass(frozen=True)
+class Capture:
+    # The original name identifies the observation in frozen ledgers, even
+    # after the payload has been placed in a content-addressed partition.
+    original: Path
+    physical: Path
+    digest: str | None = None
+
+
+def read(capture):
+    raw = capture.physical.read_bytes()
+    digest = sha256(raw).hexdigest()
+    if capture.digest is not None and digest != capture.digest:
+        raise ValueError(f"Bronze checksum mismatch: {capture.physical}")
+    table = None if capture.original.stem == "discovered" else read_table(raw)
     rows = num_rows(raw) if table is None else table.num_rows
-    return path, sha256(raw).hexdigest(), rows, table
+    return capture.original, digest, rows, table
 
 
-def bronze_paths(root, pattern="**/*"):
-    """The supplement has its own queue. Keep legacy external archives readable."""
-    for path in root.glob(pattern):
-        if path.suffix.lower() not in (".orc", ".parquet"):
+def bronze_captures(root, *, supplement=False):
+    """Route by the original path, keeping queued supplements out of the baseline."""
+    pattern = "*/supplement_*" if supplement else "**/*"
+    captures = {}
+    migrated = set()
+    # The publisher journals each move before the physical rename. Snapshot the
+    # directory first so a newer shard cannot outrun the index we read.
+    files = [p for p in root.glob(pattern) if p.suffix.lower() in (".orc", ".parquet")]
+    if root == ROOTS[0] or (supplement and root.parent.name == "supplement"):
+        bronze = root.parent.parent if supplement else root
+        base = root.absolute()
+        for original, physical, digest in entries(bronze):
+            if not supplement:
+                migrated.add(physical)
+            if not original.is_relative_to(base):
+                continue
+            relative = original.relative_to(base)
+            if supplement:
+                if len(relative.parts) != 2 or not relative.match(pattern):
+                    continue
+            elif relative.parts[0] == "supplement":
+                continue
+            logical = root / relative
+            capture = Capture(logical, physical, digest)
+            if captures.setdefault(logical, capture) != capture:
+                raise ValueError(f"Conflicting Bronze manifests: {logical}")
+    for path in files:
+        if migrated and path.absolute() in migrated:
             continue
-        if root == ROOTS[0] and path.relative_to(root).parts[0] == "supplement":
+        if root == ROOTS[0] and re.fullmatch(r"[a-f0-9]{64}\.orc", path.name):
+            raise ValueError(f"Unindexed Bronze partition: {path}")
+        if not supplement and root == ROOTS[0] and path.relative_to(root).parts[0] == "supplement":
             continue
-        yield path
+        if path in captures:
+            if not path.exists():
+                continue
+            raise ValueError(f"Ambiguous Bronze capture: {path}")
+        captures[path] = Capture(path, path)
+    return [captures[p] for p in sorted(captures)]
 
 
-def current_sources(ledger, paths):
+def current_sources(ledger, captures):
     """Resolve migrated files without changing a frozen ledger's original provenance."""
-    present = {path.as_posix() for path in paths}
+    present = {capture.original.as_posix(): capture.digest for capture in captures}
     for name in present:
         if name.endswith(".orc") and name.removesuffix(".orc") + ".parquet" in present:
             raise ValueError(f"Ambiguous Bronze source during migration: {name}")
+        if name in ledger and present[name] and present[name] != ledger[name]:
+            raise ValueError(f"Bronze manifest does not match source ledger: {name}")
     aliases = {
         name: name.removesuffix(".parquet") + ".orc"
         for name in ledger
@@ -84,6 +131,8 @@ def current_sources(ledger, paths):
                     raise ValueError(f"Migration does not match source ledger: {source}")
                 if target not in present or target in ledger:
                     raise ValueError(f"Missing or ambiguous migrated file: {target}")
+                if present[target] and present[target] != entry["target_sha256"]:
+                    raise ValueError(f"Bronze manifest does not match migration: {target}")
                 resolved.pop(source)
                 resolved[target] = entry["target_sha256"]
                 del aliases[source]
@@ -159,17 +208,19 @@ def main():
         CREATE TABLE IF NOT EXISTS inputs(path TEXT PRIMARY KEY, sha, n, valid, reasons);
     """)
     files = [
-        (p, p.relative_to(root).parts[0]) for root in ROOTS for p in sorted(bronze_paths(root))
+        (capture, capture.original.relative_to(root).parts[0])
+        for root in ROOTS
+        for capture in bronze_captures(root)
     ]
     known = current_sources(dict(db.execute("SELECT path,sha FROM inputs")), (p for p, _ in files))
-    if known.keys() - {p.as_posix() for p, _ in files}:
+    if known.keys() - {p.original.as_posix() for p, _ in files}:
         raise ValueError("Previously inventoried file missing")
     now = datetime.now(timezone.utc)
     print("Files", len(files), flush=True)
     import sys
 
     pending = (
-        [(p, f) for p, f in files if p.as_posix() not in known]
+        [(p, f) for p, f in files if p.original.as_posix() not in known]
         if "--resume-immutable" in sys.argv
         else files
     )

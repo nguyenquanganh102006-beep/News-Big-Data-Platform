@@ -134,6 +134,15 @@ class CompactionTest(unittest.TestCase):
         )
         self.assertEqual([r["views"] for r in maintain_day(self.store, DAY)], [[], []])
 
+    def test_unknown_date_is_only_a_bronze_staging_folder(self):
+        report = sweep_staging(self.store, "bronze", "unknown-date")
+        self.assertEqual(report["candidates"], [])
+        for layer in (STREAM, "silver/batch"):
+            with self.assertRaises(ValueError):
+                sweep_staging(self.store, layer, "unknown-date")
+        with self.assertRaises(ValueError):
+            compact_partition(self.store, "bronze", "unknown-date")
+
     def test_age_ownership_and_identity_guards(self):
         folder = f"{STREAM}/{HOUR}"
 

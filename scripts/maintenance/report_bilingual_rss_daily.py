@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from news_platform.common.local_files import input_path_for, table_paths
+from news_platform.common.bronze_layout import original_path, source_files
+from news_platform.common.local_files import input_path_for
 from news_platform.common.local_orc import read_frame
 from news_platform.config import RSS_SOURCES
 from news_platform.preprocessing.rss_generic import parse_rss_date
@@ -44,14 +45,16 @@ def main():
         return url
 
     for name, settings in RSS_SOURCES.items():
-        for path in table_paths(Path(settings["bronze_dir"]), "*"):
-            if path.name.startswith("history_"):
+        for path in source_files(Path(settings["bronze_dir"]).parent, name):
+            logical = original_path(path)
+            if logical.name.startswith("history_"):
                 continue
+            collected = path.resolve() in current or logical.resolve() in current
             for row in read_frame(path).iter_rows(named=True):
                 url = add(vi, row, name)
                 if url:
-                    (current_vi if path.resolve() in current else old_vi).add(url)
-    for path in table_paths((ROOT / "data/bronze/english/rss"), "*/*"):
+                    (current_vi if collected else old_vi).add(url)
+    for path in source_files(ROOT / "data/bronze", "english/rss"):
         for row in read_frame(path).iter_rows(named=True):
             add(en, row, row["source_domain"])
     both = dict(vi)

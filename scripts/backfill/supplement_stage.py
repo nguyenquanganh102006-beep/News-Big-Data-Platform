@@ -16,7 +16,7 @@ from news_platform.matching.locking import writer_lock
 from scripts.backfill.history_inventory import (
     FIELDS,
     atomic,
-    bronze_paths,
+    bronze_captures,
     current_sources,
     prepare,
     read,
@@ -26,9 +26,9 @@ from scripts.backfill.history_inventory import (
 SCHEMA = pa.schema([(k, pa.int64() if k == "input_ordinal" else pa.string()) for k in FIELDS])
 
 
-def _scan(db, paths, wave, report):
-    known = current_sources(dict(db.execute("SELECT path,sha FROM files")), paths)
-    pending = [p for p in paths if p.as_posix() not in known]
+def _scan(db, captures, wave, report):
+    known = current_sources(dict(db.execute("SELECT path,sha FROM files")), captures)
+    pending = [c for c in captures if c.original.as_posix() not in known]
     now = datetime.now(timezone.utc)
     report("scanning", remaining_files=len(pending))
     with ThreadPoolExecutor(4) as pool:
@@ -138,7 +138,7 @@ def stage(root: Path, source: Path) -> Path | None:
             and not db.execute("SELECT 1 FROM articles WHERE wave=?", (wave - 1,)).fetchone()
         ):
             raise ValueError("Missing queue ledger for published wave")
-        paths = sorted(bronze_paths(source, "*/supplement_*"))
+        captures = bronze_captures(source, supplement=True)
 
         def report(state, **details):
             atomic(
@@ -146,11 +146,11 @@ def stage(root: Path, source: Path) -> Path | None:
                 dict(
                     state=state,
                     wave=wave,
-                    files=len(paths),
+                    files=len(captures),
                     updated=datetime.now(timezone.utc).isoformat(),
                     **details,
                 ),
             )
 
-        _scan(db, paths, wave, report)
+        _scan(db, captures, wave, report)
         return _export(db, folder, wave, report)

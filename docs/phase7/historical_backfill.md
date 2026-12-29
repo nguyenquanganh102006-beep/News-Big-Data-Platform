@@ -72,11 +72,40 @@ $env:PYTHONPATH='src;.'
 .\.venv\Scripts\python.exe -B -u -m scripts.backfill.supplement_queue
 ```
 
-- Bộ điều phối đọc các tệp ORC Snappy đã đóng trong `data/bronze/supplement/history_2026/`. Nó dùng quy tắc chuẩn hóa cũ, loại khóa đã có trong `local.sqlite` và các đợt trước. Tệp trung gian theo ngày UTC và checksum của đợt đã đóng vẫn được giữ nguyên trong `data_artifacts/`.
+- Bộ điều phối dùng đường dẫn gốc `data/bronze/supplement/history_2026/` trong chỉ mục Bronze để nhận diện đợt bổ sung. Tệp ORC thực tế nằm trong thư mục ngày. Bộ điều phối loại khóa đã có trong `local.sqlite` và các đợt trước. Tệp trung gian theo ngày UTC và checksum của đợt đã đóng vẫn được giữ nguyên trong `data_artifacts/`.
 - Theo dõi `data_artifacts/phase7/historical_backfill/supplement/`. Tệp `staging.json` ghi tiến độ quét và xuất. Tệp `queue.json` cho biết trạng thái chờ hoặc chạy. Mỗi thư mục đánh số có `delta.json` ghi số bài mới, số trùng, lý do loại. Khi bắt đầu xử lý sẽ có `status.json` riêng, với tổng catalog bao gồm cả lịch sử đã nhập.
 - Worker chỉ bắt đầu sau khi đợt trước xác nhận hoàn tất, thoát thành công và không có writer khác. Worker dùng lại image, tài nguyên và đích của worker lịch sử thuộc profile đã chọn. Giữ container này sau khi hoàn thành. Từng ngày có manifest bổ sung thuộc tiền tố `history-v4/` để relay bỏ qua. Batch xử lý lại ngày có thêm dữ liệu và tối đa ba ngày kế tiếp có dữ liệu. Đối soát tính cả khóa cũ và mới.
 - Sau đợt đầu, trong khi crawler còn chạy, gom thêm ít nhất 100.000 dòng đã lưu cho đợt kế tiếp để tránh xử lý lại cả năm cho từng nhóm nhỏ. Khi crawler kết thúc, lấy cả phần còn lại. Dữ liệu mới chưa được tính vào Gold tới khi Batch ghi thành công.
 - Khi bị ngắt, kiểm tra `queue.json`, checkpoint và log container tương ứng, ví dụ `docker logs --tail 20 a2-supplement-mongo-000001` với profile `mongo`. Sau khi khắc phục, chạy lại lệnh trên. Giữ nguyên sổ khóa `queue.sqlite`, các thư mục đợt và checkpoint lịch sử.
+
+## Cấu trúc lưu trữ
+
+Thư mục gốc mặc định trên HDFS là `/a2`. Cấu hình `PHASE7_HDFS_ROOT` xác định kho đang đọc và ghi. Giữ `/a2_live` và `/a2_live_mongo` riêng để tránh trộn dữ liệu thật, dữ liệu chạy lại và dữ liệu thử nghiệm. Trên máy, `data/` là thư mục gốc tương ứng.
+
+```text
+bronze/<YYYY-MM-DD hoặc unknown-date>/<hash>.orc
+bronze/<YYYY-MM-DD hoặc unknown-date>/<hash>.manifest.json
+silver/stream/<YYYY-MM-DD>/<HH>/
+silver/batch/<YYYY-MM-DD>/
+compact/silver/stream/
+compact/silver/batch/
+gold/snapshots/<revision>/{events,articles,links,...}/
+backups/gold/v1/
+flink/checkpoints/
+```
+
+Collector trên HDFS chia bài theo ngày xuất bản UTC. Silver Streaming chia thêm theo giờ UTC. MongoDB vẫn giữ Gold đang vận hành. Các bản chụp, bản sao lưu và checkpoint phát sinh trên HDFS khi tác vụ tương ứng chạy. Tạo khung thư mục trên máy không đồng bộ nội dung từ HDFS.
+
+Mỗi tệp Bronze trên máy giữ nguyên một đợt thu thập, kể cả khi các bài trong tệp có ngày xuất bản khác nhau. Ngày thư mục lấy từ dòng đầu theo thứ tự `collected_at`, `crawled_at`, `system_created_at`, `published_at`, `pub_date`. Giờ hệ thống cũ thiếu múi giờ được hiểu là UTC+7. Nếu không xác định được ngày, tệp vào `unknown-date`. Tên tệp là SHA-256 của đường dẫn gốc, ký tự xuống dòng và SHA-256 nội dung. Hai lượt crawl giống nội dung vẫn có thể phân biệt theo tên gốc.
+
+Giữ `data_artifacts/bronze_layout.jsonl`, `data_artifacts/bronze_metadata/` và `data_artifacts/orc_migration/manifest.jsonl` cùng dữ liệu. Chỉ mục nối tên cũ với tệp mới. Các tệp trạng thái của crawler nằm trong `bronze_metadata`. Tên gốc trong sổ kiểm kê lịch sử và hàng đợi bổ sung được giữ nguyên.
+
+Dừng các tiến trình ghi cục bộ trước khi chuyển. Chạy ở thư mục gốc dự án sau khi cài gói. Lệnh đầu ghi chỉ mục theo nhóm trước khi đổi tên và có thể chạy lại sau gián đoạn. Lệnh thứ hai đối chiếu manifest và đọc lại toàn bộ tệp để kiểm tra SHA-256.
+
+```powershell
+python -m scripts.maintenance.layout_bronze
+python -m scripts.maintenance.layout_bronze --verify
+```
 
 ## Chuyển các bảng cục bộ sang ORC
 

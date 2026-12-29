@@ -21,6 +21,7 @@ def key(link):
 
 def inventory():
     from pyarrow import orc, parquet
+    from news_platform.common.bronze_layout import entries
     from news_platform.common.local_files import table_paths
     from news_platform.matching.locking import writer_lock
 
@@ -28,9 +29,11 @@ def inventory():
     with writer_lock(HOME / "inventory"):
         hashes = set()
         # Bronze is the authoritative crawl history, including non-accident records.
+        origins = {physical: original for original, physical, _ in entries(BRONZE)}
         files = sorted(table_paths(BRONZE, "**/*"))
         for i, file in enumerate(files):
-            if file.name.startswith("backfill500k_") or file.stem == "discovered":
+            original = origins.get(file, file)
+            if original.name.startswith("backfill500k_") or original.stem == "discovered":
                 continue
             with file.open("rb") as stream:
                 if file.suffix == ".orc":

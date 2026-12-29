@@ -29,6 +29,8 @@ _LOG = logging.getLogger(__name__)
 def _folder(layer, partition, *, staging=False):
     if layer not in _SILVER and not (staging and layer == "bronze"):
         raise ValueError("Unsupported maintenance layer")
+    if layer == "bronze" and partition == "unknown-date":
+        return "bronze/unknown-date"
     day, _, hour = partition.partition("/")
     if date.fromisoformat(day).isoformat() != day:
         raise ValueError("Expected YYYY-MM-DD")

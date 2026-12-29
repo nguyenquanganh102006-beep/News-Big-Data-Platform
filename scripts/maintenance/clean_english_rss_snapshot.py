@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import polars as pl
 from scripts.maintenance.crawl_english_sources import is_comment_entry
+from news_platform.common.bronze_layout import original_path, source_files
 from news_platform.common.local_files import table_paths
 from news_platform.common.local_orc import read_frame, write_frame
 from news_platform.classification.prefilter import screen_article
@@ -26,7 +27,13 @@ def build_snapshot(rss_dir, output):
     comments = []
     raw_rows = 0
     files = []
-    for path in sorted(table_paths(rss_dir, "*/*")):
+    paths = (
+        source_files(rss_dir.parent.parent, "english/rss")
+        if rss_dir.parts[-2:] == ("english", "rss")
+        else sorted(table_paths(rss_dir, "*/*"))
+    )
+    for path in paths:
+        domain = original_path(path).stem
         frame = read_frame(path)
         files.append(str(path))
         for raw in frame.iter_rows(named=True):
@@ -39,7 +46,7 @@ def build_snapshot(rss_dir, output):
                     {**raw, "quality_reason": "rss_comment_not_article", "snapshot_file": str(path)}
                 )
                 continue
-            source = raw.get("source_domain") or path.stem
+            source = raw.get("source_domain") or domain
             url = dedup_normalize_article_url(link)
             row = {
                 "source": source,

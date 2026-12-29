@@ -28,6 +28,7 @@ DetectorFactory.seed = 0
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+from news_platform.common.bronze_layout import metadata_path, publish
 from news_platform.common.local_orc import write_frame
 from news_platform.preprocessing.article_normalization import configured_language
 
@@ -52,6 +53,18 @@ def atomic_json(path, value):
     from news_platform.common.config import atomic_json as save
 
     save(path, value)
+
+
+def remove_empty_staging(directory, bronze):
+    """Retain any legacy files or unfinished writes from other workers."""
+    while bronze in directory.parents or directory == bronze:
+        if directory.name == "bronze":
+            break
+        try:
+            directory.rmdir()
+        except OSError:
+            break
+        directory = directory.parent
 
 
 def hostname(url):
@@ -206,7 +219,8 @@ def collect_seeds():
                     reason="Redirected to another publisher; body retained for review.",
                 )
         # Each result, including failure, is durable before the whole run ends.
-        atomic_json(path / (hashlib.sha256(url.encode()).hexdigest() + ".json"), row)
+        journal = metadata_path(path)
+        atomic_json(journal / (hashlib.sha256(url.encode()).hexdigest() + ".json"), row)
         return row
 
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -216,6 +230,8 @@ def collect_seeds():
             if len(results) % 50 == 0:
                 print("English seeds", len(results), "/", len(urls), flush=True)
     write_frame(pl.DataFrame(results, infer_schema_length=None), path / "articles.orc")
+    articles = publish(path / "articles.orc")
+    remove_empty_staging(path, BRONZE)
     from collections import Counter
 
     summary = {
@@ -224,6 +240,7 @@ def collect_seeds():
         "results": len(results),
         "statuses": dict(Counter(r["status"] for r in results)),
         "path": str(path),
+        "articles_path": str(articles),
     }
     atomic_json(ARTIFACTS / "seed_summary.json", summary)
     print(json.dumps(summary), flush=True)
@@ -488,12 +505,12 @@ def collect_rss(retry_failed=False):
                     ),
                     "content": (entry.get("content") or [{}])[0].get("value", ""),
                 }
+        result = {"domain": row["domain"], "articles": len(articles), "feed_errors": errors}
         if articles:
-            write_frame(
-                pl.DataFrame(list(articles.values()), infer_schema_length=None),
-                destination / (row["domain"] + ".orc"),
-            )
-        return {"domain": row["domain"], "articles": len(articles), "feed_errors": errors}
+            path = destination / (row["domain"] + ".orc")
+            write_frame(pl.DataFrame(list(articles.values()), infer_schema_length=None), path)
+            result["path"] = str(publish(path))
+        return result
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(
@@ -518,6 +535,7 @@ def collect_rss(retry_failed=False):
         "path": str(destination),
     }
     atomic_json(ARTIFACTS / "rss_collection.json", summary)
+    remove_empty_staging(destination, BRONZE)
     print(json.dumps(summary), flush=True)
 
 
