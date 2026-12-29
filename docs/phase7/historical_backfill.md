@@ -117,6 +117,14 @@ python -m scripts.maintenance.export_live_data --namespace /a2_live
 
 Lệnh tải sao chép Silver, compact, snapshot Gold, mô tả backup và checkpoint hiện có. Bronze cục bộ tiếp tục dùng chỉ mục riêng. Chạy lại lệnh sau các lượt xử lý tiếp theo để lấy thêm kết quả.
 
+Để đọc riêng các bảng sự kiện, bài báo, liên kết và hàng chờ duyệt trên máy, có thể xuất trực tiếp revision đã commit từ MongoDB. Bản xuất cục bộ này phục vụ đọc dữ liệu. Quy trình khôi phục sử dụng bản sao lưu Gold đầy đủ.
+
+```powershell
+$env:PHASE7_MONGO_URI = 'mongodb://127.0.0.1:27027/?directConnection=true&replicaSet=a2'
+$env:PHASE7_MONGO_DB = 'phase7_live'
+python -m scripts.maintenance.export_local_gold
+```
+
 ## Chuyển các bảng cục bộ sang ORC
 
 Dừng các tác vụ đọc và ghi dữ liệu cục bộ trước khi chuyển. Chạy từ thư mục gốc bằng PowerShell với môi trường Python đã cài các phụ thuộc của dự án.
