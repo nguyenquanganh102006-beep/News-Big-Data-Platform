@@ -94,8 +94,13 @@ def render(table):
     @st.fragment(run_every=10)
     def watch_snapshot(shown):
         try:
+            current = merged.revisions()
+            follow_gold = (
+                not shown[1] or st.session_state.get("dashboard_section") == "Luồng dữ liệu"
+            )
             if (
-                merged.revisions() != shown
+                current[1] != shown[1]
+                or (follow_gold and current[0] != shown[0])
                 or pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").date() != today
             ):
                 st.rerun()
@@ -116,7 +121,6 @@ def render(table):
                 merged.provisional_today.clear()
                 st.rerun()
         snapshot = merged.snapshot(heads, selected)
-        provisional = merged.provisional_today(snapshot["revision"][0], today)
     except (PyMongoError, RuntimeError):
         st.error("Chưa đọc được dữ liệu MongoDB. Kiểm tra kết nối và trạng thái kho Gold.")
         return
@@ -143,19 +147,30 @@ def render(table):
     visible = filter_events(
         events, provinces, query, dates, countries=countries, languages=languages
     )
-    today_events = filter_events(
-        provisional,
-        provinces,
-        query,
-        countries=countries,
-        languages=languages,
-    )
     st.caption(
         f"{snapshot['kind']} · mỗi sự kiện được ghép là một vụ theo nhận định của hệ thống. "
         "Đây là các vụ tìm thấy trong dữ liệu báo chí, không phải thống kê đầy đủ ngoài thực tế."
     )
     metrics("Toàn bộ thời gian", all_days)
-    metrics(f"Vụ được ghi nhận mới hôm nay · Provisional · {today:%d/%m/%Y}", today_events)
+
+    @st.fragment(run_every=2)
+    def live_today():
+        day = pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").date()
+        try:
+            provisional = merged.provisional_today(merged.revisions()[0], day)
+            st.session_state["provisional_display"] = (day, provisional)
+        except (PyMongoError, RuntimeError):
+            st.warning("Đang thử kết nối lại để cập nhật số vụ hôm nay.")
+            cached = st.session_state.get("provisional_display")
+            if cached is None or cached[0] != day:
+                return
+            provisional = cached[1]
+        today_events = filter_events(
+            provisional, provinces, query, countries=countries, languages=languages
+        )
+        metrics(f"Vụ được ghi nhận mới hôm nay · Provisional · {day:%d/%m/%Y}", today_events)
+
+    live_today()
     st.caption(
         "Hôm nay và biểu đồ dùng ngày bài báo đầu tiên của vụ theo giờ Việt Nam, chưa phải ngày xảy ra tai nạn. "
         "Hai hàng tổng quan áp dụng bộ lọc địa lý, ngôn ngữ và từ khóa; khoảng ngày chỉ thu hẹp các mục bên dưới."
