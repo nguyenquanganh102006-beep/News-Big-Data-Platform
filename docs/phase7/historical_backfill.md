@@ -56,6 +56,19 @@ Nếu kiểm kê bị ngắt và nguồn không đổi, thêm `--resume-immutabl
 
 ## Đối soát và phục hồi
 
+### Chạy toàn bộ lịch sử song song với Streaming live
+
+Chốt các đợt bổ sung bằng `supplement_stage.stage` trước khi chạy. Tác vụ dưới đây lấy toàn bộ tập chính và các đợt đã chốt, gộp theo ngày UTC rồi xử lý theo thứ tự thời gian. MongoDB dùng database `phase7_history_full` và HDFS dùng `/a2_history_full`. Tiến độ nằm trong `data_artifacts/phase7/historical_backfill_mongo/full.json`. Chạy lại cùng đầu vào và đích để tiếp tục từ các ngày đã xác minh.
+
+```powershell
+$progress = Join-Path (Get-Location).Path 'data_artifacts/phase7/historical_backfill_mongo'
+New-Item -ItemType Directory -Force -Path $progress | Out-Null
+docker compose --env-file configs/live.env run -d --no-deps --name a2-history-full -v "${PWD}/data_artifacts/phase7/historical_backfill:/history-input:ro" -v "${progress}:/history-output" -v "${PWD}/scripts/backfill/history_remaining.py:/app/scripts/backfill/history_remaining.py:ro" -e PHASE7_MONGO_DB=phase7_history_full -e PHASE7_HDFS_ROOT=/a2_history_full -e HF_HUB_OFFLINE=1 --entrypoint python batch -m scripts.backfill.history_remaining --all
+docker logs --tail 20 a2-history-full
+```
+
+Nếu container đã tồn tại và dừng, dùng `docker start a2-history-full` để tiếp tục. Kết quả nằm trong kho lịch sử riêng và cần được đối chiếu trước khi chuyển dashboard sang kho đó.
+
 - Sau khi pilot đã kiểm tra replay và có `inventory.json`, worker riêng kiểm tra Silver, Gold và biên nhận từng ngày. Nếu ngày không có nhãn tai nạn và không có bài cũ cần rút khỏi matching, worker chỉ đọc catalog và dữ liệu trích xuất liên quan trong cùng snapshot MongoDB.
 - Worker đối soát toàn kho qua Analytics sau ngày chạm một trong các mốc 24.000 khóa, 64 ngày, 300 giây hoặc cuối giai đoạn. Các ngày trong `pending_days` đã qua kiểm tra riêng. Chỉ khi số bài, số vụ và revision khớp, nhóm mới vào `verified`. Khi bị ngắt, dùng lại worker và checkpoint để kiểm tra lại nhóm dở dang theo biên nhận cũ.
 - Khi đối soát toàn kho qua `/analytics/pipeline`, worker lịch sử chờ tối đa 15 giây để kết nối và 600 giây giữa các lần nhận dữ liệu. Kiểm tra `/health` vẫn giữ giới hạn 15 giây. Nếu worker bị ngắt, giữ nguyên các ngày chờ đối soát và chạy lại từ checkpoint.
