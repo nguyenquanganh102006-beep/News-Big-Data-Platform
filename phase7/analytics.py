@@ -185,6 +185,26 @@ class MongoAnalytics:
         return geo.run(self.read_table("events"), None, None)[code]
 
 
+def dashboard_event_fields(engine, rows):
+    """Load only the current page's members inside the existing Gold snapshot."""
+    from dashboard.article_links import representative_urls
+
+    ids = [row["event_id"] for row in rows]
+    if not ids:
+        return
+    db, session = engine.db, engine.session
+    events = {e["_id"]: e for e in db.events.find(
+        {"_id": {"$in": ids}}, {"anchor_article_key": 1, "province": 1, "region": 1}, session=session)}
+    links = [(r["event_id"], r["_id"]) for r in db.links.find(
+        {"event_id": {"$in": ids}}, {"event_id": 1}, session=session)]
+    articles = db.articles.find({"_id": {"$in": [key for _, key in links]}}, {"url": 1}, session=session)
+    urls = representative_urls({key: e.get("anchor_article_key") for key, e in events.items()},
+                               links, ((r["_id"], r.get("url")) for r in articles))
+    for row in rows:
+        event = events.get(row["event_id"], {})
+        row.update(article_url=urls.get(row["event_id"]), province=event.get("province") or event.get("region"))
+
+
 class LiveAnalytics(AnalyticsService):
     """Use Phase 6 dashboard response semantics with the actual committed revision."""
 
@@ -398,7 +418,10 @@ def serve(db, address):
             try:
                 params = dashboard_params(url.query)
                 with engine.pin() as pinned:
+                    enrich = path in ("/events/search", CAPABILITY_PATH + "H2") and params.pop("dashboard", "") == "1"
                     result = LiveAnalytics(engine, pinned).get(path, **params)
+                    if enrich:
+                        dashboard_event_fields(engine, result["result"])
                     response = {**result, "revision": pinned.revision}
                 self.reply(200, response)
             except KeyError:

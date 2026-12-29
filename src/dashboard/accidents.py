@@ -7,13 +7,14 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 import config
+from dashboard.article_links import representative_urls
 from dashboard.data import discover_datasets, discover_databases, read_dashboard_database, load_pipeline_counts
 from dashboard.statistics import local_times, event_periods, recent_year_events
 
 
 def filter_events(events, provinces=(), query="", dates=None, *, countries=(), languages=()):
     result = events.copy()
-    if provinces and "province" in result:
+    if provinces and ("province" in result or "locality_label" in result):
         field='locality_label' if 'locality_label' in result else 'province'
         result = result[result[field].isin(provinces)]
     if countries:
@@ -22,7 +23,7 @@ def filter_events(events, provinces=(), query="", dates=None, *, countries=(), l
         result=result[result['languages'].fillna('').map(lambda v:bool(set(str(v).split(' | '))&set(languages)))]
     if query.strip():
         text = pd.Series("", index=result.index, dtype=str)
-        for field in ("event_id", "province", "district", "ward", "country", "region", "city", "road", "location_full", "vehicles_involved"):
+        for field in ("event_id", "province", "country", "region", "vehicles_involved"):
             if field in result:
                 text = text + " " + result[field].fillna("").astype(str)
         result = result[text.str.contains(query.strip(), case=False, regex=False)]
@@ -51,7 +52,7 @@ def metrics(heading, events):
     values = event_metrics(events)
     columns = st.columns(5)
     for col, label, key in zip(columns,
-                              ["Vụ tai nạn đã ghi nhận", "Tử vong đã ghi nhận", "Bị thương đã ghi nhận", "Quốc gia", "Tỉnh/bang/quận, thành phố"],
+                              ["Vụ tai nạn đã ghi nhận", "Tử vong đã ghi nhận", "Bị thương đã ghi nhận", "Quốc gia", "Tỉnh / bang"],
                               ["events", "total_fatalities", "total_injuries", "countries", "provinces"]):
         value = values[key]
         col.metric(label, "Chưa rõ" if pd.isna(value) else f"{int(value):,}")
@@ -129,9 +130,9 @@ def render(table):
     with st.sidebar:
         countries=st.multiselect('Quốc gia',sorted(events['country'].fillna('Chưa rõ').unique()))
         country_events=filter_events(events,countries=countries)
-        provinces = st.multiselect("Tỉnh/bang/quận, thành phố", sorted(country_events['locality_label'].dropna().unique()))
+        provinces = st.multiselect("Tỉnh / bang", sorted(country_events['locality_label'].dropna().unique()))
         languages=st.multiselect('Ngôn ngữ nguồn tin',['vi','en'],format_func=lambda v:{'vi':'Tiếng Việt','en':'Tiếng Anh'}[v])
-        query = st.text_input("Tìm vụ tai nạn", placeholder="Địa điểm, phương tiện hoặc mã vụ…")
+        query = st.text_input("Tìm vụ tai nạn", placeholder="Quốc gia, tỉnh/bang hoặc phương tiện…")
         dates = None
         if st.checkbox("Lọc ngày ghi nhận đầu tiên"):
             valid = local_times(events, "first_published_at").dropna().dt.date
@@ -203,27 +204,36 @@ def render(table):
                 country_counts=visible['country'].fillna('Chưa rõ').value_counts().rename_axis('Quốc gia').reset_index(name='Vụ tai nạn')
                 st.altair_chart(alt.Chart(country_counts.head(20)).mark_bar(color='#168b88',cornerRadiusEnd=3).encode(y=alt.Y('Quốc gia:N',sort='-x'),x='Vụ tai nạn:Q',tooltip=['Quốc gia:N','Vụ tai nạn:Q']).properties(height=max(220,min(500,len(country_counts)*28))),width='stretch')
         with right:
-            st.subheader("Thống kê theo tỉnh/bang/quận, thành phố")
+            st.subheader("Thống kê theo tỉnh / bang")
             if not visible.empty:
                 grouped = visible.assign(country=visible.country.fillna('Chưa rõ')).groupby(['country','locality_label'])
                 summary = grouped[["total_fatalities", "total_injuries"]].sum(min_count=1)
                 summary.insert(0, "Số vụ", grouped.size())
-                summary.index.names=['Quốc gia','Tỉnh/bang/quận, thành phố']
+                summary.index.names=['Quốc gia','Tỉnh / bang']
                 st.dataframe(summary.reset_index().rename(columns={"total_fatalities": "Tử vong đã biết", "total_injuries": "Bị thương đã biết"}).sort_values('Số vụ',ascending=False), hide_index=True,width="stretch",height=390)
     if section == 'Danh sách vụ tai nạn':
         st.subheader(f"{len(visible):,} vụ tai nạn")
-        columns = ["event_id", "country", "region", "city", "province", "district", "ward", "road", "incident_date", "languages", "location_full", "vehicles_involved",
+        anchors = {row.event_id: getattr(row, "anchor_article_key", None) for row in visible.itertuples()}
+        urls = representative_urls(
+            anchors, snapshot["links"][["event_id", "article_key"]].itertuples(index=False, name=None),
+            snapshot["articles"][["article_key", "url"]].itertuples(index=False, name=None))
+        visible = visible.assign(article_url=visible["event_id"].map(urls.get).astype("string"))
+        columns = ["country", "locality_label", "article_url", "incident_date", "languages", "vehicles_involved",
                    "total_fatalities", "total_injuries", "first_published_at", "last_published_at", "article_count"]
         table(visible, columns, "accident_events")
-        st.download_button("Tải danh sách vụ tai nạn", visible.to_csv(index=False).encode("utf-8-sig"), "accident_events.csv", "text/csv")
+        st.download_button("Tải danh sách vụ tai nạn", visible.filter(items=columns).to_csv(index=False).encode("utf-8-sig"), "accident_events.csv", "text/csv")
         if not visible.empty:
-            event_id = st.selectbox("Xem bằng chứng của vụ", visible["event_id"].tolist())
-            event = visible.loc[visible["event_id"] == event_id].iloc[0]
-            st.write(f"Địa điểm: {event.get('location_full') or event.get('province') or 'Chưa rõ'}")
+            labels = [f"{i}. {row.locality_label} · {row.country if pd.notna(row.country) else 'Chưa rõ'} · {str(row.first_published_at)[:10]}"
+                      for i, row in enumerate(visible.itertuples(), 1)]
+            selected = st.selectbox("Xem bằng chứng của vụ", range(len(labels)), format_func=labels.__getitem__)
+            event_id = visible.iloc[selected]["event_id"]
             keys = snapshot["links"].loc[snapshot["links"]["event_id"] == event_id, "article_key"]
-            members = snapshot["articles"][snapshot["articles"]["article_key"].isin(keys)]
+            members = snapshot["articles"][snapshot["articles"]["article_key"].isin(keys)].copy()
+            from dashboard.data import locality_label
+            if not members.empty:
+                members["locality_label"] = members.apply(locality_label, axis=1)
             with st.expander(f"Nguồn tin và bằng chứng · {len(members)} bài", expanded=True):
-                table(members, ["title", "source", "language", "country", "country_method", "publisher_country", "region", "city", "url", "published_at", "fatalities", "injuries"], "accident_evidence")
+                table(members, ["title", "source", "language", "country", "country_method", "publisher_country", "locality_label", "url", "published_at", "fatalities", "injuries"], "accident_evidence")
             st.caption("Nhiều bài có thể nói về cùng một vụ. Không cộng thương vong từ các bài này.")
     if section == 'Cần xác minh':
         st.subheader("Thông tin cần xác minh trước khi thống kê thành vụ")

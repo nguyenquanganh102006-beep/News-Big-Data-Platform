@@ -126,8 +126,8 @@ def read_database(path, *, lightweight=False):
                     language=article_languages.get(key)
                     if language in ('vi','en'):event_languages.setdefault(event,set()).add(language)
                 events['languages']=events['event_id'].map(lambda key:' | '.join(sorted(event_languages.get(key,set()))))
-            events['area_label']=events.apply(area_label,axis=1)
             events['locality_label']=events.apply(locality_label,axis=1)
+            events['area_label']=events['locality_label']
             if lightweight:
                 reviews=reviews.drop(columns=['input_payload','decision_details'],errors='ignore')
             reviews['review_category']=reviews['reasons'].map(review_category)
@@ -144,26 +144,20 @@ def _dashboard_database(path, modified, size, reader_version):
 def read_dashboard_database(path):
     path=Path(path)
     stamp=path.stat()
-    return _dashboard_database(str(path.resolve()),stamp.st_mtime_ns,stamp.st_size,'native-geography-v1')
+    return _dashboard_database(str(path.resolve()),stamp.st_mtime_ns,stamp.st_size,'native-geography-v3')
 
 
 def locality_label(row):
-    """Administrative place only; country is a separate dimension."""
-    parts=[]
-    for field in ('province','region','district','city','ward'):
-        value=row.get(field)
-        if value is not None and not pd.isna(value) and str(value).strip() and str(value).strip() not in parts:
-            parts.append(str(value).strip())
-    return ' · '.join(parts) or 'Chưa rõ'
+    """One first-level administrative area, separate from the country."""
+    for field in ('province', 'region'):
+        value = row.get(field)
+        if pd.notna(value) and str(value).strip() not in ('', 'Chưa rõ'):
+            return str(value).strip()
+    return 'Chưa rõ'
 
 
 def area_label(row):
-    def text(name):
-        value=row.get(name)
-        return '' if value is None or pd.isna(value) else str(value)
-    if text('province'):return text('province')
-    parts=list(dict.fromkeys(v for v in (text('country'),text('region'),text('city')) if v))
-    return ' · '.join(parts) or 'Chưa rõ'
+    return locality_label(row)
 
 
 def review_category(value):

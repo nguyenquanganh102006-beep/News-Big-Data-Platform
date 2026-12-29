@@ -20,7 +20,8 @@ class DashboardRefreshTests(unittest.TestCase):
         self.assertEqual(result.index.tolist(),[1,2])
         self.assertEqual(start,date(2025,12,2))
     def test_country_is_separate_and_same_place_in_two_countries_is_two(self):
-        self.assertEqual(locality_label({'country':'Australia','region':'Victoria','city':'Melbourne'}),'Victoria · Melbourne')
+        self.assertEqual(locality_label({'country':'Australia','region':'Victoria','city':'Melbourne'}),'Victoria')
+        self.assertEqual(locality_label({'city':'Melbourne','district':'Central'}),'Chưa rõ')
         self.assertEqual(locality_label({'country':'Australia'}),'Chưa rõ')
         f=pd.DataFrame({'country':['Australia','United States',None],'locality_label':['Victoria','Victoria','Chưa rõ']})
         self.assertEqual(event_metrics(f)['countries'],2)

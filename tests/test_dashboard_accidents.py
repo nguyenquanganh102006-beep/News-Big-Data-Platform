@@ -4,9 +4,17 @@ import unittest
 import pandas as pd
 
 from dashboard.accidents import event_metrics, filter_events
+from dashboard.article_links import representative_urls
 
 
 class AccidentDashboardTests(unittest.TestCase):
+    def test_link_prefers_member_anchor_then_valid_stable_fallback(self):
+        links = [('a', '1'), ('a', '2'), ('b', '3'), ('b', '4'), ('c', '5')]
+        urls = [('1', 'https://example.org/1'), ('2', 'https://example.org/2'),
+                ('3', 'javascript:alert(1)'), ('4', 'https://example.org/4'), ('5', None)]
+        self.assertEqual(representative_urls({'a':'2','b':'3','c':'2'}, links, urls),
+                         {'a':'https://example.org/2','b':'https://example.org/4'})
+
     def setUp(self):
         self.events = pd.DataFrame({
             "event_id": ["a", "b", "c"], "province": ["Hà Nội", "Hà Nội", "Huế"],

@@ -104,10 +104,7 @@ def colored_features(counts,iso=None):
 
 def render_territory_map(events):
     st.subheader('Bản đồ phân bố tai nạn')
-    mode=st.radio('Cấp bản đồ',['Quốc gia','Tỉnh / bang','Điểm thành phố'],horizontal=True,key='territory_level')
-    if mode=='Điểm thành phố':
-        from dashboard.world_map import render_city_map
-        render_city_map(events);return
+    mode=st.radio('Cấp bản đồ',['Quốc gia','Tỉnh / bang'],horizontal=True,key='territory_level')
     if not (ASSETS/'manifest.json').exists():
         st.info('Chưa có bộ ranh giới. Chạy scripts/build_map_boundaries.py để chuẩn bị bản đồ.');return
     iso=None;latitude,longitude,zoom=20,10,0.7
