@@ -3,6 +3,7 @@
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from datetime import datetime, timezone
+import argparse
 import json
 import os
 import re
@@ -15,7 +16,7 @@ from urllib.robotparser import RobotFileParser
 from uuid import uuid4
 
 import feedparser
-from lxml import html
+from lxml import html, etree
 import polars as pl
 from scripts.maintenance.history_inventory import HOME, BRONZE, key, inventory
 from scripts.maintenance.crawl_history_2026 import (
@@ -153,7 +154,80 @@ def legacy(domain, year, dated):
         db.close()
 
 
-def urls(source, year):
+def supplement_index():
+    """Load only URLs, never article bodies or the live MongoDB collections."""
+    import pyarrow.parquet as pq
+
+    folder = OLD.parent / "phase7/historical_backfill"
+    expected = json.loads((folder / "inventory.json").read_bytes())["unique_articles"]
+    index = set()
+    rows = 0
+    for f in sorted((folder / "input").glob("*.parquet")):
+        links = pq.read_table(f, columns=["link"], use_threads=False)["link"]
+        rows += len(links)
+        index.update(key(link) for link in links.to_pylist())
+    if rows != expected:
+        raise ValueError(f"Incomplete history input: {rows} / {expected}")
+    print("History URL index", rows, len(index), flush=True)
+    return index
+
+
+def archive_sitemap(data):
+    # Recover unescaped ampersands only. Do not invent tags or publication dates.
+    import gzip
+    import io
+
+    if data[:2] == b"\x1f\x8b":
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as f:
+            data = f.read(32_000_001)
+    if len(data) > 32_000_000:
+        raise ValueError("Sitemap too large")
+    yield from sitemap(
+        re.sub(rb"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[\da-fA-F]+;)", b"&amp;", data)
+    )
+
+
+def wordpress_posts(request, base, year):
+    for number in range(1, 1000000):
+        url = (
+            f"{base}/wp-json/wp/v2/posts?per_page=100&page={number}"
+            f"&after={year - 1}-12-31T00:00:00&before={year + 1}-01-02T00:00:00"
+            "&_fields=link,date_gmt,title,excerpt"
+        )
+        status, data = request(url)
+        if not data:
+            yield "wp_" + status, []
+            return
+        try:
+            posts = json.loads(data)
+            if not isinstance(posts, list):
+                raise ValueError
+            rows = []
+            for post in posts:
+                date = (post.get("date_gmt") or "") + "Z"
+                title = post.get("title", {}).get("rendered", "")
+                if title.strip() and year_of(date) == year:
+                    desc = post.get("excerpt", {}).get("rendered", "")
+                    rows.append(
+                        dict(
+                            link=post.get("link", ""),
+                            title=html.fromstring(title).text_content(),
+                            description=html.fromstring(desc).text_content()
+                            if desc.strip()
+                            else "",
+                            pub_date=date,
+                            date_basis="wordpress_date_gmt",
+                        )
+                    )
+        except (ValueError, AttributeError, etree.ParserError):
+            yield "wp_parse_error", []
+            return
+        yield "wp_ok", rows
+        if len(posts) < 100:
+            return
+
+
+def urls(source, year, supplement=False):
     domain = source["domain"]
     base = "https://" + domain
     robot = RobotFileParser()
@@ -190,6 +264,9 @@ def urls(source, year):
             return url
 
     yield "robots_ok", []
+    if supplement:
+        wp = wordpress_posts(request, base, year)
+        yield next(wp)
     for feed in source["feeds"]:
         url = local(feed)
         if not url:
@@ -213,6 +290,17 @@ def urls(source, year):
             "/wp-sitemap.xml",
         ]
     )
+    if supplement:
+        for stage in ("direct", "extra"):
+            record = OLD.parent / "phase01_analysis" / stage / (domain + ".json")
+            if record.exists():
+                for entry in json.loads(record.read_bytes()).get("log", []):
+                    if (
+                        len(entry) >= 3
+                        and entry[2] in ("sitemapindex", "urlset")
+                        and local(entry[0])
+                    ):
+                        maps.append(entry[0])
     maps_seen = set()
 
     def discover():
@@ -229,7 +317,7 @@ def urls(source, year):
                 with MAP_SLOTS:
                     status, data = request(url, True)
                     if data:
-                        for kind, entry in sitemap(data):
+                        for kind, entry in (archive_sitemap if supplement else sitemap)(data):
                             link = entry["loc"]
                             if kind == "sitemapindex":
                                 children.append(link)
@@ -268,6 +356,8 @@ def urls(source, year):
                     yield link.strip(), None
 
     pending = deque([discover(), legacy(domain, year, True)])
+    if supplement:
+        pending.appendleft(wp)
     fallback = legacy(domain, year, False)
     skipped = 0
     while pending or fallback is not None:
@@ -308,22 +398,27 @@ def urls(source, year):
         yield "article_" + status, [row] if row else []
 
 
-def run():
+def run(supplement=False):
     global known, attempted
-    index = HOME / "existing_articles.bin"
-    if not index.exists():
-        inventory()
-    raw = index.read_bytes()
-    if len(raw) % 16:
-        raise ValueError(
-            "Truncated URL index. Rebuild it using python -m scripts.maintenance.history_inventory"
-        )
-    known = {raw[i : i + 16] for i in range(0, len(raw), 16)}
-    del raw
+    years = (2026,) if supplement else (2026, 2025)
+    prefix = "supplement_" if supplement else "backfill500k_"
+    if supplement:
+        known = supplement_index()
+    else:
+        index = HOME / "existing_articles.bin"
+        if not index.exists():
+            inventory()
+        raw = index.read_bytes()
+        if len(raw) % 16:
+            raise ValueError(
+                "Truncated URL index. Rebuild it using python -m scripts.maintenance.history_inventory"
+            )
+        known = {raw[i : i + 16] for i in range(0, len(raw), 16)}
+        del raw
     by_domain, by_year, by_lang = Counter(), Counter(), Counter()
     registry = sources()
-    for y in (2026, 2025):
-        for f in (BRONZE / f"history_{y}").glob("*/backfill500k_*.parquet"):
+    for y in years:
+        for f in (BRONZE / f"history_{y}").glob(f"*/{prefix}*.parquet"):
             for link, lang in pl.read_parquet(f, columns=["link", "language"]).iter_rows():
                 known.add(key(link))
                 by_domain[f.parent.name] += 1
@@ -344,7 +439,7 @@ def run():
                 continue
             folder = BRONZE / f"history_{year}" / domain
             folder.mkdir(parents=True, exist_ok=True)
-            target = folder / ("backfill500k_" + uuid4().hex + ".parquet")
+            target = folder / (prefix + uuid4().hex + ".parquet")
             tmp = target.with_suffix(".tmp")
             pl.DataFrame(rows, infer_schema_length=None).write_parquet(tmp, compression="zstd")
             tmp.rename(target)
@@ -374,16 +469,20 @@ def run():
         )
         print(now(), status, year, count, saved, len(by_domain), flush=True)
 
-    for year in (2026, 2025):
+    for year in years:
         attempted = set()
-        queue = deque((s, urls(s, year)) for s in registry)
+        queue = deque((s, urls(s, year, supplement)) for s in registry)
         jobs = {}
         statuses.clear()
         checkpoint = time.monotonic()
         report("running")
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
             while jobs or queue:
-                if count >= TARGET or STOP.exists() or shutil.disk_usage(HOME).free < LIMIT:
+                if (
+                    (TARGET is not None and count >= TARGET)
+                    or STOP.exists()
+                    or shutil.disk_usage(HOME).free < LIMIT
+                ):
                     break
                 while queue and len(jobs) < WORKERS:
                     s, it = queue.popleft()
@@ -406,7 +505,7 @@ def run():
                     statuses[domain] = status
                     queue.append((s, it))
                     for item in rows:
-                        if count >= TARGET:
+                        if TARGET is not None and count >= TARGET:
                             break
                         link = normalize_url(item.get("link", ""))
                         k = key(link)
@@ -431,7 +530,9 @@ def run():
                             source_domain=domain,
                             language=s["language"],
                             collected_at=now(),
-                            parser_version="history-500k-v1",
+                            parser_version="supplement-2026-v1"
+                            if supplement
+                            else "history-500k-v1",
                         )
                         buffers.setdefault(domain, []).append(row)
                         count += 1
@@ -440,21 +541,43 @@ def run():
                         by_year[year] += 1
                         by_lang[s["language"]] += 1
                 tick = time.monotonic()
-                if tick - checkpoint > 180 or count - saved >= 5000 or (not saved and count >= 100):
+                if (
+                    tick - checkpoint > (45 if supplement else 180)
+                    or count - saved >= 5000
+                    or (not saved and count >= 100)
+                ):
                     flush()
                     checkpoint = tick
                 if tick - last >= 15:
                     report("running")
                     last = tick
         flush()
-        if count >= TARGET or STOP.exists() or shutil.disk_usage(HOME).free < LIMIT:
+        if (
+            (TARGET is not None and count >= TARGET)
+            or STOP.exists()
+            or shutil.disk_usage(HOME).free < LIMIT
+        ):
             report(
-                "target_reached" if count >= TARGET else "paused" if STOP.exists() else "low_disk"
+                "target_reached"
+                if (TARGET is not None and count >= TARGET)
+                else "paused"
+                if STOP.exists()
+                else "low_disk"
             )
             return
     report("accessible_sources_exhausted")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--supplement-2026", action="store_true")
+    parser.add_argument("--workers", type=int, default=WORKERS)
+    args = parser.parse_args()
+    WORKERS = args.workers
+    if args.supplement_2026:
+        HOME = HOME.parent / "supplement_2026"
+        BRONZE = BRONZE / "supplement"
+        TARGET = None
+        STOP = HOME / "STOP"
     with writer_lock(HOME / "collector"):
-        run()
+        run(args.supplement_2026)

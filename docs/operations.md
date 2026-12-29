@@ -64,3 +64,12 @@ docker compose --profile stream exec -T stream python -m news_platform.storage.b
 ```
 
 Lấy đúng giá trị `manifest` trả về làm `$manifest`. Kiểm tra phục hồi trong database tách biệt bằng `docker compose --profile stream exec -T stream python -m news_platform.storage.backup --verify-restore $manifest --isolated`. Chỉ ghi nhận thành công khi công cụ xác minh xong. Công cụ này có phạm vi Gold chuẩn, chưa bao gồm toàn bộ `canonical_sim_*` hoặc các view Merged. Kiểm tra tương thích khi `head` có thêm khóa mô phỏng. Cần phương án sao lưu riêng cho dữ liệu giả lập, file HDFS, checkpoint và cấu hình ngoài máy chủ.
+
+## Bổ sung Bronze năm 2026
+
+Từ gốc dự án, dùng môi trường đã cài package và chạy `python -m scripts.maintenance.crawl_history_500k --supplement-2026 --workers 48`. Chế độ này chỉ thu thập, không thay đổi inventory, checkpoint backfill hay Gold. Cần có `data_artifacts/phase7/historical_backfill/inventory.json` và đầy đủ Parquet trong `input/`. Chương trình kiểm đếm đầu vào rồi lập chỉ mục URL từ tập cố định và các lô bổ sung đã lưu.
+
+- Đầu ra là `data/bronze/supplement/history_2026/<domain>/supplement_*.parquet`. Dùng ngày đăng từ nguồn, không dùng lastmod của sitemap. Một số bản ghi chỉ có metadata. Kiểm tra trường `date_basis` và `content` trước khi phân tích.
+- Theo dõi `data_artifacts/supplement_2026/progress.json`. `accepted` gồm cả bộ nhớ đệm, `saved` là số hàng đã ghi ở lần cập nhật. `requests` và `sources` cho biết tình trạng thu thập. Các nguồn gặp lỗi, bị chặn hoặc thiếu kho công khai có thể không đủ bài.
+- Tạo tệp `data_artifacts/supplement_2026/STOP` để yêu cầu ghi nốt rồi dừng. Khi chạy lại, bỏ tệp STOP và dùng lại lệnh trên. Crawler khám phá lại các nguồn và bỏ qua URL đã ghi. Chạy lại sau khi kết thúc năm để lấy các ngày còn lại và các bài xuất bản muộn.
+- Không giới hạn số bài trong chế độ bổ sung. Vẫn áp dụng robots.txt, giới hạn theo miền, kiểm tra năm đăng và ngưỡng dừng khi ổ đĩa còn dưới 8 GiB. Không đồng nhất số URL mới với số nội dung duy nhất hay số vụ tai nạn.
