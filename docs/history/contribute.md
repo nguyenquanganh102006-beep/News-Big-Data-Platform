@@ -35,7 +35,7 @@ Trong thư mục `docs` có 2 file chính: `setup.md` và `flow.md`:
 
 Như đã nói, ae sau khi code được cái gì, thì phải update hướng dẫn để người sau còn chạy được.
 
-Chỉnh sửa file [`flow.md`](./flow.md), thêm luồng phụ của ae vào, cấu trúc giống mấy phần trên tôi đã viết, có gì ae viết chưa rõ tôi sẽ bảo ae bổ sung sau
+Chỉnh sửa file [`flow.md`](flow.md), thêm luồng phụ của ae vào, cấu trúc giống mấy phần trên tôi đã viết, có gì ae viết chưa rõ tôi sẽ bảo ae bổ sung sau
 
 
 ### 6. Commit

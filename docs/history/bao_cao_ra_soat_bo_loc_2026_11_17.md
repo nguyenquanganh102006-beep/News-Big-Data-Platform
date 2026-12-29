@@ -31,7 +31,7 @@ Một số ví dụ ngoài phạm vi:
 - **Container rơi xuống kênh Chợ Gạo**: đọc nội dung xác nhận container rơi từ sà lan, thuộc đường thủy.
 - Tin khởi tố, tạm giữ, tuyên án, thăm hỏi, hỗ trợ tiền và cập nhật điều trị: không phải tin tường thuật theo phạm vi người dùng xác nhận.
 
-Danh sách có tiêu đề, link và lý do: [65 bài ngoài phạm vi trong nhóm 325](../data_artifacts/filter_review_20261117/confirmed_non_accidents_original_325.csv). Toàn bộ kết quả đối chiếu 325 bài: [review_original_325.csv](../data_artifacts/filter_review_20261117/review_original_325.csv).
+Danh sách có tiêu đề, link và lý do: 65 bài ngoài phạm vi trong nhóm 325 (`data_artifacts/filter_review_20261117/confirmed_non_accidents_original_325.csv`). Toàn bộ kết quả đối chiếu 325 bài: review_original_325.csv (`data_artifacts/filter_review_20261117/review_original_325.csv`).
 
 ### Các bài bị bỏ sót
 
@@ -48,7 +48,7 @@ Các dạng bỏ sót đã tìm được:
 - Diễn biến va chạm nằm ở câu thứ hai của RSS hoặc phần mở đầu nội dung, thay vì câu đầu của mô tả.
 - Bản tin tổng hợp vừa có chuyện ngoài phạm vi vừa tường thuật vụ tai nạn đường bộ. Bài được giữ, số bài không được hiểu là số vụ; cần xử lý nhiều vụ riêng ở giai đoạn trích xuất/matching.
 
-Danh sách có link và bằng chứng: [57 bài bị bỏ sót đã xác nhận](../data_artifacts/filter_review_20261117/confirmed_missed_accidents.csv).
+Danh sách có link và bằng chứng: 57 bài bị bỏ sót đã xác nhận (`data_artifacts/filter_review_20261117/confirmed_missed_accidents.csv`).
 
 ## Thay đổi trong code
 
@@ -75,12 +75,12 @@ Mã phân loại không tra ID, URL hoặc danh sách bài đã rà. Nhãn tham 
 
 Số cuối không tăng tương ứng số bài tìm lại được: bộ mới giữ 259 bài trong nhóm tai nạn cũ, bổ sung 59 bài từ hai nhóm khác, chuyển 65 bài cũ sang ngoài phạm vi và 1 bài cũ sang cần xem xét. Trong 59 bài được nhận thêm, 57 bài đã được xác nhận ở lượt rà này, 2 bài còn ở ranh giới chủ đề/ý định. Trong 318 dự báo dương tính có 314 bài được gán nhãn tham chiếu dương tính và 4 ca ranh giới được giữ để ưu tiên không bỏ sót.
 
-Kết quả lọc đầy đủ, giữ nội dung và trường dữ liệu gốc: [classified_v4.parquet](../data_artifacts/filter_review_20261117/classified_v4.parquet). [Danh sách ưu tiên xem xét](../data_artifacts/filter_review_20261117/priority_review.csv) bao gồm cả các ca bộ lọc và nhãn rà soát còn chưa chắc chắn.
+Kết quả lọc đầy đủ, giữ nội dung và trường dữ liệu gốc: classified_v4.parquet (`data_artifacts/filter_review_20261117/classified_v4.parquet`). Danh sách ưu tiên xem xét (`data_artifacts/filter_review_20261117/priority_review.csv`) bao gồm cả các ca bộ lọc và nhãn rà soát còn chưa chắc chắn.
 
 ## Kiểm chứng và giới hạn
 
 - Có kiểm tra hồi quy cho các nhóm bỏ sót, loại nhầm và các cách diễn đạt tương tự; kiểm tra truyền nội dung qua pipeline.
-- Chỉ số trên tập rà có chủ đích được lưu trong [comparison.json](../data_artifacts/filter_review_20261117/comparison.json). Tập này được dùng để tìm lỗi và chỉnh quy tắc nên không phải tập kiểm định độc lập. Không được suy ra độ chính xác hoặc recall 100% trên toàn bộ hơn 20.000 bài từ các chỉ số này.
+- Chỉ số trên tập rà có chủ đích được lưu trong comparison.json (`data_artifacts/filter_review_20261117/comparison.json`). Tập này được dùng để tìm lỗi và chỉnh quy tắc nên không phải tập kiểm định độc lập. Không được suy ra độ chính xác hoặc recall 100% trên toàn bộ hơn 20.000 bài từ các chỉ số này.
 - Chưa đọc thủ công từng nội dung của 20.745 bài. Việc tìm ứng viên có thể bỏ sót cách diễn đạt chưa được dự liệu. Cần kiểm duyệt chéo và lấy mẫu ngẫu nhiên trong nhóm bị loại để đo chất lượng trên phân bố thật.
 - Kết quả mới được xuất riêng trong đợt rà soát này. Silver/Gold vận hành và snapshot dashboard trước đó chưa được xuất bản lại; chúng vẫn là kết quả phiên bản cũ. Khi áp dụng cần chạy lại lọc, trích xuất và canonical Batch. Streaming cần kho replay mới hoặc cơ chế phiên bản receipt, vì receipt cũ đang bỏ qua bài đã xử lý.
 

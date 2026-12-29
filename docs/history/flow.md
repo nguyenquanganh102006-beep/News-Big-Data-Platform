@@ -1,4 +1,4 @@
-> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 hiện hành](a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
+> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 tại thời điểm thử nghiệm](../../benchmarks/shared/reports/a2/a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
 
 # Flow
 
@@ -297,4 +297,4 @@ snapshot sau khi publish thành công.
 
 # Luồng chính A2 — 18/11/2026
 
-Luồng mặc định hiện tại: Crawler → Bronze → Kafka → DuckDB journal → xử lý Polars dùng chung → Silver → matching streaming/batch → Gold provisional/canonical → snapshot dashboard. Producer đọc Bronze. Các phần Redis dưới đây mô tả luồng legacy. Xem [hướng dẫn A2](a2_live_pipeline.md) và [kết quả chạy thật](a2_migration_result.md).
+Luồng mặc định hiện tại: Crawler → Bronze → Kafka → DuckDB journal → xử lý Polars dùng chung → Silver → matching streaming/batch → Gold provisional/canonical → snapshot dashboard. Producer đọc Bronze. Các phần Redis dưới đây mô tả luồng legacy. Xem [hướng dẫn A2](../../benchmarks/shared/reports/a2/a2_live_pipeline.md) và [kết quả chạy thật](../../benchmarks/shared/reports/a2/a2_migration_result.md).

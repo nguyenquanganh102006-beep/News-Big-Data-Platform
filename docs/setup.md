@@ -1,134 +1,68 @@
-> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 hiện hành](a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
+# Cài đặt và chạy trên máy phát triển
 
+Các lệnh dùng PowerShell tại thư mục chứa [docker-compose.yml](../docker-compose.yml). Chuẩn bị Git, Python 3.11, Docker Compose v2 với Linux containers, JDK 17 và Maven. Lần dựng đầu cần mạng để tải image, thư viện và mô hình khi bật làm giàu thông tin.
 
-# Setup Guide
+## 1. Tách môi trường
 
-Hướng dẫn cài môi trường Python và chạy luồng từ RSS đến database sự kiện.
+```powershell
+docker compose ls
+docker ps --format "table {{.Names}}  {{.Ports}}"
+Get-ChildItem Env: | Where-Object Name -Match '^(COMPOSE_|PHASE7)' | Select-Object Name
+```
 
-## 1. Yêu cầu hệ thống
+Kiểm tra các cổng máy chủ 19877, 5677, 27027, 18081, 18084, 18092 và 18501. Nếu đã có hệ thống dùng các cổng này, dùng máy khác hoặc chuẩn bị cấu hình cổng riêng trước khi bắt đầu. Tên project tách volume nhưng không giải quyết xung đột cổng. Biến môi trường của shell có thể ghi đè tệp cấu hình.
 
-- Python >= 3.10
-- pip
-- Git
-
-## 2. Cấu trúc dự án
-
-> [flow.md](flow.md)
-
-## 3. Tạo môi trường ảo
-
-Mở Terminal tại thư mục dự án:
-
-```bash
+```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-### Windows
+Kiểm tra `.env` bằng [mẫu phát triển](../.env.example). Dùng `COMPOSE_PROJECT_NAME=news-dev` và đặt `PHASE7_APPS_IMAGE=news-dev-apps:local`, `PHASE7_DASHBOARD_IMAGE=news-dev-dashboard:local` để tách image ứng dụng. Đặt đồng thời `PHASE7_RABBIT_USER` và `PHASE7_RABBIT_PASSWORD` bằng giá trị an toàn cho URL trước khi tạo volume broker. Giữ bí mật trong môi trường cục bộ. Compose đọc `.env`, còn ứng dụng chạy trực tiếp trên máy có thể cần biến trong shell.
 
-```bash
-.venv\Scripts\Activate
-```
+[Mẫu live](../configs/live.env.example) dành cho người vận hành đã xác nhận đúng project, volume, tên database và thư mục HDFS. Khi cần kiểm tra cấu hình đó, tạo `configs/live.env` riêng từ mẫu và dùng `docker compose --env-file configs/live.env config --quiet`. Tránh dùng môi trường live cho smoke test.
 
-### MacOS / Linux
-
-```bash
-source .venv/bin/activate
-```
-
-Sau khi kích hoạt thành công, Terminal thường hiển thị `(.venv)` ở đầu dòng.
-
-## 4. Khai báo dependencies bằng `pyproject.toml`
-
-Repo đã có `pyproject.toml`; dùng file hiện tại, không cần tạo lại.
-Nếu thêm thư viện vào danh sách `dependencies`, chạy lại lệnh cài ở bước 5.
-
-### Chức năng các thư viện
-
-| Thư viện | Chức năng |
-|---|---|
-| requests | Gửi HTTP request và tải HTML |
-| beautifulsoup4 | Phân tích HTML, trích xuất nội dung |
-| feedparser | Đọc dữ liệu RSS/Atom |
-| pandas | Xử lý dữ liệu dạng bảng |
-| pyarrow | Đọc và ghi dữ liệu Parquet |
-| setuptools | Hỗ trợ cài đặt project |
-| polars | Làm sạch, đọc và ghi dữ liệu |
-| duckdb, pytz | Lưu database và đọc thời gian có múi giờ |
-| scikit-learn | So sánh từ vựng giữa các bài báo |
-| fastembed | Embedding đa ngôn ngữ mặc định cho bước gom sự kiện, chạy trên CPU |
-| ... | ... |
-
-## 5. Cài đặt dependencies
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -e .
-```
-
-Lệnh `pip install -e .` cài đặt project ở chế độ editable và tự động cài các dependencies khai báo trong `pyproject.toml`.
-Lệnh này cũng giúp Python tìm được các module trong `src/`; không cần đặt
-`PYTHONPATH` nếu chạy bằng đúng môi trường vừa cài.
-
-## 6. Update `.env`
-
-Tạo file `.env` tại thư mục gốc (template là `.env.example`)
-
-```bash
-cp .env.example .env
-```
-
-Chỉnh sửa các biến, ví dụ biến `DEBUG` để print ra màn hình, giá trị là `True` (các giá trị khác tính là `False`, cái này do code tôi đang xử lý như thế cho đơn giản, file `src/config/main.py`)
-
->[!TIP]
-> Ae nếu muốn print mấy dòng log không quan trọng ra màn hình để debug thì đều viết `if DEBUG: print(...)` nhé, còn khi nào muốn chạy thông thì đặt `DEBUG=False` để chạy thông luôn cho đỡ rối mắt.
-
-## 7. Chạy các luồng 
-
-Xem cụ thể ở file [`docs/flow.md`](./flow.md) rồi chạy từng luồng phụ (partial flows)
-
-Từ thư mục gốc, sau khi kích hoạt môi trường:
-
-```bash
-python -m main
-python -m events.inspect
-```
-
-`main` tự tạo thư mục dữ liệu. Lệnh đầu lấy RSS và xử lý đến database; lệnh sau
-hiển thị các sự kiện đã lưu. Nếu đã có bài trích xuất trong
-`data/silver/accidents/` và chỉ muốn chạy phần sự kiện,
-dùng `python -m main --step=5`. Bước này mặc định dùng embedding; lần đầu tải model, các lần sau dùng cache tại `data/models/fastembed`. Để chỉ dùng TF-IDF và bằng chứng vụ việc, thêm `--no-embedding`.
-
-Xem [hướng dẫn dễ hiểu và kết quả chạy thật](details/event_database_guide.md).
-
-## 8. Redis và Streaming Consumer (4.1–4.2)
-
-Luồng streaming chạy riêng với luồng `main`. Cài Docker Desktop và khởi động
-engine, sau đó chạy tại gốc repository:
+## 2. Dựng các thành phần
 
 ```powershell
-docker compose up -d --wait redis
-docker compose exec -T redis redis-cli ping
-.venv/Scripts/python.exe -m streaming.run
+docker compose config --quiet
+mvn -f infrastructure/flink/pom.xml package
+docker compose build jobmanager
+docker compose --profile stream build stream
+docker compose --profile analytics --profile dashboard build dashboard
 ```
 
-`PONG` xác nhận Redis sẵn sàng. Biến môi trường Redis và database streaming
-được mô tả trong `.env.example`, đọc bởi `src/config/streaming.py`.
-Xem [luồng tổng thể](flow.md) và [hướng dẫn streaming](details/streaming.md)
-để gửi bài bằng Producer, kiểm tra dữ liệu và chạy test.
+Dừng ở bước có mã thoát khác 0. Image của JobManager được dùng cho TaskManager. Các dịch vụ Python dùng chung image ứng dụng, dashboard cần image đó trước khi build.
 
-
-## Batch 4.3 và matching 4.4
-
-Sau khi đã có Silver accidents của cả 7 nguồn RSS:
-
-Preprocessor đọc toàn bộ snapshot Bronze duy nhất trong `data/bronze/`,
-`data/bronze/bronze/` và các
-snapshot crawl đã lưu ở `data_artifacts/diagnostics/`; bản sao cùng nguồn và tên
-snapshot chỉ được xử lý một lần.
+## 3. Khởi động và kiểm tra
 
 ```powershell
-.venv/Scripts/python.exe -m batch.run
+$profiles = @('--profile','stream','--profile','analytics','--profile','dashboard','--profile','serving','--profile','schedule')
+docker compose @profiles up -d --no-build
+docker compose @profiles ps -a
+docker compose exec -T namenode hdfs dfsadmin -report
+Invoke-RestMethod http://127.0.0.1:18084/health
+Invoke-RestMethod http://127.0.0.1:18092/health
+Invoke-RestMethod http://127.0.0.1:18081/jobs/overview
 ```
 
-Batch không cần Redis; database mặc định là `data/gold/batch/canonical.duckdb`.
-Xem [hướng dẫn batch](details/batch_matching.md) để chọn nguồn, đường dẫn và kiểm thử.
+Chờ đủ 3 DataNode, `mongo-init` và `gold-init` thoát thành công, worker và API sẵn sàng. Nếu API chưa phản hồi, kiểm tra log theo [hướng dẫn vận hành](operations.md). Trên cụm mới chưa có job, gửi JAR một lần.
+
+```powershell
+& ./infrastructure/flink/submit-stream.ps1
+(Invoke-RestMethod http://127.0.0.1:18081/jobs/overview).jobs
+```
+
+Xác nhận job ở trạng thái `RUNNING`. Khi khôi phục cụm cũ, cần chọn checkpoint phù hợp trước khi gửi job. Việc khởi động container Flink chỉ dựng dịch vụ quản lý và thực thi.
+
+## 4. Nhận tin và xem dữ liệu
+
+Chỉ bật collector khi muốn tải tin từ mạng và ghi vào môi trường đã chọn. Để lấy một lượt, chạy lệnh dưới đây.
+
+```powershell
+docker compose --profile collector run --rm collector python -m news_platform.ingestion.collector --once
+```
+
+Để thu thập liên tục, dùng `docker compose --profile collector up -d --no-build collector`. Mở [giao diện phân tích](http://127.0.0.1:18501). Lần đầu có thể chưa có vụ nào nếu bài chưa đến worker hoặc chưa đủ điều kiện ghép.
+
+Dừng các dịch vụ phát triển bằng `docker compose @profiles --profile collector stop` trong cùng shell và đúng project. Giữ volume để tiếp tục sử dụng. Xem thêm [cấu hình hạ tầng](../infrastructure/README.md) và [quy trình xử lý](data_pipeline.md).

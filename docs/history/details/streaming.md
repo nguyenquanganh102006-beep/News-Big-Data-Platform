@@ -1,4 +1,4 @@
-> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 hiện hành](../a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
+> **Legacy** · Tài liệu của giai đoạn trước. Xem [A2 tại thời điểm thử nghiệm](../../../benchmarks/shared/reports/a2/a2_baseline_final.md) để chạy Kafka, Streaming và Batch.
 
 # 4.1 và 4.2 — Nhận bài báo qua Redis và tạo sự kiện tạm
 
@@ -153,7 +153,7 @@ nên dữ liệu không tự đi theo code khi clone sang máy khác.
 ## 5. Cách chạy
 
 Mở terminal tại thư mục gốc `News-Big-Data-Platform`, dùng môi trường `.venv`
-đã cài theo [setup.md](../setup.md). Các lệnh dưới dành cho Windows PowerShell.
+đã cài theo [setup.md](../../setup.md). Các lệnh dưới dành cho Windows PowerShell.
 
 ### Bước 1 — Khởi động Redis
 
@@ -294,7 +294,7 @@ kiểm chứng kết nối Redis. Mỗi test dùng hàng đợi và database ri�
 | `compose.yaml` | Khởi động Redis bằng Docker, có lưu dữ liệu |
 
 Dependency Redis được thêm trong `pyproject.toml`. Hướng dẫn luồng tổng thể
-và cài đặt ở [flow.md](../flow.md), [setup.md](../setup.md).
+và cài đặt ở [flow.md](../flow.md), [setup.md](../../setup.md).
 
 ## 8. Điều còn hạn chế
 

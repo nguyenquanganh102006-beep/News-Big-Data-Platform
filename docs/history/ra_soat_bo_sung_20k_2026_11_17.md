@@ -4,7 +4,7 @@
 
 Không thể khẳng định toàn bộ phần còn lại không có bài tai nạn. Lần kiểm tra này xác nhận thêm **3 bài bị bỏ sót** sau lần rà trước. Đã sửa cách nhận diện và chạy lại trên **20.745 bài canonical**: **321 tai nạn, 33 cần xem xét, 20.391 không phải tai nạn**. Trước lần sửa bổ sung là 318/33/20.394.
 
-Ba bài mới: ô tô va quệt gây kẹt đường Nguyễn Thị Thập; xe tải sụp hố trên đường Nguyễn Trãi; nhiều người đi xe máy ngã vì nhớt trên đường ở Quảng Ngãi. Danh sách kèm URL và căn cứ: [new_confirmed_misses.csv](../data_artifacts/filter_review_20261117/deep_audit/new_confirmed_misses.csv).
+Ba bài mới: ô tô va quệt gây kẹt đường Nguyễn Thị Thập; xe tải sụp hố trên đường Nguyễn Trãi; nhiều người đi xe máy ngã vì nhớt trên đường ở Quảng Ngãi. Danh sách kèm URL và căn cứ: new_confirmed_misses.csv (`data_artifacts/filter_review_20261117/deep_audit/new_confirmed_misses.csv`).
 
 ## Cách kiểm tra và giới hạn
 

@@ -26,14 +26,14 @@ Flink job `dffd55ec6a57d6d59fdeb9bb1833ae17`. HDFS fsck báo HEALTHY, 2 bản sa
 
 ## Khởi động và tái lập
 
-Từ thư mục gốc, sau khi chuẩn bị hạ tầng và JAR theo [hướng dẫn](../../infra/phase7/README.md), chạy PowerShell với Docker Desktop.
+Từ thư mục gốc, sau khi chuẩn bị hạ tầng và JAR theo [hướng dẫn](../../infrastructure/README.md), chạy PowerShell với Docker Desktop.
 
 ```powershell
-$c = @('compose','-f','infra/phase7/compose.yaml','--profile','stream','--profile','analytics','--profile','serving','--profile','dashboard')
+$c = @('compose','-f','docker-compose.yml','--profile','stream','--profile','analytics','--profile','serving','--profile','dashboard')
 docker @c build stream
 docker @c build dashboard
 docker @c --profile schedule up -d --no-build
-powershell -ExecutionPolicy Bypass -File infra/phase7/submit-stream.ps1
+powershell -ExecutionPolicy Bypass -File infrastructure/flink/submit-stream.ps1
 Invoke-RestMethod http://127.0.0.1:18084/health
 ```
 
@@ -48,11 +48,11 @@ $env:PYTHONPATH='src;tests'
 $env:PHASE7_ANALYTICS_URL='http://127.0.0.1:18084'
 $env:PHASE7_TEST_MONGO_URI='mongodb://127.0.0.1:27027/?directConnection=true&replicaSet=a2'
 docker @c up -d --no-build --wait
-powershell -ExecutionPolicy Bypass -File infra/phase7/submit-stream.ps1
-.venv/Scripts/python -m unittest phase7.test_batch phase7.test_stream phase7.test_schedule phase7.test_lineage phase7.test_analytics phase7.test_serving phase7.test_recovery phase7.test_capabilities.CapabilityTests.test_live_dashboard_contract phase7.test_capabilities.CapabilityTests.test_bronze_capture_dates_are_not_publication_dates
-.venv/Scripts/python -m phase7.check_analytics
-docker @c --profile batch run --rm --no-deps -T --entrypoint python -e PHASE7_ANALYTICS_URL=http://analytics:8084 -e HF_HUB_OFFLINE=1 batch -m phase7.check_end_to_end --timeout 120 --isolated
-.venv/Scripts/python -m phase7.check_end_to_end --isolated --dashboard-revision 2
+powershell -ExecutionPolicy Bypass -File infrastructure/flink/submit-stream.ps1
+.venv/Scripts/python -m unittest tests.integration.test_batch tests.integration.test_stream tests.integration.test_schedule tests.integration.test_lineage tests.integration.test_analytics tests.integration.test_serving tests.integration.test_recovery tests.integration.test_capabilities.CapabilityTests.test_live_dashboard_contract tests.integration.test_capabilities.CapabilityTests.test_bronze_capture_dates_are_not_publication_dates
+.venv/Scripts/python -m tests.integration.check_analytics
+docker @c --profile batch run --rm --no-deps -T --entrypoint python -e PHASE7_ANALYTICS_URL=http://analytics:8084 -e HF_HUB_OFFLINE=1 batch -m tests.end_to_end.check_end_to_end --timeout 120 --isolated
+.venv/Scripts/python -m tests.end_to_end.check_end_to_end --isolated --dashboard-revision 2
 .venv/Scripts/python -m phase7.check_reports --output data_artifacts/smoke-new-reports.json
 ```
 
@@ -60,4 +60,4 @@ docker @c --profile batch run --rm --no-deps -T --entrypoint python -e PHASE7_AN
 
 - Trong `phase7/` có `analytics.py`, `mongo_queries.py`, `gold.py`, `serving.py`, `dashboard.py`, `batch.py`, `check_analytics.py`, `check_end_to_end.py`, `check_reports.py`, `test_analytics.py`, `test_batch.py`, `test_schedule.py`, `test_capabilities.py`, `test_recovery.py`. Các script `profile_b1.py`, `profile_load.py`, `profile_recovery.py`, `profile_sweep.py`, `system_benchmark.py` bỏ phụ thuộc cấu hình Analytics cũ.
 - Mã dùng chung gồm `src/a2/processing.py`, `phase6/engines/performance.py`, `phase6/engines/duckdb.py`, `phase6/inventory.py`. Adapter DuckDB cũ chỉ nạp thư viện khi được gọi.
-- Triển khai gồm `infra/phase7/compose.yaml`, `Dockerfile.dashboard` và README tại đó. Tài liệu gồm README gốc, báo cáo này, `phase7_0_architecture_contract.md`, `phase7_0_batch_contract.md`, `phase7_0_duckdb_contract.md` và `phase7_7_serving.md`.
+- Triển khai gồm `docker-compose.yml`, `Dockerfile.dashboard` và README tại đó. Tài liệu gồm README gốc, báo cáo này, `phase7_0_architecture_contract.md`, `phase7_0_batch_contract.md`, `phase7_0_duckdb_contract.md` và `phase7_7_serving.md`.

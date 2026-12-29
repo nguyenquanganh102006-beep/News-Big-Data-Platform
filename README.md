@@ -1,42 +1,67 @@
-# News-Big-Data-Platform
+# News Big Data Platform
 
-## A2 Incremental Medallion
+Nền tảng tổng hợp tin tai nạn giao thông đường bộ từ báo tiếng Việt và tiếng Anh. Một vụ có thể xuất hiện trên nhiều báo với thời điểm đăng và số thương vong khác nhau. Hệ thống giữ lại nguồn tin, nhận diện nội dung trùng, ghép bài theo vụ và chuyển trường hợp thiếu bằng chứng sang hàng chờ duyệt.
 
-Phase 7 dùng HDFS với 3 DataNode, RF2, ORC Snappy, Python + Polars, Apache Flink, RabbitMQ và MongoDB. Analytics và Serving đọc trực tiếp MongoDB Gold theo snapshot. [Khởi động Phase 7](infra/phase7/README.md) · [Thay đổi vận hành](docs/phase7/runtime_simplification.md). Đã chạy tích hợp Phase 7 trên Docker. [Tiến độ tối ưu 7.7](docs/phase7/phase7_7_progress.md). [Kiến trúc và kế hoạch](docs/phase7/phase7_progress.md)
+## Kiến trúc hiện tại
 
-### Pipeline Phase 7
+```mermaid
+flowchart LR
+    RSS[Nguồn RSS] --> C[Collector]
+    C --> B[(Bronze · HDFS)]
+    B --> R[Relay] --> Q[RabbitMQ] --> F[Apache Flink]
+    F -->|HTTP| W[Streaming · Python]
+    B --> P[Batch · Python + Polars]
+    W --> SS[(Silver theo giờ · HDFS)]
+    P --> SB[(Silver theo ngày · HDFS)]
+    W --> G[(Gold · MongoDB)]
+    P --> G
+    G --> A[Analytics API] --> D[Streamlit]
+    G --> S[Serving API]
+    B -->|Thống kê crawl| A
+```
 
-RSS 5 phút → Bronze HDFS → RabbitMQ → Flink → lọc và trích xuất → Silver Streaming → matching 4 giờ → MongoDB Gold.
+| Thành phần | Công nghệ và nhiệm vụ |
+| --- | --- |
+| Thu thập và lưu trữ | Python đọc RSS. HDFS lưu ORC nén Snappy với 1 NameNode, 3 DataNode và hệ số nhân bản 2. |
+| Xử lý trực tuyến | RabbitMQ chuyển bài. Flink quản lý trạng thái và checkpoint. Worker Python lọc, trích xuất và ghép vụ. |
+| Đối soát | Python và Polars xử lý theo lô, dùng chung quy tắc nghiệp vụ với luồng trực tuyến. |
+| Khai thác | MongoDB lưu sự kiện, liên kết và phiên bản. Hai API cung cấp thống kê và tra cứu chi tiết cho ứng dụng. |
 
-Python + Polars chạy mỗi 24 giờ khi có thay đổi. Batch chuẩn hóa và lọc trước khi so trùng bài tai nạn trong 24 giờ, sau đó trích xuất, ghi Silver Batch và đối soát sự kiện trong 72 giờ. Dashboard Phase 7 dùng Analytics API tại cổng 18084 và mở ở cổng 18501.
+**Streaming.** Collector đọc RSS mỗi 5 phút. Relay quét manifest Bronze mỗi 5 giây. Khi có tin, worker xử lý ngay, ghi Silver theo giờ UTC và tìm vụ phù hợp trong 4 giờ trước đó.
 
-### Pipeline A2 cũ trên máy cục bộ
+**Batch.** Mỗi ngày theo UTC, bộ lập lịch kiểm tra dữ liệu thay đổi và các ngày cần xử lý bù. Batch đối soát trong cửa sổ 72 giờ, ghi Silver theo ngày và cập nhật Gold. Chu kỳ 24 giờ độc lập với phạm vi ghép vụ.
 
-[Kiến trúc, vận hành, khôi phục và kết quả kiểm thử](docs/a2_baseline_final.md)
+## Bắt đầu nhanh
 
-RSS → Bronze Parquet → Kafka → journal DuckDB → Silver theo ngày → Gold → Streamlit.
-
-Streaming chỉ xử lý bài thay đổi và tìm ứng viên trong 4 giờ trước lúc đăng. Batch đối soát 72 giờ gần nhất mỗi 24 giờ nếu có thay đổi. Bài đến muộn được tách theo ngày UTC. Dashboard đọc một bản hợp nhất đã đóng. Crawler RSS chạy mỗi 5 phút, producer kiểm tra Bronze mỗi 5 giây.
-
-### Chạy từ thư mục gốc trên PowerShell
+Trong PowerShell tại thư mục gốc, dùng Python 3.11 và Docker Compose v2 để chuẩn bị môi trường phát triển. Các lệnh dưới đây chỉ cài đặt và kiểm tra cấu hình.
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -e .
-$env:PYTHONPATH = 'src'
-$env:PYTHONUTF8 = '1'
-docker compose up -d --wait kafka
-.venv/Scripts/python.exe -m main
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose --env-file .env config --quiet
 ```
 
-Với thế hệ cũ không tương thích, xem [hướng dẫn chuyển phiên bản](docs/a2_baseline_final.md#van-hanh) trước khi chạy. Mở terminal thứ hai cho dashboard tại http://localhost:8501.
+Làm tiếp theo [hướng dẫn khởi động](docs/setup.md) để dựng dịch vụ, gửi job Flink và bật thu thập. Dùng máy có các cổng trống và volume riêng khi thử nghiệm.
 
-```powershell
-$env:PYTHONPATH = 'src'
-.venv/Scripts/python.exe -m streamlit run src/dashboard/app.py
-```
+## Dashboard
 
-- Dừng dịch vụ bằng `.venv/Scripts/python.exe -m main --stop`.
-- Nhập các shard lịch sử và đối soát một lượt bằng `.venv/Scripts/python.exe -m main --history --once`.
-- Crawler lịch sử độc lập chỉ ghi Bronze. Xem tiến độ thật ở `data_artifacts/history_500k/progress.json`. Tên thư mục cũ được giữ để bảo toàn checkpoint.
-- Các lệnh `--step`, [luồng cũ](docs/flow.md), [cài đặt cũ](docs/setup.md) và [Redis Queue](docs/details/streaming.md) phục vụ các giai đoạn trước. A2 chỉ dùng Kafka làm broker.
+Mở [Streamlit trong Compose](http://127.0.0.1:18501) sau khi bật các profile `analytics` và `dashboard`. Theo dõi số vụ, thương vong, phân bố địa lý và truy ngược bài báo. [Hướng dẫn vận hành](docs/operations.md) giải thích giao diện cục bộ ở cổng 8501 và cách nhận biết chế độ Merged có dữ liệu giả lập. Khi báo cáo số liệu thực, chọn nguồn Gold thật và kiểm tra phạm vi thời gian.
+
+## Cấu trúc kho mã
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| [src/news_platform](src/news_platform/) | Mã ứng dụng Python theo chức năng |
+| [infrastructure](infrastructure/) và [docker-compose.yml](docker-compose.yml) | Job Flink, cấu hình dịch vụ và môi trường chạy |
+| [configs](configs/) và [scripts](scripts/) | Mẫu cấu hình, tác vụ vận hành, nạp lịch sử và mô phỏng |
+| [tests](tests/) | Kiểm thử ứng dụng và tích hợp |
+| [benchmarks](benchmarks/) | Thực nghiệm, phương pháp đo và kết quả theo giai đoạn |
+
+## Benchmark và phạm vi áp dụng
+
+[Mục lục benchmark từ Phase 0 đến Phase 7](benchmarks/README.md) trình bày dữ liệu đầu vào, các phương án từng thử nghiệm và mức độ hoàn thành. Kết quả gắn với cấu hình, dữ liệu và phiên bản tại thời điểm đo. Ba DataNode trên cùng máy chỉ mô phỏng sự cố từng dịch vụ. RSS có thể thiếu nội dung, nên số vụ ghi nhận phản ánh phạm vi tin đã thu thập.
+
+## Đọc thêm
+
+[Kiến trúc](docs/architecture.md) · [Cài đặt](docs/setup.md) · [Luồng xử lý](docs/data_pipeline.md) · [Lược đồ dữ liệu](docs/data_schema.md) · [Vận hành](docs/operations.md) · [Báo cáo tái cấu trúc](docs/refactor_report.md)
