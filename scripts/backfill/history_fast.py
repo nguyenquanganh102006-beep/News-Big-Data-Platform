@@ -97,8 +97,9 @@ def main():
     state.State = scratch_class(state.State)
     if checkpoint.get("replay_verified") and Path("/history/inventory.json").is_file():
         from phase7 import batch
-        from history_groups import grouped_execute, install_sparse
+        from history_groups import HistoryRequests, grouped_execute, install_sparse
 
+        history_runner.requests = HistoryRequests(history_runner.requests)
         install_sparse(batch, history_runner.GoldStore)
         history_runner.execute = partial(grouped_execute, history_runner)
     history_runner.main()

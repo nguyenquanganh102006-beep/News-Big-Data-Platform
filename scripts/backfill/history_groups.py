@@ -6,6 +6,21 @@ from datetime import date
 from time import monotonic
 
 
+class HistoryRequests:
+    """Give full-catalog reconciliation extra time in the pinned runner only."""
+
+    def __init__(self, client):
+        self.client = client
+
+    def __getattr__(self, name):
+        return getattr(self.client, name)
+
+    def get(self, url, **kwargs):
+        if url.endswith("/analytics/pipeline"):
+            kwargs["timeout"] = (15, 600)
+        return self.client.get(url, **kwargs)
+
+
 def compact_snapshot(store, inputs, keys):
     """Read context and check for retractions in the same fenced Mongo snapshot."""
 

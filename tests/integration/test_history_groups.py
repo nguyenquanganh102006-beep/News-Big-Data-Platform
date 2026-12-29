@@ -6,10 +6,20 @@ from tempfile import TemporaryDirectory
 
 import polars as pl
 
-from scripts.backfill.history_groups import grouped_execute, install_sparse
+from scripts.backfill.history_groups import HistoryRequests, grouped_execute, install_sparse
 
 
 class GroupTests(TestCase):
+    def test_only_pipeline_gets_long_read_timeout(self):
+        client = Mock()
+        scoped = HistoryRequests(client)
+        scoped.get("http://analytics/analytics/pipeline", timeout=120)
+        client.get.assert_called_once_with("http://analytics/analytics/pipeline", timeout=(15, 600))
+        scoped.get("http://analytics/health", timeout=15)
+        client.get.assert_called_with("http://analytics/health", timeout=15)
+        self.assertIs(scoped.Timeout, client.Timeout)
+        self.assertIs(scoped.ConnectionError, client.ConnectionError)
+
     def test_speed_excludes_partial_first_group_and_revisits(self):
         from scripts.backfill.history_monitor import checkpoint_speed
 
