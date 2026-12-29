@@ -17,11 +17,14 @@ def main():
     after = json.loads((OUT / "verified/summary.json").read_text(encoding="utf-8"))
     pairs = json.loads((OUT / "manual_event_pair_checks.json").read_text(encoding="utf-8"))
     decisions = json.loads((OUT / "verified/batch_decisions.json").read_text(encoding="utf-8"))
-    b = (ROOT / "identity_tests_release.log").read_bytes()
+    release_log = ROOT / "identity_tests_release.log"
+    archived_log = OUT / "tests.log"
+    b = (release_log if release_log.is_file() else archived_log).read_bytes()
     log = b.decode("utf-16" if b.startswith(b"\xff\xfe") else "utf-8", errors="replace")
     if "Ran 364 tests" not in log or "OK (skipped=5)" not in log:
         raise ValueError("Final full test suite has not passed")
-    shutil.copyfile(ROOT / "identity_tests_release.log", OUT / "tests.log")
+    if release_log.is_file():
+        shutil.copyfile(release_log, archived_log)
     summary = {
         "rss": rss,
         "event_input": after["input"],
