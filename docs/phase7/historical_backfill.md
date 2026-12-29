@@ -107,6 +107,16 @@ python -m scripts.maintenance.layout_bronze
 python -m scripts.maintenance.layout_bronze --verify
 ```
 
+Sau khi một lượt xử lý kết thúc, có thể lấy kết quả thật từ HDFS về `data/`. Dùng cùng namespace với lượt chạy. Nếu cần bản chụp Gold mới, xuất revision hiện tại từ MongoDB trước khi tải. Chỉ xuất thư mục checkpoint sau khi Flink đã dừng để tránh sao chép checkpoint đang ghi.
+
+```powershell
+docker compose --env-file configs/live.env build batch
+docker compose --env-file configs/live.env run --rm --no-deps --entrypoint python batch -m news_platform.storage.backup --export
+python -m scripts.maintenance.export_live_data --namespace /a2_live
+```
+
+Lệnh tải sao chép Silver, compact, snapshot Gold, mô tả backup và checkpoint hiện có. Bronze cục bộ tiếp tục dùng chỉ mục riêng. Chạy lại lệnh sau các lượt xử lý tiếp theo để lấy thêm kết quả.
+
 ## Chuyển các bảng cục bộ sang ORC
 
 Dừng các tác vụ đọc và ghi dữ liệu cục bộ trước khi chuyển. Chạy từ thư mục gốc bằng PowerShell với môi trường Python đã cài các phụ thuộc của dự án.
