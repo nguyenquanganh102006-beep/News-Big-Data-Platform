@@ -51,6 +51,7 @@ def report(db, count, revision, complete=False):
     events = db.canonical_sim_events.count_documents({})
     real = db.events.count_documents({})
     reviews = db.canonical_sim_reviews.count_documents({})
+    linked = db.canonical_sim_links.count_documents({})
     stamp = datetime.now(timezone(timedelta(hours=7)))
     status = "Đã đối soát xong" if complete else "Đang ghi trực tiếp vào Canonical Gold"
     def fmt(value):
@@ -67,12 +68,15 @@ def report(db, count, revision, complete=False):
 | Bài gốc dùng để sinh dữ liệu, không nhập lại | 10.449 |
 | Bài đã qua Batch v4 | 5.433 |
 | Bài ghi thẳng vào Gold | {fmt(count-5433)} |
+| Bài mô phỏng đã ghép | {fmt(linked)} |
 | Bài mô phỏng chờ duyệt | {fmt(reviews)} |
+| Tỷ lệ chờ duyệt | {reviews/count:.2%} |
 | Vụ mô phỏng | {fmt(events)} |
 | Vụ thật tại thời điểm đối chiếu | {fmt(real)} |
 | **Tổng vụ trên Merged Gold** | **{fmt(real+events)}** |
 
-Mốc công bố {revision}. Mỗi bài ghi trực tiếp được tính là một vụ, không qua khử trùng hoặc ghép vụ.
+Mốc công bố {revision}. Bài chờ duyệt không tính vào số vụ và thương vong.
+Tỷ lệ phân bổ giả lập không đo độ chính xác của thuật toán ghép vụ.
 Số liệu này chỉ dùng cho mô phỏng. [Tiến độ lịch sử thật](historical_backfill_progress.md).
 """
     tmp = REPORT.with_suffix(".tmp")
@@ -119,7 +123,8 @@ def main():
         events = {r["_id"]:r["article_count"] for r in db.canonical_sim_events.find({}, {"article_count":1})}
         if (all_ids != set(data["article_key"]) or links.keys() & reviews or
                 links.keys() | reviews != all_ids or Counter(links.values()) != events or
-                len(events) != 5421 + TARGET - 5433):
+                len(events) != 5421 + TARGET - 5433 - db.canonical_sim_reviews.count_documents(
+                    {"scenario": "sim124-review-v1"})):
             raise RuntimeError("Incorrect simulated membership")
         if db.merged_events.count_documents({}) != len(events) + db.events.count_documents({}):
             raise RuntimeError("Incorrect merged count")
