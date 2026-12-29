@@ -47,3 +47,13 @@ Hai terminal riêng cho tiến độ và Dashboard trên máy:
 ```
 
 Relay, scheduler, collector và Flink đều đã dừng từ trước, nên giữ nguyên trạng thái này. Sau khi trạng thái complete và xác nhận dữ liệu, nếu bật luồng trực tuyến hãy dùng cùng live.env, image mới có quy tắc bỏ qua manifest lịch sử và kiểm tra hàng đợi RabbitMQ cũ không có tin thử còn tồn. Không phát lịch sử qua broker. Dashboard đọc trực tiếp Analytics API cổng 18084. Mở http://127.0.0.1:18501 cho Dashboard Docker hoặc http://127.0.0.1:18502 cho Streamlit trên máy. Cổng 8501 thuộc dashboard A2 cũ.
+
+## Worker lịch sử tăng tốc trên máy hiện tại
+
+Container `a2-history-v4` dùng image đã khóa `sha256:81d2c1836febd78e7fe46b75319e37228928f0134aee4ce5f07a559494b3a9e4`, chạy `python -B -u /fast/history_fast.py --database phase7_live --root /a2_live`. Thư mục `scripts/backfill` được gắn chỉ đọc vào `/fast`. Giữ nguyên mount /history, model, network, biến môi trường và checkpoint của worker cũ. Chỉ áp dụng cho image trước refactor có các package phase7 và a2. Trình chạy mặc định và các dịch vụ chính không sử dụng adapter này.
+
+- Worker lịch sử dùng SQLite tạm cho các thao tác từng dòng trong State.ingest. Chỉ payload và fingerprint theo thứ tự article_key được chuyển tiếp. Nhật ký tự hủy khi đóng, không mở database bền vững.
+- DuckDB tạm của matching nhận từng lô Arrow 512 dòng trong một giao dịch. Dữ liệu nguồn vẫn lấy theo revision. Trình chạy gốc kiểm tra Silver, Gold, API và checkpoint từng ngày.
+- Khi khôi phục, kiểm tra HDFS đủ ba DataNode, MongoDB và Analytics ở đúng namespace, trạng thái lỗi và dung lượng ổ đĩa. Chỉ chạy một writer. Không chạy cạnh collector, relay, stream, schedule hoặc batch. Khi đã đủ điều kiện, khởi động lại container hiện có bằng `docker start a2-history-v4`. Tránh tạo container từ image khác với checkpoint.
+- Worker gốc đã dừng được giữ dưới tên `a2-history-v4-before-bulk`. Nếu cần quay lại, dừng worker nhanh, kiểm tra checkpoint và revision, đổi tên worker nhanh sang tên dự phòng rồi trả tên `a2-history-v4` cho worker gốc trước khi chạy tiếp. Không xóa checkpoint hoặc sửa processing hash.
+- Kiểm tra ngoại tuyến bằng `python -m unittest tests.integration.test_history_fast tests.integration.test_history tests.integration.test_batch` trong môi trường đã cài package.
