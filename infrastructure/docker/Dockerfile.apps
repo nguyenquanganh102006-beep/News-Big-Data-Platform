@@ -1,0 +1,16 @@
+ARG PHASE7_APPS_BASE=python:3.11-slim
+FROM ${PHASE7_APPS_BASE}
+WORKDIR /app
+ENTRYPOINT []
+ENV PYTHONPATH=/app:/app/src \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    POLARS_MAX_THREADS=2 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1
+COPY pyproject.toml README.md ./
+COPY src/news_platform/ ./src/news_platform/
+COPY scripts/__init__.py ./scripts/
+COPY scripts/backfill/ ./scripts/backfill/
+COPY scripts/simulation/ ./scripts/simulation/
+RUN --mount=type=cache,target=/root/.cache/pip pip install .

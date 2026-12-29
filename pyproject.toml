@@ -1,7 +1,8 @@
 [project]
 name = "news-big-data-platform"
 version = "0.1.0"
-description = "News Big Data platform"
+description = "Multilingual traffic accident ingestion, matching and analytics"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "requests",
@@ -18,21 +19,51 @@ dependencies = [
     "duckdb>=1.1,<2",
     "pytz",
     "scikit-learn>=1.4,<2",
-    "redis>=5,<7",
-    "kafka-python==2.2.15",
+    "pika==1.3.2",
+    "pymongo==4.20.3",
+    "psutil>=5.9",
+    "tzdata>=2025.2",
+    "numpy",
+    "altair",
+    "lxml",
+    "urllib3",
     "streamlit>=1.50,<2",
     "pydeck>=0.9,<1",
     "fastembed>=0.9.1,<1",
 ]
 
 [project.optional-dependencies]
-phase1 = ["psutil>=5.9", "docker>=7,<8", "matplotlib>=3.7"]
-phase02 = ["psutil>=5.9"]
+test = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "ruff==0.17.8"]
 map-build = ["shapely>=2,<3"]
+# Shared experiment tooling. Engine-specific pins stay in the respective benchmark workspaces.
+benchmark = ["docker>=7,<8", "matplotlib>=3.9,<4", "PyYAML>=6,<7"]
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["news_platform", "news_platform.*"]
+
 [tool.setuptools.package-data]
-config = ["*.json", "map_boundaries/*.json"]
+"news_platform.config" = ["*.json", "*.txt", "map_boundaries/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["benchmarks", ".venv-*"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

@@ -1,0 +1,3 @@
+# Historical verification before the switch to RF2
+
+On 28 December 2026 the infrastructure smoke exited 0. HDFS reported three live DataNodes and one healthy probe block with `Live_repl=3`, without missing blocks or replicas. MongoDB committed and read back a probe transaction. RabbitMQ reported the AMQP listener and Flink WordCount finished in 3.195 seconds. The Hadoop-enabled Flink image then completed checkpoint 8 for job `0743707236a6f0a46ef780e043bb7a33` at `hdfs://namenode:8020/a2/flink/checkpoints/0743707236a6f0a46ef780e043bb7a33/chk-8`. Resource-profile capacity under concurrent load belongs to the system benchmark.

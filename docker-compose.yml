@@ -1,0 +1,307 @@
+name: a2phase7
+x-app-build: &app-build
+  image: ${PHASE7_APPS_IMAGE:-a2phase7-apps}
+  build:
+    context: .
+    dockerfile: infrastructure/docker/Dockerfile.apps
+x-app-env: &app-env
+  PHASE77_PROFILE: ${PHASE77_PROFILE:-0}
+  PHASE7_STREAM_PARALLELISM: ${PHASE7_STREAM_PARALLELISM:-1}
+  PHASE77_WORKERS: ${PHASE77_WORKERS:-1}
+  PHASE77_BATCH_SIZE: ${PHASE77_BATCH_SIZE:-0}
+  PHASE77_FLUSH_MS: ${PHASE77_FLUSH_MS:-250}
+  PHASE7_MONGO_URI: mongodb://mongo:27017/?replicaSet=a2
+  PHASE7_MONGO_DB: ${PHASE7_MONGO_DB:-phase7_gold}
+  PHASE7_WEBHDFS: http://namenode:9870
+  PHASE7_DATANODE_HOSTS: datanode1,datanode2,datanode3
+  PHASE7_RABBIT_URL: amqp://${PHASE7_RABBIT_USER:-a2dev}:${PHASE7_RABBIT_PASSWORD:-a2dev}@rabbitmq:5672/
+  PHASE7_HDFS_ROOT: ${PHASE7_HDFS_ROOT:-/a2}
+x-flink: &flink
+  image: a2phase7-flink:1.20.3
+  build:
+    context: ./infrastructure/docker
+    dockerfile: Dockerfile.flink
+  volumes:
+    - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+    - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+services:
+  namenode:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: namenode
+    command: ["if [ ! -f /a2/name/current/VERSION ]; then hdfs namenode -format -nonInteractive; fi; exec hdfs namenode"]
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q 'Safe mode is OFF'"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+    ports: ["127.0.0.1:19877:9870"]
+    volumes:
+      - namenode:/a2/name
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode1:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode1
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode1:/a2/data
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode2:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode2
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode2:/a2/data
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode3:
+    image: apache/hadoop:3.4.1
+    user: root
+    cpus: 0.75
+    mem_limit: 640m
+    environment:
+      HADOOP_HEAPSIZE_MAX: "320"
+      HADOOP_OPTS: "-XX:ActiveProcessorCount=1"
+    entrypoint: [bash, -ec]
+    hostname: datanode3
+    depends_on: [namenode]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - datanode3:/a2/data
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  rabbitmq:
+    image: rabbitmq:4.1
+    cpus: 0.75
+    mem_limit: 768m
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${PHASE7_RABBIT_USER:-a2dev}
+      RABBITMQ_DEFAULT_PASS: ${PHASE7_RABBIT_PASSWORD:-a2dev}
+    volumes: ["broker:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+    ports: ["127.0.0.1:5677:5672"]
+  mongo:
+    image: mongo:8.0
+    cpus: 1.25
+    mem_limit: ${PHASE7_MONGO_MEMORY:-1024m}
+    command: ["mongod", "--bind_ip_all", "--replSet", "a2", "--wiredTigerCacheSizeGB", "${PHASE7_MONGO_CACHE_GB:-0.25}"]
+    volumes: ["mongo:/data/db"]
+    ports: ["127.0.0.1:27027:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mongo-init:
+    image: mongo:8.0
+    mem_limit: 256m
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint: ["mongosh", "--host", "mongo", "--quiet", "--file", "/bootstrap/init-mongo.js"]
+    volumes: ["./infrastructure/mongodb/init-mongo.js:/bootstrap/init-mongo.js:ro"]
+  gold-init:
+    <<: *app-build
+    profiles: ["stream", "analytics", "batch", "schedule", "serving"]
+    mem_limit: 256m
+    command: ["python", "-c", "from news_platform.database.gold import GoldStore; from news_platform.streaming.relay import mongo; client, db = mongo(); GoldStore(db).initialize(); client.close()"]
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    environment: *app-env
+  jobmanager:
+    <<: *flink
+    cpus: 0.75
+    mem_limit: 768m
+    command: jobmanager
+    environment:
+      <<: *app-env
+      PHASE7_STREAM_SINK_URL: http://stream:8091/commit
+      PHASE7_CHECKPOINT_URI: hdfs://namenode:8020${PHASE7_HDFS_ROOT:-/a2}/flink/checkpoints
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: 768m
+    ports: ["127.0.0.1:18081:8081"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/overview"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  taskmanager:
+    <<: *flink
+    cpus: 1.5
+    mem_limit: 1024m
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+    command: taskmanager
+    environment:
+      <<: *app-env
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.memory.process.size: 1024m
+        taskmanager.numberOfTaskSlots: ${PHASE77_SLOTS:-1}
+  stream:
+    <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
+    profiles: ["stream"]
+    cpus: ${PHASE77_STREAM_CPU:-0.75}
+    mem_limit: ${PHASE77_STREAM_MEMORY:-768m}
+    command: ["python", "-m", "news_platform.streaming.worker"]
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      namenode:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      PHASE7_ENRICH: ${PHASE7_ENRICH:-1}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8091/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  # Opt in explicitly. Fixture replay and benchmark profiles never poll RSS.
+  collector:
+    <<: *app-build
+    profiles: ["collector"]
+    cpus: 0.5
+    mem_limit: 512m
+    command: ["python", "-m", "news_platform.ingestion.collector", "--interval", "300"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode1:
+        condition: service_started
+      datanode2:
+        condition: service_started
+      datanode3:
+        condition: service_started
+    environment:
+      PHASE7_WEBHDFS: http://namenode:9870
+      PHASE7_DATANODE_HOSTS: datanode1,datanode2,datanode3
+      PHASE7_HDFS_ROOT: ${PHASE7_HDFS_ROOT:-/a2}
+  relay:
+    <<: *app-build
+    profiles: ["stream"]
+    cpus: 0.25
+    mem_limit: 256m
+    command: ["python", "-m", "news_platform.streaming.relay"]
+    depends_on:
+      stream:
+        condition: service_healthy
+    environment: *app-env
+  analytics:
+    <<: *app-build
+    profiles: ["analytics"]
+    cpus: 0.75
+    mem_limit: 768m
+    command: ["python", "-m", "news_platform.analytics.api", "--host", "0.0.0.0", "--port", "8084"]
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+    environment: *app-env
+    ports: ["127.0.0.1:18084:8084"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8084/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  serving:
+    <<: *app-build
+    profiles: ["serving"]
+    cpus: 0.5
+    mem_limit: 256m
+    command: ["python", "-m", "news_platform.serving.api"]
+    environment: *app-env
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:18092:8092"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8092/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  dashboard:
+    profiles: ["dashboard"]
+    image: ${PHASE7_DASHBOARD_IMAGE:-a2phase7-dashboard:latest}
+    build:
+      context: ./infrastructure/docker
+      dockerfile: Dockerfile.dashboard
+      args:
+        PHASE7_APPS_IMAGE: ${PHASE7_APPS_IMAGE:-a2phase7-apps:latest}
+    cpus: 0.5
+    mem_limit: 384m
+    command: ["python", "-m", "streamlit", "run", "src/news_platform/dashboard/analytics.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    environment:
+      PHASE7_ANALYTICS_URL: http://analytics:8084
+    depends_on:
+      analytics:
+        condition: service_healthy
+    ports: ["127.0.0.1:18501:8501"]
+  schedule:
+    <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
+    profiles: ["schedule"]
+    cpus: 1.5
+    mem_limit: 2048m
+    command: ["python", "-m", "news_platform.batch.schedule"]
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+      namenode:
+        condition: service_healthy
+    environment: *app-env
+  batch:
+    <<: *app-build
+    volumes: ["models:/app/data/models/fastembed"]
+    profiles: ["batch"]
+    cpus: 1.5
+    mem_limit: 2048m
+    entrypoint: ["python", "-m", "news_platform.batch.pipeline"]
+    depends_on:
+      gold-init:
+        condition: service_completed_successfully
+      namenode:
+        condition: service_healthy
+    environment: *app-env
+volumes:
+  models:
+  namenode:
+  datanode1:
+  datanode2:
+  datanode3:
+  broker:
+  mongo:

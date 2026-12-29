@@ -1,0 +1,6 @@
+/results/
+/reports/*
+!/reports/msg8/
+/reports/msg8/*
+!/reports/msg8/20261228T053341197434Z/
+__pycache__/

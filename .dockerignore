@@ -1,8 +1,31 @@
-# Never send credentials, datasets or the virtual environment.
+# Only Python package resources, launchers and build metadata enter app images.
 **
-!src/
-!src/**
 !pyproject.toml
+!README.md
+!src/
+!src/news_platform/
+!src/news_platform/**/
+!src/news_platform/**/*.py
+!src/news_platform/**/*.json
+!src/news_platform/**/*.yaml
+!src/news_platform/**/*.yml
+!src/news_platform/**/*.toml
+!src/news_platform/config/*.txt
+!scripts/
+!scripts/__init__.py
+!scripts/backfill/
+!scripts/backfill/**/*.py
+!scripts/simulation/
+!scripts/simulation/**/*.py
 **/__pycache__/
 **/*.pyc
 **/*.egg-info/
+**/.env*
+**/*.env
+**/data/
+**/data_artifacts/
+**/models/
+**/checkpoints/
+**/*credentials*.json
+**/*secret*.json
+**/.venv-*/
