@@ -57,7 +57,7 @@ def gold(db, previous):
         for row in db.catalog.aggregate([
             {"$group": {"_id": {"label": "$accident_label", "duplicate": "$is_duplicate"},
                          "count": {"$sum": 1}}}
-        ], session=snap, maxTimeMS=15000):
+        ], session=snap, maxTimeMS=90000):
             labels[row["_id"].get("label") or "unclassified"] += row["count"]
             if row["_id"].get("duplicate"):
                 duplicates += row["count"]
@@ -246,7 +246,7 @@ def main():
     parser.add_argument("--mongo", default="mongodb://127.0.0.1:27027/?directConnection=true&replicaSet=a2")
     args = parser.parse_args()
     previous = {}
-    with MongoClient(args.mongo, serverSelectionTimeoutMS=4000, socketTimeoutMS=20000) as client:
+    with MongoClient(args.mongo, serverSelectionTimeoutMS=4000, socketTimeoutMS=100000) as client:
         while True:
             start = time.monotonic()
             try:
