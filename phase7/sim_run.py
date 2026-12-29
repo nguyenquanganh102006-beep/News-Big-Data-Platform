@@ -115,4 +115,6 @@ def run(folder):
 
 
 if __name__ == "__main__":
-    run(Path("/sim"))
+    from phase7.sim_pool import simulation_workers
+    with simulation_workers():
+        run(Path("/sim"))
