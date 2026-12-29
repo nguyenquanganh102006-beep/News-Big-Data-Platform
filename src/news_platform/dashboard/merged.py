@@ -39,6 +39,35 @@ def revisions(session=None):
     return heads["gold"], heads.get("merged", 0)
 
 
+@st.cache_data(max_entries=4, show_spinner=False)
+def provisional_today(gold_revision, today):
+    """Read today's events whose current version is still from Streaming."""
+    columns = (
+        "event_id country province region languages vehicles_involved "
+        "total_fatalities total_injuries first_published_at"
+    ).split()
+    db = database()
+    with db.client.start_session(snapshot=True) as session:
+        revisions_from_stream = [
+            row["_id"]
+            for row in db.revisions.find(
+                {"source": "stream", "_id": {"$lte": gold_revision}}, {"_id": 1}, session=session
+            )
+        ]
+        events = pd.DataFrame.from_records(
+            db.events.find(
+                {"revision": {"$in": revisions_from_stream}},
+                dict.fromkeys(columns, 1) | {"_id": 0},
+                session=session,
+            ),
+            columns=columns,
+        )
+    dates = pd.to_datetime(events.first_published_at, format="ISO8601", utc=True, errors="coerce")
+    events = events.loc[dates.dt.tz_convert("Asia/Ho_Chi_Minh").dt.date.eq(today)].copy()
+    events["locality_label"] = events.province.replace("", None).fillna(events.region)
+    return events.drop_duplicates("event_id")
+
+
 @st.cache_resource(max_entries=1, show_spinner=False)
 def snapshot(revision, kind="Merged"):
     """Return shared read-only frames. The renderer copies before filtering/editing."""

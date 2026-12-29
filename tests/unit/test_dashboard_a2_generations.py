@@ -63,8 +63,5 @@ class DashboardGenerations(TestCase):
             self.assertTrue(any(c.value.startswith("1/1 vụ") for c in app.caption))
             app.multiselect[0].set_value([])
             app.multiselect[2].set_value([])
-            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value("Canonical")
-            check(1, 2, 1)
-            next(w for w in app.selectbox if w.label == "Kho tai nạn").set_value("Merged")
             check(2, 3, 1)
             self.assertEqual(before, (canonical, combined))

@@ -46,6 +46,8 @@ class Collection:
 
     def find(self, query, projection, *, session):
         for doc in self.documents:
+            if "revision" in query and doc.get("revision") not in query["revision"]["$in"]:
+                continue
             yield {k: v for k, v in doc.items() if projection.get(k, k == "_id")}
 
 
@@ -59,6 +61,10 @@ class Database:
                 heads.append({"_id": key, "revision": 1})
                 self.collections.update({prefix + k: Collection(v) for k, v in state.items()})
         self.head = Collection(heads)
+        self.revisions = Collection([{"_id": 1, "source": "stream"}])
+        self.events = Collection(
+            [dict(row, revision=1) for row in (canonical or {}).get("events", [])]
+        )
 
     def __getitem__(self, name):
         return self.collections[name]
@@ -71,11 +77,13 @@ class Database:
 @contextmanager
 def publication(canonical, combined=None):
     merged.snapshot.clear()
+    merged.provisional_today.clear()
     with patch.object(merged, "database", return_value=Database(canonical, combined)):
         try:
             yield
         finally:
             merged.snapshot.clear()
+            merged.provisional_today.clear()
 
 
 def dashboard():

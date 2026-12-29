@@ -89,10 +89,15 @@ def metrics(heading, events):
 def render(table):
     from news_platform.dashboard import merged
 
+    today = pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").date()
+
     @st.fragment(run_every=10)
     def watch_snapshot(shown):
         try:
-            if merged.revisions() != shown:
+            if (
+                merged.revisions() != shown
+                or pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").date() != today
+            ):
                 st.rerun()
         except (PyMongoError, RuntimeError):
             st.warning("Không thể kiểm tra bản cập nhật MongoDB. Đang hiển thị dữ liệu đã tải.")
@@ -104,12 +109,14 @@ def render(table):
         with st.sidebar:
             st.markdown("### Theo dõi tai nạn")
             st.caption("Toàn bộ lịch sử trong bản dữ liệu hiện hành")
-            choices = ["Merged", "Canonical"] if heads[1] else ["Canonical"]
-            selected = st.selectbox("Kho tai nạn", choices, key="event_store_mongo")
+            selected = "Merged" if heads[1] else "Canonical"
+            st.caption(f"Kho toàn bộ thời gian · {selected}")
             if st.button("Đọc lại dashboard", width="stretch"):
                 merged.snapshot.clear()
+                merged.provisional_today.clear()
                 st.rerun()
         snapshot = merged.snapshot(heads, selected)
+        provisional = merged.provisional_today(snapshot["revision"][0], today)
     except (PyMongoError, RuntimeError):
         st.error("Chưa đọc được dữ liệu MongoDB. Kiểm tra kết nối và trạng thái kho Gold.")
         return
@@ -136,14 +143,19 @@ def render(table):
     visible = filter_events(
         events, provinces, query, dates, countries=countries, languages=languages
     )
-    today = pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").date()
-    today_events = all_days[local_times(all_days, "first_published_at").dt.date.eq(today)]
+    today_events = filter_events(
+        provisional,
+        provinces,
+        query,
+        countries=countries,
+        languages=languages,
+    )
     st.caption(
         f"{snapshot['kind']} · mỗi sự kiện được ghép là một vụ theo nhận định của hệ thống. "
         "Đây là các vụ tìm thấy trong dữ liệu báo chí, không phải thống kê đầy đủ ngoài thực tế."
     )
     metrics("Toàn bộ thời gian", all_days)
-    metrics(f"Vụ được ghi nhận mới hôm nay · {today:%d/%m/%Y}", today_events)
+    metrics(f"Vụ được ghi nhận mới hôm nay · Provisional · {today:%d/%m/%Y}", today_events)
     st.caption(
         "Hôm nay và biểu đồ dùng ngày bài báo đầu tiên của vụ theo giờ Việt Nam, chưa phải ngày xảy ra tai nạn. "
         "Hai hàng tổng quan áp dụng bộ lọc địa lý, ngôn ngữ và từ khóa; khoảng ngày chỉ thu hẹp các mục bên dưới."
