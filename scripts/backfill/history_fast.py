@@ -95,6 +95,12 @@ def main():
     # Only the historical process uses this disposable journal. State.ingest
     # and its fingerprint/ordering logic still come from the pinned image.
     state.State = scratch_class(state.State)
+    if checkpoint.get("replay_verified") and Path("/history/inventory.json").is_file():
+        from phase7 import batch
+        from history_groups import grouped_execute, install_sparse
+
+        install_sparse(batch, history_runner.GoldStore)
+        history_runner.execute = partial(grouped_execute, history_runner)
     history_runner.main()
 
 

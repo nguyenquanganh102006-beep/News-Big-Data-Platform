@@ -30,6 +30,8 @@ LEGACY = {
     "excluded": {"rss1000": 1000, "pilot_C03": 120, "smoke_fault": 290},
 }
 STATES = {
+    "confirmed": "Đã kiểm tra phân vùng",
+    "checking_api": "Đang đối soát cả nhóm qua API",
     "waiting_input": "Chờ xuất Parquet theo ngày",
     "importing": "Đang nhập Bronze vào HDFS",
     "batch": "Đang xử lý Batch v4",
@@ -194,6 +196,14 @@ def markdown(data):
         "",
         f"MongoDB `{data['database']}` · Revision Gold **{number(db.get('revision'))}** · "
         f"Revision API **{number(api)}**.",
+        *(
+            [
+                f"Đã kiểm tra riêng **{len(job.get('pending_days', []))} ngày** đang chờ đối soát nhóm. "
+                "Số liệu bên dưới tính đến lần đối soát nhóm gần nhất."
+            ]
+            if db.get("checkpoint")
+            else []
+        ),
         "",
         "| Kiểm kê Bronze | Số lượng |",
         "|---|---:|",
@@ -225,7 +235,11 @@ def markdown(data):
         f"| **Vụ tai nạn Canonical Gold** | **{number(db.get('events'))}** |",
         "",
         "Mỗi ngày đã xác nhận chỉ tính một lần, kể cả khi đối soát lại. "
-        "Số đếm MongoDB phản ánh snapshot đã commit, có thể đi trước bước xác nhận ngày.",
+        + (
+            "Revision API có thể đi trước nhóm đã xác nhận."
+            if db.get("checkpoint")
+            else "Số đếm MongoDB phản ánh snapshot đã commit, có thể đi trước bước xác nhận ngày."
+        ),
         "",
         "Chạy `--no-enrich` với nội dung sẵn có. Tin thiếu thân bài có thể bị bỏ sót hoặc thiếu thông tin khi trích xuất.",
         "",
@@ -233,7 +247,14 @@ def markdown(data):
         "",
         f"- Batch dùng CPU {worker.get('cpu', '—')} và RAM {worker.get('memory', '—')} (đang dùng / giới hạn).",
         f"- Thời gian từ lúc bắt đầu {timedelta(seconds=elapsed) if elapsed is not None else '—'}.",
-        f"- Tốc độ thực tế {f'{rate:.2f}' if rate else '—'} khóa bài/giây. "
+        *(
+            [
+                f"- Tốc độ nhóm gần nhất khoảng {db['recent_rate']:.2f} bài mới/giây, tính giữa hai lần ghi nhận checkpoint."
+            ]
+            if db.get("recent_rate")
+            else []
+        ),
+        f"- Trung bình từ đầu {f'{rate:.2f}' if rate else '—'} khóa bài/giây. "
         f"Dự kiến hoàn tất {proc['estimated_finish_utc'] or 'chưa đủ dữ liệu'}.",
         "- Ước tính dùng các ngày đã xác nhận và thời gian thực trôi qua. Tốc độ có thể thay đổi khi đối soát biên hoặc kho sự kiện lớn hơn.",
         f"- Lượt thử lại {job.get('retries', 0)}. Số lỗi ghi nhận {len(job.get('errors', []))}.",
@@ -265,6 +286,22 @@ def markdown(data):
     return "\n".join(lines)
 
 
+def checkpoint_speed(current, previous, timestamp):
+    if not previous.get("checkpoint"):
+        return {}
+    if current["revision"] == previous["revision"]:
+        return dict(
+            observed_at=previous.get("observed_at"), recent_rate=previous.get("recent_rate")
+        )
+    if not previous.get("observed_at"):
+        return dict(observed_at=timestamp)
+    seconds = timestamp - previous["observed_at"]
+    added = current["catalog"] - previous["catalog"]
+    return dict(
+        observed_at=timestamp, recent_rate=added / seconds if seconds > 0 and added > 0 else None
+    )
+
+
 def sample(args, db, previous):
     inv, job = (
         (read(ROOT / "inventory.json") or read(ROOT / "inventory.ready.json")),
@@ -291,10 +328,30 @@ def sample(args, db, previous):
         return dict(files=files, rows=rows, valid=valid)
 
     scan = probe("SQLite", scan_counts) if not inv and (ROOT / "local.sqlite-wal").exists() else {}
-    current = probe("MongoDB", lambda: gold(db, previous))
+    if getattr(args, "checkpoint", False) and job.get("metrics"):
+        m = job["metrics"]
+        labels = m["labels"]
+        accidents = labels.get("accident", 0) + m["duplicates"]
+        current = dict(
+            checkpoint=True,
+            revision=job["revision"],
+            catalog=m["silver"],
+            filtered=m["silver"] - labels.get("unclassified", 0),
+            labels=labels,
+            accidents=accidents,
+            extracted=accidents,
+            duplicates=m["duplicates"],
+            links=m["linked"],
+            reviews=m["pending"],
+            events=m["events"],
+            articles=m["linked"] + m["pending"],
+        )
+        current.update(checkpoint_speed(current, previous, time.time()))
+    else:
+        current = probe("MongoDB", lambda: gold(db, previous))
     api = probe("Analytics", lambda: api_health(args.api))
     stats = probe("Docker", lambda: resources(args.project, args.worker))
-    if api and current and api["revision"] != current["revision"]:
+    if api and current and api["revision"] != current["revision"] and not current.get("checkpoint"):
         warnings.append(
             "Revision khác nhau giữa hai lần đọc. Cần kiểm tra lại nếu tình trạng kéo dài."
         )
@@ -317,6 +374,11 @@ def sample(args, db, previous):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument(
+        "--checkpoint",
+        action="store_true",
+        help="Use the last verified group instead of scanning the full catalog",
+    )
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--database", default="phase7_live")
     parser.add_argument("--worker", default="a2-history-v4")
