@@ -1,9 +1,9 @@
 param(
-    [string] $Jar = (Join-Path $PSScriptRoot "../../phase7/flink/target/phase7-stream-1.0.0.jar"),
+    [string] $Jar = (Join-Path $PSScriptRoot "target/phase7-stream-1.0.0.jar"),
     [string] $Restore = ""
 )
 $ErrorActionPreference = "Stop"
-$compose = Join-Path $PSScriptRoot "compose.yaml"
+$compose = Join-Path $PSScriptRoot "../../docker-compose.yml"
 $jobName = "Phase 7"
 $jobs = (Invoke-RestMethod -Uri http://127.0.0.1:18081/jobs/overview).jobs
 if ($jobs | Where-Object { $_.name.StartsWith($jobName) -and $_.state -notin "FAILED","FINISHED","CANCELED" }) {

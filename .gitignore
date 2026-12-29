@@ -1,20 +1,55 @@
-# Python
-.venv
-__pycache__
-*.log
+# Python, packaging, editors
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Python dev
-src/news_big_data_platform.egg-info
-
-# Secret
+# Local credentials and configuration. Examples contain no private keys.
 .env
+.env.*
+*.env
+!.env.example
+!*.env.example
+.streamlit/secrets.toml
+*.pem
+*.p12
+*.key
+*credentials*.json
 
-# Dev / Local dev
-.vscode
-data
-data_artifacts/
+# Local data, model downloads, checkpoints, service volumes and logs.
+/data/
+/data_artifacts/
+/logs/
+/models/
+/checkpoints/
+/volumes/
+/.cache/
+*.log
+*.tmp
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 
-# Generated evaluation artifacts (regenerate with filters.evaluate)
+# Maven build products.
+/benchmarks/**/target/
+
+# Regenerable evaluation exports
 /docs/details/accident_filter/evaluation_*/
 /docs/details/accident_filter/*.json
 /docs/details/accident_filter/*.jsonl

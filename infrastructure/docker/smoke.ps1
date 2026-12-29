@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
-$compose = Join-Path $PSScriptRoot "compose.yaml"
+$compose = Join-Path $PSScriptRoot "../../docker-compose.yml"
 
 function Invoke-Phase7Compose {
-    & docker compose --file $compose @args
+    & docker compose --project-name news-smoke --file $compose @args
     if ($LASTEXITCODE -ne 0) { throw "Phase 7 Compose command failed ($LASTEXITCODE)" }
 }
 

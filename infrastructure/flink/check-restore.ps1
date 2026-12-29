@@ -7,8 +7,8 @@ param(
     [ValidateRange(15, 600)] [int] $TimeoutSeconds = 180
 )
 $ErrorActionPreference = "Stop"
-$compose = Join-Path $PSScriptRoot "compose.yaml"
-$jar = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "../../phase7/flink/target/phase7-stream-1.0.0.jar")).Path
+$compose = Join-Path $PSScriptRoot "../../docker-compose.yml"
+$jar = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "target/phase7-stream-1.0.0.jar")).Path
 $base = "http://127.0.0.1:18081/jobs"
 $jobName = "Phase 7 $([char]0xb7) RabbitMQ to A2 Silver and Gold"
 

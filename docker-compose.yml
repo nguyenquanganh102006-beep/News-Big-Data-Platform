@@ -2,8 +2,8 @@ name: a2phase7
 x-app-build: &app-build
   image: ${PHASE7_APPS_IMAGE:-a2phase7-apps}
   build:
-    context: ../..
-    dockerfile: infra/phase7/Dockerfile.apps
+    context: .
+    dockerfile: infrastructure/docker/Dockerfile.apps
 x-app-env: &app-env
   PHASE77_PROFILE: ${PHASE77_PROFILE:-0}
   PHASE7_STREAM_PARALLELISM: ${PHASE7_STREAM_PARALLELISM:-1}
@@ -19,11 +19,11 @@ x-app-env: &app-env
 x-flink: &flink
   image: a2phase7-flink:1.20.3
   build:
-    context: .
+    context: ./infrastructure/docker
     dockerfile: Dockerfile.flink
   volumes:
-    - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
-    - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+    - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
 services:
   namenode:
     image: apache/hadoop:3.4.1
@@ -44,8 +44,8 @@ services:
     ports: ["127.0.0.1:19877:9870"]
     volumes:
       - namenode:/a2/name
-      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
-      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
   datanode1:
     image: apache/hadoop:3.4.1
     user: root
@@ -60,8 +60,8 @@ services:
     command: ["exec hdfs datanode"]
     volumes:
       - datanode1:/a2/data
-      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
-      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
   datanode2:
     image: apache/hadoop:3.4.1
     user: root
@@ -76,8 +76,8 @@ services:
     command: ["exec hdfs datanode"]
     volumes:
       - datanode2:/a2/data
-      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
-      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
   datanode3:
     image: apache/hadoop:3.4.1
     user: root
@@ -92,8 +92,8 @@ services:
     command: ["exec hdfs datanode"]
     volumes:
       - datanode3:/a2/data
-      - ./core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
-      - ./hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./infrastructure/hdfs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./infrastructure/hdfs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
   rabbitmq:
     image: rabbitmq:4.1
     cpus: 0.75
@@ -128,12 +128,12 @@ services:
       mongo:
         condition: service_healthy
     entrypoint: ["mongosh", "--host", "mongo", "--quiet", "--file", "/bootstrap/init-mongo.js"]
-    volumes: ["./init-mongo.js:/bootstrap/init-mongo.js:ro"]
+    volumes: ["./infrastructure/mongodb/init-mongo.js:/bootstrap/init-mongo.js:ro"]
   gold-init:
     <<: *app-build
     profiles: ["stream", "analytics", "batch", "schedule", "serving"]
     mem_limit: 256m
-    command: ["python", "-c", "from phase7.gold import GoldStore; from phase7.relay import mongo; client, db = mongo(); GoldStore(db).initialize(); client.close()"]
+    command: ["python", "-c", "from news_platform.database.gold import GoldStore; from news_platform.streaming.relay import mongo; client, db = mongo(); GoldStore(db).initialize(); client.close()"]
     depends_on:
       mongo-init:
         condition: service_completed_successfully
@@ -176,7 +176,7 @@ services:
     profiles: ["stream"]
     cpus: ${PHASE77_STREAM_CPU:-0.75}
     mem_limit: ${PHASE77_STREAM_MEMORY:-768m}
-    command: ["python", "-m", "phase7.stream"]
+    command: ["python", "-m", "news_platform.streaming.worker"]
     depends_on:
       gold-init:
         condition: service_completed_successfully
@@ -198,7 +198,7 @@ services:
     profiles: ["collector"]
     cpus: 0.5
     mem_limit: 512m
-    command: ["python", "-m", "phase7.collector", "--interval", "300"]
+    command: ["python", "-m", "news_platform.ingestion.collector", "--interval", "300"]
     depends_on:
       namenode:
         condition: service_healthy
@@ -217,7 +217,7 @@ services:
     profiles: ["stream"]
     cpus: 0.25
     mem_limit: 256m
-    command: ["python", "-m", "phase7.relay"]
+    command: ["python", "-m", "news_platform.streaming.relay"]
     depends_on:
       stream:
         condition: service_healthy
@@ -227,7 +227,7 @@ services:
     profiles: ["analytics"]
     cpus: 0.75
     mem_limit: 768m
-    command: ["python", "-m", "phase7.analytics", "--host", "0.0.0.0", "--port", "8084"]
+    command: ["python", "-m", "news_platform.analytics.api", "--host", "0.0.0.0", "--port", "8084"]
     depends_on:
       gold-init:
         condition: service_completed_successfully
@@ -243,7 +243,7 @@ services:
     profiles: ["serving"]
     cpus: 0.5
     mem_limit: 256m
-    command: ["python", "-m", "phase7.serving"]
+    command: ["python", "-m", "news_platform.serving.api"]
     environment: *app-env
     depends_on:
       gold-init:
@@ -258,13 +258,13 @@ services:
     profiles: ["dashboard"]
     image: ${PHASE7_DASHBOARD_IMAGE:-a2phase7-dashboard:latest}
     build:
-      context: .
+      context: ./infrastructure/docker
       dockerfile: Dockerfile.dashboard
       args:
         PHASE7_APPS_IMAGE: ${PHASE7_APPS_IMAGE:-a2phase7-apps:latest}
     cpus: 0.5
     mem_limit: 384m
-    command: ["python", "-m", "streamlit", "run", "phase7/dashboard.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    command: ["python", "-m", "streamlit", "run", "src/news_platform/dashboard/analytics.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
     environment:
       PHASE7_ANALYTICS_URL: http://analytics:8084
     depends_on:
@@ -277,7 +277,7 @@ services:
     profiles: ["schedule"]
     cpus: 1.5
     mem_limit: 2048m
-    command: ["python", "-m", "phase7.schedule"]
+    command: ["python", "-m", "news_platform.batch.schedule"]
     depends_on:
       gold-init:
         condition: service_completed_successfully
@@ -290,7 +290,7 @@ services:
     profiles: ["batch"]
     cpus: 1.5
     mem_limit: 2048m
-    entrypoint: ["python", "-m", "phase7.batch"]
+    entrypoint: ["python", "-m", "news_platform.batch.pipeline"]
     depends_on:
       gold-init:
         condition: service_completed_successfully
