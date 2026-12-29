@@ -64,7 +64,7 @@ def region_code(row,iso):
     observed=[v for v in observed if name_key(v)]
     matches=set().union(*(aliases.get(name_key(value),set()) for value in observed)) if observed else set()
     if len(matches)==1:return next(iter(matches))
-    if observed or len(matches)>1:return None
+    if observed or len(matches)>1 or pd.isna(row.get('city')) or not str(row['city']).strip():return None
     # A uniquely resolved city may identify its parent, never a guessed capital.
     from dashboard.world_map import locate_city
     city=locate_city(row.get('country'),row.get('city'))
@@ -78,13 +78,17 @@ def region_code(row,iso):
 @st.cache_data(max_entries=6,show_spinner=False)
 def territory_counts(events,iso=None):
     index,_=country_index();counts=defaultdict(int);missing=0;eligible=0
-    for row in events.drop_duplicates('event_id').to_dict('records'):
+    # Resolve repeated locations once. Keep nulls so missing areas still count.
+    fields=['country','province','region','city'] if iso else ['country']
+    places=events.reindex(columns=['event_id',*fields]).drop_duplicates('event_id')
+    groups=places.groupby(fields,dropna=False,observed=True,sort=False).size().reset_index(name='n')
+    for row in groups.to_dict('records'):
         country=index.get(name_key(row.get('country')))
         if iso and country!=iso:continue
-        eligible+=1
+        eligible+=row['n']
         code=region_code(row,iso) if iso else country
-        if code:counts[code]+=1
-        else:missing+=1
+        if code:counts[code]+=row['n']
+        else:missing+=row['n']
     return dict(counts),missing,eligible
 
 
@@ -111,7 +115,7 @@ def render_territory_map(events):
     if mode=='Tỉnh / bang':
         metadata=json.loads((ASSETS/'manifest.json').read_text(encoding='utf-8'))
         countries,_=country_index()
-        available=sorted({str(v) for v in events.country.dropna() if countries.get(name_key(v)) in metadata['adm1']})
+        available=sorted({str(v) for v in events.country.dropna().unique() if countries.get(name_key(v)) in metadata['adm1']})
         if not available:
             st.info('Chưa có dữ liệu và ranh giới tỉnh/bang cho quốc gia trong bộ lọc.');return
         default=available.index('Vietnam') if 'Vietnam' in available else 0

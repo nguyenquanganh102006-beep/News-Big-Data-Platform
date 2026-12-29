@@ -62,18 +62,25 @@ def metrics(heading, events):
 
 
 def render(table):
+    from dashboard import merged
+    phase7 = Path(config.DATA_DIR).resolve().parent / "data_artifacts/phase7"
+    has_merged = (phase7 / "sim124/merged.ready").is_file()
     @st.fragment(run_every=10)
     def watch_snapshot():
         pointer = Path(config.DATA_DIR).resolve().parent / "data_artifacts/dashboard_current.json"
         if not pointer.exists():
             pointer = Path(config.DATA_DIR) / "dashboard_current.json"
         stamp = pointer.stat().st_mtime_ns if pointer.exists() else None
+        if has_merged and st.session_state.get("active_merged"):
+            try:
+                stamp = (stamp, merged.revisions())
+            except Exception:
+                return
         key = "snapshot_stamp_" + str(pointer)
         previous = st.session_state.get(key)
         st.session_state[key] = stamp
         if previous is not None and previous != stamp:
             st.rerun()
-    watch_snapshot()
     root = next(iter(discover_datasets(config.DATA_DIR).values()))
     manifest_path = root / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
@@ -85,16 +92,21 @@ def render(table):
         batch_lagging = manifest.get("architecture") == "A2" and manifest.get("batch_revision", -1) < manifest.get("revision", 0)
         preferred = manifest.get("serving") or ("streaming" if batch_lagging else "batch")
         names = sorted(databases, key=lambda name: (preferred not in name, name))
+        if has_merged:
+            names.insert(0, "Merged")
         selected = st.selectbox("Kho tai nạn", names, key="event_store_" + root.name) if names else None
-        if preferred == "merged":
+        use_merged = selected == "Merged"
+        st.session_state["active_merged"] = use_merged
+        if preferred == "merged" or use_merged:
             st.caption("Kết quả Batch và các bài mới đang chờ đối soát.")
         else:
             st.caption("Batch là kết quả tổng hợp; Streaming là kết quả tạm thời. Hai kho được xem riêng để tránh đếm trùng.")
         if st.button("Đọc lại dashboard", width="stretch"):
             st.rerun()
+    watch_snapshot()
     st.title("Theo dõi tai nạn giao thông")
     st.markdown("Số vụ, thương vong và địa phương — từ các sự kiện đã được hệ thống tổng hợp.")
-    if manifest.get("architecture") == "A2":
+    if not use_merged and manifest.get("architecture") == "A2":
         st.caption(f"A2 · Kafka → Python/Polars → DuckDB · snapshot {manifest.get('published_at', '')} · tự kiểm tra bản mới mỗi 10 giây.")
         if batch_lagging and preferred == "merged":
             st.info("Đã bổ sung bài mới vào lịch sử. Batch sẽ đối soát theo lịch.")
@@ -116,13 +128,13 @@ def render(table):
             st.caption(f"Đợt crawl gần nhất: {len(crawl.get('sources', {}))}/{len(config.RSS_SOURCES)} nguồn thành công · {crawl.get('records', 0):,} bản ghi.")
             if crawl.get("errors"):
                 st.warning("Nguồn đang chờ thử lại: " + ", ".join(crawl["errors"]))
-    elif manifest.get('architecture')=='bilingual-reviewed-silver':
+    elif not use_merged and manifest.get('architecture')=='bilingual-reviewed-silver':
         st.caption(f"Dữ liệu Anh–Việt đã đối soát · cập nhật {manifest.get('published_at','')} · xem toàn bộ lịch sử.")
     if not selected:
         st.info("Chưa có kho sự kiện. Chạy luồng xử lý và xuất bản dữ liệu để xem thống kê tai nạn.")
         return
     try:
-        snapshot = read_dashboard_database(databases[selected])
+        snapshot = merged.snapshot(merged.revisions()) if use_merged else read_dashboard_database(databases[selected])
     except Exception as error:
         st.error(f"Chưa đọc được kho tai nạn: {error}")
         return
@@ -251,15 +263,15 @@ def render(table):
             if st.checkbox('Tải danh sách tin chưa rõ phạm vi'):
                 import polars as pl
                 path=root/'articles.parquet'
-                if path.exists():
-                    uncertain=pl.scan_parquet(path).filter(pl.col('accident_label')=='uncertain').select('title','source','filter_reason','link').head(500).collect().to_pandas()
+                if use_merged or path.exists():
+                    uncertain=merged.uncertain() if use_merged else pl.scan_parquet(path).filter(pl.col('accident_label')=='uncertain').select('title','source','filter_reason','link').head(500).collect().to_pandas()
                     st.caption('Hiển thị tối đa 500 bài; các bản ghi khác vẫn giữ trong kho.')
                     table(uncertain, ["title", "source", "filter_reason", "link"], "uncertain_evidence")
     if section == 'Luồng dữ liệu':
         st.subheader("Theo dõi xử lý dữ liệu nguồn")
         st.caption("Các con số đầu luồng đếm bài/bản ghi; chỉ bước ghép sự kiện mới tạo số vụ. "
                    "Số liệu toàn snapshot, không áp dụng bộ lọc vụ tai nạn.")
-        counts = load_pipeline_counts(root)
+        counts = merged.counts(snapshot, phase7) if use_merged else load_pipeline_counts(root)
         if counts:
             stages = {"bronze": "Bronze · dữ liệu crawl", "silver": "Silver · bài duy nhất",
                       "content_dedup": "Khử trùng nội dung", "filter": "Lọc phạm vi tai nạn",
