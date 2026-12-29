@@ -1,0 +1,5 @@
+# Optional dashboard override. The live worker continues to use the live API.
+services:
+  dashboard:
+    environment:
+      PHASE7_ANALYTICS_URL: http://a2-sim124-api:8084
