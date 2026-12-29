@@ -61,3 +61,18 @@ Container `a2-history-v4` dùng image đã khóa `sha256:81d2c1836febd78e7fe46b7
 - Khi khôi phục, kiểm tra HDFS đủ ba DataNode, MongoDB và Analytics ở đúng namespace, trạng thái lỗi và dung lượng ổ đĩa. Chỉ chạy một writer. Không chạy cạnh collector, relay, stream, schedule hoặc batch. Khi đã đủ điều kiện, khởi động lại container hiện có bằng `docker start a2-history-v4`. Tránh tạo container từ image khác với checkpoint.
 - Worker gốc đã dừng được giữ dưới tên `a2-history-v4-before-bulk`. Nếu cần quay lại, dừng worker nhanh, kiểm tra checkpoint và revision, đổi tên worker nhanh sang tên dự phòng rồi trả tên `a2-history-v4` cho worker gốc trước khi chạy tiếp. Không xóa checkpoint hoặc sửa processing hash.
 - Kiểm tra ngoại tuyến bằng `python -m unittest tests.integration.test_history_groups tests.integration.test_history_fast tests.integration.test_history tests.integration.test_batch` trong môi trường đã cài package.
+
+## Hàng đợi Bronze bổ sung năm 2026
+
+Chạy tại gốc repo bằng PowerShell. Giữ tiến trình điều phối trong lúc crawl và xử lý các đợt bổ sung.
+
+```powershell
+$env:PYTHONPATH='src;.'
+.\.venv\Scripts\python.exe -B -u -m scripts.backfill.supplement_queue
+```
+
+- Bộ điều phối đọc các tệp Parquet đã đóng trong `data/bronze/supplement/history_2026/`. Nó dùng quy tắc chuẩn hóa cũ, loại khóa đã có trong `local.sqlite` và các đợt trước. Mỗi đợt có Parquet theo ngày UTC và checksum riêng.
+- Theo dõi `data_artifacts/phase7/historical_backfill/supplement/`. Tệp `staging.json` ghi tiến độ quét và xuất. Tệp `queue.json` cho biết trạng thái chờ hoặc chạy. Mỗi thư mục đánh số có `delta.json` ghi số bài mới, số trùng, lý do loại. Khi bắt đầu xử lý sẽ có `status.json` riêng, với tổng catalog bao gồm cả lịch sử đã nhập.
+- Worker chỉ bắt đầu sau khi đợt trước xác nhận hoàn tất, thoát thành công và không có writer khác. Worker dùng lại image, tài nguyên và đích của `a2-history-v4`. Giữ container này sau khi hoàn thành. Từng ngày có manifest bổ sung thuộc tiền tố `history-v4/` để relay bỏ qua. Batch xử lý lại ngày có thêm dữ liệu và tối đa ba ngày kế tiếp có dữ liệu. Đối soát tính cả khóa cũ và mới.
+- Sau đợt đầu, trong khi crawler còn chạy, gom thêm ít nhất 100.000 dòng đã lưu cho đợt kế tiếp để tránh xử lý lại cả năm cho từng nhóm nhỏ. Khi crawler kết thúc, lấy cả phần còn lại. Dữ liệu mới chưa được tính vào Gold tới khi Batch ghi thành công.
+- Khi bị ngắt, kiểm tra `queue.json`, checkpoint và log container tương ứng, ví dụ `docker logs --tail 20 a2-supplement-000001`. Sau khi khắc phục, chạy lại lệnh trên. Giữ nguyên sổ khóa `queue.sqlite`, các thư mục đợt và checkpoint lịch sử.
