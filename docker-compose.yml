@@ -270,7 +270,7 @@ services:
     depends_on:
       analytics:
         condition: service_healthy
-    ports: ["127.0.0.1:18501:8501"]
+    ports: ["127.0.0.1:${PHASE7_DASHBOARD_PORT:-18501}:8501"]
   schedule:
     <<: *app-build
     volumes: ["models:/app/data/models/fastembed"]
