@@ -1,6 +1,7 @@
 """Read Canonical and published Merged collections from MongoDB at a single revision."""
 
 import os
+from datetime import timedelta
 import pandas as pd
 import streamlit as st
 
@@ -44,32 +45,47 @@ def provisional_today(gold_revision, today):
     """Read today's events whose current version is still from Streaming."""
     columns = (
         "event_id country province region languages vehicles_involved "
-        "total_fatalities total_injuries first_published_at"
+        "total_fatalities total_injuries first_published_at revision"
     ).split()
     db = database()
     with db.client.start_session(snapshot=True) as session:
-        revisions_from_stream = [
-            row["_id"]
-            for row in db.revisions.find(
-                {"source": "stream", "_id": {"$lte": gold_revision}}, {"_id": 1}, session=session
-            )
-        ]
         events = pd.DataFrame.from_records(
             db.events.find(
-                {"revision": {"$in": revisions_from_stream}},
+                {
+                    "first_published_at": {
+                        "$gte": (today - timedelta(days=1)).isoformat(),
+                        "$lt": (today + timedelta(days=2)).isoformat(),
+                    }
+                },
                 dict.fromkeys(columns, 1) | {"_id": 0},
                 session=session,
             ),
             columns=columns,
         )
-    dates = pd.to_datetime(events.first_published_at, format="ISO8601", utc=True, errors="coerce")
-    events = events.loc[dates.dt.tz_convert("Asia/Ho_Chi_Minh").dt.date.eq(today)].copy()
+        dates = pd.to_datetime(
+            events.first_published_at, format="ISO8601", utc=True, errors="coerce"
+        )
+        events = events.loc[dates.dt.tz_convert("Asia/Ho_Chi_Minh").dt.date.eq(today)]
+        revision_ids = {int(value) for value in events.revision.dropna() if value <= gold_revision}
+        revisions_from_stream = (
+            {
+                row["_id"]
+                for row in db.revisions.find(
+                    {"source": "stream", "_id": {"$in": list(revision_ids)}},
+                    {"_id": 1},
+                    session=session,
+                )
+            }
+            if revision_ids
+            else set()
+        )
+    events = events.loc[events.revision.isin(revisions_from_stream)].copy()
     events["locality_label"] = events.province.replace("", None).fillna(events.region)
     return events.drop_duplicates("event_id")
 
 
-@st.cache_resource(max_entries=1, show_spinner=False)
-def snapshot(revision, kind="Merged"):
+@st.cache_resource(max_entries=5, show_spinner=False)
+def snapshot(revision, kind="Merged", detail="all"):
     """Return shared read-only frames. The renderer copies before filtering/editing."""
     if kind not in ("Canonical", "Merged"):
         raise ValueError("Unknown Gold view")
@@ -93,13 +109,17 @@ def snapshot(revision, kind="Merged"):
             "languages vehicles_involved total_fatalities total_injuries first_published_at "
             "last_published_at article_count",
         )
-        links = read("links", "event_id article_key")
-        articles = read(
-            "articles",
-            "article_key title source language country country_method publisher_country "
-            "region province url published_at fatalities injuries",
+        links = read("links", "event_id article_key") if detail in ("all", "list") else None
+        articles = (
+            read(
+                "articles",
+                "article_key title source language country country_method publisher_country "
+                "region province url published_at fatalities injuries",
+            )
+            if detail in ("all", "list", "reviews")
+            else None
         )
-        reviews = read("reviews", "article_key reasons")
+        reviews = read("reviews", "article_key reasons") if detail in ("all", "reviews") else None
     for field in ("first_published_at", "last_published_at"):
         events[field] = pd.to_datetime(events[field], format="ISO8601", utc=True, errors="coerce")
     events = events.sort_values("first_published_at", ascending=False, ignore_index=True)
@@ -109,15 +129,18 @@ def snapshot(revision, kind="Merged"):
         .fillna("Chưa rõ")
     )
     events["area_label"] = events["locality_label"]
-    articles.loc[
-        articles.url.astype("string").str.startswith("https://simulation.invalid/", na=False), "url"
-    ] = None
-    reviews = reviews.merge(
-        articles[["article_key", "title", "source", "language", "url"]],
-        on="article_key",
-        how="left",
-    )
-    reviews["review_category"] = reviews.reasons.map(review_category)
+    if articles is not None:
+        articles.loc[
+            articles.url.astype("string").str.startswith("https://simulation.invalid/", na=False),
+            "url",
+        ] = None
+    if reviews is not None:
+        reviews = reviews.merge(
+            articles[["article_key", "title", "source", "language", "url"]],
+            on="article_key",
+            how="left",
+        )
+        reviews["review_category"] = reviews.reasons.map(review_category)
     return dict(
         kind=kind,
         events=events,

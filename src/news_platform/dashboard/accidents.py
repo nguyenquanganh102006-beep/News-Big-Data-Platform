@@ -120,7 +120,14 @@ def render(table):
                 merged.snapshot.clear()
                 merged.provisional_today.clear()
                 st.rerun()
-        snapshot = merged.snapshot(heads, selected)
+        current_section = st.session_state.get("dashboard_section", "Thống kê tai nạn")
+        detail = {
+            "Danh sách vụ tai nạn": "list",
+            "Cần xác minh": "reviews",
+            "Luồng dữ liệu": "all",
+        }.get(current_section, "events")
+        cache_revision = (0, heads[1]) if selected == "Merged" and detail != "all" else heads
+        snapshot = merged.snapshot(cache_revision, selected, detail)
     except (PyMongoError, RuntimeError):
         st.error("Chưa đọc được dữ liệu MongoDB. Kiểm tra kết nối và trạng thái kho Gold.")
         return
@@ -367,22 +374,27 @@ def render(table):
             "last_published_at",
             "article_count",
         ]
-        table(visible, columns, "accident_events")
+        page_size = 100
+        page_count = (len(visible) + page_size - 1) // page_size
+        page = st.selectbox("Trang danh sách", range(1, page_count + 1)) if page_count > 1 else 1
+        page_start = (page - 1) * page_size
+        listed = visible.iloc[page_start : page_start + page_size]
+        table(listed, columns, "accident_events")
         st.download_button(
             "Tải danh sách vụ tai nạn",
             visible.filter(items=columns).to_csv(index=False).encode("utf-8-sig"),
             "accident_events.csv",
             "text/csv",
         )
-        if not visible.empty:
+        if not listed.empty:
             labels = [
                 f"{i}. {row.locality_label} · {row.country if pd.notna(row.country) else 'Chưa rõ'} · {str(row.first_published_at)[:10]}"
-                for i, row in enumerate(visible.itertuples(), 1)
+                for i, row in enumerate(listed.itertuples(), page_start + 1)
             ]
             selected = st.selectbox(
                 "Xem bằng chứng của vụ", range(len(labels)), format_func=labels.__getitem__
             )
-            event_id = visible.iloc[selected]["event_id"]
+            event_id = listed.iloc[selected]["event_id"]
             keys = snapshot["links"].loc[snapshot["links"]["event_id"] == event_id, "article_key"]
             members = snapshot["articles"][snapshot["articles"]["article_key"].isin(keys)].copy()
 
@@ -436,7 +448,7 @@ def render(table):
         with st.expander("Tin chưa xác định thuộc phạm vi tai nạn"):
             if st.checkbox("Tải danh sách tin chưa rõ phạm vi"):
                 try:
-                    uncertain = merged.uncertain(snapshot["revision"][0])
+                    uncertain = merged.uncertain(merged.revisions()[0])
                 except (PyMongoError, RuntimeError):
                     st.warning("Chưa đọc được danh sách tin. Hãy tải lại dashboard.")
                     return
