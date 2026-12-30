@@ -340,7 +340,6 @@ def render(table):
                     height=390,
                 )
     if section == "Danh sách vụ tai nạn":
-        st.subheader(f"{len(visible):,} vụ tai nạn")
         anchors = {
             row.event_id: getattr(row, "anchor_article_key", None) for row in visible.itertuples()
         }
@@ -349,7 +348,12 @@ def render(table):
             snapshot["links"][["event_id", "article_key"]].itertuples(index=False, name=None),
             snapshot["articles"][["article_key", "url"]].itertuples(index=False, name=None),
         )
-        visible = visible.assign(article_url=visible["event_id"].map(urls.get).astype("string"))
+        visible = visible.assign(
+            article_url=visible["event_id"].map(urls.get).astype("string")
+        ).dropna(subset=["article_url"])
+        st.subheader(f"{len(visible):,} vụ có bài đại diện")
+        if visible.empty:
+            st.info("Không có vụ nào có link bài đại diện theo bộ lọc hiện tại.")
         columns = [
             "country",
             "locality_label",

@@ -83,3 +83,13 @@ class DashboardTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertEqual(len(app.metric), 0)
             self.assertTrue(app.error)
+
+    def test_event_without_representative_url_hidden_only_from_list(self):
+        state = gold(row("a", link="https://simulation.invalid/a"))
+        with publication(state):
+            app = dashboard().run()
+            app.segmented_control[0].set_value("Danh sách vụ tai nạn").run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.metric[0].value, "1")
+            self.assertTrue(any(header.value.startswith("0 vụ") for header in app.subheader))
+            self.assertFalse(app.selectbox)
